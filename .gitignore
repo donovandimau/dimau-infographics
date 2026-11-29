@@ -6,8 +6,5 @@ next-env.d.ts
 .env*.local
 .vercel
 
-# secrets and local settings
-.env
-.env.*
-!.env.example
+# Keep secrets out of git (Creator Watch, 29 Nov 2026)
 .claude/settings.local.json
