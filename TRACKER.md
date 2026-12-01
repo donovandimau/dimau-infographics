@@ -95,3 +95,5 @@ _Seeded 2026-11-11 from the Ops Room. From here on, this file is the record for 
 - 2026-11-27 (Claude): DONE — shared Share button (dimau-share.js).
 
 - 2026-11-27 (Claude): DONE — weekly app check moved here (public repo, so it runs free): tools/app-check + .github/workflows/app-check.yml. Does not touch /v1/.
+
+- 2026-12-01 — Claude — **Photos move and grow; boxes light up on hover** (no Ops card; Donovan: "Every image is to animate and expand, and all content is to light up when you hover over them", then "Merge, then roll out"). Shared Dimau glow kit added unchanged from Dimau-Fintech PR 865: `dimau-glow.js` + `dimau-glow.css`, loaded in public/index.html. Content photos drift, grow and brighten on hover and open full size in a frosted-glass box on click or tap; photo cards get a moving picture; cards, panels and tiles light up with a sky-blue glow on hover or keyboard focus. Logos, header, nav, maps and canvases are left alone; `data-no-glow` opts anything out; reduced motion keeps the glow only. Checks: page/build tests (1 files): 0 pass, 1 fail (base: 1 fail).
