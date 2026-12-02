@@ -9,6 +9,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 > Work that applies to **every** project (shared rules, rollouts, new-project checklist) lives on the main board: `donovandimau/Dimau-Ops-Room` → `ALL-PROJECTS.md`.
 
 ## Project
+- 2026-12-02 Midjourney photo on the front page: classroom-charts photo sits right under the hero panels in public/index.html, whole 2:1 picture, 18px radius like the panels; files public/infographics-photo-20261202-1536.webp / -800.webp. No Ops card.
 - 2026-11-14 — claude — Security: closed Dependabot fflate alert (unzipSync infinite loop on bad ZIP64, moderate) by overriding fflate 0.7.3 → 0.7.5 (pulled in by satori → @shuding/opentype.js). npm audit 0; render tests pass. Also turned on secret scanning + push protection for this public repo.
 - Ops Room card: `platform-dimau-infographics` (created 11 Nov 2026)
 - Code: https://github.com/donovandimau/dimau-infographics
