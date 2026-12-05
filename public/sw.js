@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-03-resume-check';            // bump on every release
+const VERSION = '2026-12-05-version-report';            // bump on every release
 const PRECACHE = ['/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg'];
 
 workbox.setConfig({ debug: false });
