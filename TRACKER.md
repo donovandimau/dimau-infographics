@@ -110,3 +110,10 @@ _Seeded 2026-11-11 from the Ops Room. From here on, this file is the record for 
 - 2026-12-05 — Claude — **Installed apps report their version once a day; VERSION check** (no Ops card; Donovan: "Yes, do 1 and 2"). `dimau-pwa.js` sends `app_version` once a day per phone through the Dimau beacon (sw cache names, installed, kit date). Files: public/dimau-pwa.js public/sw.js scripts/check-sw-version.mjs .github/workflows/sw-version.yml.
 
 - 2026-12-06 — Claude — **Browser caching and a canonical link** (fleet speed and metadata sweep; Donovan: "optimise download times and site metadata"). `public/_headers`: `/*.js` and `/*.css` cached 1 hour, pictures and fonts 1 day, both refreshed in the background; each rule detaches `Cache-Control` first. `/v1/*` keeps 5 minutes and `/catalog.json` keeps 5 minutes (detach added so values never join); `/sw.js` gets its own `no-cache` rule. `public/index.html` gets `<link rel="canonical" href="https://infographics.dimau-fintech.com/">`; sw.js VERSION bumped because index.html is precached. No Ops card for this repo (`platform-dimau-infographics` is unregistered), so plain branch + PR. Files: public/_headers public/index.html public/sw.js TRACKER.md.
+
+
+## 12 December 2026 · Codex · Ops 2595 · Infographics Fiji design review
+
+The full student photograph opens the page beside the working FijiLearn subject comparison, stacked on small screens. The course and chapter counts come from the existing 11 November export. Category selection and the full chart directory sit below the comparison. Retained the interactive city map in its own section. No v1 template or payload changed.
+
+12 December 2026 · Visual follow-up · Pair the student photograph with a subject comparison chart. Checked with 33 mounted examples and three browser widths.

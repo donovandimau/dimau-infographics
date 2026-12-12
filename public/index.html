@@ -77,12 +77,73 @@
 }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4f4c5369aae141099c17ea319c3fb7b9"}'></script>
+<style>
+.site-head .wrap{justify-content:space-between}
+.browse-jump,.chart-frame a{color:#0f5265;text-underline-offset:4px;font-weight:650}
+.study{margin-top:20px;padding:clamp(14px,3vw,34px);border-block:3px solid #153f4e;background:#fffdf7;color:#183542;display:grid;grid-template-columns:1fr 1.7fr;gap:24px;align-items:center}
+.study h1{font:normal clamp(31px,4vw,54px)/1.07 Georgia,serif!important;letter-spacing:-.025em;color:#183542;margin:0}
+.study-heading p{margin:12px 0;line-height:1.4}
+.study-heading small{display:block;font-size:13px;margin-top:12px}
+.study .hero-photo{margin:0 0 16px;max-width:412px;box-shadow:none;border-radius:0}
+.chart-frame{min-width:0}
+.measure{display:flex;gap:6px}
+.measure[hidden]{display:none}
+.measure button{min-height:44px;padding:8px 14px;border-radius:2px;cursor:pointer;font:inherit;border:1px solid #0d585d!important;background:white!important;color:#0d585d!important;box-shadow:none!important}
+.measure button[aria-pressed=true]{background:#0d585d!important;color:white!important}
+#subject-counts{padding:0;margin:16px 0;list-style:none;display:grid;gap:8px}
+#subject-counts li{display:grid;grid-template-columns:minmax(86px,8em) minmax(40px,1fr) 2ch;align-items:center;gap:8px;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}
+#subject-counts strong{text-align:right}
+#subject-counts i{height:16px;background:#08756e}
+#browse{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;padding:20px 0;scroll-margin-top:100px}
+#browse select{width:min(100%,340px);min-height:44px;font:inherit;color:#183542;background:white;border:1px solid #406571;border-radius:2px;padding:6px}
+#browse summary{cursor:pointer;padding:10px}
+#browse .site-nav{display:flex;flex-wrap:wrap;overflow:visible;max-width:100%}
+#browse details{max-width:100%}
+main.wrap>[hidden]{display:none!important}
+@media(max-width:720px){
+ .study{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:8px}
+ .study-heading .hero-photo{margin-bottom:12px}
+ .study-heading p{margin:8px 0;font-size:15px}
+ .study-heading small{margin:0}
+ .site-head .wrap{gap:6px;flex-wrap:wrap}
+ .site-head .browse-jump{font-size:14px}
+ #subject-counts li{grid-template-columns:96px minmax(40px,1fr) 2ch;font-size:13px}
+}
+</style>
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
     <a class="mark" href="/" aria-label="Dimau Infographics home"><img src="/icons/icon.svg" alt=""><b>Dimau Infographics</b></a>
-    <nav class="site-nav" aria-label="Templates">
+    <a class="browse-jump" href="#browse">Browse charts ↓</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="study" aria-labelledby="study-title">
+    <div class="study-heading">
+      <figure class="hero-photo">
+    <img src="/infographics-photo-20261202-1536.webp" srcset="/infographics-photo-20261202-800.webp 800w, /infographics-photo-20261202-1536.webp 1536w" sizes="(max-width:720px) 88vw, 412px" width="1536" height="768" alt="A group of students gather around a laptop showing colourful charts in a bright classroom with louvre windows." decoding="async" loading="lazy">
+  </figure>
+      <h1 id="study-title">What’s on FijiLearn?</h1>
+      <p>Compare subjects by the number of courses or chapters.</p>
+
+      <small>FijiLearn catalogue · 11 November 2026</small>
+    </div>
+    <div class="chart-frame">
+      <div class="measure" role="group" aria-label="Compare subjects by">
+        <button type="button" data-metric="courses" aria-pressed="true">Courses</button>
+        <button type="button" data-metric="chapters" aria-pressed="false">Chapters</button>
+      </div>
+      <ol id="subject-counts" aria-live="polite"></ol>
+      <a href="/templates/barchart/">Explore the full chart →</a>
+    </div>
+  </section>
+  <section id="browse" aria-label="Chart categories">
+    <label for="family-pick">Browse by subject</label>
+    <select id="family-pick"><option value="">All charts</option><option value="cards-top">Connections, amounts and levels</option></select>
+    <details><summary>All chart links</summary>
+      <nav class="site-nav" aria-label="Templates">
       <a href="/" aria-current="page">Library</a>
       <a href="/templates/lanternfield/">Lanternfield</a>
       <a href="/templates/tidepool/">Tidepool</a>
@@ -116,38 +177,15 @@
       <a href="/#energy">Energy</a>
       <a href="/#cards">Cards</a>
     </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <div class="panel">
-      <p class="eyebrow">Template library · v1</p>
-      <h1>Interactive infographics every Dimau app can pick from</h1>
-      <p class="lede">Original ways to explore unfamiliar information: networks, amounts, levels, timelines and headline-number cards. Each app loads one shared script, chooses the template that fits the shape of its information, and supplies its own data and colours.</p>
-      <ul class="shapes" aria-label="Choose by the shape of your information">
-        <li><a href="#lanternfield"><b>Connections</b><span>Lanternfield: topics and the links between them</span></a></li>
-        <li><a href="#tidepool"><b>Amounts</b><span>Tidepool: budgets and trade-offs</span></a></li>
-        <li><a href="#strata"><b>Levels</b><span>Strata: catalogues and categories</span></a></li>
-        <li><a href="#timelines"><b>Time</b><span>Riverline, Switchback, Swimlane and Roadmap</span></a></li>
-        <li><a href="#timelines"><b>Steps</b><span>Waypath and Stagepath: journeys and processes</span></a></li>
-        <li><a href="#cards"><b>Headline numbers</b><span>Signal cards with share images</span></a></li>
-        <li><a href="#charts"><b>Rankings and flows</b><span>Rankrace, Flowbank, Peoplegrid</span></a></li>
-        <li><a href="#charts"><b>Tables and stories</b><span>Ledger, Storyscroll, Guessline</span></a></li>
-      </ul>
-    </div>
-    <div class="panel hero-live di-theme" aria-label="Live Lanternfield">
-      <p class="cap chip">Live · move over the map</p>
-      <div class="stage" id="hero-stage"></div>
-    </div>
+    </details>
   </section>
 
-  <figure class="hero-photo">
-    <img src="/infographics-photo-20261202-1536.webp" srcset="/infographics-photo-20261202-800.webp 800w, /infographics-photo-20261202-1536.webp 1536w" sizes="(max-width: 800px) 100vw, 1120px" width="1536" height="768" alt="A group of students gather around a laptop showing colourful charts in a bright classroom with louvre windows." decoding="async" loading="lazy">
-  </figure>
-
-  <section class="cards" aria-label="Templates">
+  <section id="cards-top" class="cards" aria-label="Templates">
     <article class="panel card" id="lanternfield">
+      <div class="panel hero-live di-theme" aria-label="Live Lanternfield">
+      <p class="cap chip">How a city works · move across the map</p>
+      <div class="stage" id="hero-stage"></div>
+    </div>
       <header><h2>Lanternfield</h2><span class="chip">Connections</span></header>
       <p>A lantern magnifies whatever it passes over, its rim points to related topics outside it, and fog marks what the reader has not looked at yet.</p>
       <ul class="mech"><li>Leashed lantern</li><li>Rim compass</li><li>Fog of discovery</li><li>Pins and bridges</li><li>Guided tours</li></ul>
@@ -640,6 +678,56 @@
 (function () {
   var D = window.DimauInfographics;
   var host = location.origin;
+  const picker = document.getElementById('family-pick');
+  const groups = Array.from(document.querySelectorAll('main.wrap > section.family, #cards-top'));
+  groups.forEach(group => {
+    if (group.id !== 'cards-top') picker.add(new Option(group.querySelector('h2').textContent.trim(), group.id));
+  });
+  function applyFilter() {
+    groups.forEach(group => { group.hidden = !!picker.value && group.id !== picker.value; });
+    window.dispatchEvent(new Event('resize'));
+  }
+  picker.addEventListener('change', applyFilter);
+  function revealLinkedChart() {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.closest('[hidden]')) {
+      picker.value = '';
+      applyFilter();
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', revealLinkedChart);
+  document.querySelector('#browse .site-nav').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash && link.hash === location.hash) revealLinkedChart();
+  });
+  const chart = window.BARCHART_DATA;
+  const metrics = document.querySelectorAll('[data-metric]');
+  function compare(id) {
+    const series = chart.series.find(item => item.id === id);
+    const top = Math.max(...series.values);
+    metrics.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === id)));
+    const list = document.getElementById('subject-counts');
+    list.setAttribute('aria-label', series.label + ' by subject');
+    list.replaceChildren(...chart.categories.map((name, i) => {
+      const row = document.createElement('li');
+      const bar = document.createElement('i');
+      bar.style.width = (100 * series.values[i] / top) + '%';
+      bar.setAttribute('aria-hidden','true');
+      const value = document.createElement('strong');
+      value.textContent = series.values[i];
+      row.append(name, bar, value);
+      return row;
+    }));
+  }
+  if (chart) {
+    metrics.forEach(button => button.onclick = () => compare(button.dataset.metric));
+    compare('courses');
+  } else {
+    document.querySelector('.measure').hidden = true;
+    document.getElementById('subject-counts').textContent = 'The comparison could not load. Try the full chart below.';
+  }
   D.mount('#hero-stage', { template: 'lanternfield', data: window.CITY_DATA, options: { lensRadius: 100, startAt: 'grid', minimap: false } });
   D.mount('#pv-tidepool', { template: 'tidepool', data: window.TIDEPOOL_DATA });
   D.mount('#pv-strata', { template: 'strata', data: window.STRATA_DATA, options: { info: false, height: 300 } });
