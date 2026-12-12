@@ -1,3 +1,7 @@
+## 2026-12-12 — Claude — Weekly app check fixed (PR #63)
+
+The check failed on 25 apps because Share now sits inside each app's menu. It now measures every Share marker, opens the menu or disclosure that holds a hidden one, and checks it is visible, uncovered and on screen. analytics.dimau-fintech.com is commented out of apps.txt (no DNS record). Live run: 40 of 40 apps fine.
+
 ## 2026-11-14 — TRACKER merge prevention
 
 Added TRACKER.md merge=union while preserving other Git attributes. Git attribute resolution and a real concurrent-log merge pass. Application behavior is unchanged. Publication is tracked in this PR and Ops.

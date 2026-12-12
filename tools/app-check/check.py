@@ -23,13 +23,22 @@ PAGE_JS = r'''() => {
   out.title = meta('og:title'); out.desc = meta('og:description'); out.image = meta('og:image') || meta('twitter:image');
   out.manifest = !!document.querySelector('link[rel=manifest]');
   const deepAt = (x, y) => { let e = document.elementFromPoint(x, y); while (e && e.shadowRoot) { const i = e.shadowRoot.elementFromPoint(x, y); if (!i || i === e) break; e = i; } return e; };
-  const b = document.querySelector('[data-dimau-share]');
-  if (b) {
-    const r = b.getBoundingClientRect();
-    const t = deepAt(r.left + r.width / 2, r.top + r.height / 2);
-    out.share = r.width > 0 && r.height > 0;
-    out.covered = !(t && b.contains(t));
-    out.offscreen = r.bottom > innerHeight || r.top < 0;
+  const marks = [...document.querySelectorAll('[data-dimau-share]')];
+  if (marks.length) {
+    // Check every Share marker, not just the first. A marker kept inside a closed menu is
+    // measured after the menu is opened (see OPEN_MENU_JS); here it simply counts as not visible.
+    out.share = false; out.covered = false; out.offscreen = false;
+    out.menuShare = marks.some(m => m.dataset.dimauShare === 'menu');
+    marks.forEach(b => {
+      const r = b.getBoundingClientRect();
+      const shown = r.width > 0 && r.height > 0 && (!b.checkVisibility || b.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        && !(b.closest('details') && !b.closest('details').open && !b.closest('summary'));
+      if (!shown) return;
+      out.share = true;
+      const t = deepAt(r.left + r.width / 2, r.top + r.height / 2);
+      if (!(t && b.contains(t))) out.covered = true;
+      if (r.bottom > innerHeight || r.top < 0 || r.left < 0 || r.right > innerWidth) out.offscreen = true;
+    });
   } else {
     let found = false;
     const walk = root => root.querySelectorAll('button,a,[role=button]').forEach(e => {
@@ -41,6 +50,20 @@ PAGE_JS = r'''() => {
     out.share = found;
   }
   return out;
+}'''
+
+
+# Opens the menu or disclosure that holds a hidden Share button, the way a visitor would tap it.
+OPEN_MENU_JS = r'''() => {
+  let opened = 0;
+  document.querySelectorAll('[data-dimau-share="menu"]').forEach(b => {
+    const d = b.closest('details');
+    if (d && !d.open) { const s = d.querySelector('summary'); if (s) { s.click(); opened++; } return; }
+    const panel = b.closest('[id]');
+    const t = panel && document.querySelector(`[aria-controls="${panel.id}"]`);
+    if (t && t.getAttribute('aria-expanded') !== 'true') { t.click(); opened++; }
+  });
+  return opened;
 }'''
 
 
@@ -66,6 +89,11 @@ async def check(browser, site, flags):
             problems.append(f'page answers {resp.status if resp else "nothing"}')
         else:
             d = await page.evaluate(PAGE_JS)
+            if d.get('menuShare') and not d.get('share'):
+                await page.evaluate(OPEN_MENU_JS)
+                await page.wait_for_timeout(800)
+                m = await page.evaluate(PAGE_JS)
+                d.update(share=m['share'], covered=m.get('covered'), offscreen=m.get('offscreen'))
             if 'private' not in flags:  # owner-only tools land on a sign-in page; only check they load
                 if not d['title']: problems.append('link preview has no title')
                 if not d['desc']: problems.append('link preview has no description')
