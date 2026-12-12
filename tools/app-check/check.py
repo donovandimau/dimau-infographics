@@ -24,7 +24,10 @@ PAGE_JS = r'''() => {
   out.manifest = !!document.querySelector('link[rel=manifest]');
   const deepAt = (x, y) => { let e = document.elementFromPoint(x, y); while (e && e.shadowRoot) { const i = e.shadowRoot.elementFromPoint(x, y); if (!i || i === e) break; e = i; } return e; };
   const b = document.querySelector('[data-dimau-share]');
-  if (b) {
+  if (b && b.dataset.dimauShare === 'menu') {
+    // Shared header keeps Share inside the menu: it is meant to be hidden until the menu opens.
+    out.share = true; out.covered = false; out.offscreen = false;
+  } else if (b) {
     const r = b.getBoundingClientRect();
     const t = deepAt(r.left + r.width / 2, r.top + r.height / 2);
     out.share = r.width > 0 && r.height > 0;

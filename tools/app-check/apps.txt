@@ -38,6 +38,6 @@ grow.dimau-fintech.com
 tap.dimau-fintech.com
 studio.dimau-fintech.com
 freight.dimau-fintech.com
-analytics.dimau-fintech.com
+# analytics.dimau-fintech.com  (address not set up: no DNS record yet)
 lawa.dimau-fintech.com
 raica.dimau-fintech.com
