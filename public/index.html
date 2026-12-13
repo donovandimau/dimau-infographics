@@ -109,7 +109,13 @@ main.wrap>[hidden]{display:none!important}
  .site-head .browse-jump{font-size:14px}
  #subject-counts li{grid-template-columns:96px minmax(40px,1fr) 2ch;font-size:13px}
 }
+.discover{margin:16px 0 0}
+.discover .dd-dots{margin-bottom:4px}
+.family{scroll-margin-top:84px}
+@media(max-width:720px){.discover{margin:8px -16px 0}}
 </style>
+<script src="/dimau-deck.js?v=20261213-deck1" defer></script>
+<script src="/discover-deck.js?v=20261213-deck1" defer></script>
 </head>
 <body>
 <header class="site-head">
@@ -120,6 +126,10 @@ main.wrap>[hidden]{display:none!important}
 </header>
 
 <main class="wrap">
+  <!-- 13 Dec 2026: Discover deck (dimau-deck.js), photos first. Each photo opens a family of charts below. -->
+  <section class="discover" aria-label="Discover chart families">
+    <div class="dd" data-dd-key="home"></div>
+  </section>
   <section class="study" aria-labelledby="study-title">
     <div class="study-heading">
       <figure class="hero-photo">

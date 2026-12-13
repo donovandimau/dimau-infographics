@@ -1,3 +1,7 @@
+## 2026-12-13 — Claude — Discover deck on the home page (no Ops card: continuity says Unregistered project)
+
+The home page now opens with the shared Discover deck (public/dimau-deck.js, byte-identical copy, mounted by public/discover-deck.js): three real 1200x900 photos, no crop, swipe, arrows, dots or keys. Insight opens #insight, Basics opens #basics, Learn opens #learn. The FijiLearn study photo and its Courses/Chapters chart are unchanged below it. sw.js VERSION 2026-12-13-deck1 and both scripts precached. Checks: smoke (library page, strict style policy) passes; deck-check at 390 and 1280 px passes (deck top 120 px on a phone).
+
 ## 2026-12-12 — Claude — Weekly app check fixed (PR #63)
 
 The check failed on 25 apps because Share now sits inside each app's menu. It now measures every Share marker, opens the menu or disclosure that holds a hidden one, and checks it is visible, uncovered and on screen. analytics.dimau-fintech.com is commented out of apps.txt (no DNS record). Live run: 40 of 40 apps fine.
