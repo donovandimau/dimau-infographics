@@ -117,3 +117,8 @@ _Seeded 2026-11-11 from the Ops Room. From here on, this file is the record for 
 The full student photograph opens the page beside the working FijiLearn subject comparison, stacked on small screens. The course and chapter counts come from the existing 11 November export. Category selection and the full chart directory sit below the comparison. Retained the interactive city map in its own section. No v1 template or payload changed.
 
 12 December 2026 · Visual follow-up · Pair the student photograph with a subject comparison chart. Checked with 33 mounted examples and three browser widths.
+
+
+## 13 December 2026 · Codex · Ops 2687 · Infographics Fiji design review
+
+Open template demos on the graphic and compare phone and full layouts.

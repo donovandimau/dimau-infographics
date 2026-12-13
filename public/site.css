@@ -76,3 +76,11 @@ pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--pane
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .example-flag { color: #ffd98a; background: #3a2c08; } }
 :root[data-theme="dark"] .example-flag { color: #ffd98a; background: #3a2c08; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+#plot-tools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+#plot-tools button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #2f6867;min-height:44px;color:#124448;background:white;border-radius:4px;cursor:pointer}
+#plot-tools [aria-pressed=true]{color:white;background:#124448}
+#plot-tools button:focus-visible{outline:3px solid #e49923;outline-offset:1px}
+#plot-tools+.stagewrap{box-sizing:border-box;overflow:auto;max-width:100%}
+/* Keep the last hint within the map toolbar at the right edge. */
+.lf-page .toolbar #reset.tip::after { left:auto; right:0; transform:none; max-width:min(200px,80vw); }
