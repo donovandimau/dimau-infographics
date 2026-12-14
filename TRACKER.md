@@ -126,3 +126,5 @@ The full student photograph opens the page beside the working FijiLearn subject 
 ## 13 December 2026 · Codex · Ops 2687 · Infographics Fiji design review
 
 Open template demos on the graphic and compare phone and full layouts.
+
+- 2026-12-14 — Claude — **Discover deck v2 (shared dimau-deck.js)** (Ops task none (no Ops card); Donovan: rollout + "merge when green"). `public/dimau-deck.js` replaced byte-for-byte with v2 from myfiji PR 307 (82ff46c): photos follow the finger while dragging, words on the front photo only, 78vw cards on phones (was 64vw), optional `badge`/`cta` pills and `opt.pageKeys`; same `DimauDeck.mount` API. Other files: public/index.html, public/sw.js. Checks: no repo tests mention the deck.

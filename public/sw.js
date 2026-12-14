@@ -5,8 +5,8 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-13-deck1';              // bump on every release
-const PRECACHE = ['/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261213-deck1', '/discover-deck.js?v=20261213-deck1'];
+const VERSION = '2026-12-14-deck2';              // bump on every release
+const PRECACHE = ['/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261214-deck2', '/discover-deck.js?v=20261213-deck1'];
 
 workbox.setConfig({ debug: false });
 workbox.core.setCacheNameDetails({ prefix: APP, suffix: VERSION });
