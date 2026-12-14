@@ -67,6 +67,10 @@
   /* ---------- 2. service worker + update bar ---------- */
   function serviceWorker() {
     if (!('serviceWorker' in navigator) || !SW) return;
+    // Was this page served through a worker? On a first visit it was not: it came straight from the network,
+    // so the worker taking charge right after (clientsClaim) changes nothing on screen. Reloading then only
+    // loaded the whole page twice, wasting data on slow connections and breaking automated checks.
+    let hadController = !!navigator.serviceWorker.controller;
     window.addEventListener('load', () => {
       navigator.serviceWorker.register(SW).then(reg => {
         const bar = () => {
@@ -103,7 +107,11 @@
         });
       }).catch(() => {});
       let refreshed = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!refreshed) { refreshed = true; location.reload(); } });
+      // The first worker to take charge of a page that no worker served is not a new version: no reload.
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) { hadController = true; return; }
+        if (!refreshed) { refreshed = true; location.reload(); }
+      });
     });
   }
 
