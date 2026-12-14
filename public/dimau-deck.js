@@ -132,7 +132,8 @@
       if (x0 === null) return; const dx = (e ? e.clientX : x0) - x0; x0 = null;
       root.classList.remove('dd-dragging');
       if (!moved) return;
-      const f = last[0], l = last[last.length - 1], v = l && f && l.t > f.t ? (l.x - f.x) / (l.t - f.t) : 0;
+      const f = last[0], l = last[last.length - 1], held = e && l && e.timeStamp - l.t > 120; // finger held still before lifting: no flick
+      const v = !held && l && f && l.t > f.t ? (l.x - f.x) / (l.t - f.t) : 0;
       let to = i;
       if (!cancel) { const frac = dx / step; if (Math.abs(frac) > 0.35 || Math.abs(v) > 0.35) to = i + ((Math.abs(frac) > 0.35 ? frac : v) < 0 ? 1 : -1); }
       if (to === i) layout(); else go(to);
