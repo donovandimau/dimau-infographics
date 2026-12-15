@@ -1,3 +1,7 @@
+## 2026-12-15 — Discover deck v3.0: Google Arts & Culture smooth physics (Antigravity)
+
+- Updated shared `public/dimau-deck.js` to byte-identical v3.0 (blob `0ecbda0`): 60/120fps critically-damped spring swipe engine, GPU-only rendering (zero `filter: brightness()` repaints), Google Arts & Culture scale curve and `#202124` depth veil, 5-card symmetric fan, desktop hover-to-front and 1s active zoom.
+
 ## 2026-12-14 — Shared PWA kit: the same file as every other app (Claude)
 
 No Ops card for this repo. `public/dimau-pwa.js` is now a byte copy of the canonical kit (donovandimau/dimau-account `tools/pwa-kit/dimau-pwa.js`, PR 38); the 29 app copies had drifted into 23 versions. This app keeps its behaviour through settings on its script tag: data-vendor="cdn" data-sw="/sw.js" (vendor files: cdn; updates: auto). New for this app where it lacked them: no reload on a first visit, no worker or install offer inside an Ops Room frame, no automatic install offer for automated browsers, the install dialog shows the app's real name and icon. Service worker VERSION `2026-12-14-pwa-kit` (it precaches the kit). A nightly check in dimau-account compares the live copy with the canonical file. Never edit this copy; change the canonical one and copy it. Checks: kit/worker tests (2 files, on this PC): 3 pass, 1 fail (main: 1 fail).
