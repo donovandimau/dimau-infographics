@@ -1,4 +1,4 @@
-/* 13 Dec 2026: Donovan's approved "Discover" deck on the home page (dimau-deck.js, copied unchanged).
+/* 13 Dec 2026: the owner's approved "Discover" deck on the home page (dimau-deck.js, copied unchanged).
    Real photos (1200x900, so the card shape is the photo shape and nothing is cropped).
    Each card opens a family of charts further down this page. */
 (function () {
