@@ -46,7 +46,7 @@ window.FLOWCHART_DATA = {
   },
   {
    "id": "ok",
-   "label": "Donovan approves?",
+   "label": "Approved?",
    "type": "decision",
    "row": 5,
    "col": 0
