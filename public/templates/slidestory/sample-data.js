@@ -42,7 +42,7 @@ window.SLIDESTORY_DATA = {
    "kicker": "Review",
    "big": "PR",
    "title": "Open a pull request",
-   "text": "Nothing reaches the live library until Donovan has seen the pull request and merged it."
+   "text": "Nothing reaches the live library until the pull request has been reviewed and merged."
   },
   {
    "id": "live",
