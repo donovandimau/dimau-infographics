@@ -38,7 +38,19 @@ if (!failures.length) pass(catalog.templates.length + ' templates agree across c
 const PAGES = [
   { url: '/', name: 'library', check: async p => {
       await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
-      return '33 live templates mounted';
+      // Ops #2595: the page opens with a working chart and its label, the category filter sits right under it
+      const order = await p.evaluate(() => Array.from(document.querySelectorAll('main.wrap > section')).slice(0, 3).map(s => s.id || s.className));
+      if (order.join() !== 'study,browse,discover') throw new Error('opening order is ' + order.join());
+      const rows = await p.locator('#subject-counts li').count();
+      if (rows < 2) throw new Error('opening chart has ' + rows + ' rows');
+      const chartTop = await p.evaluate(() => document.getElementById('subject-counts').getBoundingClientRect().top);
+      const photoTop = await p.evaluate(() => document.querySelector('.study .hero-photo').getBoundingClientRect().top);
+      if (chartTop > photoTop && p.viewportSize().width < 720) throw new Error('photo sits above the opening chart on a phone');
+      await p.$eval('[data-metric="chapters"]', b => b.click());
+      if (await p.getAttribute('[data-metric="chapters"]', 'aria-pressed') !== 'true') throw new Error('Chapters button did not switch the chart');
+      const text = await p.evaluate(() => document.body.innerText);
+      for (const w of ['value slots', 'shows its default', 'catalog.json']) if (text.includes(w)) throw new Error('internal wording on the page: ' + w);
+      return '33 live templates mounted; chart first, filter under it, no internal wording';
   } },
   { url: '/templates/tilemap/', name: 'tilemap', check: async p => {
       if (await p.locator('.ds-hot').count() !== 15) throw new Error('expected 15 tiles');

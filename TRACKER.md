@@ -1,3 +1,7 @@
+## 2026-12-19 — Claude — Opening: a working chart first, filters under it (Dimau Ops #2595, issue #64)
+
+The home page now opens with the FijiLearn courses/chapters bar chart and its short label ("What's on FijiLearn?", source line FijiLearn catalogue · 11 November 2026). The "Browse by subject" filter sits directly under it, then the Discover photo deck (unchanged, moved below the filter), then every family as before. On phones the classroom photo now follows the chart instead of sitting above it. Internal wording removed from visible text: "value slots with defaults", "anything left out shows its default" and the `catalog.json` sentence (the apps-using-it table stays). Nothing removed. sw.js VERSION `2026-12-19-opening`. `tests/smoke.cjs` library check now asserts chart → filter → deck order, chart rows, the Chapters toggle, photo below chart on a phone, and no internal wording (fails on the old page).
+
 ## 2026-12-15 — Discover deck v3.0: Google Arts & Culture smooth physics (Antigravity)
 
 - Updated shared `public/dimau-deck.js` to byte-identical v3.0 (blob `0ecbda0`): 60/120fps critically-damped spring swipe engine, GPU-only rendering (zero `filter: brightness()` repaints), Google Arts & Culture scale curve and `#202124` depth veil, 5-card symmetric fan, desktop hover-to-front and 1s active zoom.
