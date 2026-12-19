@@ -112,7 +112,7 @@ main.wrap>[hidden]{display:none!important}
 .discover{margin:16px 0 0}
 .discover .dd-dots{margin-bottom:4px}
 .family{scroll-margin-top:84px}
-@media(max-width:720px){.discover{margin:8px -16px 0}}
+@media(max-width:720px){.discover{margin:8px -16px 0}.study-heading{display:contents}.study .hero-photo{order:1;margin:0;max-width:none}}
 </style>
 <script src="/dimau-deck.js?v=20261215-deck30" defer></script>
 <script src="/discover-deck.js?v=20261214-gem1" defer></script>
@@ -129,10 +129,6 @@ main.wrap>[hidden]{display:none!important}
 </header>
 
 <main class="wrap">
-  <!-- 13 Dec 2026: Discover deck (dimau-deck.js), photos first. Each photo opens a family of charts below. -->
-  <section class="discover" aria-label="Discover chart families">
-    <div class="dd" data-dd-key="home"></div>
-  </section>
   <section class="study" aria-labelledby="study-title">
     <div class="study-heading">
       <figure class="hero-photo">
@@ -191,6 +187,11 @@ main.wrap>[hidden]{display:none!important}
       <a href="/#cards">Cards</a>
     </nav>
     </details>
+  </section>
+
+  <!-- 13 Dec 2026: Discover deck (dimau-deck.js). Since 19 Dec (Ops #2595) it sits under the opening chart and its filter. Each photo opens a family of charts below. -->
+  <section class="discover" aria-label="Discover chart families">
+    <div class="dd" data-dd-key="home"></div>
   </section>
 
   <section id="cards-top" class="cards" aria-label="Templates">
@@ -631,8 +632,8 @@ main.wrap>[hidden]{display:none!important}
 
   <section class="panel family" id="cards" aria-labelledby="cards-h">
     <div class="family-head">
-      <div><p class="eyebrow">Signal cards · value slots with defaults</p><h2 id="cards-h">Cards</h2>
-      <p class="lede">Headline-number infographics. An app sends its own values (anything left out shows its default) and gets an interactive card plus a PNG or SVG to share, in wide, tall and 1200×630 shapes.</p></div>
+      <div><p class="eyebrow">Signal cards · one headline number each</p><h2 id="cards-h">Cards</h2>
+      <p class="lede">Headline-number infographics: an interactive card plus a picture to share, in wide, tall and 1200×630 shapes.</p></div>
     </div>
     <div class="card-tiles">
       <a class="card-tile" href="/templates/rbf-sandbox-settlement-flow/"><div class="ct-stage" id="pv-c1"></div><b>Settlement Flow</b></a>
@@ -651,7 +652,7 @@ main.wrap>[hidden]{display:none!important}
     </div>
     <div class="panel stack">
       <h2>Which apps use which</h2>
-      <p>Every app that adopts a template is listed in <code>catalog.json</code>, so updates can be checked against the apps that depend on them.</p>
+      <p>Each template and the Dimau apps that already use it.</p>
       <div class="table-wrap"><table class="uses"><thead><tr><th>Template</th><th>Status</th><th>Apps using it</th></tr></thead><tbody id="uses"></tbody></table></div>
     </div>
   </section>
