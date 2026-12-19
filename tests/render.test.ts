@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
 import { STARTER_TEMPLATES } from '../src/lib/starter-templates';
+import { renderAntvToString } from '../src/lib/antv-ssr';
 import { renderTemplate } from '../src/lib/render';
 import { findSlots, resolveValues, VariableError } from '../src/lib/substitute';
 import { buildSdk } from '../src/lib/sdk';
 
 (async () => {
+  // Time cold worker imports separately on slow disks. Template renders keep their usual deadline.
+  const first = await renderAntvToString({
+    template: 'sequence-ascending-steps',
+    data: { items: [{ label: 'First' }, { label: 'Second' }] },
+    width: 480, height: 270,
+  }, 600_000);
+  assert.ok(first.includes('<svg'), 'cold renderer did not return an SVG');
   for (const t of STARTER_TEMPLATES) {
     const used = findSlots([t.dsl, t.card_dsl]);
     for (const s of used) assert.ok(t.variables.some((v) => v.name === s), `${t.slug}: slot {{${s}}} has no variable`);

@@ -174,14 +174,34 @@
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, H = narrow ? 300 : 380, L = this.list, mx = L[0] ? L[0].n : 1, mn = L.length ? L[L.length - 1].n : 1;
       const fs = n => (narrow ? 11 : 12) + (mx === mn ? 0.5 : (n - mn) / (mx - mn)) * (narrow ? 26 : 40), placed = [], boxes = [];
       const hit = b => b.x0 < 2 || b.y0 < 2 || b.x1 > W - 2 || b.y1 > H - 2 || boxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
-      const ctx = (this._cv = this._cv || document.createElement('canvas')).getContext('2d'), fam = getComputedStyle(this.el).fontFamily || 'sans-serif';
+      // Measure the SVG glyphs in their actual font and weight, including fallback
+      // fonts. Canvas and SVG can have different metrics for the same word.
+      const probe = document.createElementNS(this.$svg.namespaceURI, 'g');
+      probe.setAttribute('visibility', 'hidden');
+      probe.setAttribute('aria-hidden', 'true');
       L.forEach((x, k) => {
-        const size = fs(x.n); ctx.font = (k < 5 ? 800 : 600) + ' ' + size + 'px ' + fam;
-        const w = (ctx.measureText ? ctx.measureText(x.w).width : x.w.length * size * 0.62) + 6, h = size * 1.2;
-        for (let t = 0; t < 1400; t += 1) { const a = t * 0.35, r = t * (narrow ? 0.55 : 0.75), cx = W / 2 + Math.cos(a) * r * 1.3, cy = H / 2 + Math.sin(a) * r * 0.8, b = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; if (!hit(b)) { boxes.push(b); placed.push({ x, k, cx, cy, size }); break; } }
+        const text = document.createElementNS(this.$svg.namespaceURI, 'text');
+        text.setAttribute('font-size', f1(fs(x.n)));
+        text.setAttribute('font-weight', k < 5 ? '800' : '600');
+        text.setAttribute('text-anchor', 'middle');
+        text.textContent = x.w;
+        probe.appendChild(text);
+      });
+      this.$svg.appendChild(probe);
+      // getBBox can throw (Firefox) or return zeros while the chart is hidden; fall back to an estimate.
+      const bounds = Array.from(probe.children, (text, k) => {
+        try { const b = text.getBBox(); if (b.width > 0) return b; } catch (e) { /* estimate below */ }
+        const size = fs(L[k].n), width = L[k].w.length * size * 0.62;
+        return { x: -width / 2, y: -size * 0.85, width, height: size * 1.2 };
+      });
+      probe.remove();
+      L.forEach((x, k) => {
+        const size = fs(x.n), box = bounds[k];
+        const w = Math.max(box.width, size * 0.5) + 6, h = Math.max(box.height, size) + 4;
+        for (let t = 0; t < 1400; t += 1) { const a = t * 0.35, r = t * (narrow ? 0.55 : 0.75), cx = W / 2 + Math.cos(a) * r * 1.3, cy = H / 2 + Math.sin(a) * r * 0.8, b = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; if (!hit(b)) { boxes.push(b); placed.push({ x, k, cx: cx - box.x - box.width / 2, cy: cy - box.y - box.height / 2, size }); break; } }
       });
       let s = '';
-      placed.forEach(p => { const on = this.sel === p.x.w, dim = this.sel && !on; s += '<g data-k="' + esc(p.x.w) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.x.w + ': ' + p.x.n) + '" opacity="' + (dim ? 0.3 : 1) + '"><text x="' + f1(p.cx) + '" y="' + f1(p.cy + p.size * 0.35) + '" text-anchor="middle" font-size="' + f1(p.size) + '" font-weight="' + (p.k < 5 ? 800 : 600) + '" fill="' + PALETTE[p.k % PALETTE.length] + '"' + (on ? ' stroke="' + T.fg + '" stroke-width="0.8"' : '') + '>' + esc(p.x.w) + '</text></g>'; });
+      placed.forEach(p => { const on = this.sel === p.x.w, dim = this.sel && !on; s += '<g data-k="' + esc(p.x.w) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.x.w + ': ' + p.x.n) + '" opacity="' + (dim ? 0.3 : 1) + '"><text x="' + f1(p.cx) + '" y="' + f1(p.cy) + '" text-anchor="middle" font-size="' + f1(p.size) + '" font-weight="' + (p.k < 5 ? 800 : 600) + '" fill="' + PALETTE[p.k % PALETTE.length] + '"' + (on ? ' stroke="' + T.fg + '" stroke-width="0.8"' : '') + '>' + esc(p.x.w) + '</text></g>'; });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Word cloud of ' + placed.length + ' words; bigger means used more');
       this._keep(this.$svg, s);
