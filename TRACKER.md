@@ -1,3 +1,7 @@
+## 19 December 2026 · Claude (finishing Codex's 18 Dec test sweep)
+
+Word cloud words no longer overlap in some browser fonts: placement now measures each word in the SVG's own font (with a fallback when the chart is hidden). The smoke test watches the stage highlight from inside the page so a slow runner can't miss it, the library page gets a longer first load, and the render test warms the renderer once before timing templates. Lantern Field no longer throws "arc radius is negative" when a pulse starts a moment after the current frame (seen on phone under load).
+
 ## 2026-12-19 — Claude — Opening: a working chart first, filters under it (Dimau Ops #2595, issue #64)
 
 The home page now opens with the FijiLearn courses/chapters bar chart and its short label ("What's on FijiLearn?", source line FijiLearn catalogue · 11 November 2026). The "Browse by subject" filter sits directly under it, then the Discover photo deck (unchanged, moved below the filter), then every family as before. On phones the classroom photo now follows the chart instead of sitting above it. Internal wording removed from visible text: "value slots with defaults", "anything left out shows its default" and the `catalog.json` sentence (the apps-using-it table stays). Nothing removed. sw.js VERSION `2026-12-19-opening`. `tests/smoke.cjs` library check now asserts chart → filter → deck order, chart rows, the Chapters toggle, photo below chart on a phone, and no internal wording (fails on the old page).
