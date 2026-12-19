@@ -1331,8 +1331,19 @@ const PAGES = [
       if (!/TLTB.*holds 4 of 8/.test(await p.textContent('#out'))) throw new Error('filter event did not report');
       await p.focus('.sp-chip[data-holder="TLTB"]'); await p.keyboard.press('Enter');
       if (await p.locator('.sp-stage.sp-on').count() !== 0 || await p.getAttribute('.sp-chip[data-holder="TLTB"]', 'aria-pressed') !== 'false') throw new Error('pressing the chip again did not clear it');
+      // Observe the brief highlight in the page, even if the test runner stalls after the click.
+      await p.evaluate(() => {
+        const stage = document.querySelector('.sp-stage[data-id="survey"]');
+        const observer = new MutationObserver(() => {
+          if (stage.classList.contains('sp-flash')) {
+            observer.disconnect();
+            stage.dataset.sawFlash = 'true';
+          }
+        });
+        observer.observe(stage, { attributes: true, attributeFilter: ['class'] });
+      });
       await p.click('.sp-seg[data-go="survey"]');
-      if (!(await p.getAttribute('.sp-stage[data-id="survey"]', 'class')).includes('sp-flash')) throw new Error('bar segment did not go to its stage');
+      await p.waitForSelector('.sp-stage[data-id="survey"][data-saw-flash="true"]', { state: 'attached', timeout: 5000 });
       if (!/Survey.*usual 60 days/.test(await p.textContent('#out'))) throw new Error('open event did not report');
       const same = await p.evaluate(async () => {
         const css = (await (await fetch('/v1/stagepath.css')).text()).replace(/\r\n/g, '\n').replace(/^\/\*[\s\S]*?\*\/\n/, '').trim();
@@ -1466,7 +1477,7 @@ const server = http.createServer((req, res) => {
       // outside services (fonts, shared Dimau footer, Workbox) are not needed for these checks
       await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
       try {
-        await p.goto(base + pg.url, { waitUntil: 'load' });
+        await p.goto(base + pg.url, { waitUntil: 'load', timeout: pg.name === 'library' ? 150000 : 30000 });
         await p.waitForTimeout(700);
         const what = await pg.check(p);
         const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

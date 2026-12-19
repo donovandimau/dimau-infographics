@@ -842,7 +842,7 @@
 
       this._drawTrail(now);
       for (const p of this.pulses) {
-        const t = ((now - p.t0) % 800) / 800, [sx, sy] = this.w2s(p.n.x, p.n.y);
+        const t = (Math.max(0, now - p.t0) % 800) / 800, [sx, sy] = this.w2s(p.n.x, p.n.y);
         c.globalAlpha = 1 - t; c.strokeStyle = T.lens; c.lineWidth = 2;
         c.beginPath(); c.arc(sx, sy, 8 + 34 * t, 0, TAU); c.stroke();
       }
