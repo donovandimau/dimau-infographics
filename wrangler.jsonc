@@ -2,6 +2,8 @@
   // Static copy of the public template library (public/), served by Cloudflare
   // so apps keep loading /v1/* after the Vercel account was switched off.
   // The Next.js studio and render API (/api/*) are not on this Worker.
+  // Ops Room live check: write ./public/ops-build.json (scripts/ops-build-marker.mjs) on every deploy.
+  "build": { "command": "node scripts/ops-build-marker.mjs ./public donovandimau/dimau-infographics" },
   "name": "dimau-infographics",
   // Only the business domain answers; workers.dev and preview URLs are off (owner, 20 Dec 2026).
   "workers_dev": false,

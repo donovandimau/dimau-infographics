@@ -8,3 +8,4 @@ next-env.d.ts
 
 # Keep secrets out of git (Creator Watch, 29 Nov 2026)
 .claude/settings.local.json
+public/ops-build.json
