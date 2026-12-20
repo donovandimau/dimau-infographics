@@ -3,6 +3,9 @@
   // so apps keep loading /v1/* after the Vercel account was switched off.
   // The Next.js studio and render API (/api/*) are not on this Worker.
   "name": "dimau-infographics",
+  // Only the business domain answers; workers.dev and preview URLs are off (owner, 20 Dec 2026).
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public", "not_found_handling": "none" }
 }
