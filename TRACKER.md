@@ -1,3 +1,6 @@
+## 2026-12-21 - Claude - Top deck: one size and one slower swipe speed in every app (owner: "Slow down the swipability of all the top deck images... same speed, same size")
+- Shared `dimau-deck.js` v3.1 (master: dimau-platform-standard/shell/dimau-deck.js), byte copy here, `?v=20261221-deck31`. Swipe glide about twice as slow; one swipe moves one photo. Size fixed by the deck (4:3, 420px desktop / 296px phone) and set inline, so local CSS and `ratio` no longer change it.
+
 ## 19 December 2026 · Claude (finishing Codex's 18 Dec test sweep)
 
 Word cloud words no longer overlap in some browser fonts: placement now measures each word in the SVG's own font (with a fallback when the chart is hidden). The smoke test watches the stage highlight from inside the page so a slow runner can't miss it, the library page gets a longer first load, and the render test warms the renderer once before timing templates. Lantern Field no longer throws "arc radius is negative" when a pulse starts a moment after the current frame (seen on phone under load).
