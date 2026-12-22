@@ -103,7 +103,7 @@ const ROW = new RegExp(`^(.*?)\\s*[,;:\\t]\\s*(${AMOUNT})$`);
 // A colon counts too, except inside a time or ratio such as 10:30.
 const LEFTOVER = /(?:[,;\t]|[^\d\s:]\s*:)\s*[^\p{L}\d"]{0,3}(?!(?:19|20)\d\d$)\d[\d.,\s]*%?$/u;
 // "5m" may be five million or five metres, so it is refused as well.
-const SHORT = /\d\s*(?:k|m|bn|mn|thousand|million|billion)$/i;
+const SHORT = /\d\s*(?:k|m|b|t|mn|mil|bn|tn|hundred|thousand|lakh|crore|million|billion|trillion)s?(?![\p{L}\d])/iu;
 
 /** One row per line: a name, then a comma or tab, then a number. Names may contain commas. */
 export function parseRows(input) {
@@ -112,14 +112,17 @@ export function parseRows(input) {
     const line = raw.trim();
     if (!line) return;
     const found = ROW.exec(line), digits = found ? found[2].replace(/−/g, '-').replace(/,/g, '').replace(/[^\d.\-]/g, '') : '';
-    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(digits)) {
-      if (i === 0 && !/\d/.test(line)) return; // a heading row such as "Town, People"
+    // Signs we can't read safely: 5½, other scripts' digits, or a bracket that is opened but not closed.
+    const unclear = found && (/(?!\d)\p{N}/u.test(found[2]) || found[2].includes('(') !== found[2].includes(')'));
+    if (unclear || !/^-?(\d+\.?\d*|\.\d+)$/.test(digits)) {
+      if (i === 0 && !/\p{N}/u.test(line)) return; // a heading row such as "Town, People"
       throw Error(`Line ${i + 1}: write a name, a comma, then a number.`);
     }
     const said = found[2].trim();
     if (LEFTOVER.test(found[1].trim())) throw Error(`Line ${i + 1}: there is more than one number. Write one, like 1,250 or 12.5.`);
     if (SHORT.test(said)) throw Error(`Line ${i + 1}: write the number in full, like 5,000. Put units such as metres in the heading.`);
-    const minus = /^\D*\([^()]*\)\D*$/.test(said) && !digits.startsWith('-') ? -1 : 1; // (500) in accounts means minus 500
+    // (500) in accounts means minus 500, and so does "minus 500" in words.
+    const minus = (/^\D*\([^()]*\)\D*$/.test(said) || /^\W*(?:minus|neg)/i.test(said)) && !said.includes('+') && !digits.startsWith('-') ? -1 : 1;
     rows.push({ label: found[1].trim().replace(/^"|"$/g, ''), value: minus * Number(digits) });
   });
   if (!rows.length) throw Error('Type at least one row: a name, a comma, then a number.');
