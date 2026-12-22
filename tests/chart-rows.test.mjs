@@ -7,7 +7,7 @@ import { parseRows, validate } from '../motion/src/story.js';
 test('ordinary rows keep their name and number', () => {
   for (const [row, label, value] of [
     ['Suva, 1,250', 'Suva', 1250], ['A, $1,250.50', 'A', 1250.5], ['A, FJ$1,000', 'A', 1000], ['A, 5%', 'A', 5], ['A, −5', 'A', -5], ['A\t1,250', 'A', 1250],
-    ['A, (500)', 'A', -500], ['1 May, 2026, 40', '1 May, 2026', 40], ['"Jan 5, 2026", 40', 'Jan 5, 2026', 40], ['Suva, Fiji, 12', 'Suva, Fiji', 12], ['10:30, 5', '10:30', 5], ['Room 12, 5', 'Room 12', 5], ['Opens 8:30, 5', 'Opens 8:30', 5], ['A, 5 km', 'A', 5],
+    ['A, (500)', 'A', -500], ['Net, (500) loss', 'Net', -500], ['A, 5 (est)', 'A', 5], ['1 May, 2026, 40', '1 May, 2026', 40], ['"Jan 5, 2026", 40', 'Jan 5, 2026', 40], ['Suva, Fiji, 12', 'Suva, Fiji', 12], ['10:30, 5', '10:30', 5], ['Room 12, 5', 'Room 12', 5], ['Opens 8:30, 5', 'Opens 8:30', 5], ['A, 5 km', 'A', 5],
   ]) assert.deepEqual(parseRows(row), [{ label, value }], row);
 });
 test('a row that could be read wrongly is refused, not guessed', () => {

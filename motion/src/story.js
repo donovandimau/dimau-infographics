@@ -119,7 +119,7 @@ export function parseRows(input) {
     const said = found[2].trim();
     if (LEFTOVER.test(found[1].trim())) throw Error(`Line ${i + 1}: there is more than one number. Write one, like 1,250 or 12.5.`);
     if (SHORT.test(said)) throw Error(`Line ${i + 1}: write the number in full, like 5,000. Put units such as metres in the heading.`);
-    const minus = /^\D*\([^()]*\)$/.test(said) && !digits.startsWith('-') ? -1 : 1; // (500) in accounts means minus 500
+    const minus = /^\D*\([^()]*\)\D*$/.test(said) && !digits.startsWith('-') ? -1 : 1; // (500) in accounts means minus 500
     rows.push({ label: found[1].trim().replace(/^"|"$/g, ''), value: minus * Number(digits) });
   });
   if (!rows.length) throw Error('Type at least one row: a name, a comma, then a number.');
