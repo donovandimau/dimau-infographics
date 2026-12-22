@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Chart video · Dimau Infographics</title>
+<meta name="description" content="Turn your numbers into an animated chart video. Save it as MP4 or GIF, wide, square or tall.">
+<link rel="canonical" href="https://infographics.dimau-fintech.com/video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dimau Infographics">
+<meta property="og:title" content="Make a chart video">
+<meta property="og:description" content="Turn your numbers into an animated chart video. Save it as MP4 or GIF.">
+<meta property="og:url" content="https://infographics.dimau-fintech.com/video/">
+<meta property="og:image" content="https://infographics.dimau-fintech.com/og-infographics-20261114.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#87CEEB">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/video/video.css?v=20261222">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Dimau Infographics home"><img src="/icons/icon.svg" alt=""><b>Dimau Infographics</b></a>
+    <a class="browse-jump" href="/#browse">Charts</a>
+  </div>
+</header>
+<main class="wrap">
+  <h1 class="cv-title">Make a chart video</h1>
+  <div class="cv">
+    <section class="cv-show" aria-label="Preview">
+      <div class="cv-stage" id="stage" data-size="wide"><p>Drawing your video…</p></div>
+      <div class="cv-play">
+        <button class="btn" id="play" type="button" disabled>Play</button>
+        <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position in the video" disabled>
+        <output id="time">0:00</output>
+      </div>
+      <ol class="cv-cards" id="cards" aria-label="Cards in this video"></ol>
+      <div class="cv-save">
+        <button class="btn primary" id="mp4" type="button">Save MP4</button>
+        <button class="btn" id="gif" type="button">Save GIF</button>
+        <button class="btn" id="cancel" type="button" hidden>Cancel</button>
+        <progress id="progress" max="1" value="0" aria-label="Making your video" hidden></progress>
+      </div>
+      <p class="cv-status" id="status" role="status"></p>
+    </section>
+    <form class="panel cv-edit" id="edit" aria-label="Edit this card" novalidate>
+      <fieldset class="cv-seg"><legend>Shape</legend>
+        <label><input type="radio" name="size" value="wide" checked><span>Wide</span></label>
+        <label><input type="radio" name="size" value="square"><span>Square</span></label>
+        <label><input type="radio" name="size" value="tall"><span>Tall</span></label>
+      </fieldset>
+      <fieldset class="cv-seg"><legend>Colours</legend>
+        <label><input type="radio" name="theme" value="light" checked><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </fieldset>
+      <h2 id="which">Card 1</h2>
+      <label>Show as
+        <select id="type"><option value="title">Title</option><option value="number">Big number</option><option value="bar">Bars</option><option value="line">Line</option><option value="area">Filled line</option><option value="donut">Ring</option><option value="picture">Picture</option></select>
+      </label>
+      <label>Heading <input id="title" maxlength="160"></label>
+      <label>Line under it <input id="note" maxlength="240"></label>
+      <label data-for="number">Number <input id="value" inputmode="decimal"></label>
+      <label data-for="bar line area donut">Your numbers <small>one row each: name, number</small>
+        <textarea id="rows" rows="8" spellcheck="false"></textarea>
+      </label>
+      <div class="cv-pair" data-for="number bar line area donut">
+        <label>Before the number <input id="prefix" maxlength="8" placeholder="$"></label>
+        <label>After the number <input id="suffix" maxlength="16" placeholder="%"></label>
+      </div>
+      <label data-for="title picture">Picture <input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <button class="btn" id="nophoto" type="button" data-for="title" hidden>Remove picture</button>
+      <label data-for="number bar line area donut picture">Where the numbers are from <input id="source" maxlength="200"></label>
+      <label>Seconds on screen <input id="seconds" type="number" min="2" max="12" step="0.5"></label>
+      <div class="row">
+        <button class="btn" id="earlier" type="button">Move earlier</button>
+        <button class="btn" id="later" type="button">Move later</button>
+        <button class="btn" id="remove" type="button">Remove card</button>
+      </div>
+      <p class="cv-error" id="error" role="alert"></p>
+    </form>
+  </div>
+</main>
+<script src="/templates/barchart/sample-data.js"></script>
+<script src="/templates/linechart/sample-data.js"></script>
+<script src="/v1/motion.js?v=20261222"></script>
+<script src="/video/video.js?v=20261222"></script>
+<script src="/dimau-pwa.js" data-vendor="cdn" data-sw="/sw.js" defer></script>
+<script src="https://volau.dimau-fintech.com/dimau-consistency.js" defer></script>
+<script src="/dimau-share.js" defer></script>
+</body>
+</html>
