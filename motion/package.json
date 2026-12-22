@@ -1,0 +1,1 @@
+{"name":"dimau-motion-build","private":true,"type":"module","dependencies":{"@motion-canvas/2d":"3.17.2","@motion-canvas/core":"3.17.2","esbuild":"0.25.12","gifenc":"1.0.3","mp4-muxer":"5.2.2"}}

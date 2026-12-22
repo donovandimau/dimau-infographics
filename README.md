@@ -251,6 +251,25 @@ The `.css` files are generated from the `STYLE` string inside each family file: 
 3. Shape your data as shown on that page.
 4. Mount it as above, and add your app to that template's `usedBy` list in `catalog.json` in the same pull request as any library change. The library home page lists which apps use which template.
 
+## Chart videos
+
+`/video/` turns numbers into an animated video: cards (title, big number, bars, line, filled line, ring, picture), wide, square or tall, saved as MP4 or GIF. Everything is drawn in the visitor's browser; no file or number is uploaded. The draft stays in that browser, without photos.
+
+Any app can use the same maker:
+
+```html
+<script src="https://infographics.dimau-fintech.com/v1/motion.js"></script>
+<script type="module">
+  const story = { size: 'wide', cards: [{ type: 'bar', title: 'Courses', points: [{ label: 'Maths', value: 12 }, { label: 'Science', value: 9 }], source: 'FijiLearn' }] };
+  const file = await DimauMotion.exportVideo(story, { format: 'mp4', onProgress: p => {} }); // a Blob; 'gif' also works
+</script>
+```
+
+- `DimauMotion.preview(element, story)` shows it with `play()`, `pause()`, `seek(seconds)` and `destroy()`. It never plays by itself.
+- Limits: 16 cards, 12 bars, 8 ring slices, 400 line points, 2 to 12 seconds a card. Too many rows gives an error; rows are never dropped.
+- MP4 needs a browser with WebCodecs (`await DimauMotion.supports('mp4')`). GIF works without it.
+- Source is in `motion/`: `cd motion && npm ci --ignore-scripts && node build.mjs` writes `public/v1/motion.js` and its licence file. Built on Motion Canvas 3.17.2 (MIT). Dimau Visuals carries the same file as `static/vendor/dimau-motion.js`; copy it there after a rebuild.
+
 ## Repository layout
 
 ```

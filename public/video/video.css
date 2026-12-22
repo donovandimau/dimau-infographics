@@ -1,0 +1,44 @@
+/* Chart video page. The preview comes first and stays in view beside the form. */
+.cv-title { margin: 8px 0 14px; font-size: clamp(26px, 3.4vw, 38px); }
+.cv { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+.cv-show { position: sticky; top: 72px; min-width: 0; }
+.cv-stage { display: grid; place-items: center; aspect-ratio: 16 / 9; max-height: 64vh; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #fffdf7; color: #183542; box-shadow: var(--shadow); }
+.cv-stage[data-size="square"] { aspect-ratio: 1; }
+.cv-stage[data-size="tall"] { aspect-ratio: 9 / 16; }
+.cv-stage canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cv-play { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 12px; }
+.cv-play input { width: 100%; min-height: 44px; accent-color: var(--accent); }
+.cv-play output { font: 600 13px var(--mono); }
+.cv .btn { min-height: 44px; }
+.cv .btn:disabled { opacity: .55; cursor: default; }
+.cv-cards { display: flex; gap: 8px; margin: 10px 0 0; padding: 4px; list-style: none; overflow-x: auto; }
+.cv-cards button { display: grid; gap: 3px; width: 140px; min-height: 58px; padding: 8px 12px; text-align: left; cursor: pointer; border: 2px solid transparent; border-radius: 10px; background: var(--panel); color: var(--ink); }
+.cv-cards button[aria-current="true"] { border-color: var(--accent); }
+.cv-cards b, .cv-cards span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-cards span { font-size: 13px; }
+.cv-cards .add { place-content: center; width: 110px; text-align: center; font-weight: 700; }
+.cv-save { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.cv-save progress { flex: 1 1 140px; min-width: 0; height: 12px; accent-color: var(--accent); }
+.cv-status { min-height: 1.6em; margin: 8px 0 0; font-weight: 600; }
+.cv-edit { display: grid; gap: 14px; }
+.cv [hidden] { display: none; }
+.cv-edit label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+.cv-edit small { font-weight: 500; color: var(--muted); }
+.cv-edit input:not([type="radio"]), .cv-edit select, .cv-edit textarea { width: 100%; min-height: 44px; padding: 9px 11px; font: 500 16px var(--body); color: var(--ink); background: var(--panel-2); border: 1px solid var(--muted); border-radius: 9px; }
+.cv-edit textarea { resize: vertical; line-height: 1.5; }
+.cv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.cv-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.cv-seg legend { padding: 0 0 5px; font-weight: 600; font-size: 14px; }
+.cv-seg label { flex: 1; position: relative; }
+.cv-seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.cv-seg span { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--muted); border-radius: 9px; background: var(--panel-2); }
+.cv-seg input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.cv-seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cv-error { margin: 0; font-weight: 600; color: #a92a12; }
+.cv-error:empty { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cv-error { color: #ff9d85; } }
+@media (max-width: 860px) {
+  .cv { grid-template-columns: minmax(0, 1fr); }
+  .cv-show { position: static; }
+  .cv-stage { max-height: 58vh; }
+}

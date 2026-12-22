@@ -1,3 +1,8 @@
+## 2026-12-22 - Claude - Chart videos: save MP4 or GIF (Dimau Ops 3870)
+- New page `/video/`, linked from the opening chart: build a storyboard from your own numbers and photos, preview it, save it as MP4 or GIF in wide, square or tall. Drawn in the browser, nothing uploaded, no autoplay. Opens on real FijiLearn course counts and Suva daylight hours.
+- New shared file `v1/motion.js` (Motion Canvas 3.17.2, MIT; source in `motion/`, licences in `v1/motion-licences.txt`). It is additive: no existing `/v1/` file changed.
+- Smoke test `chart-video` checks the preview, a bad row, and a real GIF and MP4.
+
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.
 

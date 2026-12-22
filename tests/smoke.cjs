@@ -52,6 +52,28 @@ const PAGES = [
       for (const w of ['value slots', 'shows its default', 'catalog.json']) if (text.includes(w)) throw new Error('internal wording on the page: ' + w);
       return '33 live templates mounted; chart first, filter under it, no internal wording';
   } },
+  { url: '/video/', name: 'chart-video', check: async p => {
+      await p.waitForSelector('#stage canvas', { timeout: 20000 });
+      const varied = await p.evaluate(() => { const c = document.querySelector('#stage canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 400) if (Math.abs(d[i] - d[0]) > 40) n++; return n; });
+      if (varied < 50) throw new Error('the preview is blank');
+      if (await p.textContent('#play') !== 'Play') throw new Error('the preview plays by itself');
+      await p.click('#cards button >> nth=1');
+      await p.fill('#rows', 'Suva, lots');
+      await p.waitForFunction(() => /Card 2: .*number/.test(document.getElementById('error').textContent), null, { timeout: 8000 });
+      await p.fill('#rows', 'Suva, 1,250\nNadi, 300');
+      await p.waitForFunction(() => !document.getElementById('error').textContent, null, { timeout: 15000 });
+      const made = await p.evaluate(async () => {
+        const word = async b => String.fromCharCode(...new Uint8Array(await b.slice(0, 12).arrayBuffer()));
+        const story = { size: 'square', cards: [{ type: 'bar', title: 'Test', seconds: 2, points: [{ label: 'A', value: 3 }, { label: 'B', value: -1.5 }] }] };
+        const g = await DimauMotion.exportVideo(story, { format: 'gif' });
+        if (!(await word(g)).startsWith('GIF89a')) throw Error('not a GIF');
+        if (!await DimauMotion.supports('mp4', 'square')) return 'GIF ' + g.size + ' bytes, no MP4 encoder here';
+        const m = await DimauMotion.exportVideo(story, { format: 'mp4' });
+        if ((await word(m)).slice(4, 8) !== 'ftyp') throw Error('not an MP4');
+        return 'GIF ' + g.size + ' and MP4 ' + m.size + ' bytes';
+      });
+      return 'preview drawn and still, bad rows explained, ' + made;
+  } },
   { url: '/templates/tilemap/', name: 'tilemap', check: async p => {
       if (await p.locator('.ds-hot').count() !== 15) throw new Error('expected 15 tiles');
       await p.click('.ds-hot[data-k="rewa"]');
