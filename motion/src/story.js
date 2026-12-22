@@ -47,6 +47,7 @@ function card(input, index) {
   if (input.type === 'number') {
     out.value = number(input.value);
     if (!Number.isFinite(out.value)) throw Error(at + 'needs a number.');
+    if (Math.abs(out.value) > Number.MAX_SAFE_INTEGER) throw Error(at + 'that number is too long to show exactly.');
     out.decimals = decimalsOf([out.value]);
   }
   if (['bar', 'line', 'area', 'donut'].includes(input.type)) {
@@ -59,6 +60,7 @@ function card(input, index) {
     const points = input.points.map((p, i) => {
       const value = number(p?.value), x = p?.x === undefined || p?.x === null ? i : Number(p.x);
       if (!Number.isFinite(value)) throw Error(at + `row ${i + 1} needs a number.`);
+      if (Math.abs(value) > Number.MAX_SAFE_INTEGER) throw Error(at + `row ${i + 1}: that number is too long to show exactly.`);
       if (!Number.isFinite(x)) throw Error(at + `row ${i + 1} has a bad position.`);
       return { label: text(p.label, 80), value, x };
     });
@@ -96,6 +98,11 @@ export const lengthOf = story => story.cards.reduce((s, c) => s + c.seconds, 0);
 const AMOUNT = '(?:[^\\d\\s,;:.+\\-−]{0,5}\\s?[+\\-−]?|[+\\-−]?\\s?[^\\d\\s,;:.+\\-−]{0,5})\\s?(?:\\d{1,3}(?:,\\d{3})+|\\d+)?(?:\\.\\d+)?\\s*[^\\d,;:]{0,16}';
 const ROW = new RegExp(`^(.*?)\\s*[,;:\\t]\\s*(${AMOUNT})$`);
 
+// What is left in the name when a row held a second number: "Suva, 12" from "Suva, 12,5" (a decimal comma) or
+// from "Suva, 12, 5" (two columns). Drawing the last part alone would show a wrong figure. A year is allowed: "1 May, 2026, 40".
+const LEFTOVER = /[,;\t]\s*[^\p{L}\d"]{0,3}(?!(?:19|20)\d\d$)\d[\d.,\s]*%?$/u;
+const SHORT = /\d\s*(?:k|bn|mn|thousand|million|billion)$/i, SHORT_MONEY = /[$£€]\s*[\d.,]+\s*m$/i;
+
 /** One row per line: a name, then a comma or tab, then a number. Names may contain commas. */
 export function parseRows(input) {
   const rows = [];
@@ -107,7 +114,11 @@ export function parseRows(input) {
       if (i === 0 && !/\d/.test(line)) return; // a heading row such as "Town, People"
       throw Error(`Line ${i + 1}: write a name, a comma, then a number.`);
     }
-    rows.push({ label: found[1].trim().replace(/^"|"$/g, ''), value: Number(digits) });
+    const said = found[2].trim();
+    if (LEFTOVER.test(found[1].trim())) throw Error(`Line ${i + 1}: there is more than one number. Write one, like 1,250 or 12.5.`);
+    if (SHORT.test(said) || SHORT_MONEY.test(said)) throw Error(`Line ${i + 1}: write the number in full, like 5,000.`);
+    const minus = /^\D*\([^()]*\)$/.test(said) && !digits.startsWith('-') ? -1 : 1; // (500) in accounts means minus 500
+    rows.push({ label: found[1].trim().replace(/^"|"$/g, ''), value: minus * Number(digits) });
   });
   if (!rows.length) throw Error('Type at least one row: a name, a comma, then a number.');
   return rows;

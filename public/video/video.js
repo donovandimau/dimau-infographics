@@ -8,7 +8,10 @@
 
   // The example uses the library's own real figures.
   function starter() {
-    var bars = window.BARCHART_DATA, days = window.LINECHART_DATA, courses = bars.series[0].values, suva = days.series[0].values;
+    var bars = window.BARCHART_DATA, days = window.LINECHART_DATA;
+    // The figures come in two small files. If either is missing the page still works, with a blank start.
+    if (!bars || !days) return { size: 'wide', theme: 'light', cards: [{ type: 'title', title: 'My chart', seconds: 4 }, { type: 'bar', title: 'New chart', rows: 'First, 10\nSecond, 20\nThird, 15', seconds: 5 }] };
+    var courses = bars.series[0].values, suva = days.series[0].values;
     return { size: 'wide', theme: 'light', cards: [
       { type: 'title', title: 'What’s on FijiLearn?', note: courses.reduce(function (a, b) { return a + b; }, 0) + ' courses in ' + courses.length + ' subjects', image: '/infographics-photo-20261202-1536.webp', seconds: 4 },
       { type: 'bar', title: 'Courses in each subject', rows: bars.categories.map(function (c, i) { return c + ', ' + courses[i]; }).join('\n'), source: 'FijiLearn catalogue · 11 November 2026', seconds: 5 },
@@ -18,7 +21,7 @@
   function restore() {
     try {
       var saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && NAMES[c.type]; })) return saved;
+      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && Object.hasOwn(NAMES, c.type); })) return saved;
     } catch (e) { /* no saved copy, or storage is off */ }
     return null;
   }
@@ -99,6 +102,9 @@
         onState: function (on) { if (mine === turn) setPlaying(on); }
       });
     } catch (e) {
+      // The example photo is ours, so if it can't load, show the card without it.
+      var ours = story.cards.filter(function (c) { return c.type === 'title' && /^\/[^/]/.test(c.image || ''); });
+      if (mine === turn && ours.length && /picture could not be opened/.test(e.message)) { ours.forEach(function (c) { delete c.image; }); fill(); return draw(); }
       if (mine === turn) { $('error').textContent = e.message; if (!shown) $('stage').textContent = e.message; }
       return;
     }

@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-22-chart-video';              // bump on every release
+const VERSION = '2026-12-22-chart-video-2';             // bump on every release
 const PRECACHE = ['/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261222-deck32', '/discover-deck.js?v=20261214-gem1'];
 
 workbox.setConfig({ debug: false });
@@ -18,7 +18,7 @@ workbox.routing.registerRoute(
   new workbox.strategies.NetworkFirst({ cacheName: APP + '-pages', networkTimeoutSeconds: 4 })
 );
 workbox.routing.registerRoute(
-  ({ url }) => url.origin === self.location.origin && (url.pathname.startsWith('/v1/') || url.pathname.startsWith('/templates/') || url.pathname === '/catalog.json'),
+  ({ url }) => url.origin === self.location.origin && (url.pathname.startsWith('/v1/') || url.pathname.startsWith('/templates/') || url.pathname.startsWith('/video/') || url.pathname === '/catalog.json'),
   new workbox.strategies.NetworkFirst({ cacheName: APP + '-library', networkTimeoutSeconds: 4 })
 );
 workbox.routing.registerRoute(

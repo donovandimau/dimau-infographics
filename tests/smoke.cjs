@@ -101,7 +101,15 @@ const PAGES = [
         if ((await word(m)).slice(4, 8) !== 'ftyp') throw Error('not an MP4');
         return 'GIF ' + g.size + ' and MP4 ' + m.size + ' bytes';
       });
-      return 'preview drawn and still, bad rows explained, ' + made;
+      // The page must still work when its example figures or example photo don't arrive.
+      for (const lost of ['**/sample-data.js*', '**/infographics-photo-*']) {
+        const q = await p.context().newPage();
+        await q.route(lost, r => r.abort());
+        await q.goto(p.url());
+        await q.waitForSelector('#stage canvas', { timeout: 20000 }).catch(() => { throw new Error('no preview without ' + lost); });
+        await q.close();
+      }
+      return 'preview drawn and still, bad rows explained, works without its example files, ' + made;
   } },
   { url: '/templates/tilemap/', name: 'tilemap', check: async p => {
       if (await p.locator('.ds-hot').count() !== 15) throw new Error('expected 15 tiles');

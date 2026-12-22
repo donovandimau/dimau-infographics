@@ -23,7 +23,7 @@ const leaveOut = {
 
 const result = await build({
   absWorkingDir: dir, entryPoints: ['src/index.js'], outfile: path.join(out, 'motion.js'), bundle: true, format: 'iife', globalName: 'DimauMotion',
-  platform: 'browser', target: 'es2022', minify: true, keepNames: false, legalComments: 'none', metafile: true, plugins: [leaveOut],
+  platform: 'browser', target: 'es2022', minify: true, tsconfigRaw: { compilerOptions: { alwaysStrict: true } }, keepNames: false, legalComments: 'none', metafile: true, plugins: [leaveOut],
   define: { 'import.meta.hot': 'undefined', 'import.meta.env': '{}' },
 });
 
