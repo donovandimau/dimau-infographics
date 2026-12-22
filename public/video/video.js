@@ -128,7 +128,10 @@
     changed(true);
   };
   // Let go of a chosen photo once no card uses it, so swapping photos doesn't fill up memory.
-  function dropPhoto(c) { if (/^blob:/.test(c.image || '')) URL.revokeObjectURL(c.image); delete c.image; }
+  // A video being made may still need it, so then it waits until that video is finished.
+  var unused = [];
+  function dropPhoto(c) { if (/^blob:/.test(c.image || '')) unused.push(c.image); delete c.image; letGo(); }
+  function letGo() { if (!job) unused.splice(0).forEach(function (u) { URL.revokeObjectURL(u); }); }
   $('photo').onchange = function () {
     var f = $('photo').files[0];
     if (!f) return;
@@ -171,6 +174,7 @@
       $('status').textContent = e.name === 'AbortError' ? 'Cancelled.' : e.message;
     } finally {
       job = null;
+      letGo();
       $('mp4').disabled = $('gif').disabled = false;
       $('cancel').hidden = $('progress').hidden = true;
     }

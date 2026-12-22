@@ -62,6 +62,28 @@ const PAGES = [
       await p.waitForFunction(() => /Card 2: .*number/.test(document.getElementById('error').textContent), null, { timeout: 8000 });
       await p.fill('#rows', 'Suva, 1,250\nNadi, 300');
       await p.waitForFunction(() => !document.getElementById('error').textContent, null, { timeout: 15000 });
+      // Swapping a photo while a video is being made must not take the old photo away until the video is finished.
+      const swap = await p.evaluate(async () => {
+        const gone = [], real = URL.revokeObjectURL, box = document.getElementById('photo');
+        URL.revokeObjectURL = u => { gone.push(u); real.call(URL, u); };
+        const make = URL.createObjectURL, made = [];
+        URL.createObjectURL = f => { const u = make.call(URL, f); made.push(u); return u; };
+        const c = document.createElement('canvas'); c.width = c.height = 40; c.getContext('2d').fillRect(0, 0, 40, 40);
+        const png = await new Promise(r => c.toBlob(r, 'image/png'));
+        const choose = () => { const t = new DataTransfer(); t.items.add(new File([png], 'a.png', { type: 'image/png' })); box.files = t.files; box.onchange(); };
+        choose();
+        document.getElementById('gif').click();
+        choose();
+        const early = gone.includes(made[0]);
+        document.getElementById('cancel').click();
+        for (let i = 0; i < 100 && !gone.includes(made[0]); i++) await new Promise(r => setTimeout(r, 100));
+        const late = gone.includes(made[0]);
+        URL.revokeObjectURL = real; URL.createObjectURL = make;
+        document.getElementById('nophoto').click();
+        return { early, late };
+      });
+      if (swap.early) throw new Error('a photo was taken away while its video was being made');
+      if (!swap.late) throw new Error('a replaced photo was never let go');
       await p.route('**/never-arrives.webp', () => {});
       const made = await p.evaluate(async () => {
         const word = async b => String.fromCharCode(...new Uint8Array(await b.slice(0, 12).arrayBuffer()));
