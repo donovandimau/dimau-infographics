@@ -21,7 +21,7 @@
   function restore() {
     try {
       var saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && Object.hasOwn(NAMES, c.type); })) return saved;
+      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && Object.prototype.hasOwnProperty.call(NAMES, c.type); })) return saved;
     } catch (e) { /* no saved copy, or storage is off */ }
     return null;
   }
@@ -103,8 +103,8 @@
       });
     } catch (e) {
       // The example photo is ours, so if it can't load, show the card without it.
-      var ours = story.cards.filter(function (c) { return c.type === 'title' && /^\/[^/]/.test(c.image || ''); });
-      if (mine === turn && ours.length && /picture could not be opened/.test(e.message)) { ours.forEach(function (c) { delete c.image; }); fill(); return draw(); }
+      var bad = /^Card (\d+): the picture could not be opened/.exec(e.message), card = bad && story.cards[bad[1] - 1];
+      if (mine === turn && card && card.type === 'title' && /^\/[^/]/.test(card.image || '')) { delete card.image; fill(); return draw(); }
       if (mine === turn) { $('error').textContent = e.message; if (!shown) $('stage').textContent = e.message; }
       return;
     }

@@ -100,8 +100,10 @@ const ROW = new RegExp(`^(.*?)\\s*[,;:\\t]\\s*(${AMOUNT})$`);
 
 // What is left in the name when a row held a second number: "Suva, 12" from "Suva, 12,5" (a decimal comma) or
 // from "Suva, 12, 5" (two columns). Drawing the last part alone would show a wrong figure. A year is allowed: "1 May, 2026, 40".
-const LEFTOVER = /[,;\t]\s*[^\p{L}\d"]{0,3}(?!(?:19|20)\d\d$)\d[\d.,\s]*%?$/u;
-const SHORT = /\d\s*(?:k|bn|mn|thousand|million|billion)$/i, SHORT_MONEY = /[$£€]\s*[\d.,]+\s*m$/i;
+// A colon counts too, except inside a time or ratio such as 10:30.
+const LEFTOVER = /(?:[,;\t]|[^\d\s:]\s*:)\s*[^\p{L}\d"]{0,3}(?!(?:19|20)\d\d$)\d[\d.,\s]*%?$/u;
+// "5m" may be five million or five metres, so it is refused as well.
+const SHORT = /\d\s*(?:k|m|bn|mn|thousand|million|billion)$/i;
 
 /** One row per line: a name, then a comma or tab, then a number. Names may contain commas. */
 export function parseRows(input) {
@@ -116,7 +118,7 @@ export function parseRows(input) {
     }
     const said = found[2].trim();
     if (LEFTOVER.test(found[1].trim())) throw Error(`Line ${i + 1}: there is more than one number. Write one, like 1,250 or 12.5.`);
-    if (SHORT.test(said) || SHORT_MONEY.test(said)) throw Error(`Line ${i + 1}: write the number in full, like 5,000.`);
+    if (SHORT.test(said)) throw Error(`Line ${i + 1}: write the number in full, like 5,000. Put units such as metres in the heading.`);
     const minus = /^\D*\([^()]*\)$/.test(said) && !digits.startsWith('-') ? -1 : 1; // (500) in accounts means minus 500
     rows.push({ label: found[1].trim().replace(/^"|"$/g, ''), value: minus * Number(digits) });
   });

@@ -104,10 +104,24 @@ const PAGES = [
       // The page must still work when its example figures or example photo don't arrive.
       for (const lost of ['**/sample-data.js*', '**/infographics-photo-*']) {
         const q = await p.context().newPage();
-        await q.route(lost, r => r.abort());
-        await q.goto(p.url());
-        await q.waitForSelector('#stage canvas', { timeout: 20000 }).catch(() => { throw new Error('no preview without ' + lost); });
-        await q.close();
+        try {
+          await q.route(lost, r => r.abort());
+          await q.goto(p.url());
+          await q.waitForSelector('#stage canvas', { timeout: 20000 }).catch(() => { throw new Error('no preview without ' + lost); });
+        } finally { await q.close(); }
+      }
+      { // A visitor's own broken picture is explained, and the example photo on another card stays.
+        const q = await p.context().newPage();
+        try {
+          await q.goto(p.url());
+          await q.waitForSelector('#stage canvas', { timeout: 20000 });
+          await q.click('#cards button >> nth=1');
+          await q.selectOption('#type', 'picture');
+          await q.setInputFiles('#photo', { name: 'broken.webp', mimeType: 'image/webp', buffer: Buffer.from('not a picture') });
+          await q.waitForFunction(() => /^Card 2: the picture could not be opened/.test(document.getElementById('error').textContent), null, { timeout: 15000 });
+          await q.click('#cards button >> nth=0');
+          if (!await q.isVisible('#nophoto')) throw new Error('a broken picture on card 2 took the example photo off card 1');
+        } finally { await q.close(); }
       }
       return 'preview drawn and still, bad rows explained, works without its example files, ' + made;
   } },
