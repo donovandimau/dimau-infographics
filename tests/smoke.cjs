@@ -54,7 +54,7 @@ const PAGES = [
   } },
   { url: '/video/', name: 'chart-video', check: async p => {
       await p.waitForSelector('#stage canvas', { timeout: 20000 });
-      const varied = await p.evaluate(() => { const c = document.querySelector('#stage canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 400) if (Math.abs(d[i] - d[0]) > 40) n++; return n; });
+      const varied = await p.evaluate(() => { const c = document.querySelector('#stage canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 400) if (Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 40) n++; return n; });
       if (varied < 50) throw new Error('the preview is blank');
       if (await p.textContent('#play') !== 'Play') throw new Error('the preview plays by itself');
       await p.click('#cards button >> nth=1');
@@ -62,9 +62,16 @@ const PAGES = [
       await p.waitForFunction(() => /Card 2: .*number/.test(document.getElementById('error').textContent), null, { timeout: 8000 });
       await p.fill('#rows', 'Suva, 1,250\nNadi, 300');
       await p.waitForFunction(() => !document.getElementById('error').textContent, null, { timeout: 15000 });
+      await p.route('**/never-arrives.webp', () => {});
       const made = await p.evaluate(async () => {
         const word = async b => String.fromCharCode(...new Uint8Array(await b.slice(0, 12).arrayBuffer()));
         const story = { size: 'square', cards: [{ type: 'bar', title: 'Test', seconds: 2, points: [{ label: 'A', value: 3 }, { label: 'B', value: -1.5 }] }] };
+        for (const gap of ['\n', '\r\n', '\r']) if (DimauMotion.parseRows('Suva,1' + gap + 'Nadi,2').length !== 2) throw Error('rows run together');
+        // Cancel must work while a picture is still loading, and must free the maker for the next video.
+        const stop = new AbortController(), stuck = DimauMotion.exportVideo({ cards: [{ type: 'picture', image: '/never-arrives.webp' }] }, { format: 'gif', signal: stop.signal });
+        setTimeout(() => stop.abort(), 200);
+        const how = await Promise.race([stuck.catch(e => e.name), new Promise(r => setTimeout(r, 5000, 'still waiting'))]);
+        if (how !== 'AbortError') throw Error('cancel while loading: ' + how);
         const g = await DimauMotion.exportVideo(story, { format: 'gif' });
         if (!(await word(g)).startsWith('GIF89a')) throw Error('not a GIF');
         if (!await DimauMotion.supports('mp4', 'square')) return 'GIF ' + g.size + ' bytes, no MP4 encoder here';

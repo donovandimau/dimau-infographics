@@ -99,7 +99,7 @@ const ROW = new RegExp(`^(.*?)\\s*[,;:\\t]\\s*(${AMOUNT})$`);
 /** One row per line: a name, then a comma or tab, then a number. Names may contain commas. */
 export function parseRows(input) {
   const rows = [];
-  String(input ?? '').split(/\r?\n/).forEach((raw, i) => {
+  String(input ?? '').split(/\r\n?|\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line) return;
     const found = ROW.exec(line), digits = found ? found[2].replace(/−/g, '-').replace(/,/g, '').replace(/[^\d.\-]/g, '') : '';

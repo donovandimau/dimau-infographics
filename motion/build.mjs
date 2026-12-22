@@ -30,10 +30,11 @@ const result = await build({
 const packages = new Map();
 for (const input of Object.keys(result.metafile.inputs)) {
   const m = /^(.*node_modules\/((?:@[^/]+\/)?[^/]+))\//.exec(slash(input));
-  if (!m || packages.has(m[2])) continue;
+  if (!m || packages.has(m[1])) continue; // by folder, so two versions of one package are both listed
   const base = path.join(dir, m[1]), p = JSON.parse(fs.readFileSync(path.join(base, 'package.json'), 'utf8'));
+  p.license = p.license?.type || p.license || p.licenses?.map(l => l.type || l).join(' OR ') || 'none stated';
   const names = fs.readdirSync(base).filter(n => /^(licen[cs]e|copying|copyright)(\.|$|-)/i.test(n));
-  packages.set(m[2], { name: p.name, version: p.version, license: p.license, text: names.map(n => fs.readFileSync(path.join(base, n), 'utf8').trim()).join('\n') || `Licence stated in package.json: ${p.license}` });
+  packages.set(m[1], { name: p.name, version: p.version, license: p.license, text: names.map(n => fs.readFileSync(path.join(base, n), 'utf8').trim()).join('\n') || `Licence stated in package.json: ${p.license}` });
 }
 const allowed = ['MIT', 'ISC', 'BSD-3-Clause', 'BSD-2-Clause', 'Apache-2.0', '0BSD', '(BSD-3-Clause AND Apache-2.0)'];
 for (const p of packages.values()) if (!allowed.includes(p.license)) throw Error(`Check the licence of ${p.name}: ${p.license}`);

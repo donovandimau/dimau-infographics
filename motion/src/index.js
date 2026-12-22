@@ -122,9 +122,11 @@ export async function exportVideo(input, { format = 'mp4', fps, onProgress, sign
   const story = validate(input), cancelled = () => Object.assign(Error('Cancelled.'), { name: 'AbortError' });
   if (signal?.aborted) throw cancelled();
   busy = true;
-  let sink = null, stop = null;
+  let sink = null, stop = null, stopWaiting = null;
   try {
-    await Promise.all([loadFonts(story.font), loadImages(story)]);
+    // A picture that never arrives must not hold up Cancel.
+    const cancel = new Promise((_, no) => { stopWaiting = () => no(cancelled()); signal?.addEventListener('abort', stopWaiting); });
+    await Promise.race([cancel, Promise.all([loadFonts(story.font), loadImages(story)])]);
     const [W, H] = SIZES[story.size], gif = format === 'gif', rate = gif ? 12.5 : Math.min(60, Math.max(10, Math.round(fps || 30)));
     const scale = gif ? 640 / Math.max(W, H) : 1, w = Math.round(W * scale), h = Math.round(H * scale), frames = Math.ceil(lengthOf(story) * rate);
     sink = gif ? gifSink(w, h, rate) : await mp4Sink(w, h, rate);
@@ -150,6 +152,7 @@ export async function exportVideo(input, { format = 'mp4', fps, onProgress, sign
     if (result !== RendererResult.Success || errors.length) throw Error(errors[0] || 'The video could not be drawn.');
     return await sink.finish();
   } finally {
+    signal?.removeEventListener('abort', stopWaiting);
     if (stop) signal?.removeEventListener('abort', stop);
     sink?.close();
     busy = false;

@@ -127,19 +127,22 @@
     if (c.type === 'number' && !c.value) c.value = '100';
     changed(true);
   };
+  // Let go of a chosen photo once no card uses it, so swapping photos doesn't fill up memory.
+  function dropPhoto(c) { if (/^blob:/.test(c.image || '')) URL.revokeObjectURL(c.image); delete c.image; }
   $('photo').onchange = function () {
     var f = $('photo').files[0];
     if (!f) return;
     if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 25e6) { $('error').textContent = 'Choose a JPG, PNG or WebP picture under 25 MB.'; return; }
+    dropPhoto(story.cards[at]);
     story.cards[at].image = URL.createObjectURL(f);
     changed(true);
   };
-  $('nophoto').onclick = function () { delete story.cards[at].image; changed(true); };
+  $('nophoto').onclick = function () { dropPhoto(story.cards[at]); changed(true); };
   document.querySelectorAll('[name=size],[name=theme]').forEach(function (r) { r.onchange = function () { story[r.name] = r.value; changed(true); }; });
   var move = function (by) { var c = story.cards.splice(at, 1)[0]; at += by; story.cards.splice(at, 0, c); changed(true); };
   $('earlier').onclick = function () { move(-1); };
   $('later').onclick = function () { move(1); };
-  $('remove').onclick = function () { story.cards.splice(at, 1); at = Math.min(at, story.cards.length - 1); changed(true); };
+  $('remove').onclick = function () { dropPhoto(story.cards.splice(at, 1)[0]); at = Math.min(at, story.cards.length - 1); changed(true); };
   $('edit').onsubmit = function (e) { e.preventDefault(); };
   $('play').onclick = function () { if (shown) { if (playing) shown.pause(); else shown.play(); } };
   $('seek').oninput = function () { if (shown) { shown.pause(); shown.seek(Number($('seek').value)); } };
