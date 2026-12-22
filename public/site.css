@@ -86,4 +86,4 @@ pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--pane
 .lf-page .toolbar #reset.tip::after { left:auto; right:0; transform:none; max-width:min(200px,80vw); }
 
 /* On a phone the header wraps to two or three rows, so it scrolls away with the page instead of covering it. */
-@media (max-width: 640px) { .site-head { position: static; } }
+@media (max-width: 640px), (max-height: 480px) { .site-head { position: static; } }
