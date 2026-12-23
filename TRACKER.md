@@ -1,5 +1,8 @@
-## In progress · Codex · 23 December · codex/story-lab-2312
-Document imports, geographic data, narrative film and shared project tools.
+## 23 December 2026 · Codex · Story Studio document, atlas, analysis, film and review tools
+
+All 64 story profiles share the new tools without changing the v1 API. Local PDF and English image recognition assets load on demand. Review extracted rows before applying. Map data is a dated snapshot from Village Digital Hub with Fiji 3D Map boundaries. USGS updates are opt-in. Review files and optional LAN connections avoid hosted project storage. Device AI requires an already available English model. iTaukei and Fiji Hindi calculations are draft translations. No billing or authentication changes.
+
+Local validation includes Node security and PWA tests, service worker version check, 158 catalogue consistency checks, WebKit story interaction and layout tests, sample XLSX, PDF and OCR, and video with H.264 and AAC tracks at 390, 820 and 1440px. To rerun browser fixtures, copy tests/story-*.html into a disposable local copy of public, serve that root on localhost and inspect the page title for PASS or FAIL. The full npm test requires Playwright Chromium which is absent here. Separate physical devices, model inference and LAN connections need confirmation.
 
 ## 23 December 2026 · Codex · Import local spreadsheets, compare periods and export offline stories
 

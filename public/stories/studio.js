@@ -103,7 +103,19 @@ function drawing(){
  const s=shape('svg',{viewBox:'0 0 720 300',role:'img','aria-label':mode+' · '+d.title});
  const vals=d.values,max=Math.max(1,...vals,...(original?base:[])),color=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
  const x=i=>22+676*i/(vals.length-1),y=n=>267-225*n/max;
- if(mode==='Trend'){
+ if(mode==='Breakdown'){
+  const total=sum(vals);
+  const group=shape('g',{'text-anchor':'middle',fill:'currentColor','font-size':24});
+  let offset=0;
+  vals.forEach((v,i)=>{
+   const height=total?210*v/total:0,mid=45+offset+height/2;
+   const path=shape('path',{d:'M 150 '+mid+' C 330 '+mid+' 390 '+(mid-20+40*i/(vals.length-1))+' 570 '+(mid-20+40*i/(vals.length-1)),fill:'none',stroke:i===selected?color:'hsl('+((i*137+190)%360)+' 53% 60%)','stroke-width':height});
+   path.onclick=()=>choose(i);path.append(shape('title',{},d.labels[i]+' · '+money(v)));group.append(path);offset+=height;
+  });
+  group.append(shape('text',{x:75,y:155},'100%'),shape('text',{x:645,y:155},total?fmt(vals[selected]*100/total)+'%':'0%'));
+  s.append(group);
+  if(!total)s.replaceChildren(shape('text',{x:360,y:150,'text-anchor':'middle',fill:'currentColor','font-size':28},'No positive values'));
+ }else if(mode==='Trend'){
   for(const series of original?[base,vals]:[vals])s.append(shape('polyline',{points:series.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:series===base?'var(--gold)':color,'stroke-width':5,'stroke-dasharray':series===base?'9 8':'none'}));
   vals.forEach((v,i)=>{const c=shape('circle',{cx:x(i),cy:y(v),r:i===selected?13:7,fill:color});c.onclick=()=>choose(i);s.append(c)});
  }else{
@@ -120,7 +132,7 @@ function drawing(){
 function chart(){
  const box=$('chart'),max=Math.max(1,...d.values,...(original?base:[]));
  box.replaceChildren();
- if(mode==='Trend'||mode==='Share')box.append(drawing());
+ if(mode!=='Bars')box.append(drawing());
  const table=node('table'),tr=node('tr');for(const h of ['Item','Original','Now'])tr.append(node('th',h));table.append(tr);
  d.labels.forEach((l,i)=>{
   const b=button('',()=>choose(i),i===selected);b.setAttribute('aria-label',l+' '+money(d.values[i])+' • original '+money(base[i]));b.className='row';
@@ -138,7 +150,7 @@ function render(){
  $('delta').textContent=(changeBy>0?'+':'')+fmt(pay()?round(v[0]-base[0]):changeBy);
  $('third').textContent=pay()?'Seller keeps':limit()?'Remaining':'Largest';
  $('leader').textContent=pay()?fmt(v[0]):limit()?fmt(remaining):d.labels[v.indexOf(Math.max(...v))];
- $('views').replaceChildren(...['Bars','Share','Trend'].map(m=>button(m,()=>{mode=m;render()},mode===m)));
+ $('views').replaceChildren(...['Bars','Share','Trend','Breakdown'].map(m=>button(m,()=>{mode=m;render()},mode===m)));
  $('compare').setAttribute('aria-pressed',original);
  $('item').textContent=d.labels[i];$('amount').value=v[i];$('amount').max=pay()?50:1000000000;
  $('slider').max=pay()?50:Math.min(1e9,Math.max(10,base[i]*2,v[i],limit()||0));
@@ -220,34 +232,13 @@ function imageInput(id,target){
   if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>8000000)return msg('Choose a PNG, WebP or JPEG up to 8 MB.');
   const img=$(target);if(img.src)URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(f);img.hidden=false;
   try{
-   await img.decode();if(id==='logo')return;
-   $('scanNote').textContent='Use the image to enter and verify each row. Automatic reading requires browser TextDetector support.';
-   if(window.TextDetector){
-    const lines=await new TextDetector().detect(img);
-    const pairs=lines.map(l=>l.rawValue.match(/^(.+?)\s+(\d+(?:\.\d{1,2})?)$/)).filter(Boolean);
-    if(pairs.length){$('rows').value=pairs.map(m=>m[1]+'\t'+m[2]).join('\n');$('source').value='Local photo • unverified';$('scanNote').textContent='Check every extracted figure and missing row against your photo before applying.'}
-   }
-  }catch{msg('Could not read this image automatically.')}
+   await img.decode();  }catch{msg('Could not read this image automatically.')}
  }
 }
-imageInput('photo','scan');imageInput('logo','brandmark');
+imageInput('logo','brandmark');
 $('accent').oninput=()=>{document.documentElement.style.setProperty('--accent',$('accent').value);render()};
 $('test').ontoggle=()=>{if(!$('test').open){$('layout').classList.remove('quiz');$('prediction').hidden=true}};
 const storage='dimau.story.1.'+kind;
-$('ask').onsubmit=e=>{
- e.preventDefault();const q=$('query').value.trim().toLowerCase(),v=d.values,total=sum(v);
- const i=d.labels.findIndex(l=>q&&q.includes(l.toLowerCase()));
- let text='',index=-1;
- if(/largest|highest|most|maximum/.test(q))index=v.indexOf(Math.max(...v));
- else if(/smallest|lowest|least|minimum/.test(q))index=v.indexOf(Math.min(...v));
- else if(i>=0)index=i;
- else if(/average|mean/.test(q))text='Average: '+fmt(total/v.length)+' '+d.unit+'.';
- else if(/change|difference/.test(q))text='Total change: '+fmt(round(total-sum(base)))+' '+d.unit+'.';
- else if(/sum|total|altogether/.test(q))text='Total: '+fmt(total)+' '+d.unit+'.';
- else return $('answer').textContent='Try “Which is largest?” or enter an item name.';
- if(index>=0){choose(index);text=note(index)}
- $('answer').textContent=text+' '+['The longest bar has the largest value.','Divide each value by the total, then multiply by 100 to find its percentage when the total is positive.','Range: '+fmt(Math.min(...v))+' to '+fmt(Math.max(...v))+' '+d.unit+'.','Largest item: '+d.labels[v.indexOf(Math.max(...v))]+'. Total change: '+fmt(round(total-sum(base)))+'.','Rows: '+v.length+'. Arithmetic mean: '+fmt(total/v.length)+'. Source: '+d.source][$('level').selectedIndex];
-};
 $('challenge').onclick=()=>{
  stop();hidden=Math.floor(Math.random()*d.values.length);
  $('question').textContent='Estimate '+d.labels[hidden]+' in '+d.unit+' from memory.';$('prediction').hidden=false;$('result').textContent='';$('guess').value='';
@@ -358,3 +349,10 @@ $('forget').onclick=()=>{
 };
 revisions();
 
+
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+ const target=$(b.dataset.open);
+ target.open=true;
+ target.querySelector('summary').focus({preventScroll:true});
+ target.scrollIntoView({block:'start'});
+});
