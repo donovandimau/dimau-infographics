@@ -1,3 +1,6 @@
+## In progress · 23 December 2026 · Codex · codex/story-access-2312
+Public story access and responsive checks. Preserve existing work.
+
 ## 23 December 2026 · Codex · Launch interactive story studio and topic routes
 
 Adds local scenario editing, charts, evidence, playback, project import and export, a timeline and schematic map. No v1 changes. Local WebKit passed 64 routes at 390, 820 and 1440px, with representative interactions. Generated CSV, JSON, SVG, PNG, GIF and MP4 locally. Security headers and catalogue checks passed. Chromium unavailable for full npm test. Live verification pending. Local examples do not provide live app data, paid plans, team storage or full AI integration.
