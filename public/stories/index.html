@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Story studio · Dimau Infographics</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="profiles.js"></script>
+<script defer src="/templates/barchart/sample-data.js"></script>
+<script defer src="/templates/tilemap/sample-data.js"></script>
+<script defer src="/templates/riverline/sample-data.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><a href="/" class="brand">◒ &nbsp; Dimau Infographics</a><div><button id="theme">Light mode</button><button id="present">Present</button></div></header>
+<main>
+<nav aria-label="Stories"><select id="topics" aria-label="Choose a story"></select><a id="related">Related tool ↗</a><a href="/#browse">All charts</a><a href="/video/">Video editor</a></nav>
+<div id="layout">
+<article>
+<div class="line"><small id="status"></small><img id="brandmark" alt="Project logo" hidden></div>
+<h1 id="title"></h1><p id="intro"></p>
+<div id="special"></div>
+<div id="readout"><div><small id="metric">Total</small><strong id="total"></strong></div><div><small>Change</small><strong id="delta"></strong></div><div><small id="third">Largest</small><strong id="leader"></strong></div></div>
+<div class="line"><div id="views" role="group" aria-label="Visual format"></div><button id="compare" aria-pressed="true">Original ticks</button></div>
+<div id="chart"></div>
+<div class="line"><button id="prev" aria-label="Previous item">←</button><button id="play">Play story</button><button id="next" aria-label="Next item">→</button><label><input type="checkbox" id="voice"> Narrate</label></div>
+<p id="caption" aria-live="polite"></p>
+<details><summary>Sources &amp; calculations</summary><p id="proof"></p><div id="table"></div></details>
+</article>
+<aside>
+<section id="editor"><small>What if</small><h2 id="item"></h2><label id="amountLabel" for="amount">Adjust the amount</label><input type="range" id="slider" aria-label="Change selected value"><div class="line"><input id="amount" type="number" min="0" max="1000000000" step="0.01"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button></div><p id="effect"></p></section>
+<details id="importer"><summary>Make this mine</summary>
+<label>Story title<input id="name" maxlength="80"></label><label>Unit<input id="unit" maxlength="18"></label>
+<label>Source and date<input id="source" maxlength="160"></label>
+<label>CSV, TSV or project file<input type="file" accept=".csv,.tsv,.txt,.json" id="file"></label>
+<label>Label and value, one pair per line<textarea id="rows" rows="6"></textarea></label>
+<p>Use 2–100 rows. Numbers from 0 to 1 billion, up to two decimals. Files stay on this device.</p>
+<button class="primary" id="apply">Draw my chart</button>
+<label>Photograph or scan<input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<img id="scan" alt="Document for transcription" hidden><p id="scanNote"></p>
+<label>Accent<input id="accent" type="color" value="#5de2cb"></label>
+<label>Logo<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<button id="save">Save local copy</button><button id="restore">Open saved copy</button>
+</details>
+<details><summary>Ask about these numbers</summary>
+<label>Explain for<select id="level"><option>First time</option><option>Student</option><option>Professional</option><option>Executive</option><option>Researcher</option></select></label>
+<form id="ask"><label>Ask for the total, largest, smallest, change, average or an item by name<input id="query" maxlength="120"></label><button>Explain</button></form><p id="answer" role="status"></p>
+<a href="https://volau.dimau-fintech.com/voice-agent/?app=dimau-infographics" target="_blank" rel="noreferrer">Open Volau separately ↗</a><p>The local calculator keeps your figures here. Volau receives no chart data.</p></details>
+<details id="test"><summary>Predict a value</summary><button id="challenge">Hide a value</button><form id="prediction" hidden><label id="question" for="guess"></label><input type="number" id="guess" min="0" step="any" required><button>Reveal</button></form><p id="result" role="status"></p></details>
+<details><summary>Export &amp; share</summary>
+<p>Project files include values, labels and source. Review them before sharing. The link opens the original example only.</p>
+<button id="project">Project JSON</button><button id="csv">CSV</button><button id="svg">Bar SVG</button><button id="png">Bar PNG</button><button id="print">Print / PDF</button><button id="link">Copy example link</button>
+<label>Movie format<select id="size"><option value="wide">Landscape</option><option value="tall">Portrait</option><option value="square">Square</option></select></label>
+<button id="gif">GIF</button><button id="mp4">MP4</button><progress hidden id="progress" max="1"></progress>
+</details>
+</aside>
+</div><output id="message" role="status"></output>
+</main>
+</body></html>
