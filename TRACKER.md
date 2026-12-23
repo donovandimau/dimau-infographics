@@ -1,3 +1,6 @@
+## In progress · 23 December · Codex · codex/story-tools-2312
+Spreadsheet imports, time comparisons and portable presentations.
+
 ## 23 December 2026 · Codex · Prevent resize loops and tablet tooltip overflow
 
 Defer ResizeObserver layout changes to the next frame and constrain tablet tooltip placement. Affected template pages passed local WebKit checks at 390, 820 and 1440px after reproducing warnings and 39px of tablet overflow. No changes to template interfaces.
