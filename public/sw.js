@@ -5,13 +5,20 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-22-chart-video-deckkeys';              // bump on every release
-const PRECACHE = ['/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261214-gem1'];
+const VERSION = '2026-12-23-fresh-page';              // bump on every release
+// Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
+const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261214-gem1'];
 
 workbox.setConfig({ debug: false });
 workbox.core.setCacheNameDetails({ prefix: APP, suffix: VERSION });
 workbox.precaching.precacheAndRoute(PRECACHE.map(url => ({ url, revision: VERSION })));
 workbox.precaching.cleanupOutdatedCaches();
+
+// Save the home page and its styles on the first visit, so the site still opens offline.
+self.addEventListener('install', e => e.waitUntil(Promise.all([
+  caches.open(APP + '-pages').then(c => c.add(new Request('/', { cache: 'reload' }))),
+  caches.open(APP + '-code').then(c => c.add(new Request('/site.css', { cache: 'reload' })))
+]).catch(() => {})));
 
 workbox.routing.registerRoute(
   ({ request }) => request.mode === 'navigate',
@@ -20,6 +27,15 @@ workbox.routing.registerRoute(
 workbox.routing.registerRoute(
   ({ url }) => url.origin === self.location.origin && (url.pathname.startsWith('/v1/') || url.pathname.startsWith('/templates/') || url.pathname === '/catalog.json'),
   new workbox.strategies.NetworkFirst({ cacheName: APP + '-library', networkTimeoutSeconds: 4 })
+);
+// The site's own scripts and styles: network first, saved copy when offline.
+workbox.routing.registerRoute(
+  ({ url, request }) => url.origin === self.location.origin && (request.destination === 'script' || request.destination === 'style'),
+  new workbox.strategies.NetworkFirst({
+    cacheName: APP + '-code',
+    networkTimeoutSeconds: 4,
+    plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 80 }), new workbox.cacheableResponse.CacheableResponsePlugin({ statuses: [200] })]
+  })
 );
 workbox.routing.registerRoute(
   ({ url }) => /volau\.dimau-fintech\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.(googleapis|gstatic)\.com/.test(url.hostname),

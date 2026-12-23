@@ -67,3 +67,12 @@ test('after a first visit, a later new version still reloads the page', async ()
   listeners.serviceWorker.controllerchange();
   assert.equal(calls.reloads, 1, 'a deploy while the first-visit tab stays open still updates it');
 });
+
+// 23 Dec 2026: the saved list held the home page, so returning visitors kept the old page after a release.
+test('the saved list never holds a page, and every site file in it carries a version', () => {
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  const list = [...sw.match(/const PRECACHE = \[(.*?)\]/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+  assert.ok(list.length > 0);
+  assert.deepEqual(list.filter(u => u.endsWith('/') || /\.html(\?|$)/.test(u)), []);
+  assert.deepEqual(list.filter(u => /\.(css|js)$/.test(u) && u !== '/dimau-pwa.js'), []);
+});

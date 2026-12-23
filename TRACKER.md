@@ -1,5 +1,6 @@
 ## 2026-12-23 - Claude - Top deck: arrow keys keep working
 - Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
+- Red team, same day: the saved list in `public/sw.js` held the home page, so returning visitors kept the old page after a release. Pages now always come from the network first, with a saved copy for offline. Test added. Known limit: charts need two visits before they draw offline.
 
 ## 2026-12-22 - Claude - Chart videos: save MP4 or GIF (Dimau Ops 3870)
 - New page `/video/`, linked from the opening chart: build a storyboard from your own numbers and photos, preview it, save it as MP4 or GIF in wide, square or tall. Drawn in the browser, nothing uploaded, no autoplay. Opens on real FijiLearn course counts and Suva daylight hours.
