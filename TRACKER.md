@@ -1,3 +1,7 @@
+## 23 December 2026 · Codex · Prevent resize loops and tablet tooltip overflow
+
+Defer ResizeObserver layout changes to the next frame and constrain tablet tooltip placement. Affected template pages passed local WebKit checks at 390, 820 and 1440px after reproducing warnings and 39px of tablet overflow. No changes to template interfaces.
+
 ## 23 December 2026 · Codex · Launch interactive story studio and topic routes
 
 Adds local scenario editing, charts, evidence, playback, project import and export, a timeline and schematic map. No v1 changes. Local WebKit passed 64 routes at 390, 820 and 1440px, with representative interactions. Generated CSV, JSON, SVG, PNG, GIF and MP4 locally. Security headers and catalogue checks passed. Chromium unavailable for full npm test. Live verification pending. Local examples do not provide live app data, paid plans, team storage or full AI integration.
