@@ -1,3 +1,6 @@
+## 2026-12-23 - Claude - Top deck: arrow keys keep working
+- Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
+
 ## 2026-12-22 - Claude - Chart videos: save MP4 or GIF (Dimau Ops 3870)
 - New page `/video/`, linked from the opening chart: build a storyboard from your own numbers and photos, preview it, save it as MP4 or GIF in wide, square or tall. Drawn in the browser, nothing uploaded, no autoplay. Opens on real FijiLearn course counts and Suva daylight hours.
 - New shared file `v1/motion.js` (Motion Canvas 3.17.2, MIT; source in `motion/`, licences in `v1/motion-licences.txt`). It is additive: no existing `/v1/` file changed.
