@@ -1,5 +1,6 @@
-## In progress · 23 December 2026 · Codex · codex/story-access-2312
-Public story access and responsive checks. Preserve existing work.
+## 23 December 2026 · Codex · Prevent resize loops and tablet tooltip overflow
+
+Defer ResizeObserver layout changes to the next frame and constrain tablet tooltip placement. Affected template pages passed local WebKit checks at 390, 820 and 1440px after reproducing warnings and 39px of tablet overflow. No changes to template interfaces.
 
 ## 23 December 2026 · Codex · Launch interactive story studio and topic routes
 
