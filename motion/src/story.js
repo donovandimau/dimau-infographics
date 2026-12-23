@@ -103,7 +103,9 @@ const ROW = new RegExp(`^(.*?)\\s*[,;:\\t]\\s*(${AMOUNT})$`);
 // A colon counts too, except inside a time or ratio such as 10:30.
 const LEFTOVER = /(?:[,;\t]|[^\d\s:]\s*:)\s*[^\p{L}\d"]{0,3}(?!(?:19|20)\d\d$)\d[\d.,\s]*%?$/u;
 // "5m" may be five million or five metres, so it is refused as well.
-const SHORT = /\d\s*(?:k|m|b|t|mn|mil|bn|tn|hundred|thousand|lakh|crore|million|billion|trillion)s?(?![\p{L}\d])/iu;
+const SHORT = /\d\s*(?:k|m|b|t|mn|mil|bn|tn|hundred|thousand|lakh|crore|million|billion|trillion)s?(?![\p{L}\p{N}])/iu;
+// A small raised or lowered figure after a letter belongs to the word: km², CO₂.
+const IN_WORD = /(\p{L})[\u00b2\u00b3\u00b9\u2070-\u209f]+/gu;
 
 /** One row per line: a name, then a comma or tab, then a number. Names may contain commas. */
 export function parseRows(input) {
@@ -113,9 +115,10 @@ export function parseRows(input) {
     if (!line) return;
     const found = ROW.exec(line), digits = found ? found[2].replace(/−/g, '-').replace(/,/g, '').replace(/[^\d.\-]/g, '') : '';
     // Signs we can't read safely: 5½, other scripts' digits, or a bracket that is opened but not closed.
-    const unclear = found && (/(?!\d)\p{N}/u.test(found[2]) || found[2].includes('(') !== found[2].includes(')'));
+    const oddDigit = /(?!\d)\p{N}/u.test((found ? found[2] : line).replace(IN_WORD, '$1'));
+    const unclear = oddDigit || found && (found[2].includes('(') !== found[2].includes(')'));
     if (unclear || !/^-?(\d+\.?\d*|\.\d+)$/.test(digits)) {
-      if (i === 0 && !/\p{N}/u.test(line)) return; // a heading row such as "Town, People"
+      if (i === 0 && !oddDigit && !/\d/.test(line)) return; // a heading row such as "Town, People"
       throw Error(`Line ${i + 1}: write a name, a comma, then a number.`);
     }
     const said = found[2].trim();
