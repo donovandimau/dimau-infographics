@@ -8,6 +8,7 @@
 <script defer src="/templates/barchart/sample-data.js"></script>
 <script defer src="/templates/tilemap/sample-data.js"></script>
 <script defer src="/templates/riverline/sample-data.js"></script>
+<script defer src="workbook.js"></script>
 <script defer src="studio.js"></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
 <article>
 <div class="line"><small id="status"></small><img id="brandmark" alt="Project logo" hidden></div>
 <h1 id="title"></h1><p id="intro"></p>
+<div id="time" hidden><div class="line"><label>Original<select id="startPeriod"></select></label><label>Compare with<select id="endPeriod"></select></label></div><input type="range" min="0" id="scrub" aria-label="Move through periods"></div>
 <div id="special"></div>
 <div id="readout"><div><small id="metric">Total</small><strong id="total"></strong></div><div><small>Change</small><strong id="delta"></strong></div><div><small id="third">Largest</small><strong id="leader"></strong></div></div>
 <div class="line"><div id="views" role="group" aria-label="Visual format"></div><button id="compare" aria-pressed="true">Original ticks</button></div>
@@ -31,7 +33,9 @@
 <details id="importer"><summary>Make this mine</summary>
 <label>Story title<input id="name" maxlength="80"></label><label>Unit<input id="unit" maxlength="18"></label>
 <label>Source and date<input id="source" maxlength="160"></label>
-<label>CSV, TSV or project file<input type="file" accept=".csv,.tsv,.txt,.json" id="file"></label>
+<label>CSV, TSV, XLSX or project file<input type="file" accept=".csv,.tsv,.txt,.json,.xlsx" id="file"></label>
+<p>For a timeline, give each period its own column with a header. Use the first visible sheet with values only. Check dates and formatted numbers after importing.</p>
+<button id="tryPeriods">Try a monthly comparison</button>
 <label>Label and value, one pair per line<textarea id="rows" rows="6"></textarea></label>
 <p>Use 2–100 rows. Numbers from 0 to 1 billion, up to two decimals. Files stay on this device.</p>
 <button class="primary" id="apply">Draw my chart</button>
@@ -39,7 +43,7 @@
 <img id="scan" alt="Document for transcription" hidden><p id="scanNote"></p>
 <label>Accent<input id="accent" type="color" value="#5de2cb"></label>
 <label>Logo<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<button id="save">Save local copy</button><button id="restore">Open saved copy</button>
+<button id="save">Save local copy</button><select id="versions" aria-label="Saved revisions" hidden></select><button id="restore">Open saved copy</button><button id="forget">Remove saved copies</button>
 </details>
 <details><summary>Ask about these numbers</summary>
 <label>Explain for<select id="level"><option>First time</option><option>Student</option><option>Professional</option><option>Executive</option><option>Researcher</option></select></label>
@@ -48,7 +52,7 @@
 <details id="test"><summary>Predict a value</summary><button id="challenge">Hide a value</button><form id="prediction" hidden><label id="question" for="guess"></label><input type="number" id="guess" min="0" step="any" required><button>Reveal</button></form><p id="result" role="status"></p></details>
 <details><summary>Export &amp; share</summary>
 <p>Project files include values, labels and source. Review them before sharing. The link opens the original example only.</p>
-<button id="project">Project JSON</button><button id="csv">CSV</button><button id="svg">Bar SVG</button><button id="png">Bar PNG</button><button id="print">Print / PDF</button><button id="link">Copy example link</button>
+<button id="web">Offline presentation</button><button id="project">Project JSON</button><button id="csv">CSV</button><button id="svg">Bar SVG</button><button id="png">Bar PNG</button><button id="print">Print / PDF</button><button id="link">Copy example link</button>
 <label>Movie format<select id="size"><option value="wide">Landscape</option><option value="tall">Portrait</option><option value="square">Square</option></select></label>
 <button id="gif">GIF</button><button id="mp4">MP4</button><progress hidden id="progress" max="1"></progress>
 </details>

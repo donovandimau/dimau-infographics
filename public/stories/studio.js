@@ -196,16 +196,21 @@ function rows(){
  return validate({labels,values,title:$('name').value.trim(),unit:$('unit').value.trim(),source:$('source').value.trim()});
 }
 function openProject(p){
- const checked=validate(p);stop();$('related').href='/templates/barchart/';project=true;d=checked;$('special').replaceChildren();fresh();$('title').scrollIntoView({block:'nearest'});msg('Project opened. Changes stay in this tab until saved.');
+ const checked=validate(p);usePeriods(null);stop();$('related').href='/templates/barchart/';project=true;d=checked;$('special').replaceChildren();fresh();$('title').scrollIntoView({block:'nearest'});msg('Project opened. Changes stay in this tab until saved.');
 }
-$('apply').onclick=()=>{try{openProject(rows())}catch(e){msg(e.message)}};
+$('apply').onclick=()=>{try{const table=parsePeriods($('rows').value);if(table)usePeriods(table);else openProject(rows())}catch(e){msg(e.message)}};
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{
+  if(/\.xlsx$/i.test(f.name)){
+   const book=await readWorkbook(f);
+   $('rows').value=book.text;$('name').value=book.sheet;$('unit').value='units';$('source').value='Local workbook • '+book.sheet;
+   msg('Review values from '+book.sheet+', then draw your chart.');return
+  }
   if(f.size>150000)throw Error('Choose a file under 150 KB.');
   const raw=await f.text();
   if(/\.json$/i.test(f.name)){openProject(JSON.parse(raw));return}
-  $('rows').value=raw;$('name').value=f.name.replace(/\.[^.]+$/,'').slice(0,80);$('unit').value='units';$('source').value='Local import';rows();msg('Review the rows, then draw your chart.');
+  $('rows').value=raw;$('name').value=f.name.replace(/\.[^.]+$/,'').slice(0,80);$('unit').value='units';$('source').value='Local import';if(!parsePeriods(raw))rows();msg('Review the rows, then draw your chart.');
  }catch(e){msg(e.message)}
 };
 for(const id of ['name','rows','unit'])$(id).oninput=()=>{if($('source').value===d.source)$('source').value='Edited locally'};
@@ -229,8 +234,6 @@ imageInput('photo','scan');imageInput('logo','brandmark');
 $('accent').oninput=()=>{document.documentElement.style.setProperty('--accent',$('accent').value);render()};
 $('test').ontoggle=()=>{if(!$('test').open){$('layout').classList.remove('quiz');$('prediction').hidden=true}};
 const storage='dimau.story.1.'+kind;
-$('save').onclick=()=>{try{localStorage.setItem(storage,JSON.stringify(d));msg('Saved this chart in this browser on this device.')}catch{msg('Local storage unavailable. Export a project file instead.')}};
-$('restore').onclick=()=>{try{openProject(JSON.parse(localStorage.getItem(storage)))}catch{msg('No readable saved chart for this topic.')}};
 $('ask').onsubmit=e=>{
  e.preventDefault();const q=$('query').value.trim().toLowerCase(),v=d.values,total=sum(v);
  const i=d.labels.findIndex(l=>q&&q.includes(l.toLowerCase()));
@@ -286,3 +289,72 @@ async function movie(format){
  }catch(e){msg(e.message)}finally{$('gif').disabled=$('mp4').disabled=false;$('progress').hidden=true}
 }
 $('gif').onclick=()=>movie('gif');$('mp4').onclick=()=>movie('mp4');
+
+let periods=null;
+function usePeriods(table){
+ periods=table;
+ $('time').hidden=!table;
+ if(!table)return;
+ const fill=(el,index)=>el.replaceChildren(...table.periods.map((label,i)=>new Option(label,i,false,i===index)));
+ fill($('startPeriod'),0);fill($('endPeriod'),table.periods.length-1);
+ $('scrub').max=table.periods.length-1;
+ comparePeriods();
+}
+function comparePeriods(){
+ const a=+$('startPeriod').value,b=+$('endPeriod').value;
+ const p={title:$('name').value,unit:$('unit').value,source:$('source').value,labels:periods.labels,values:periods.series[b].slice()};
+ stop();d=validate(p);project=true;$('special').replaceChildren();fresh();
+ base=periods.series[a].slice();$('scrub').value=b;
+ $('intro').textContent='Compare '+periods.periods[a]+' with '+periods.periods[b]+'. Gold ticks show the first selection. Moving the timeline resets temporary edits. Exports use the current period.';
+ $('related').href='/templates/dumbbell/';mode='Bars';render();
+}
+$('startPeriod').onchange=$('endPeriod').onchange=comparePeriods;
+$('scrub').oninput=()=>{$('endPeriod').value=$('scrub').value;comparePeriods()};
+$('tryPeriods').onclick=()=>{
+ $('name').value='Market sales by month';$('source').value='Illustrative monthly figures';$('unit').value='FJ$';
+ usePeriods(parsePeriods('Product,January,February,March,April\nCassava,120,145,130,168\nTaro,85,110,94,115\nBananas,48,36,63,74'));
+};
+$('web').onclick=()=>{
+ const paper=document.implementation.createHTMLDocument(d.title);
+ const meta=paper.createElement('meta');meta.name='viewport';meta.content='width=device-width, initial-scale=1';paper.head.append(meta);
+ const css=node('style','body{max-width:940px;margin:auto;padding:5vw;font:17px/1.55 system-ui;color:#10263a;overflow-wrap:anywhere}h1{font:normal clamp(34px,6vw,62px) Georgia}svg{max-width:100%;height:auto}summary{cursor:pointer;font-weight:bold;border-top:1px solid #ccd;padding:12px}details p{margin:0 12px 20px}');
+ paper.head.append(css);
+ const logo=$('brandmark');
+ if(!logo.hidden&&logo.naturalWidth){
+  const c=node('canvas');c.width=160;c.height=80;const k=Math.min(160/logo.naturalWidth,80/logo.naturalHeight);c.getContext('2d').drawImage(logo,0,0,k*logo.naturalWidth,k*logo.naturalHeight);
+  const image=node('img');image.src=c.toDataURL();image.alt='Project logo';paper.body.append(image);
+ }
+ paper.body.append(node('h1',d.title),node('p',$('intro').textContent));
+ const b=artwork();
+ b.text().then(svg=>{
+  const graphic=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
+  paper.body.append(graphic,node('h2','Explore each value'));
+  d.labels.forEach((l,i)=>{const section=node('details');section.append(node('summary',l+' · '+money(d.values[i])),node('p',note(i)+' Original: '+money(base[i])));paper.body.append(section)});
+  paper.body.append(node('h2','Evidence'),node('p',$('proof').textContent.replace('Gold ticks mark original values. Trend connects rows in input order.','')));
+  download(new Blob(['<!doctype html><html lang="en"><head><meta charset="utf-8">'+paper.head.innerHTML+'</head><body>'+paper.body.innerHTML+'</body></html>'],{type:'text/html'}),'html');
+ });
+};
+function versions(){
+ try{return JSON.parse(localStorage.getItem(storage+'.versions')||'[]').filter(v=>v&&typeof v.date==='string').slice(0,10)}catch{return []}
+}
+function revisions(){
+ const saved=versions();
+ $('versions').replaceChildren(...saved.map((v,i)=>new Option(v.date+' · '+v.data.title,i)));
+ $('versions').hidden=!saved.length;
+}
+$('save').onclick=()=>{
+ try{
+  const revision={date:new Date().toLocaleString('en-GB'),data:d};
+  localStorage.setItem(storage+'.versions',JSON.stringify([revision,...versions()].slice(0,10)));
+  revisions();msg('Saved locally. Up to ten copies are kept per example.');
+ }catch{msg('Storage unavailable. Use a project file instead.')}
+};
+$('restore').onclick=()=>{
+ try{openProject(versions()[+$('versions').value]?.data||JSON.parse(localStorage.getItem(storage)))}catch{msg('No readable saved chart for this topic.')}
+};
+$('forget').onclick=()=>{
+ if(!confirm('Delete all saved copies for this topic on this device?'))return;
+ try{localStorage.removeItem(storage);localStorage.removeItem(storage+'.versions');revisions();msg('Copies removed.')}catch{msg('Storage unavailable.')}
+};
+revisions();
+

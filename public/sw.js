@@ -5,8 +5,8 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-23-stories';              // bump on every release
-const PRECACHE = ['/stories/', '/stories/studio.css', '/stories/studio.js', '/stories/profiles.js', '/templates/barchart/sample-data.js', '/templates/tilemap/sample-data.js', '/templates/riverline/sample-data.js', '/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261222-deck32', '/discover-deck.js?v=20261223-story1'];
+const VERSION = '2026-12-23-comparisons';              // bump on every release
+const PRECACHE = ['/stories/', '/stories/studio.css', '/stories/studio.js', '/stories/workbook.js', '/stories/profiles.js', '/templates/barchart/sample-data.js', '/templates/tilemap/sample-data.js', '/templates/riverline/sample-data.js', '/', '/index.html', '/site.css', '/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261222-deck32', '/discover-deck.js?v=20261223-story1'];
 
 workbox.setConfig({ debug: false });
 workbox.core.setCacheNameDetails({ prefix: APP, suffix: VERSION });

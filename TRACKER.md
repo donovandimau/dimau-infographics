@@ -1,5 +1,6 @@
-## In progress · 23 December · Codex · codex/story-tools-2312
-Spreadsheet imports, time comparisons and portable presentations.
+## 23 December 2026 · Codex · Import local spreadsheets, compare periods and export offline stories
+
+Support the first visible XLSX sheet with text labels and numeric values, plus multi-period CSV and TSV tables. Includes a comparison timeline, ten local revisions per topic and a script-free HTML presentation. Verified real XLSX import, period changes, history and HTML export in WebKit at 390, 820 and 1440px. All 64 routes passed at each width, plus six existing export formats, five Node tests and the service worker version check locally.
 
 ## 23 December 2026 · Codex · Prevent resize loops and tablet tooltip overflow
 
