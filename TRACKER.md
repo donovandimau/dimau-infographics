@@ -1,3 +1,6 @@
+## In progress · 23 December 2026 · Codex · codex/interactive-stories-2312
+Owner requested interactive data stories and app-specific integrations. Additive studio and homepage work. Preserve the v1 API and deck keyboard fix.
+
 ## 2026-12-22 - Claude - Chart videos: save MP4 or GIF (Dimau Ops 3870)
 - New page `/video/`, linked from the opening chart: build a storyboard from your own numbers and photos, preview it, save it as MP4 or GIF in wide, square or tall. Drawn in the browser, nothing uploaded, no autoplay. Opens on real FijiLearn course counts and Suva daylight hours.
 - New shared file `v1/motion.js` (Motion Canvas 3.17.2, MIT; source in `motion/`, licences in `v1/motion-licences.txt`). It is additive: no existing `/v1/` file changed.
