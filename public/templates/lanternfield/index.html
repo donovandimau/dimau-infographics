@@ -19,7 +19,9 @@
 <link rel="stylesheet" href="/site.css">
 <style>
 /* Layout: toolbar, then the field beside a reading panel; stacks on phones. */
-.lf-page { display: grid; gap: 14px; }
+.lf-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.lf-page > *, .lf-page .side, .lf-page .use { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 600px) and (max-width: 1000px) { .lf-page .toolbar #pin.tip::after, .lf-page .toolbar #suggest.tip::after { left:auto; right:0; transform:none; max-width:235px; } }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .toolbar .title { margin-right: auto; display: grid; gap: 2px; }
 .toolbar .title p { margin: 0; color: var(--muted); font-size: 13px; }

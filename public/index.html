@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dimau Infographics">
 <meta property="og:title" content="Dimau Infographics">
-<meta property="og:description" content="Interactive infographic templates for every Dimau app: Lanternfield, Tidepool, Strata and Riverline.">
+<meta property="og:description" content="Explore Fiji, test a household budget or turn your own numbers into interactive charts and short films.">
 <link rel="canonical" href="https://infographics.dimau-fintech.com/">
 <meta property="og:url" content="https://infographics.dimau-fintech.com/">
 <meta property="og:image" content="https://infographics.dimau-fintech.com/og-infographics-20261114.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Dimau Infographics">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dimau Infographics">
-<meta name="twitter:description" content="Interactive infographic templates for every Dimau app: Lanternfield, Tidepool, Strata and Riverline.">
+<meta name="twitter:description" content="Explore Fiji, test a household budget or turn your own numbers into interactive charts and short films.">
 <meta name="twitter:image" content="https://infographics.dimau-fintech.com/og-infographics-20261114.jpg">
 <meta name="description" content="The Dimau library of interactive infographic templates. Each app picks the template that fits the shape of its information: networks, amounts, levels or time.">
 <meta name="theme-color" content="#87CEEB">
@@ -115,11 +115,18 @@ main.wrap>[hidden]{display:none!important}
 @media(max-width:720px){.discover{margin:8px -16px 0}.study-heading{display:contents}.study .hero-photo{order:1;margin:0;max-width:none}}
 </style>
 <script src="/dimau-deck.js?v=20261223-deck33" defer></script>
-<script src="/discover-deck.js?v=20261214-gem1" defer></script>
+<script src="/discover-deck.js?v=20261223-story1" defer></script>
 <style>@media(max-width:480px){.site-head .wide{display:none}.site-head .mark{gap:8px;white-space:nowrap}.site-head .mark b{font-size:15px}.site-head .browse-jump{white-space:nowrap}.site-head .pulse-jump{padding:0 0 0 6px}.site-head .wrap{column-gap:8px;flex-wrap:nowrap}}@media(max-width:374px){.site-head .wrap{flex-wrap:wrap}}.pulse-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 12px;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none}.pulse-jump::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f7d6b}.pulse-jump[data-alerts]:not([data-alerts="0"])::before{background:#c0392b}.pulse-jump[data-alerts]:not([data-alerts="0"])::after{content:attr(data-alerts)}.pulse-jump:hover{text-decoration:underline}</style>
 <script src="https://cdn.dimau-fintech.com/dimau-switcher.js" defer></script>
 <style>.site-head{display:flex;align-items:center;justify-content:flex-end}.site-head>.wrap{flex:1;min-width:0;margin-right:0}.site-head dimau-app-switcher~.dimau-share-disclosure{margin-inline-start:0}@media(max-width:720px){.site-head{flex-wrap:wrap}.site-head>.wrap{flex-basis:100%}}</style>
-</head>
+<style>
+.story-start{background:radial-gradient(ellipse at top right,#155262,#091d31 70%);padding:clamp(20px,3vw,38px);border-radius:22px;color:#ecf7ff;margin:20px 0}
+.story-start h2{font:normal clamp(28px,4vw,48px)/1.12 Georgia,serif;color:#fff;margin:8px 0 20px;letter-spacing:-.025em}
+.story-start small{font-weight:700;color:#84e8d2;text-transform:uppercase;letter-spacing:.13em}
+.story-start div{display:flex;gap:9px;flex-wrap:wrap}
+.story-start a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:10px 15px;min-height:46px;border:1px solid #668495;border-radius:24px;font:600 14px/1.2 system-ui}
+.story-start a:first-child,.story-start a:hover,.story-start a:focus-visible{background:#75e1ca;color:#071e2a}
+</style></head>
 <body>
 <header class="site-head">
   <div class="wrap">
@@ -148,9 +155,14 @@ main.wrap>[hidden]{display:none!important}
         <button type="button" data-metric="chapters" aria-pressed="false">Chapters</button>
       </div>
       <ol id="subject-counts" aria-live="polite"></ol>
-      <a href="/templates/barchart/">Explore the full chart →</a> &nbsp; <a href="/video/">Make a chart video →</a>
+      <a href="/stories/?topic=fijilearn">Explore the story →</a> &nbsp; <a href="/templates/barchart/">Full chart →</a> &nbsp; <a href="/video/">Make a chart video →</a>
     </div>
   </section>
+  <div class="story-start">
+    <small>Story studio · Try an example</small>
+    <h2>What happens when you change the numbers?</h2>
+    <div><a href="/stories/?topic=fiji-tap">Follow the $50 →</a><a href="/stories/?topic=budget">The cost of living</a><a href="/stories/?topic=village">Build your village</a><a href="/stories/?topic=museum">Fiji through time</a><a href="/stories/?topic=fiji-3d">Explore Fiji</a><a href="/stories/?topic=create">Use my numbers +</a></div>
+  </div>
   <section id="browse" aria-label="Chart categories">
     <label for="family-pick">Browse by subject</label>
     <select id="family-pick"><option value="">All charts</option><option value="cards-top">Connections, amounts and levels</option></select>

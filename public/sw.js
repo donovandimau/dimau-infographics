@@ -5,9 +5,9 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-23-fresh-page';              // bump on every release
+const VERSION = '2026-12-23-story-refresh';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
-const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261214-gem1'];
+const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 
 workbox.setConfig({ debug: false });
 workbox.core.setCacheNameDetails({ prefix: APP, suffix: VERSION });
@@ -16,7 +16,9 @@ workbox.precaching.cleanupOutdatedCaches();
 
 // Save the home page and its styles on the first visit, so the site still opens offline.
 self.addEventListener('install', e => e.waitUntil(Promise.all([
-  caches.open(APP + '-pages').then(c => c.add(new Request('/', { cache: 'reload' }))),
+  caches.open(APP + '-pages').then(c => c.addAll(['/', '/stories/'].map(path => new Request(path, { cache: 'reload' })))),
+  caches.open(APP + '-code').then(c => c.addAll(['studio.css','profiles.js','studio.js','workbook.js','atlas.js','questions.js','review.js','documents.js','film.js'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
+  caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js'].map(path => new Request(path, { cache: 'reload' })))),
   caches.open(APP + '-code').then(c => c.add(new Request('/site.css', { cache: 'reload' })))
 ]).catch(() => {})));
 
@@ -25,7 +27,7 @@ workbox.routing.registerRoute(
   new workbox.strategies.NetworkFirst({ cacheName: APP + '-pages', networkTimeoutSeconds: 4 })
 );
 workbox.routing.registerRoute(
-  ({ url }) => url.origin === self.location.origin && (url.pathname.startsWith('/v1/') || url.pathname.startsWith('/templates/') || url.pathname === '/catalog.json'),
+  ({ url }) => url.origin === self.location.origin && (url.pathname.startsWith('/v1/') || url.pathname.startsWith('/stories/vendor/') || url.pathname.startsWith('/templates/') || url.pathname === '/catalog.json' || url.pathname.startsWith('/stories/') && url.pathname.endsWith('.json')),
   new workbox.strategies.NetworkFirst({ cacheName: APP + '-library', networkTimeoutSeconds: 4 })
 );
 // The site's own scripts and styles: network first, saved copy when offline.
