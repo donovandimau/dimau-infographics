@@ -38,12 +38,16 @@
       if (CHARTS.indexOf(c.type) >= 0) {
         try { out.points = M.parseRows(c.rows); } catch (e) { throw Error('Card ' + (i + 1) + ': ' + e.message); }
       }
-      if (c.type === 'number') out.value = String(c.value == null ? '' : c.value).replace(/[,\s]/g, '');
+      if (c.type === 'number') {
+        try { out.value = M.parseNumber(c.value); } catch (e) { throw Error('Card ' + (i + 1) + ': ' + e.message); }
+      }
       return out;
     }) };
   }
   var clock = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  var startOf = function (i) { return story.cards.slice(0, i).reduce(function (s, c) { return s + (Number(c.seconds) || 5); }, 0); };
+  // The same 2 to 12 seconds the video uses, so the slider stays right when 30 is typed.
+  var secondsOf = function (c) { return Math.min(M.LIMITS.seconds[1], Math.max(M.LIMITS.seconds[0], Number(c.seconds) || 5)); };
+  var startOf = function (i) { return story.cards.slice(0, i).reduce(function (s, c) { return s + secondsOf(c); }, 0); };
 
   function list() {
     var box = $('cards');
@@ -55,7 +59,7 @@
       t.textContent = c.title || 'No heading';
       b.append(n, t);
       if (i === at) b.setAttribute('aria-current', 'true');
-      b.onclick = function () { at = i; list(); fill(); if (shown) { shown.pause(); shown.seek(startOf(i) + (Number(c.seconds) || 5) - 0.5); } };
+      b.onclick = function () { at = i; list(); fill(); if (shown) { shown.pause(); shown.seek(startOf(i) + secondsOf(c) - 0.5); } };
       li.append(b);
       box.append(li);
     });
@@ -117,7 +121,7 @@
     $('seek').max = next.length;
     $('seek').disabled = $('play').disabled = false;
     setPlaying(false);
-    var rest = startOf(index) + (Number(story.cards[index].seconds) || 5) - 0.5;
+    var rest = startOf(index) + secondsOf(story.cards[index]) - 0.5;
     if (index) next.seek(rest);
     $('seek').value = rest;
     $('time').textContent = clock(rest) + ' / ' + clock(next.length);

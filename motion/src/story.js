@@ -15,15 +15,19 @@ export function format(value, decimals = 0, prefix = '', suffix = '') {
   const negative = value < 0 && Number(Math.abs(value).toFixed(decimals)) !== 0;
   return (negative ? '−' : '') + prefix + n + suffix;
 }
+/** How many decimal places a number is written with, up to 8. */
+export const placesOf = v => (Number(Math.abs(v).toFixed(8)).toFixed(8).replace(/0+$/, '').split('.')[1] || '').length;
+// Two places are enough, except that a small figure such as 0.004 must never be drawn as 0.00.
 export function decimalsOf(values) {
-  let most = 0;
+  let most = 0, need = 2;
   for (const v of values) {
-    const s = String(v);
-    if (/e-/i.test(s)) return 2;
-    most = Math.max(most, (s.split('.')[1] || '').length);
+    const size = Math.abs(v);
+    most = Math.max(most, placesOf(v));
+    if (size && size < 0.1) need = Math.max(need, 1 + Math.ceil(-Math.log10(size)));
   }
-  return Math.min(2, most);
+  return Math.min(8, need, most);
 }
+const tooSmall = v => v !== 0 && Math.abs(v) < 1e-8;
 
 function card(input, index) {
   const at = `Card ${index + 1}: `;
@@ -48,6 +52,7 @@ function card(input, index) {
     out.value = number(input.value);
     if (!Number.isFinite(out.value)) throw Error(at + 'needs a number.');
     if (Math.abs(out.value) > Number.MAX_SAFE_INTEGER) throw Error(at + 'that number is too long to show exactly.');
+    if (tooSmall(out.value)) throw Error(at + 'that number is too small to show.');
     out.decimals = decimalsOf([out.value]);
   }
   if (['bar', 'line', 'area', 'donut'].includes(input.type)) {
@@ -61,6 +66,7 @@ function card(input, index) {
       const value = number(p?.value), x = p?.x === undefined || p?.x === null ? i : Number(p.x);
       if (!Number.isFinite(value)) throw Error(at + `row ${i + 1} needs a number.`);
       if (Math.abs(value) > Number.MAX_SAFE_INTEGER) throw Error(at + `row ${i + 1}: that number is too long to show exactly.`);
+      if (tooSmall(value)) throw Error(at + `row ${i + 1}: that number is too small to show.`);
       if (!Number.isFinite(x)) throw Error(at + `row ${i + 1} has a bad position.`);
       return { label: text(p.label, 80), value, x };
     });
@@ -96,37 +102,63 @@ export const lengthOf = story => story.cards.reduce((s, c) => s + c.seconds, 0);
 
 // A number with an optional sign, currency mark and unit: 1,250  -3.5  $42  FJ$1,000  18%
 const AMOUNT = '(?:[^\\d\\s,;:.+\\-−]{0,5}\\s?[+\\-−]?|[+\\-−]?\\s?[^\\d\\s,;:.+\\-−]{0,5})\\s?(?:\\d{1,3}(?:,\\d{3})+|\\d+)?(?:\\.\\d+)?\\s*[^\\d,;:]{0,16}';
-const ROW = new RegExp(`^(.*?)\\s*[,;:\\t]\\s*(${AMOUNT})$`);
+const ROW = new RegExp(`^(.*?)\\s*([,;:]\\s*)(${AMOUNT})$`), CELL = new RegExp(`^(.*)(\\t)\\s*(${AMOUNT})$`);
+// Words that may stand before an amount: $, FJ$, USD, Rs, about. Any other word belongs to the name, so the row is refused.
+const BEFORE = /^(?:[^\p{L}]*|\P{L}*(?:[A-Z]{3}|about|circa|ca|est|rs|kr)\P{L}*|\P{L}*\p{L}{0,3}[$£€]\P{L}*)$/u;
 
 // What is left in the name when a row held a second number: "Suva, 12" from "Suva, 12,5" (a decimal comma) or
 // from "Suva, 12, 5" (two columns). Drawing the last part alone would show a wrong figure. A year is allowed: "1 May, 2026, 40".
 // A colon counts too, except inside a time or ratio such as 10:30.
 const LEFTOVER = /(?:[,;\t]|[^\d\s:]\s*:)\s*[^\p{L}\d"]{0,3}(?!(?:19|20)\d\d$)\d[\d.,\s]*%?$/u;
 // "5m" may be five million or five metres, so it is refused as well.
-const SHORT = /\d\s*(?:k|m|b|t|mn|mil|bn|tn|hundred|thousand|lakh|crore|million|billion|trillion)s?(?![\p{L}\p{N}])/iu;
+const SHORT = /\d\s*(?:k|m|b|t|mn|mil|mill|mio|bn|bil|mrd|tn|cr|thou|grand|dozen|hundred|thousand|lac|lakh|crore|million|billion|trillion)s?(?![\p{L}\p{N}])|[$£€]\s*(?:k|m|b|t|mn|bn|tn)\s*\d/iu;
+// "<5", "over 5", "5+" and "5 or more" are not one exact number, and "5 negative" is easy to draw the wrong way round.
+const NOT_EXACT = /[<>≤≥]|\d\s*\+|^\W*(?:under|over|below|above|up ?to)(?!\p{L})|\d\s*(?:or (?:more|less|fewer|over|under|above|below)|plus|minus|negative)(?!\p{L})/iu;
+// Every dash a phone or a document may put in place of a minus sign.
+const DASHES = /[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g;
+// The colon in a time or ratio (10:30) is part of the name, never the gap before the number.
+const TIME = '\ue000';
 // A small raised or lowered figure after a letter belongs to the word: km², CO₂.
 const IN_WORD = /(\p{L})[\u00b2\u00b3\u00b9\u2070-\u209f]+/gu;
+
+/** The Big number box: one number, with commas or spaces only between thousands. "12,5" is refused, never read as 125. */
+export function parseNumber(input) {
+  const said = String(input ?? '').trim().replace(DASHES, '-').replace(/^([+-])\s+/, '$1');
+  if (!said) throw Error('needs a number.');
+  if (!/\d/.test(said) || !/^[+-]?(?:[1-9]\d{0,2}(?:[,\s]\d{3})+|\d*)(?:\.\d*)?$/.test(said)) throw Error('write the number on its own, like 1,250 or 12.5. Signs such as $ and % have their own boxes.');
+  return Number(said.replace(/[,\s]/g, ''));
+}
 
 /** One row per line: a name, then a comma or tab, then a number. Names may contain commas. */
 export function parseRows(input) {
   const rows = [];
+  let first = true;
   String(input ?? '').split(/\r\n?|\n/).forEach((raw, i) => {
-    const line = raw.trim();
+    const line = raw.trim(), heading = first;
     if (!line) return;
-    const found = ROW.exec(line), digits = found ? found[2].replace(/−/g, '-').replace(/,/g, '').replace(/[^\d.\-]/g, '') : '';
-    // Signs we can't read safely: 5½, other scripts' digits, or a bracket that is opened but not closed.
+    first = false;
+    // Cells copied from a spreadsheet are split by a tab, so commas before the last tab belong to the name.
+    const plain = line.replace(/(\d):(?=\d)/g, '$1' + TIME).replace(/([,;:\t]\s*)(?:minus|neg)\s+/i, '$1-');
+    const row = (plain.includes('\t') ? CELL : ROW).exec(plain), name = row ? row[1].split(TIME).join(':').trim() : '';
+    const found = row && [row[0], row[1], row[3].replace(DASHES, '-').trim()];
+    const digits = found ? found[2].replace(/,/g, '').replace(/[^\d.\-]/g, '') : '';
+    // Signs we can't read safely: 5½, other scripts' digits, brackets that don't pair up, or 0,500 (a decimal comma).
     const oddDigit = /(?!\d)\p{N}/u.test((found ? found[2] : line).replace(IN_WORD, '$1'));
-    const unclear = oddDigit || found && (found[2].includes('(') !== found[2].includes(')'));
+    const unclear = oddDigit || found && (!/^[^()]*(?:\([^()]*\)[^()]*)?$/.test(found[2]) || /(?:^|\D)0+,\d/.test(found[2]));
     if (unclear || !/^-?(\d+\.?\d*|\.\d+)$/.test(digits)) {
-      if (i === 0 && !oddDigit && !/\d/.test(line)) return; // a heading row such as "Town, People"
+      if (heading && !oddDigit && !/\d/.test(line)) return; // a heading row such as "Town, People"
       throw Error(`Line ${i + 1}: write a name, a comma, then a number.`);
     }
-    const said = found[2].trim();
-    if (LEFTOVER.test(found[1].trim())) throw Error(`Line ${i + 1}: there is more than one number. Write one, like 1,250 or 12.5.`);
+    const said = found[2];
+    // "Suva 1,250" may be Suva with 1,250 or "Suva 1" with 250. Never guess.
+    if (row[2] === ',' && /^\d{3}(?!\d)/.test(found[2]) && /(?:^|[^\d\ue000])\d{1,3}$/.test(row[1])) throw Error(`Line ${i + 1}: put a comma and a space between the name and the number.`);
+    if (LEFTOVER.test(name)) throw Error(`Line ${i + 1}: there is more than one number. Write one, like 1,250 or 12.5.`);
     if (SHORT.test(said)) throw Error(`Line ${i + 1}: write the number in full, like 5,000. Put units such as metres in the heading.`);
+    if (NOT_EXACT.test(said)) throw Error(`Line ${i + 1}: write one exact number, like 5 or -5.`);
+    if (!BEFORE.test(said.replace(/\d.*$/, ''))) throw Error(`Line ${i + 1}: write a name, a comma, then a number.`);
     // (500) in accounts means minus 500, and so does "minus 500" in words.
     const minus = (/^\D*\([^()]*\)\D*$/.test(said) || /^\W*(?:minus|neg)/i.test(said)) && !said.includes('+') && !digits.startsWith('-') ? -1 : 1;
-    rows.push({ label: found[1].trim().replace(/^"|"$/g, ''), value: minus * Number(digits) });
+    rows.push({ label: name.replace(/^"|"$/g, ''), value: minus * Number(digits) });
   });
   if (!rows.length) throw Error('Type at least one row: a name, a comma, then a number.');
   return rows;
