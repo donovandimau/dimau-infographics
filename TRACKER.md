@@ -1,5 +1,6 @@
-## In progress · 23 December 2026 · Codex · codex/interactive-stories-2312
-Owner requested interactive data stories and app-specific integrations. Additive studio and homepage work. Preserve the v1 API and deck keyboard fix.
+## 23 December 2026 · Codex · Launch interactive story studio and topic routes
+
+Adds local scenario editing, charts, evidence, playback, project import and export, a timeline and schematic map. No v1 changes. Local WebKit passed 64 routes at 390, 820 and 1440px, with representative interactions. Generated CSV, JSON, SVG, PNG, GIF and MP4 locally. Security headers and catalogue checks passed. Chromium unavailable for full npm test. Live verification pending. Local examples do not provide live app data, paid plans, team storage or full AI integration.
 
 ## 2026-12-22 - Claude - Chart videos: save MP4 or GIF (Dimau Ops 3870)
 - New page `/video/`, linked from the opening chart: build a storyboard from your own numbers and photos, preview it, save it as MP4 or GIF in wide, square or tall. Drawn in the browser, nothing uploaded, no autoplay. Opens on real FijiLearn course counts and Suva daylight hours.
