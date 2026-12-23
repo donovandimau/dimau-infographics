@@ -1,3 +1,11 @@
+## 23 December 2026 · Codex · Reconcile keyboard and offline updates with Story Studio
+
+Retain all 64 story profiles, v1 library and on-demand document readers. Six Node tests passed, plus SW version and 14 consecutive keyboard moves in WebKit at 390, 820 and 1440px. All three widths reported 33 mounts and no page overflow after initial load.
+
+## 2026-12-23 - Claude - Top deck: arrow keys keep working
+- Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
+- Red team, same day: the saved list in `public/sw.js` held the home page, so returning visitors kept the old page after a release. Pages now always come from the network first, with a saved copy for offline. Test added. Known limit: charts need two visits before they draw offline.
+
 ## 23 December 2026 · Codex · Story Studio document, atlas, analysis, film and review tools
 
 All 64 story profiles share the new tools without changing the v1 API. Local PDF and English image recognition assets load on demand. Review extracted rows before applying. Map data is a dated snapshot from Village Digital Hub with Fiji 3D Map boundaries. USGS updates are opt-in. Review files and optional LAN connections avoid hosted project storage. Device AI requires an already available English model. iTaukei and Fiji Hindi calculations are draft translations. No billing or authentication changes.
