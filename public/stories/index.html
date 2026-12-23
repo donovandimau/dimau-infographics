@@ -10,12 +10,36 @@
 <script defer src="/templates/riverline/sample-data.js"></script>
 <script defer src="workbook.js"></script>
 <script defer src="studio.js"></script>
+<script defer src="documents.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="review.js"></script>
+<script defer src="film.js"></script>
+<script defer src="questions.js"></script>
 </head>
 <body>
 <header><a href="/" class="brand">◒ &nbsp; Dimau Infographics</a><div><button id="theme">Light mode</button><button id="present">Present</button></div></header>
 <main>
 <nav aria-label="Stories"><select id="topics" aria-label="Choose a story"></select><a id="related">Related tool ↗</a><a href="/#browse">All charts</a><a href="/video/">Video editor</a></nav>
-<div id="layout">
+<details id="atlas" class="feature">
+<summary>Explore Fiji in 3D <span>15 areas · 14 indicators</span></summary>
+<div class="atlasgrid"><div>
+<canvas id="islands" tabindex="0" aria-label="Fiji map. Rotate with left and right arrows. The full data list is below."></canvas>
+<p id="areaRead" role="status"></p><p id="mapStatus">Reading local map data…</p>
+</div><div>
+<label>Map layer<select id="indicator"></select></label>
+<label>Area<select id="area"></select></label>
+<label>Tilt<input id="tilt" type="range" min="0" max="1.12" value="0.65" step="0.01"></label>
+<label>Zoom to selected area<input id="distance" type="range" min="1" max="5" step="0.1" value="1"></label>
+<button id="north">North up</button> <button id="mapBars">Use counts in studio</button>
+</div></div>
+<div id="rank"></div>
+<p id="metricSource"></p>
+<button id="quakes">Check earthquakes · USGS</button><p id="events" role="status">Optional external data. Red circles show earthquake locations within 176°E–178°W and 12°–21°S.</p>
+<details><summary>Map sources and limits</summary>
+<p>Heights show data, not terrain. These are historical snapshots. Population is from the Village Digital Hub series, which differs from counts embedded in the Fiji 3D Maps file. The map uses the latter only for shapes.</p>
+<p><a href="provinces.json" download>Fiji 3D Maps boundaries</a> · geoBoundaries gbOpen FJI ADM2 via Pacific Data Hub, CC BY 4.0, coast © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <a href="https://data.humdata.org/dataset/cod-ps-fji">Fiji Bureau of Statistics census</a> · <a href="https://data.unicef.org/wp-content/uploads/2025/05/FINAL_Fiji_Factsheet_9May2025.pdf">UNICEF education fact sheets</a> · <a href="https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf">Education report</a> · <a href="https://www.parliament.gov.fj/wp-content/uploads/2023/09/90-Ministry-of-Health-and-Medical-Services-Annual-Report-2019%E2%80%932020.pdf">Health report</a></p>
+</details></details>
+<div class="worktools"><button data-open="atlas">Fiji atlas</button><button data-open="film">Film studio</button><button data-open="room">Team review</button><button data-open="importer">Import data</button></div><div id="layout">
 <article>
 <div class="line"><small id="status"></small><img id="brandmark" alt="Project logo" hidden></div>
 <h1 id="title"></h1><p id="intro"></p>
@@ -39,15 +63,22 @@
 <label>Label and value, one pair per line<textarea id="rows" rows="6"></textarea></label>
 <p>Use 2–100 rows. Numbers from 0 to 1 billion, up to two decimals. Files stay on this device.</p>
 <button class="primary" id="apply">Draw my chart</button>
-<label>Photograph or scan<input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<img id="scan" alt="Document for transcription" hidden><p id="scanNote"></p>
+<label>Photograph, scan or PDF<input id="photo" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label>
+<img id="scan" alt="Document for transcription" hidden><label id="pagePick" hidden>PDF page<input type="number" id="pageNumber" min="1" value="1"><span id="pages"></span></label>
+<p>One page at a time, up to 15 MB. English text recognition downloads its reader on first use. Documents stay on this device.</p>
+<button id="extract">Read this page</button><p id="scanNote" role="status"></p>
+<div id="review" hidden><label>Check the extracted rows<textarea rows="6" id="draftRows"></textarea></label><details><summary>Excluded lines</summary><p style="white-space:pre-wrap" id="excluded"></p></details><button id="transfer">Use reviewed rows</button></div>
 <label>Accent<input id="accent" type="color" value="#5de2cb"></label>
 <label>Logo<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <button id="save">Save local copy</button><select id="versions" aria-label="Saved revisions" hidden></select><button id="restore">Open saved copy</button><button id="forget">Remove saved copies</button>
 </details>
-<details><summary>Ask about these numbers</summary>
+<details id="questions"><summary>Ask about these numbers</summary>
+<label>Calculation language<select id="analysisLang"><option value="en">English</option><option value="fj">iTaukei · draft</option><option value="hif">Fiji Hindi · draft</option></select></label>
+<div class="line" id="quick"></div>
 <label>Explain for<select id="level"><option>First time</option><option>Student</option><option>Professional</option><option>Executive</option><option>Researcher</option></select></label>
 <form id="ask"><label>Ask for the total, largest, smallest, change, average or an item by name<input id="query" maxlength="120"></label><button>Explain</button></form><p id="answer" role="status"></p>
+<div class="line"><button id="speakResult">Read answer aloud</button><button id="model">Ask device AI</button></div>
+<p>Device AI uses an installed English model where available. The chart, question and last three exchanges stay on this device. Verify generated answers against the table.</p>
 <a href="https://volau.dimau-fintech.com/voice-agent/?app=dimau-infographics" target="_blank" rel="noreferrer">Open Volau separately ↗</a><p>The local calculator keeps your figures here. Volau receives no chart data.</p></details>
 <details id="test"><summary>Predict a value</summary><button id="challenge">Hide a value</button><form id="prediction" hidden><label id="question" for="guess"></label><input type="number" id="guess" min="0" step="any" required><button>Reveal</button></form><p id="result" role="status"></p></details>
 <details><summary>Export &amp; share</summary>
@@ -57,6 +88,41 @@
 <button id="gif">GIF</button><button id="mp4">MP4</button><progress hidden id="progress" max="1"></progress>
 </details>
 </aside>
-</div><output id="message" role="status"></output>
+</div><details class="feature" id="film"><summary>Create a narrated film <span>Preview · record · export</span></summary>
+<div class="atlasgrid"><div>
+<canvas id="frame" width="1280" height="720" aria-label="Animated chart preview"></canvas>
+<label>Timeline<input id="seek" type="range" min="0" max="10" step=".05" value="0"></label>
+<div class="line"><button id="preview">Play preview</button><button id="halt">Stop</button><button id="produce" class="primary">Export film</button></div>
+<p id="filmState" role="status"></p>
+<video id="moviePreview" hidden controls playsinline></video><a hidden id="filmSave">Save finished film</a>
+</div><div>
+<label>Format<select id="aspect"><option value="wide">Landscape</option><option value="square">Square</option><option value="tall">Portrait</option></select></label>
+<label>Seconds per chapter<input id="pace" type="number" value="5" min="2" max="20"></label>
+<label>Brand name<input id="studioBrand" maxlength="50"></label>
+<label>Chapter captions · one line per item<textarea id="script" rows="6" maxlength="8000"></textarea></label>
+<button id="rescript">Generate captions from chart</button><button id="subtitles">Save subtitle file</button>
+<label>Voice recording<input type="file" accept="audio/*" id="speechFile"></label>
+<button id="record">Record my voice</button><button id="muteClip">Remove voice</button><audio hidden controls id="listen"></audio>
+<label>Music or ambience<input id="bed" type="file" accept="audio/*"></label>
+<label>Music level<input id="volume" type="range" min="0" max="0.5" step=".01" value=".12"></label>
+<p>Use audio you have permission to share. Files stay on this device. Narration starts with the first chapter. Audio ends with the film. Export runs in real time with this tab visible.</p>
+</div></div></details>
+<details id="room" class="feature"><summary>Review together <span>Share a copy · compare edits · approve changes</span></summary>
+<p>Send a project file to a collaborator. They can edit it in this studio, add a note and return a copy. Import their copy here to review changes before applying them.</p>
+<div class="atlasgrid"><div>
+<label>Author or team<input id="author" maxlength="60"></label>
+<label>Review note<textarea id="comment" maxlength="600" rows="3"></textarea></label>
+<button id="handoff">Save review file</button>
+<label>Open a review file<input type="file" accept=".json" id="reviewFile"></label>
+<details><summary>Direct device connection</summary>
+<p>For two browsers on a trusted local network. Exchange connection files privately with one person. They include temporary network details. No relay server is used. If the connection fails, exchange review files instead.</p>
+<ol><li>The host creates and shares an invitation.</li><li>The guest opens the invitation here and sends back the downloaded reply.</li><li>The host opens the reply. Either person can now send the current chart and note.</li></ol>
+<button id="invite">Create invitation</button><label>Open invitation or reply<input type="file" accept=".json" id="pairFile"></label>
+<button id="sendChart" disabled>Send current chart and note</button><button id="disconnect">Disconnect</button><p id="roomState" role="status">Disconnected</p>
+</details></div>
+<div><h2>Incoming changes</h2><p id="incoming" role="status">No pending edits.</p><div id="differences"></div><button id="accept" disabled>Apply selected edits</button><button id="reject" disabled>Discard</button></div></div>
+<details><summary>Review history for this tab</summary><ol id="actions"></ol></details>
+</details>
+<output id="message" role="status"></output>
 </main>
 </body></html>

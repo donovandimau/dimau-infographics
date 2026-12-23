@@ -1,0 +1,36 @@
+<!doctype html><style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe></iframe><script>
+const frame=document.querySelector('iframe'),load=url=>new Promise(ok=>{frame.onload=ok;frame.src=url})
+function assert(v,desc){if(!v)throw Error(desc)}
+(async()=>{
+await load('/stories/');
+const topics=Object.keys(frame.contentWindow.storyProfiles);
+let current='';
+try{
+for(const topic of topics){
+ current=topic;await load('/stories/?topic='+topic);
+ const w=frame.contentWindow,d=w.document,$=id=>d.getElementById(id),click=id=>$(id).click(),read=id=>$(id).textContent;
+ const input=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new w.Event('change'))};
+ assert(d.documentElement.scrollWidth<=innerWidth,'overflow '+d.documentElement.scrollWidth);
+ assert(d.querySelectorAll('#chart .row').length>=2,'bars');
+ click('next');$('views').children[1].click();assert(d.querySelector('#chart svg'),'share');
+ $('views').children[2].click();assert(d.querySelector('polyline'),'trend');$('views').children[3].click();assert(d.querySelector('#chart path'),'breakdown');
+ $('questions').open=true;for(const l of ['fj','hif','en']){input('analysisLang',l);$('quick').children[0].click();assert(read('answer').includes('='),'local answer');}
+ assert(d.documentElement.scrollWidth<=innerWidth,'tools overflow');click('compare');click('theme');click('play');click('play');click('present');click('present');
+ if(topic==='budget'){input('amount',400);assert(read('leader')==='300','remainder '+read('leader'));click('undo');assert(read('leader')==='200','undo');click('redo');assert(read('leader')==='300','redo')}
+ if(topic==='fiji-tap'){click('next');input('amount',4);assert(read('leader')==='46','fee')}
+ if(topic==='museum'){const r=d.querySelector('#special input');r.value=0;r.oninput();assert(read('total').startsWith('1 '),'event')}
+ if(topic==='fiji-3d'){d.querySelector('#tiles button').click();assert(read('special').includes('Rotuma'),'map')}
+ if(topic==='fijilearn'){$('special').children[1].click();assert(read('total').includes('chapters'),'chapters')}
+ if(topic==='create'){
+ $('rows').value='a,3\nb,x';click('apply');assert(read('message').includes('row 2'),'reject');
+ $('rows').value='Label,Value\n"A, B",20\nC,30';click('apply');assert(read('total')==='50 units','csv '+read('message'));click('save');click('restore');
+ $('query').value='largest';$('ask').requestSubmit();assert(read('answer').includes('30'),'query');
+ click('challenge');$('guess').value='25';$('prediction').requestSubmit();assert(read('result').includes('5 away'),'guess');
+ assert(w.artwork().size>300,'svg');
+ }
+}
+await load('/stories/?topic=budget');
+document.title='PASS '+innerWidth+' '+topics.length+' topics';
+}catch(e){document.title='FAIL '+innerWidth+' '+current+' '+e.message}
+})().catch(e=>document.title='FAIL '+e.message)
+</script>
