@@ -1,3 +1,7 @@
+## 23 December 2026 · Codex · Integrate the chart video update with current story and keyboard changes
+
+14 Node tests and SW version passed, plus WebKit at 390, 820 and 1440px for ambiguous decimals, valid preview, JSON, CSV, SVG, PNG, GIF and MP4 exports. Preserve the page freshness and offline story cache changes from #99.
+
 ## 23 December 2026 · Codex · Reconcile keyboard and offline updates with Story Studio
 
 Retain all 64 story profiles, v1 library and on-demand document readers. Six Node tests passed, plus SW version and 14 consecutive keyboard moves in WebKit at 390, 820 and 1440px. All three widths reported 33 mounts and no page overflow after initial load.
@@ -203,3 +207,6 @@ Open template demos on the graphic and compare phone and full layouts.
 - 2026-12-15 - Claude - **Pulse opens from the header.** The floating Pulse button covered part of a heading on the home page; it now hides and a Pulse link in the header opens the same panel. Offline version 2026-12-15-pulse.
 
 - 2026-12-21 - Claude - **Shared Dimau app switcher in the header** (owner: "put the switcher in every app"). `<dimau-app-switcher>` from cdn.dimau-fintech.com; that address added to `script-src` and `connect-src`. Checks: node tests 5 pass; smoke.cjs could not run here (needs a Linux Playwright path), same on base; check.cjs (patched page inside the live site, 375 and 1280) OK for /; shared /v1 files untouched
+
+
+- 2026-12-22 - Claude - **Chart video red team** (owner: "make it public, red team this, and fix it"). Rows that could be read two ways (`A, 12,5`, `A, 1.250,50`, `A, 5k`) are now refused with a plain message instead of drawing a wrong figure; `(500)` means minus 500; numbers too long to show exactly are refused. `/video/` works offline after the first visit and still opens when its example figures or photo don't load. On phones the header scrolls away on every page instead of covering it, and `/video/` has the app switcher. `motion/package-lock.json` pointed at a temporary folder on one PC, so nobody else could rebuild the engine; it is now complete, and `tests/chart-rows.test.mjs` guards it. `/v1/motion.js` changed, so Dimau Visuals needs the same copy. Offline version 2026-12-22-chart-video-2.

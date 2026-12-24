@@ -8,7 +8,10 @@
 
   // The example uses the library's own real figures.
   function starter() {
-    var bars = window.BARCHART_DATA, days = window.LINECHART_DATA, courses = bars.series[0].values, suva = days.series[0].values;
+    var bars = window.BARCHART_DATA, days = window.LINECHART_DATA;
+    // The figures come in two small files. If either is missing the page still works, with a blank start.
+    if (!bars || !days) return { size: 'wide', theme: 'light', cards: [{ type: 'title', title: 'My chart', seconds: 4 }, { type: 'bar', title: 'New chart', rows: 'First, 10\nSecond, 20\nThird, 15', seconds: 5 }] };
+    var courses = bars.series[0].values, suva = days.series[0].values;
     return { size: 'wide', theme: 'light', cards: [
       { type: 'title', title: 'What’s on FijiLearn?', note: courses.reduce(function (a, b) { return a + b; }, 0) + ' courses in ' + courses.length + ' subjects', image: '/infographics-photo-20261202-1536.webp', seconds: 4 },
       { type: 'bar', title: 'Courses in each subject', rows: bars.categories.map(function (c, i) { return c + ', ' + courses[i]; }).join('\n'), source: 'FijiLearn catalogue · 11 November 2026', seconds: 5 },
@@ -18,7 +21,7 @@
   function restore() {
     try {
       var saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && NAMES[c.type]; })) return saved;
+      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && Object.prototype.hasOwnProperty.call(NAMES, c.type); })) return saved;
     } catch (e) { /* no saved copy, or storage is off */ }
     return null;
   }
@@ -35,12 +38,16 @@
       if (CHARTS.indexOf(c.type) >= 0) {
         try { out.points = M.parseRows(c.rows); } catch (e) { throw Error('Card ' + (i + 1) + ': ' + e.message); }
       }
-      if (c.type === 'number') out.value = String(c.value == null ? '' : c.value).replace(/[,\s]/g, '');
+      if (c.type === 'number') {
+        try { out.value = M.parseNumber(c.value); } catch (e) { throw Error('Card ' + (i + 1) + ': ' + e.message); }
+      }
       return out;
     }) };
   }
   var clock = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  var startOf = function (i) { return story.cards.slice(0, i).reduce(function (s, c) { return s + (Number(c.seconds) || 5); }, 0); };
+  // The same 2 to 12 seconds the video uses, so the slider stays right when 30 is typed.
+  var secondsOf = function (c) { return Math.min(M.LIMITS.seconds[1], Math.max(M.LIMITS.seconds[0], Number(c.seconds) || 5)); };
+  var startOf = function (i) { return story.cards.slice(0, i).reduce(function (s, c) { return s + secondsOf(c); }, 0); };
 
   function list() {
     var box = $('cards');
@@ -52,7 +59,7 @@
       t.textContent = c.title || 'No heading';
       b.append(n, t);
       if (i === at) b.setAttribute('aria-current', 'true');
-      b.onclick = function () { at = i; list(); fill(); if (shown) { shown.pause(); shown.seek(startOf(i) + (Number(c.seconds) || 5) - 0.5); } };
+      b.onclick = function () { at = i; list(); fill(); if (shown) { shown.pause(); shown.seek(startOf(i) + secondsOf(c) - 0.5); } };
       li.append(b);
       box.append(li);
     });
@@ -99,6 +106,9 @@
         onState: function (on) { if (mine === turn) setPlaying(on); }
       });
     } catch (e) {
+      // The example photo is ours, so if it can't load, show the card without it.
+      var bad = /^Card (\d+): the picture could not be opened/.exec(e.message), card = bad && story.cards[bad[1] - 1];
+      if (mine === turn && card && card.type === 'title' && /^\/[^/]/.test(card.image || '')) { delete card.image; fill(); return draw(); }
       if (mine === turn) { $('error').textContent = e.message; if (!shown) $('stage').textContent = e.message; }
       return;
     }
@@ -111,7 +121,7 @@
     $('seek').max = next.length;
     $('seek').disabled = $('play').disabled = false;
     setPlaying(false);
-    var rest = startOf(index) + (Number(story.cards[index].seconds) || 5) - 0.5;
+    var rest = startOf(index) + secondsOf(story.cards[index]) - 0.5;
     if (index) next.seek(rest);
     $('seek').value = rest;
     $('time').textContent = clock(rest) + ' / ' + clock(next.length);

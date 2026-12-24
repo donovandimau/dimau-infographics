@@ -1,7 +1,7 @@
 // Draws a checked storyboard as one Motion Canvas scene.
 import { all, chain, createSignal, delay, easeInOutCubic, easeOutCubic, linear, sequence, waitFor } from '@motion-canvas/core';
 import { Circle, Img, Line, Node, Rect, Txt, makeScene2D } from '@motion-canvas/2d';
-import { SIZES, format } from './story.js';
+import { SIZES, format, placesOf } from './story.js';
 
 const ruler = document.createElement('canvas').getContext('2d');
 const measure = (text, size, font, weight) => { ruler.font = `${weight} ${size}px ${font}`; return ruler.measureText(text).width; };
@@ -38,7 +38,7 @@ function niceTicks(min, max) {
   for (let i = 0; i < 12; i++) { const v = Number((from + i * step).toPrecision(12)); out.push(v); if (v >= max && i) break; }
   return out;
 }
-const tickDecimals = ticks => Math.max(...ticks.map(v => Math.min(4, (String(v).split('.')[1] || '').length)));
+const tickDecimals = ticks => Math.max(...ticks.map(placesOf));
 
 export function makeStoryScene(story) {
   const [W, H] = SIZES[story.size], u = Math.min(W, H) / 1080, t = story.theme, font = story.font;

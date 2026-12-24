@@ -42,3 +42,7 @@
   .cv-show { position: static; }
   .cv-stage { max-height: 58vh; }
 }
+/* The same header row as the home page: name, link, all apps. */
+.site-head { display: flex; align-items: center; justify-content: flex-end; }
+.site-head > .wrap { flex: 1; min-width: 0; margin-right: 0; }
+@media (max-width: 720px) { .site-head { flex-wrap: wrap; } .site-head > .wrap { flex-basis: 100%; } }

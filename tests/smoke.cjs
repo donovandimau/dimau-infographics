@@ -62,6 +62,17 @@ const PAGES = [
       await p.waitForFunction(() => /Card 2: .*number/.test(document.getElementById('error').textContent), null, { timeout: 8000 });
       await p.fill('#rows', 'Suva, 1,250\nNadi, 300');
       await p.waitForFunction(() => !document.getElementById('error').textContent, null, { timeout: 15000 });
+      // The Big number box must never turn 12,5 into 125, and too many seconds must not push the slider past the end.
+      await p.selectOption('#type', 'number');
+      await p.fill('#value', '12,5');
+      await p.waitForFunction(() => /Card 2: .*on its own/.test(document.getElementById('error').textContent), null, { timeout: 8000 });
+      await p.fill('#value', '12.5');
+      await p.fill('#seconds', '30');
+      await p.waitForFunction(() => !document.getElementById('error').textContent && document.getElementById('seek').max === '21', null, { timeout: 15000 });
+      const clock = await p.textContent('#time');
+      if (!/^0:1[56] \/ 0:21$/.test(clock)) throw new Error('the slider went past the end of the card: ' + clock);
+      await p.fill('#seconds', '5');
+      await p.selectOption('#type', 'bar');
       // Swapping a photo while a video is being made must not take the old photo away until the video is finished.
       const swap = await p.evaluate(async () => {
         const gone = [], real = URL.revokeObjectURL, box = document.getElementById('photo');
@@ -101,7 +112,29 @@ const PAGES = [
         if ((await word(m)).slice(4, 8) !== 'ftyp') throw Error('not an MP4');
         return 'GIF ' + g.size + ' and MP4 ' + m.size + ' bytes';
       });
-      return 'preview drawn and still, bad rows explained, ' + made;
+      // The page must still work when its example figures or example photo don't arrive.
+      for (const lost of ['**/sample-data.js*', '**/infographics-photo-*']) {
+        const q = await p.context().newPage();
+        try {
+          await q.route(lost, r => r.abort());
+          await q.goto(p.url());
+          await q.waitForSelector('#stage canvas', { timeout: 20000 }).catch(() => { throw new Error('no preview without ' + lost); });
+        } finally { await q.close(); }
+      }
+      { // A visitor's own broken picture is explained, and the example photo on another card stays.
+        const q = await p.context().newPage();
+        try {
+          await q.goto(p.url());
+          await q.waitForSelector('#stage canvas', { timeout: 20000 });
+          await q.click('#cards button >> nth=1');
+          await q.selectOption('#type', 'picture');
+          await q.setInputFiles('#photo', { name: 'broken.webp', mimeType: 'image/webp', buffer: Buffer.from('not a picture') });
+          await q.waitForFunction(() => /^Card 2: the picture could not be opened/.test(document.getElementById('error').textContent), null, { timeout: 15000 });
+          await q.click('#cards button >> nth=0');
+          if (!await q.isVisible('#nophoto')) throw new Error('a broken picture on card 2 took the example photo off card 1');
+        } finally { await q.close(); }
+      }
+      return 'preview drawn and still, bad rows explained, works without its example files, ' + made;
   } },
   { url: '/templates/tilemap/', name: 'tilemap', check: async p => {
       if (await p.locator('.ds-hot').count() !== 15) throw new Error('expected 15 tiles');

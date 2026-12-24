@@ -17,3 +17,4 @@ jobs:
           node-version: 22
       - run: node scripts/check-sw-version.mjs "origin/${{ github.base_ref }}"
       - run: node --test tests/pwa-first-visit.test.mjs
+      - run: node --test tests/chart-rows.test.mjs

@@ -3,7 +3,7 @@ import { bootstrap, Logger, MetaFile, ObjectMetaField, Player, Renderer, Rendere
 import { Img } from '@motion-canvas/2d';
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
-import { LIMITS, SIZES, THEMES, TYPES, lengthOf, parseRows, validate } from './story.js';
+import { LIMITS, SIZES, THEMES, TYPES, lengthOf, parseNumber, parseRows, validate } from './story.js';
 import { makeStoryScene } from './scene.js';
 
 /** Motion Canvas measures text in a hidden frame. Made here first, so it can never widen the page. */
@@ -192,4 +192,4 @@ export async function preview(host, input, { onTime, onState } = {}) {
     destroy() { player.togglePlayback(false); player.deactivate(); canvas.remove(); },
   };
 }
-export { LIMITS, SIZES, THEMES, TYPES, lengthOf, parseRows, validate };
+export { LIMITS, SIZES, THEMES, TYPES, lengthOf, parseNumber, parseRows, validate };
