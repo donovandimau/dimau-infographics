@@ -819,19 +819,21 @@ window.storyProfiles = {
   "treeline"
  ],
  "corridor": [
-  "Compare transfer costs",
-  "units",
+  "Compare response times",
+  "minutes",
   [
-   "Recipient",
-   "Transfer charge",
-   "Other costs"
+   "Call intake",
+   "Dispatch",
+   "Travel",
+   "Handover"
   ],
   [
-   96,
+   2,
    3,
-   1
+   12,
+   4
   ],
-  "sendmoney"
+  "servetime"
  ],
  "digital": [
   "Plan a digital launch",
