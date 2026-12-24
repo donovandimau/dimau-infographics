@@ -1,3 +1,33 @@
+## 23 December 2026 · Codex · Integrate the chart video update with current story and keyboard changes
+
+14 Node tests and SW version passed, plus WebKit at 390, 820 and 1440px for ambiguous decimals, valid preview, JSON, CSV, SVG, PNG, GIF and MP4 exports. Preserve the page freshness and offline story cache changes from #99.
+
+## 23 December 2026 · Codex · Reconcile keyboard and offline updates with Story Studio
+
+Retain all 64 story profiles, v1 library and on-demand document readers. Six Node tests passed, plus SW version and 14 consecutive keyboard moves in WebKit at 390, 820 and 1440px. All three widths reported 33 mounts and no page overflow after initial load.
+
+## 2026-12-23 - Claude - Top deck: arrow keys keep working
+- Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
+- Red team, same day: the saved list in `public/sw.js` held the home page, so returning visitors kept the old page after a release. Pages now always come from the network first, with a saved copy for offline. Test added. Known limit: charts need two visits before they draw offline.
+
+## 23 December 2026 · Codex · Story Studio document, atlas, analysis, film and review tools
+
+All 64 story profiles share the new tools without changing the v1 API. Local PDF and English image recognition assets load on demand. Review extracted rows before applying. Map data is a dated snapshot from Village Digital Hub with Fiji 3D Map boundaries. USGS updates are opt-in. Review files and optional LAN connections avoid hosted project storage. Device AI requires an already available English model. iTaukei and Fiji Hindi calculations are draft translations. No billing or authentication changes.
+
+Local validation includes Node security and PWA tests, service worker version check, 158 catalogue consistency checks, WebKit story interaction and layout tests, sample XLSX, PDF and OCR, and video with H.264 and AAC tracks at 390, 820 and 1440px. To rerun browser fixtures, copy tests/story-*.html into a disposable local copy of public, serve that root on localhost and inspect the page title for PASS or FAIL. The full npm test requires Playwright Chromium which is absent here. Separate physical devices, model inference and LAN connections need confirmation.
+
+## 23 December 2026 · Codex · Import local spreadsheets, compare periods and export offline stories
+
+Support the first visible XLSX sheet with text labels and numeric values, plus multi-period CSV and TSV tables. Includes a comparison timeline, ten local revisions per topic and a script-free HTML presentation. Verified real XLSX import, period changes, history and HTML export in WebKit at 390, 820 and 1440px. All 64 routes passed at each width, plus six existing export formats, five Node tests and the service worker version check locally.
+
+## 23 December 2026 · Codex · Prevent resize loops and tablet tooltip overflow
+
+Defer ResizeObserver layout changes to the next frame and constrain tablet tooltip placement. Affected template pages passed local WebKit checks at 390, 820 and 1440px after reproducing warnings and 39px of tablet overflow. No changes to template interfaces.
+
+## 23 December 2026 · Codex · Launch interactive story studio and topic routes
+
+Adds local scenario editing, charts, evidence, playback, project import and export, a timeline and schematic map. No v1 changes. Local WebKit passed 64 routes at 390, 820 and 1440px, with representative interactions. Generated CSV, JSON, SVG, PNG, GIF and MP4 locally. Security headers and catalogue checks passed. Chromium unavailable for full npm test. Live verification pending. Local examples do not provide live app data, paid plans, team storage or full AI integration.
+
 ## 2026-12-22 - Claude - Chart videos: save MP4 or GIF (Dimau Ops 3870)
 - New page `/video/`, linked from the opening chart: build a storyboard from your own numbers and photos, preview it, save it as MP4 or GIF in wide, square or tall. Drawn in the browser, nothing uploaded, no autoplay. Opens on real FijiLearn course counts and Suva daylight hours.
 - New shared file `v1/motion.js` (Motion Canvas 3.17.2, MIT; source in `motion/`, licences in `v1/motion-licences.txt`). It is additive: no existing `/v1/` file changed.
@@ -177,5 +207,6 @@ Open template demos on the graphic and compare phone and full layouts.
 - 2026-12-15 - Claude - **Pulse opens from the header.** The floating Pulse button covered part of a heading on the home page; it now hides and a Pulse link in the header opens the same panel. Offline version 2026-12-15-pulse.
 
 - 2026-12-21 - Claude - **Shared Dimau app switcher in the header** (owner: "put the switcher in every app"). `<dimau-app-switcher>` from cdn.dimau-fintech.com; that address added to `script-src` and `connect-src`. Checks: node tests 5 pass; smoke.cjs could not run here (needs a Linux Playwright path), same on base; check.cjs (patched page inside the live site, 375 and 1280) OK for /; shared /v1 files untouched
+
 
 - 2026-12-22 - Claude - **Chart video red team** (owner: "make it public, red team this, and fix it"). Rows that could be read two ways (`A, 12,5`, `A, 1.250,50`, `A, 5k`) are now refused with a plain message instead of drawing a wrong figure; `(500)` means minus 500; numbers too long to show exactly are refused. `/video/` works offline after the first visit and still opens when its example figures or photo don't load. On phones the header scrolls away on every page instead of covering it, and `/video/` has the app switcher. `motion/package-lock.json` pointed at a temporary folder on one PC, so nobody else could rebuild the engine; it is now complete, and `tests/chart-rows.test.mjs` guards it. `/v1/motion.js` changed, so Dimau Visuals needs the same copy. Offline version 2026-12-22-chart-video-2.

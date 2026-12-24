@@ -174,7 +174,15 @@
         stack: q('.ad-stack'), frame: q('.ad-frame'), loupe: q('.ad-loupe'), cap: q('.ad-cap'), ring: q('.ad-ring'), sub: q('.ad-sub'), play: q('.ad-play'),
         scroll: q('.ad-scroll'), card: q('.ad-card'), foot: q('.ad-foot'), cradle: q('.ad-cradle') };
       this._wire();
-      this._ro = new ResizeObserver(() => { const n = el.clientWidth < 760; if (n !== el.classList.contains('narrow')) el.classList.toggle('narrow', n); });
+      // Apply responsive changes outside ResizeObserver delivery to avoid a layout loop.
+      el.classList.toggle('narrow', el.clientWidth < 760);
+      this._ro = new ResizeObserver(() => {
+        if (this._layoutFrame) return;
+        this._layoutFrame = requestAnimationFrame(() => {
+          this._layoutFrame = 0;
+          el.classList.toggle('narrow', el.clientWidth < 760);
+        });
+      });
       this._ro.observe(el);
       this.setMode(this.s.mode, null, true);
       this._renderAll();
@@ -432,7 +440,7 @@
       this.setMode(st.mode || this.s.mode, null, true); this._renderAll();
     }
     destroy() {
-      this._stop(); if (this._io) this._io.disconnect(); this._ro.disconnect();
+      this._stop(); if (this._io) this._io.disconnect(); this._ro.disconnect(); cancelAnimationFrame(this._layoutFrame);
       this.el.removeEventListener('click', this._click); this.el.removeEventListener('keydown', this._key);
       this.el.innerHTML = ''; this.el.classList.remove('ad', 'narrow');
       ['mode', 'view', 'light'].forEach(k => delete this.el.dataset[k]); this.el.style.removeProperty('--ad-fs');

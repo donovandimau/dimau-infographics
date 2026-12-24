@@ -1,0 +1,14 @@
+<style>*{margin:0;border:0}iframe{width:100vw;height:100vh}</style><iframe src="/stories/?topic=fiji-3d"></iframe><script>
+document.querySelector('iframe').onload=async function(){
+ const w=this.contentWindow,d=w.document,q=id=>d.getElementById(id);
+ try{
+ for(let i=0;i<60&&!q('rank').children.length;i++)await new Promise(ok=>setTimeout(ok,60));
+ if(q('area').length!==15||q('indicator').length!==14)throw Error(q('mapStatus').textContent);
+ for(let i=0;i<14;i++){q('indicator').value=i;q('indicator').onchange();if(q('rank').children.length!==(i<8?15:4))throw Error('ranking '+i)}
+ q('indicator').value=0;q('indicator').onchange();
+ if(!q('areaRead').textContent.includes('247,685'))throw Error(q('areaRead').textContent);
+ if(d.documentElement.scrollWidth>innerWidth+1)throw Error('overflow');
+ document.title='PASS '+innerWidth+' '+q('areaRead').textContent;
+ }catch(e){document.title='FAIL '+e.message}
+}
+</script>

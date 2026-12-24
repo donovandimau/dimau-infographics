@@ -1,0 +1,22 @@
+<style>*{margin:0;border:0}iframe{width:100vw;height:100vh}</style><iframe src="/stories/?topic=fiji-tap"></iframe><script>
+document.querySelector('iframe').onload=async function(){
+const w=this.contentWindow,d=w.document,q=id=>d.getElementById(id),sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+try{
+q('film').open=true;q('room').open=true;await sleep(250);
+q('pace').value=2;q('pace').onchange();
+const file=new w.File([JSON.stringify({format:'dimau-review-1',author:'Reviewer',note:'Edited',data:{title:'Follow the $50',unit:'FJ$',labels:['Merchant','Processing fee'],values:[47,3],source:'Sample'}})],'review.json');
+await q('reviewFile').onchange({target:{files:[file]}});
+if(q('accept').disabled)throw Error('rejected '+q('message').textContent);
+q('accept').click();if(!q('caption').textContent.includes('47'))throw Error('review failed');
+q('aspect').value='tall';q('aspect').onchange();
+if(q('frame').width!==720||q('frame').height!==1280||d.documentElement.scrollWidth>innerWidth)throw Error('layout '+d.documentElement.scrollWidth);
+q('aspect').value='wide';q('aspect').onchange();
+q('preview').click();await sleep(450);q('halt').click();
+const preview=q('seek').value;
+if(+preview<=0)throw Error('preview did not move');
+q('produce').click();await sleep(5700);
+const movie=q('moviePreview'); if(movie.videoWidth!==1280)throw Error(q('filmState').textContent);
+document.title='PASS '+innerWidth+' review preview '+preview+' movie '+q('filmState').textContent+' '+movie.videoWidth+' '+movie.duration;
+}catch(e){document.title='FAIL '+e.message}
+}
+</script>

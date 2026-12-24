@@ -120,7 +120,16 @@
       injectStyle();
       this.el = el; this.data = data || {}; this.o = Object.assign({}, defaults || {}, opts || {}); this._ev = {};
       el.classList.add('dc');
-      this._ro = new ResizeObserver(() => { const n = el.clientWidth < 640; el.classList.toggle('narrow', n); this._resize && this._resize(); });
+      // Apply responsive changes outside ResizeObserver delivery to avoid a layout loop.
+      el.classList.toggle('narrow', el.clientWidth < 640);
+      this._ro = new ResizeObserver(() => {
+        if (this._layoutFrame) return;
+        this._layoutFrame = requestAnimationFrame(() => {
+          this._layoutFrame = 0;
+          el.classList.toggle('narrow', el.clientWidth < 640);
+          if (this._resize) this._resize();
+        });
+      });
       this._ro.observe(el);
       this._mo = new MutationObserver(() => this.render && this.render());
       this._mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
@@ -128,7 +137,7 @@
     on(t, fn) { (this._ev[t] = this._ev[t] || []).push(fn); return this; }
     off(t, fn) { this._ev[t] = (this._ev[t] || []).filter(f => f !== fn); return this; }
     _emit(t, p) { (this._ev[t] || []).forEach(fn => { try { fn(p); } catch (e) { console.error(e); } }); }
-    destroy() { this._ro.disconnect(); this._mo.disconnect(); this._teardown && this._teardown(); this.el.innerHTML = ''; this.el.classList.remove('dc', 'narrow', 'playing'); }
+    destroy() { this._ro.disconnect(); cancelAnimationFrame(this._layoutFrame); this._mo.disconnect(); this._teardown && this._teardown(); this.el.innerHTML = ''; this.el.classList.remove('dc', 'narrow', 'playing'); }
   }
 
   /* ======================================================================================
