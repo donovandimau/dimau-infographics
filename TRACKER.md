@@ -1,3 +1,9 @@
+## 2026-12-24 - Claude (Creator Builder) - December security fixes for Next.js
+- Next.js goes from 16.4.6 to 16.5.3. The makers mended eight faults on 15 December 2026 (16.5.2 and 15.5.31), five of them serious. Nothing suggests anyone used them here.
+- Tests, type check and build pass. The home page, vault, studio and API were compared with main at 320, 390 and 1440 wide: same words and answers. The live address serves only the plain files in `public/`, so nothing changes there.
+- `tests/next-security.test.mjs` fails if an older Next.js comes back in `package.json` or the lock file.
+- No page, wording or setting was changed. To undo: revert the pull request.
+
 ## 23 December 2026 · Codex · Compare scenarios, publish annotated reports and review edits in another tab
 
 Add a reversible scenario preview with comparison CSV and an optional report table, author and notes. Make Corridor match its fictional dispatch exercise. Tailor the owner workspace guides. Add opt-in local review rooms with explicit acceptance, with no network or data forwarding. Checked all 64 profiles at 390, 820 and 1440px, six scenario types, local review acceptance and exit, 14 Node tests and SW version. Browser fixtures model same-browser contexts only. Peer-to-peer connections and installed model execution remain device-dependent.
