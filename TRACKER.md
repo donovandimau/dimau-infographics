@@ -1,3 +1,11 @@
+## 2026-12-24 - Claude (Creator Builder) - Chart video: the slider and picture land on the card being edited
+
+- The page was wrong, not the test. After every change to card 2 or later, the new preview opened on card 1 and only then moved, so the first card and its time (0:04) flashed up for a moment. `DimauMotion.preview` now takes an optional `at` (seconds) and opens there. Without it nothing changes.
+- Picking another card while the preview was being drawn could jump back to the card before. It now draws the one picked.
+- `public/v1/motion.js` rebuilt from `motion/`; main's own source builds to main's file byte for byte, so only this change is in it. Dimau Visuals does not use `preview`, so its copy can stay.
+- `tests/smoke.cjs` (chart-video) now notes every clock reading and each new picture, and picks a card mid-draw. It fails on the old page every time and passed 16 of 16 here; before, it failed about half the time.
+- To undo: revert the pull request.
+
 ## 2026-12-24 - Claude - Home page: short page, subjects as tiles, opening in the premium colours
 
 - Owner asked how to improve the page, then gave the go-ahead for the first two points. Not merged: draft PR, waiting for his merge.

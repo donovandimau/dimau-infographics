@@ -265,7 +265,7 @@ Any app can use the same maker:
 </script>
 ```
 
-- `DimauMotion.preview(element, story)` shows it with `play()`, `pause()`, `seek(seconds)` and `destroy()`. It never plays by itself.
+- `DimauMotion.preview(element, story)` shows it with `play()`, `pause()`, `seek(seconds)` and `destroy()`. It never plays by itself. It opens on the finished first card; pass `{ at: seconds }` as the third argument to open somewhere else, rather than calling `seek` straight after, which shows the first card for a moment.
 - Limits: 16 cards, 12 bars, 8 ring slices, 400 line points, 2 to 12 seconds a card. Too many rows gives an error; rows are never dropped.
 - MP4 needs a browser with WebCodecs (`await DimauMotion.supports('mp4')`). GIF works without it.
 - Source is in `motion/`: `cd motion && npm ci --ignore-scripts && node build.mjs` writes `public/v1/motion.js` and its licence file. Built on Motion Canvas 3.17.2 (MIT). Dimau Visuals carries the same file as `static/vendor/dimau-motion.js`; copy it there after a rebuild.

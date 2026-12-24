@@ -77,6 +77,13 @@ const PAGES = [
       await p.waitForFunction(() => /Card 2: .*number/.test(document.getElementById('error').textContent), null, { timeout: 8000 });
       await p.fill('#rows', 'Suva, 1,250\nNadi, 300');
       await p.waitForFunction(() => !document.getElementById('error').textContent, null, { timeout: 15000 });
+      // From here every clock reading and every new picture is noted, so a wrong one is caught even if it lasts one frame.
+      await p.evaluate(() => {
+        const time = document.getElementById('time'), stage = document.getElementById('stage');
+        window.seen = { times: [], pictures: [] };
+        new MutationObserver(() => window.seen.times.push(time.textContent)).observe(time, { childList: true, characterData: true, subtree: true });
+        new MutationObserver(() => { const c = stage.querySelector('canvas'); if (c) window.seen.pictures.push(c.toDataURL()); }).observe(stage, { childList: true });
+      });
       // The Big number box must never turn 12,5 into 125, and too many seconds must not push the slider past the end.
       await p.selectOption('#type', 'number');
       await p.fill('#value', '12,5');
@@ -86,6 +93,26 @@ const PAGES = [
       await p.waitForFunction(() => !document.getElementById('error').textContent && document.getElementById('seek').max === '21', null, { timeout: 15000 });
       const clock = await p.textContent('#time');
       if (!/^0:1[56] \/ 0:21$/.test(clock)) throw new Error('the slider went past the end of the card: ' + clock);
+      await p.waitForTimeout(400); // long enough for a late jump to show itself
+      const landed = await p.evaluate(() => ({ wrong: window.seen.times.filter(t => / 0:21$/.test(t) && !/^0:1[56] /.test(t)), slider: document.getElementById('seek').value, same: window.seen.pictures.at(-1) === document.querySelector('#stage canvas').toDataURL() }));
+      if (landed.wrong.length) throw new Error('the clock jumped to another place first: ' + landed.wrong.join(', '));
+      if (landed.slider !== '15.5') throw new Error('the slider is at ' + landed.slider + ', not at the end of card 2');
+      if (!landed.same) throw new Error('another card flashed up before the card being edited');
+      // Pick card 3 while card 2 is still being drawn again: the preview must end on card 3 and never go back to card 2.
+      const picked = await p.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms)), type = document.getElementById('type'), time = document.getElementById('time'), was = document.querySelector('#stage canvas');
+        type.onchange();
+        await wait(0); // the page's own timer was set first, so the drawing has just started and cannot be done
+        if (document.querySelector('#stage canvas') !== was) return { early: true };
+        window.seen.times.length = 0;
+        document.querySelectorAll('#cards button')[2].click();
+        for (let i = 0; i < 100 && document.querySelector('#stage canvas') === was; i++) await wait(100);
+        await wait(400);
+        return { back: window.seen.times.filter(t => /^0:1[56] /.test(t)), end: time.textContent, slider: document.getElementById('seek').value };
+      });
+      if (picked.early) throw new Error('the card was drawn too soon to test picking another one');
+      if (picked.back.length || picked.end !== '0:21 / 0:21' || picked.slider !== '20.5') throw new Error('picking a card while drawing went wrong: ' + JSON.stringify(picked));
+      await p.click('#cards button >> nth=1');
       await p.fill('#seconds', '5');
       await p.selectOption('#type', 'bar');
       // Swapping a photo while a video is being made must not take the old photo away until the video is finished.

@@ -159,14 +159,16 @@ export async function exportVideo(input, { format = 'mp4', fps, onProgress, sign
   }
 }
 
-/** Mount a preview. It never plays by itself: it opens on the finished first card. */
-export async function preview(host, input, { onTime, onState } = {}) {
+/** Mount a preview. It never plays by itself: it opens on the finished first card, or `at` seconds in. */
+export async function preview(host, input, { onTime, onState, at } = {}) {
   const story = validate(input);
   await Promise.all([loadFonts(story.font), loadImages(story)]);
-  const fps = 30, size = new Vector2(...SIZES[story.size]), { project, errors } = build(story), length = lengthOf(story), poster = Math.floor((story.cards[0].seconds - 0.5) * fps);
+  const fps = 30, size = new Vector2(...SIZES[story.size]), { project, errors } = build(story), length = lengthOf(story);
+  // Opening at the right moment, not seeking there afterwards, keeps the first card from flashing up in between.
+  const chosen = Number.isFinite(at), poster = chosen ? Math.round(Math.min(Math.max(at, 0), length) * fps) : Math.floor((story.cards[0].seconds - 0.5) * fps);
   const player = new Player(project, { size, fps, resolutionScale: 0.5 }, { loop: false }, poster), stage = new Stage();
   stage.configure({ size, resolutionScale: 0.5, background: story.theme.bg });
-  let fresh = true;
+  let fresh = !chosen;
   try {
     await new Promise((ok, no) => {
       const timer = setTimeout(() => no(Error(errors[0] || 'The preview could not be drawn.')), 15000);
