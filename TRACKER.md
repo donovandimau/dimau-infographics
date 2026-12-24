@@ -1,3 +1,7 @@
+## 23 December 2026 · Codex · In progress
+
+Complete workspace stories, scenario analysis and reusable reports
+
 ## 23 December 2026 · Codex · Integrate the chart video update with current story and keyboard changes
 
 14 Node tests and SW version passed, plus WebKit at 390, 820 and 1440px for ambiguous decimals, valid preview, JSON, CSV, SVG, PNG, GIF and MP4 exports. Preserve the page freshness and offline story cache changes from #99.
