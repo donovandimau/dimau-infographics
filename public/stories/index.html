@@ -4,16 +4,17 @@
 <meta name="referrer" content="no-referrer">
 <title>Story studio · Dimau Infographics</title>
 <link rel="stylesheet" href="studio.css">
-<script defer src="profiles.js"></script>
+<script defer src="profiles.js?v=104b"></script>
 <script defer src="/templates/barchart/sample-data.js"></script>
 <script defer src="/templates/tilemap/sample-data.js"></script>
 <script defer src="/templates/riverline/sample-data.js"></script>
 <script defer src="workbook.js"></script>
-<script defer src="studio.js"></script>
+<script defer src="studio.js?v=104b"></script>
 <script defer src="documents.js"></script>
 <script defer src="atlas.js"></script>
-<script defer src="review.js"></script>
+<script defer src="review.js?v=104b"></script>
 <script defer src="film.js"></script>
+<script defer src="scenarios.js?v=104b"></script>
 <script defer src="questions.js"></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
 <p>Heights show data, not terrain. These are historical snapshots. Population is from the Village Digital Hub series, which differs from counts embedded in the Fiji 3D Maps file. The map uses the latter only for shapes.</p>
 <p><a href="provinces.json" download>Fiji 3D Maps boundaries</a> · geoBoundaries gbOpen FJI ADM2 via Pacific Data Hub, CC BY 4.0, coast © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <a href="https://data.humdata.org/dataset/cod-ps-fji">Fiji Bureau of Statistics census</a> · <a href="https://data.unicef.org/wp-content/uploads/2025/05/FINAL_Fiji_Factsheet_9May2025.pdf">UNICEF education fact sheets</a> · <a href="https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf">Education report</a> · <a href="https://www.parliament.gov.fj/wp-content/uploads/2023/09/90-Ministry-of-Health-and-Medical-Services-Annual-Report-2019%E2%80%932020.pdf">Health report</a></p>
 </details></details>
-<div class="worktools"><button data-open="atlas">Fiji atlas</button><button data-open="film">Film studio</button><button data-open="room">Team review</button><button data-open="importer">Import data</button></div><div id="layout">
+<div class="worktools"><button data-open="scenarios">What if?</button><button data-open="atlas">Fiji atlas</button><button data-open="film">Film studio</button><button data-open="room">Team review</button><button data-open="importer">Import data</button></div><div id="layout">
 <article>
 <div class="line"><small id="status"></small><img id="brandmark" alt="Project logo" hidden></div>
 <h1 id="title"></h1><p id="intro"></p>
@@ -72,6 +73,16 @@
 <label>Logo<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <button id="save">Save local copy</button><select id="versions" aria-label="Saved revisions" hidden></select><button id="restore">Open saved copy</button><button id="forget">Remove saved copies</button>
 </details>
+<details id="scenarios">
+<summary>Compare a scenario</summary>
+<p>Try one change without editing your chart. Check the difference before applying it.</p>
+<label>Item<select id="caseItem"></select></label>
+<label>How to change it<select id="caseMode"><option value="percent">Change by a percentage</option><option value="set">Set a new value</option><option value="delta">Add or subtract an amount</option></select></label>
+<label><span id="caseLabel">Percentage change</span><input type="number" step="any" id="caseValue" value="-10"></label>
+<p id="outcome" role="status"></p><div id="caseTable"></div>
+<button id="applyCase">Apply to chart</button><button id="caseCSV">Save comparison CSV</button>
+<label><input id="scenarioReport" type="checkbox" checked> Include this comparison in the offline report while this panel is open</label>
+</details>
 <details id="questions"><summary>Ask about these numbers</summary>
 <label>Calculation language<select id="analysisLang"><option value="en">English</option><option value="fj">iTaukei · draft</option><option value="hif">Fiji Hindi · draft</option></select></label>
 <div class="line" id="quick"></div>
@@ -82,6 +93,8 @@
 <a href="https://volau.dimau-fintech.com/voice-agent/?app=dimau-infographics" target="_blank" rel="noreferrer">Open Volau separately ↗</a><p>The local calculator keeps your figures here. Volau receives no chart data.</p></details>
 <details id="test"><summary>Predict a value</summary><button id="challenge">Hide a value</button><form id="prediction" hidden><label id="question" for="guess"></label><input type="number" id="guess" min="0" step="any" required><button>Reveal</button></form><p id="result" role="status"></p></details>
 <details><summary>Export &amp; share</summary>
+<label>Report author or organisation<input maxlength="100" id="reportBy"></label>
+<label>Report findings<textarea id="reportNote" rows="3" maxlength="1500"></textarea></label>
 <p>Project files include values, labels and source. Review them before sharing. The link opens the original example only.</p>
 <button id="web">Offline presentation</button><button id="project">Project JSON</button><button id="csv">CSV</button><button id="svg">Bar SVG</button><button id="png">Bar PNG</button><button id="print">Print / PDF</button><button id="link">Copy example link</button>
 <label>Movie format<select id="size"><option value="wide">Landscape</option><option value="tall">Portrait</option><option value="square">Square</option></select></label>
@@ -114,6 +127,12 @@
 <label>Review note<textarea id="comment" maxlength="600" rows="3"></textarea></label>
 <button id="handoff">Save review file</button>
 <label>Open a review file<input type="file" accept=".json" id="reviewFile"></label>
+<details><summary>Review in another tab</summary>
+<p>Use a second tab in this browser to compare two copies. Start a room, then enter its code in the second tab. Only send figures you want every tab in that room to receive.</p>
+<label>Room code<input id="roomCode" maxlength="36" spellcheck="false" autocomplete="off"></label>
+<button id="startTabs">Start room</button><button id="joinTabs">Join room</button>
+<button id="postTabs" disabled>Send chart and note to room</button><button id="leaveTabs" disabled>Leave room</button>
+<p role="status" id="tabStatus">No room open.</p></details>
 <details><summary>Direct device connection</summary>
 <p>For two browsers on a trusted local network. Exchange connection files privately with one person. They include temporary network details. No relay server is used. If the connection fails, exchange review files instead.</p>
 <ol><li>The host creates and shares an invitation.</li><li>The guest opens the invitation here and sends back the downloaded reply.</li><li>The host opens the reply. Either person can now send the current chart and note.</li></ol>

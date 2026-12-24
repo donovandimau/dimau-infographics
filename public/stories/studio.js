@@ -18,6 +18,13 @@ let selected=0,mode='Bars',original=true,timer,toast,historyIndex=0,project=fals
 let past=[],future=[],base,events=[],map;
 const msg=s=>{clearTimeout(toast);$('message').textContent=s;toast=setTimeout(()=>$('message').textContent='',5500)};
 const guide={
+ corridor:'Follow a fictional call through four stages. Shorten dispatch or travel and compare the total time. This is a training exercise with no live incident records.',
+ ops:'Find the longest stage between building and releasing a change. Compare a revised plan with a teammate before changing the schedule.',
+ pitch:'Practise each section against a timer. Record a rehearsal with captions in Film studio.',
+ reels:'Try different lengths for the hook, action and result. Make a vertical film from your timing plan.',
+ lessons:'Estimate how many minutes a learner spends practising. Test your prediction, then try a different balance.',
+ marketing:'Compare example views by source. Views count repeat visits and cannot identify unique people.',
+ corpus:'Estimate pages at each stage of archive work. Share a review copy without attaching source documents.',
  'fiji-tap':'A customer pays a market seller. Change the example fee and watch how much the seller keeps. No money moves.',
  budget:'A household earns FJ$2,000 each month. Reduce a bill and see what stays in the household.',
  village:'Divide FJ$10,000 between five village projects. Try to fund every service without going over budget.',
@@ -159,7 +166,7 @@ function render(){
  $('undo').disabled=!past.length;$('redo').disabled=!future.length;
  $('effect').textContent=pay()?'Customer FJ$50 → fee FJ$'+fmt(v[1])+' → seller FJ$'+fmt(v[0])+'.':limit()?(remaining<0?'Over budget by ':'Left over: ')+'FJ$'+fmt(Math.abs(remaining))+(kind==='budget'?' · FJ$'+fmt(round(12*remaining))+' over 12 identical months.':''):'Change this row to see its effect on the total.';
  $('proof').textContent=d.source+'. Total = sum of rows. Share = row ÷ total. '+(pay()?'Change tracks what the seller keeps. Seller = 50 − fee.':limit()?'Remaining = '+limit()+' − total.':'Change = total − original total.')+' Gold ticks mark original values. Trend connects rows in input order.';
- $('caption').textContent=note(i);$('answer').textContent='';chart();
+ $('caption').textContent=note(i);$('answer').textContent='';chart();window.dispatchEvent(new Event('chartupdate'));
 }
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play story';if(window.speechSynthesis?.speaking)speechSynthesis.cancel()}
 function speak(){
@@ -308,14 +315,19 @@ $('tryPeriods').onclick=()=>{
 $('web').onclick=()=>{
  const paper=document.implementation.createHTMLDocument(d.title);
  const meta=paper.createElement('meta');meta.name='viewport';meta.content='width=device-width, initial-scale=1';paper.head.append(meta);
- const css=node('style','body{max-width:940px;margin:auto;padding:5vw;font:17px/1.55 system-ui;color:#10263a;overflow-wrap:anywhere}h1{font:normal clamp(34px,6vw,62px) Georgia}svg{max-width:100%;height:auto}summary{cursor:pointer;font-weight:bold;border-top:1px solid #ccd;padding:12px}details p{margin:0 12px 20px}');
+ const css=node('style','body{max-width:940px;margin:auto;padding:5vw;font:17px/1.55 system-ui;color:#10263a;overflow-wrap:anywhere}h1{font:normal clamp(34px,6vw,62px) Georgia}svg{max-width:100%;height:auto}summary{cursor:pointer;font-weight:bold;border-top:1px solid #ccd;padding:12px}details p{margin:0 12px 20px}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{text-align:left;padding:8px;border-bottom:1px solid #ccd}');
  paper.head.append(css);
  const logo=$('brandmark');
  if(!logo.hidden&&logo.naturalWidth){
   const c=node('canvas');c.width=160;c.height=80;const k=Math.min(160/logo.naturalWidth,80/logo.naturalHeight);c.getContext('2d').drawImage(logo,0,0,k*logo.naturalWidth,k*logo.naturalHeight);
   const image=node('img');image.src=c.toDataURL();image.alt='Project logo';paper.body.append(image);
  }
+ if($('reportBy').value.trim())paper.body.append(node('p',$('reportBy').value.trim()));
  paper.body.append(node('h1',d.title),node('p',$('intro').textContent));
+ if($('reportNote').value.trim())paper.body.append(node('p',$('reportNote').value.trim()));
+ if($('scenarioReport').checked&&$('scenarios').open&&!$('applyCase').disabled){
+  paper.body.append(node('h2','What if'),node('p',$('outcome').textContent),$('caseTable').cloneNode(true));
+ }
  const b=artwork();
  b.text().then(svg=>{
   const graphic=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;

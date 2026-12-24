@@ -1,0 +1,18 @@
+<iframe src="/stories/?topic=ops&tool=room"></iframe><iframe src="/stories/?topic=ops&tool=room"></iframe>
+<script>
+window.onload=async()=>{const frames=[...document.querySelectorAll('iframe')].map(f=>f.contentWindow),[a,b]=frames, get=(f,id)=>f.document.getElementById(id);
+const wait=async fn=>{for(let i=0;i<100;i++){if(fn())return;await new Promise(ok=>setTimeout(ok,120))}throw Error(frames.map(w=>get(w,'roomState').textContent).join(' / '))};
+try{
+get(a,'startTabs').click();
+get(b,'roomCode').value=get(a,'roomCode').value;get(b,'joinTabs').click();
+await wait(()=>get(b,'tabStatus').textContent.includes('Connected'));
+get(a,'comment').value='Compare this change';get(a,'amount').value=15;get(a,'amount').onchange();
+get(a,'postTabs').click();
+await wait(()=>get(b,'incoming').textContent.includes('Compare this change'));
+if(+get(b,'amount').value!==20)throw Error('updated before acceptance');
+get(b,'accept').click();
+if(+get(b,'amount').value!==15)throw Error('edit missing');
+get(b,'leaveTabs').click();if(!get(b,'postTabs').disabled)throw Error('still open');
+document.title='PASS local review '+innerWidth;
+}catch(e){document.title='FAIL '+e.message}}
+</script>

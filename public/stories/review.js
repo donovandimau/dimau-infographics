@@ -53,6 +53,35 @@
   return JSON.parse(await f.text())
  }
  $('reviewFile').onchange=async e=>{try{stage(await read(e.target))}catch(error){msg(error.message)}};
+ let room;
+ const tabStatus=text=>$('tabStatus').textContent=text;
+ function leave(){
+  room?.close();room=null;
+  $('postTabs').disabled=$('leaveTabs').disabled=true;
+  $('roomCode').readOnly=false;$('roomCode').value='';tabStatus('No room open.')
+ }
+ function connectTabs(code){
+  if(!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(code))return tabStatus('Enter the complete code from the first tab.');
+  if(!window.BroadcastChannel)return tabStatus('Local rooms are unavailable. Exchange a review file instead.');
+  leave();
+  try{
+   const active=room=new BroadcastChannel('dimau.story.review.'+code.toLowerCase());
+   active.onmessage=e=>{
+    if(active!==room)return;
+    if(e.data==='hello'){active.postMessage('ready');tabStatus('Another tab joined. Send a chart when ready.');return}
+    if(e.data==='ready'){tabStatus('Connected to another tab.');return}
+    try{stage(e.data);tabStatus('Received a review. Check the changes before applying.')}catch(error){tabStatus(error.message)}
+   };
+   $('roomCode').value=code;$('roomCode').readOnly=true;
+   $('postTabs').disabled=$('leaveTabs').disabled=false;
+   tabStatus('Room open. Waiting for another tab.');active.postMessage('hello');
+  }catch{leave();tabStatus('Unable to open this room. Use a review file instead.')}
+ }
+ $('startTabs').onclick=()=>{if(window.crypto?.randomUUID)connectTabs(crypto.randomUUID());else tabStatus('A secure browser context is required.')};
+ $('joinTabs').onclick=()=>connectTabs($('roomCode').value.trim());
+ $('leaveTabs').onclick=leave;
+ $('postTabs').onclick=()=>{if(!room)return;room.postMessage(packet());log('Shared in local room · '+d.title);tabStatus('Broadcast to the room. Ask the reviewer to confirm receipt.')};
+ window.addEventListener('pagehide',leave);
  function bind(c){
   if(channel){c.close();return}
   channel=c;

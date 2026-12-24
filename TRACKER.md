@@ -1,3 +1,7 @@
+## 23 December 2026 · Codex · Compare scenarios, publish annotated reports and review edits in another tab
+
+Add a reversible scenario preview with comparison CSV and an optional report table, author and notes. Make Corridor match its fictional dispatch exercise. Tailor the owner workspace guides. Add opt-in local review rooms with explicit acceptance, with no network or data forwarding. Checked all 64 profiles at 390, 820 and 1440px, six scenario types, local review acceptance and exit, 14 Node tests and SW version. Browser fixtures model same-browser contexts only. Peer-to-peer connections and installed model execution remain device-dependent.
+
 ## 23 December 2026 · Codex · Integrate the chart video update with current story and keyboard changes
 
 14 Node tests and SW version passed, plus WebKit at 390, 820 and 1440px for ambiguous decimals, valid preview, JSON, CSV, SVG, PNG, GIF and MP4 exports. Preserve the page freshness and offline story cache changes from #99.

@@ -1,0 +1,14 @@
+<style>*{margin:0;border:0}iframe{width:100vw;height:100vh}</style><iframe></iframe><script>
+(async()=>{const f=document.querySelector('iframe'),sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+try{for(let t of ['fiji-tap','corridor','budget','fijilearn','village','marketing']){
+await new Promise(ok=>{f.onload=ok;f.src='/stories/?topic='+t+'&tool=scenarios'});await sleep(180);
+let w=f.contentWindow,q=id=>w.document.getElementById(id),set=x=>{q('caseValue').value=x;q('caseValue').oninput()},before=q('total').textContent;
+set(-150);if(!q('applyCase').disabled)throw Error('limit');
+set(-50);if(q('applyCase').disabled||w.document.documentElement.scrollWidth>innerWidth)throw Error('disabled or overflow '+t);
+if(t==='fiji-tap'&&!q('outcome').textContent.includes('FJ$24.5'))throw Error('fee');
+q('reportNote').value='Compare <script> & costs';let exports={};w.download=async(b,x)=>exports[x]=await b.text();q('caseCSV').click();q('web').click();await sleep(200);
+if(!exports.csv?.includes('What if')||!exports.html?.includes('&lt;script&gt;')||!exports.html.includes('What if'))throw Error('export '+t);
+q('applyCase').click();if(t!=='fiji-tap'&&q('total').textContent===before)throw Error('apply '+t);
+q('undo').click();if(q('total').textContent!==before)throw Error('undo '+t)
+}document.title='PASS scenarios '+innerWidth}catch(e){document.title='FAIL '+e.message}})()
+</script>
