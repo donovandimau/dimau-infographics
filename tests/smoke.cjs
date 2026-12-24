@@ -58,6 +58,13 @@ const PAGES = [
       const open = await p.evaluate(() => Array.from(document.querySelectorAll('main.wrap > section.family:not(.is-shut), #cards-top:not(.is-shut)')).map(s => s.id).join());
       if (open !== 'charts') throw new Error('picking Charts opened: ' + open);
       if (await p.evaluate(() => document.querySelector('#pv-rankrace').getBoundingClientRect().width) < 200) throw new Error('the opened subject has no room to draw');
+      await p.selectOption('#family-pick', 'none');
+      await p.waitForTimeout(900);
+      const tilesTop = await p.evaluate(() => document.getElementById('browse').getBoundingClientRect().top);
+      if (Math.abs(tilesTop) > 200) throw new Error('"Choose a subject" left the tiles ' + Math.round(tilesTop) + 'px away');
+      await p.goto(p.url().split('#')[0] + '#%');
+      await p.reload();
+      await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
       return '33 live templates mounted; chart first, filter under it, subjects folded as tiles, no internal wording';
   } },
   { url: '/video/', name: 'chart-video', check: async p => {

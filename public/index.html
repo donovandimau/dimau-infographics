@@ -797,7 +797,7 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
     back.hidden = pick === 'none';
     window.dispatchEvent(new Event('resize'));
   }
-  picker.addEventListener('change', () => { applyFilter(); go(document.getElementById(picker.value) || groups[0]); });
+  picker.addEventListener('change', () => { applyFilter(); go(picker.value === 'none' ? document.getElementById('browse') : document.getElementById(picker.value) || groups[0]); });
   tiles.addEventListener('click', event => {
     const tile = event.target.closest('.ftile');
     if (!tile) return;
@@ -809,7 +809,9 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
   back.addEventListener('click', () => go(document.getElementById('browse')));
   function revealLinkedChart() {
     if (!location.hash) return;
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (_) { /* a broken link such as #% must not stop the page */ }
+    const target = document.getElementById(id);
     const group = target && groups.find(item => item.contains(target));
     if (group && group.classList.contains('is-shut')) {
       picker.value = group.id;

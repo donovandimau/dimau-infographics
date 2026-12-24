@@ -5,6 +5,7 @@
 - Opening: new headline "Charts you can touch", one main button (Browse the charts) and "Add one to an app" (jumps to `#add`). Navy, sky and coral in place of the cream box and serif font. The FijiLearn chart, its label, source line and three links are kept; the chart still comes before the photo on a phone (Ops #2595), so on a phone the photo is below the first screen. Caption text sits on the photo. Header "Browse charts" link now readable in dark mode.
 - Nothing removed. No change under `public/v1/`. `sw.js` VERSION `2026-12-24-home-tiles`.
 - Checks: `tests/smoke.cjs` all passed (new asserts: page under 7,000px, 27 tiles, picking Charts opens only Charts with room to draw); 14 Node tests passed. `tests/render.test.ts` not run here (packages not installed in this session). Looked at 390x844 and 1440x900, dark and light.
+- Review fixes, same day: a broken link ending such as `#%` no longer stops the page script, and picking "Choose a subject" in the dropdown now returns to the tiles. Both have a check in `tests/smoke.cjs`; the dropdown check was confirmed to fail without the fix.
 - Not done: live mini previews on tiles, "Use this" button on every chart, small text and tap sizes inside the chart families.
 
 ## 23 December 2026 · Codex · Compare scenarios, publish annotated reports and review edits in another tab
