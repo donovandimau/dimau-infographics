@@ -50,7 +50,22 @@ const PAGES = [
       if (await p.getAttribute('[data-metric="chapters"]', 'aria-pressed') !== 'true') throw new Error('Chapters button did not switch the chart');
       const text = await p.evaluate(() => document.body.innerText);
       for (const w of ['value slots', 'shows its default', 'catalog.json']) if (text.includes(w)) throw new Error('internal wording on the page: ' + w);
-      return '33 live templates mounted; chart first, filter under it, no internal wording';
+      // 24 Dec 2026: subjects are tiles and stay folded until picked, so the page is short
+      const tall = await p.evaluate(() => document.documentElement.scrollHeight);
+      if (tall > 7000) throw new Error('the library page is ' + tall + 'px tall; subjects should start folded');
+      if (await p.locator('.ftile').count() < 27) throw new Error('subject tiles missing');
+      await p.click('.ftile[data-family="charts"]');
+      const open = await p.evaluate(() => Array.from(document.querySelectorAll('main.wrap > section.family:not(.is-shut), #cards-top:not(.is-shut)')).map(s => s.id).join());
+      if (open !== 'charts') throw new Error('picking Charts opened: ' + open);
+      if (await p.evaluate(() => document.querySelector('#pv-rankrace').getBoundingClientRect().width) < 200) throw new Error('the opened subject has no room to draw');
+      await p.selectOption('#family-pick', 'none');
+      await p.waitForTimeout(900);
+      const tilesTop = await p.evaluate(() => document.getElementById('browse').getBoundingClientRect().top);
+      if (Math.abs(tilesTop) > 200) throw new Error('"Choose a subject" left the tiles ' + Math.round(tilesTop) + 'px away');
+      await p.goto(p.url().split('#')[0] + '#%');
+      await p.reload();
+      await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
+      return '33 live templates mounted; chart first, filter under it, subjects folded as tiles, no internal wording';
   } },
   { url: '/video/', name: 'chart-video', check: async p => {
       await p.waitForSelector('#stage canvas', { timeout: 20000 });
