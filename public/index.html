@@ -126,6 +126,61 @@ main.wrap>[hidden]{display:none!important}
 .story-start div{display:flex;gap:9px;flex-wrap:wrap}
 .story-start a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:10px 15px;min-height:46px;border:1px solid #668495;border-radius:24px;font:600 14px/1.2 system-ui}
 .story-start a:first-child,.story-start a:hover,.story-start a:focus-visible{background:#75e1ca;color:#071e2a}
+</style>
+<style>
+/* 24 Dec 2026: opening in the Dimau premium colours (navy, sky, coral) and subjects as tiles, so the page is short. */
+.browse-jump{color:var(--accent)}
+.study{--st-navy:oklch(0.2 0.045 250);--st-sky:oklch(0.82 0.11 232);--st-coral:oklch(0.72 0.18 36);--st-ink:oklch(0.98 0.008 240);--st-mut:oklch(0.86 0.03 240);
+ border:0;border-radius:22px;color:var(--st-ink);box-shadow:var(--shadow);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,36px);align-items:stretch;
+ background:radial-gradient(120% 90% at 0% 0%,oklch(0.38 0.1 240),transparent 60%),radial-gradient(80% 70% at 100% 100%,oklch(0.42 0.13 32 / .5),transparent 62%),var(--st-navy)}
+.study-heading{display:flex;flex-direction:column;gap:12px;min-width:0}
+.study h1{font:800 clamp(32px,4.6vw,60px)/1.03 var(--display)!important;letter-spacing:-.03em;color:var(--st-ink);background:linear-gradient(95deg,var(--st-ink) 20%,var(--st-sky) 60%,var(--st-coral));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.study .study-sub{margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.45;color:var(--st-mut);max-width:36ch}
+.study-cta{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.study-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font:700 15px/1 var(--display);text-decoration:none;color:var(--st-ink);border:1px solid oklch(0.82 0.11 232 / .6)}
+.study-cta a:hover,.study-cta a:focus-visible{background:oklch(0.82 0.11 232 / .18)}
+.study-cta .go{border-color:transparent;color:var(--st-navy);background:linear-gradient(110deg,var(--st-coral) 40%,oklch(0.86 0.13 60) 50%,var(--st-coral) 60%) 0 0/250% 100%;animation:st-shimmer 4s linear infinite}
+.study-cta .go:hover,.study-cta .go:focus-visible{background-color:var(--st-coral);filter:brightness(1.08)}
+@keyframes st-shimmer{from{background-position:120% 0}to{background-position:-130% 0}}
+@media(prefers-reduced-motion:reduce){.study-cta .go{animation:none}}
+.study .hero-photo{position:relative;margin:auto 0 0;max-width:none;border-radius:16px;overflow:hidden}
+.study .hero-photo::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,oklch(0.16 0.04 250 / .88))}
+.study .hero-photo figcaption{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;font:700 clamp(15px,1.5vw,19px)/1.25 var(--display);color:var(--st-ink)}
+.study .chart-frame{align-self:center;padding:clamp(14px,2vw,24px);border-radius:18px;background:oklch(1 0 0 / .07);border:1px solid oklch(1 0 0 / .18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chart-label{margin:0;font:700 clamp(19px,2vw,26px)/1.15 var(--display);letter-spacing:-.01em;color:var(--st-ink)}
+.study .chart-frame>p{margin:4px 0 12px;font-size:14px;color:var(--st-mut)}
+.study .measure button{border-radius:999px;border-color:var(--st-sky)!important;background:transparent!important;color:var(--st-ink)!important}
+.study .measure button[aria-pressed=true]{background:var(--st-sky)!important;color:var(--st-navy)!important}
+.study #subject-counts i{border-radius:99px;background:linear-gradient(90deg,oklch(0.62 0.13 240),var(--st-sky))}
+.study .chart-links{display:flex;flex-wrap:wrap;gap:0 18px;margin:0}
+.study .chart-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--st-sky)}
+.study .chart-frame small{display:block;font-size:13px;color:var(--st-mut)}
+main.wrap{position:relative}
+main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;padding:0;border:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.browse-h{flex:0 0 100%;margin:0;font:700 clamp(20px,2.2vw,28px)/1.15 var(--display);letter-spacing:-.01em}
+#family-tiles{flex:0 0 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
+.ftile{--h:calc(var(--i) * 47 + 232);position:relative;display:grid;align-content:end;gap:3px;min-height:92px;padding:34px 14px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);border-radius:16px;border:1px solid oklch(0.72 0.12 var(--h) / .55);background:linear-gradient(135deg,oklch(0.72 0.17 var(--h) / .62),oklch(0.72 0.17 var(--h) / .14) 78%),var(--panel);box-shadow:var(--shadow);transition:transform .15s}
+.ftile:hover{transform:translateY(-2px)}
+.ftile b{font:700 16px/1.15 var(--display)}
+.ftile span{font-size:13px;line-height:1.3;color:var(--muted)}
+.ftile em{position:absolute;top:10px;right:10px;min-width:26px;padding:3px 8px;border-radius:99px;text-align:center;font:700 13px/1.2 var(--display);font-style:normal;color:var(--ink);background:oklch(0.78 0.14 var(--h) / .4)}
+.ftile[aria-pressed=true]{border-color:oklch(0.72 0.18 36);box-shadow:0 0 0 3px oklch(0.72 0.18 36)}
+#family-back{position:fixed;z-index:8;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:48px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;font:700 15px/1 var(--display);color:oklch(0.2 0.045 250);background:oklch(0.72 0.18 36);box-shadow:0 8px 24px -8px oklch(0.2 0.045 250 / .7)}
+#family-back[hidden]{display:none}
+#browse .site-nav a,#browse summary{display:inline-flex;align-items:center;min-height:44px}
+#browse summary{display:flex}
+.how .table-wrap{max-height:420px;overflow:auto;overscroll-behavior:contain;border-radius:12px}
+.how .uses thead th{position:sticky;top:0;background:var(--panel)}
+@media(prefers-reduced-motion:reduce){.ftile{transition:none}}
+@media(max-width:720px){
+ .study{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}
+ .study-heading{display:contents}
+ .study .study-sub{font-size:16px}
+ .study-cta{gap:8px}
+ .study-cta a{padding:0 15px;font-size:14px}
+ .study .hero-photo{order:1;margin:0}
+ #family-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
 </style></head>
 <body>
 <header class="site-head">
@@ -141,21 +196,24 @@ main.wrap>[hidden]{display:none!important}
 <main class="wrap">
   <section class="study" aria-labelledby="study-title">
     <div class="study-heading">
+      <h1 id="study-title">Charts you can touch</h1>
+      <p class="study-sub">Interactive charts for Fiji’s numbers. Pick one and drop it into any app.</p>
+      <p class="study-cta"><a class="go" href="#browse">Browse the charts</a><a href="#add">Add one to an app</a></p>
       <figure class="hero-photo">
     <img src="/infographics-photo-20261202-1536.webp" srcset="/infographics-photo-20261202-800.webp 800w, /infographics-photo-20261202-1536.webp 1536w" sizes="(max-width:720px) 88vw, 412px" width="1536" height="768" alt="A group of students gather around a laptop showing colourful charts in a bright classroom with louvre windows." decoding="async" loading="lazy">
+    <figcaption>Tap a chart. Change the numbers. Watch it move.</figcaption>
   </figure>
-      <h1 id="study-title">What’s on FijiLearn?</h1>
-      <p>Compare subjects by the number of courses or chapters.</p>
-
-      <small>FijiLearn catalogue · 11 November 2026</small>
     </div>
     <div class="chart-frame">
+      <h2 class="chart-label">What’s on FijiLearn?</h2>
+      <p>Compare subjects by the number of courses or chapters.</p>
       <div class="measure" role="group" aria-label="Compare subjects by">
         <button type="button" data-metric="courses" aria-pressed="true">Courses</button>
         <button type="button" data-metric="chapters" aria-pressed="false">Chapters</button>
       </div>
       <ol id="subject-counts" aria-live="polite"></ol>
-      <a href="/stories/?topic=fijilearn">Explore the story →</a> &nbsp; <a href="/templates/barchart/">Full chart →</a> &nbsp; <a href="/video/">Make a chart video →</a>
+      <p class="chart-links"><a href="/stories/?topic=fijilearn">Explore the story →</a><a href="/templates/barchart/">Full chart →</a><a href="/video/">Make a chart video →</a></p>
+      <small>FijiLearn catalogue · 11 November 2026</small>
     </div>
   </section>
   <div class="story-start">
@@ -164,8 +222,10 @@ main.wrap>[hidden]{display:none!important}
     <div><a href="/stories/?topic=fiji-tap">Follow the $50 →</a><a href="/stories/?topic=budget">The cost of living</a><a href="/stories/?topic=village">Build your village</a><a href="/stories/?topic=museum">Fiji through time</a><a href="/stories/?topic=fiji-3d">Explore Fiji</a><a href="/stories/?topic=create">Use my numbers +</a></div>
   </div>
   <section id="browse" aria-label="Chart categories">
+    <h2 class="browse-h">Pick a subject</h2>
+    <div id="family-tiles"></div>
     <label for="family-pick">Browse by subject</label>
-    <select id="family-pick"><option value="">All charts</option><option value="cards-top">Connections, amounts and levels</option></select>
+    <select id="family-pick"><option value="none" selected>Choose a subject</option><option value="">All charts</option><option value="cards-top">Connections, amounts and levels</option></select>
     <details><summary>All chart links</summary>
       <nav class="site-nav" aria-label="Templates">
       <a href="/" aria-current="page">Library</a>
@@ -658,7 +718,8 @@ main.wrap>[hidden]{display:none!important}
     </div>
   </section>
 
-  <section class="how">
+  <button type="button" id="family-back" hidden>↑ All subjects</button>
+  <section class="how" id="add">
     <div class="panel stack">
       <h2>Add one to an app</h2>
       <p>Load the shared script once, then mount the template you picked. Only that template's code is downloaded.</p>
@@ -708,24 +769,57 @@ main.wrap>[hidden]{display:none!important}
   var D = window.DimauInfographics;
   var host = location.origin;
   const picker = document.getElementById('family-pick');
+  const tiles = document.getElementById('family-tiles');
+  const back = document.getElementById('family-back');
   const groups = Array.from(document.querySelectorAll('main.wrap > section.family, #cards-top'));
-  groups.forEach(group => {
-    if (group.id !== 'cards-top') picker.add(new Option(group.querySelector('h2').textContent.trim(), group.id));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(el) { el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+  // One tile per subject. A subject's charts stay folded away until its tile is picked, so the page is short.
+  groups.forEach((group, i) => {
+    const top = group.id === 'cards-top';
+    const title = top ? 'Connections, amounts and levels' : group.querySelector('h2').textContent.trim();
+    if (!top) picker.add(new Option(title, group.id));
+    const eyebrow = group.querySelector('.eyebrow');
+    const note = top ? 'Lanternfield, Tidepool, Strata, Riverline' : (eyebrow ? eyebrow.textContent.split('·').slice(1).join('·').trim() : '');
+    const count = group.querySelectorAll(top ? 'article' : '.family-list li, .card-tile').length;
+    const tile = document.createElement('button');
+    tile.type = 'button'; tile.className = 'ftile'; tile.dataset.family = group.id;
+    tile.style.setProperty('--i', i); tile.setAttribute('aria-pressed', 'false');
+    const n = document.createElement('em'); n.textContent = count; n.setAttribute('aria-label', count + ' charts');
+    const name = document.createElement('b'); name.textContent = title;
+    const sub = document.createElement('span'); sub.textContent = note;
+    tile.append(n, name, sub); tiles.append(tile);
   });
   function applyFilter() {
-    groups.forEach(group => { group.hidden = !!picker.value && group.id !== picker.value; });
+    const pick = picker.value;
+    groups.forEach(group => { group.classList.toggle('is-shut', pick === 'none' || (!!pick && group.id !== pick)); });
+    tiles.querySelectorAll('.ftile').forEach(tile => tile.setAttribute('aria-pressed', String(tile.dataset.family === pick)));
+    back.hidden = pick === 'none';
     window.dispatchEvent(new Event('resize'));
   }
-  picker.addEventListener('change', applyFilter);
+  picker.addEventListener('change', () => { applyFilter(); go(document.getElementById(picker.value) || groups[0]); });
+  tiles.addEventListener('click', event => {
+    const tile = event.target.closest('.ftile');
+    if (!tile) return;
+    const same = picker.value === tile.dataset.family;
+    picker.value = same ? 'none' : tile.dataset.family;
+    applyFilter();
+    if (!same) go(document.getElementById(tile.dataset.family));
+  });
+  back.addEventListener('click', () => go(document.getElementById('browse')));
   function revealLinkedChart() {
     if (!location.hash) return;
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && target.closest('[hidden]')) {
-      picker.value = '';
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const group = target && groups.find(item => item.contains(target));
+    if (group && group.classList.contains('is-shut')) {
+      picker.value = group.id;
       applyFilter();
       target.scrollIntoView();
     }
   }
+  picker.value = 'none';
+  applyFilter();
+  revealLinkedChart();
   window.addEventListener('hashchange', revealLinkedChart);
   document.querySelector('#browse .site-nav').addEventListener('click', event => {
     const link = event.target.closest('a');
