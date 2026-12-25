@@ -90,3 +90,44 @@ test('the studio and the video page load the fill-ins first, under the address k
   vm.runInContext(read('old-phones.js'), box);
   assert.equal(vm.runInContext(`Object.hasOwn({a:1},'a')&&!Object.hasOwn({},'toString')&&[1,2].at(-1)===2&&structuredClone({a:[1]}).a[0]`, box), 1);
 });
+
+// Added by the Red Team: parts the tests above did not hold in place.
+test('each chart style file is the same as the style its script writes', () => {
+  for (const file of readdirSync(new URL('../public/v1/', import.meta.url)).filter(f => f.endsWith('.js'))) {
+    const style = (read('v1/' + file).match(/const STYLE = `([\s\S]*?)`;/) || [])[1];
+    if (style && style.includes('@supports not (color:color-mix(')) {
+      const block = s => s.slice(s.indexOf('@supports not (color:color-mix(')).trim();
+      assert.equal(block(read('v1/' + file.replace('.js', '.css'))), block(style), file);
+    }
+  }
+});
+
+test('shades in a chart come from the colour the chart is about', () => {
+  const show = read('v1/showcase.js'), charts = read('v1/charts.js');
+  assert.match(show, /const valCol = v => mix\(T\.accent, .*, T\.surface\);/);
+  assert.match(show, /const colour = v => \(v <= 0 \? T\.line : mix\(T\.accent, .*, T\.surface\)\);/);
+  assert.match(charts, /background:' \+ mix\(T\.accent, .*, 'transparent'\)/);
+});
+
+test('a film plays on when the frame clock starts a moment behind', () => {
+  const line = read('stories/film.js').match(/const t=(Math\.min\(duration\(\),begin\+.*?\/1000\));/)[1];
+  const at = (now, start) => vm.runInNewContext(line, { Math, duration: () => 20, begin: 0, now, start });
+  assert.equal(at(990, 1000), 0);
+  assert.equal(at(3000, 1000), 2);
+  assert.equal(at(90000, 1000), 20);
+});
+
+test('older browsers give the video preview a height, and newer ones never use that rule', () => {
+  const css = read('video/video.css'), rule = css.slice(css.indexOf('@supports not (accent-color: red)'));
+  assert.match(rule, /^@supports not \(accent-color: red\)/);
+  assert.match(rule, /\.cv-stage canvas \{[^}]*width: auto; height: auto; max-width: 100%/);
+});
+
+test('the front page keeps its words readable without oklch()', () => {
+  const page = read('index.html'), old = page.slice(page.indexOf('@supports not (color:oklch(0 0 0))'));
+  assert.match(old, /#family-back\{color:#051729;background:#ff734e/);
+});
+
+test('a closed pop-up is hidden where the browser does not know pop-ups', () => {
+  assert.match(read('old-phones.js'), /'dialog:not\(\[open\]\)\{display:none!important\}'/);
+});
