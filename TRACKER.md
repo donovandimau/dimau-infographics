@@ -6,6 +6,17 @@
 - When the unit is %, percent or pct, a change is said in percentage points (4% to 6% is up 2 percentage points). The same in What if and in Ask this chart in English. For a table over time it names the period, and says if a figure was changed by hand. While "Predict a value" hides a figure the words are hidden too.
 - New: `public/stories/words.js`, `tests/story-words.test.mjs` (runs on every pull request), `tests/story-words.cjs` (real browser at 320, 390 and 1440). Nothing under `public/v1/` changed. `sw.js` VERSION `2026-12-25-story-words-3`.
 - Not done: the words are in English only, and the single template pages keep the line of words they already have. To undo: revert the pull request.
+## 2026-12-25 - Claude - Home page: every graph out in the open
+
+- Owner: "images are always better so graphs should all be out in the open". Replaces the folded subjects from 24 Dec.
+- Nothing is folded any more. All 27 subjects show, each with its live chart, and the 151 listed charts, which were text links, now each show a picture of themselves above their name (152 cards; Riverline is listed twice).
+- The subject tiles and the dropdown now jump to a subject instead of hiding the others. "All charts" left the dropdown because everything is always on show. "All subjects" appears while charts are on screen.
+- On a phone each subject's pictures are a sideways swipe row. The page is long again by choice (about 38,000px on desktop, 36,000px on a phone); pictures load only as they are reached.
+- New: `public/previews/` (302 pictures, light and dark, 4.6 MB in all) drawn from each chart's own demo page by `node tools/make-previews.cjs [ids]`. Run it for any new or changed chart; `tests/smoke.cjs` fails if a listed chart has no picture. When a picture is redrawn, raise `?v=` in `public/index.html`.
+- `sw.js` VERSION `2026-12-25-graphs-open`; it now keeps up to 260 pictures and fonts instead of 60. Nothing under `public/v1/` changed.
+- Strata's layers were squashed to a sliver in its half-width card on desktop; the page now gives them the full width.
+- Seen, not changed: in Rankrace on a narrow screen the smallest bars' names and amounts overlap. That is in the chart itself.
+- To undo: revert the pull request.
 
 ## 2026-12-25 - Claude (Creator Builder) - Story studio: your own colours, font and words
 
