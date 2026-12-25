@@ -128,7 +128,7 @@ main.wrap>[hidden]{display:none!important}
 .story-start a:first-child,.story-start a:hover,.story-start a:focus-visible{background:#75e1ca;color:#071e2a}
 </style>
 <style>
-/* 24 Dec 2026: opening in the Dimau premium colours (navy, sky, coral) and subjects as tiles, so the page is short. */
+/* 24 Dec 2026: opening in the Dimau premium colours (navy, sky, coral) and subjects as tiles. 25 Dec 2026: every chart is out in the open; the tiles jump to a subject. */
 .browse-jump{color:var(--accent)}
 .study{--st-navy:oklch(0.2 0.045 250);--st-sky:oklch(0.82 0.11 232);--st-coral:oklch(0.72 0.18 36);--st-ink:oklch(0.98 0.008 240);--st-mut:oklch(0.86 0.03 240);
  border:0;border-radius:22px;color:var(--st-ink);box-shadow:var(--shadow);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,36px);align-items:stretch;
@@ -156,7 +156,6 @@ main.wrap>[hidden]{display:none!important}
 .study .chart-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--st-sky)}
 .study .chart-frame small{display:block;font-size:13px;color:var(--st-mut)}
 main.wrap{position:relative}
-main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;padding:0;border:0;overflow:hidden;visibility:hidden;pointer-events:none}
 .browse-h{flex:0 0 100%;margin:0;font:700 clamp(20px,2.2vw,28px)/1.15 var(--display);letter-spacing:-.01em}
 #family-tiles{flex:0 0 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
 .ftile{--h:calc(var(--i) * 47 + 232);position:relative;display:grid;align-content:end;gap:3px;min-height:92px;padding:34px 14px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);border-radius:16px;border:1px solid oklch(0.72 0.12 var(--h) / .55);background:linear-gradient(135deg,oklch(0.72 0.17 var(--h) / .62),oklch(0.72 0.17 var(--h) / .14) 78%),var(--panel);box-shadow:var(--shadow);transition:transform .15s}
@@ -164,9 +163,18 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
 .ftile b{font:700 16px/1.15 var(--display)}
 .ftile span{font-size:13px;line-height:1.3;color:var(--muted)}
 .ftile em{position:absolute;top:10px;right:10px;min-width:26px;padding:3px 8px;border-radius:99px;text-align:center;font:700 13px/1.2 var(--display);font-style:normal;color:var(--ink);background:oklch(0.78 0.14 var(--h) / .4)}
-.ftile[aria-pressed=true]{border-color:oklch(0.72 0.18 36);box-shadow:0 0 0 3px oklch(0.72 0.18 36)}
 #family-back{position:fixed;z-index:8;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:48px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;font:700 15px/1 var(--display);color:oklch(0.2 0.045 250);background:oklch(0.72 0.18 36);box-shadow:0 8px 24px -8px oklch(0.2 0.045 250 / .7)}
 #family-back[hidden]{display:none}
+main.wrap>.family,#cards-top{scroll-margin-top:76px}
+.family-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.family-list a{align-content:start;padding:0 0 12px;overflow:hidden;border-radius:16px;transition:transform .2s,border-color .2s}
+.family-list a:hover{transform:translateY(-3px)}
+.family-list a>b,.family-list a>span{padding:0 14px}
+.family-list a>b{font-size:17px;margin-top:9px}
+.family-list a>span{font-size:14px}
+.family-list picture{display:block;border-bottom:1px solid var(--rule);background:var(--panel)}
+.family-list img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.family-list a{transition:none}}
 #browse .site-nav a,#browse summary{display:inline-flex;align-items:center;min-height:44px}
 #browse summary{display:flex}
 .how .table-wrap{max-height:420px;overflow:auto;overscroll-behavior:contain;border-radius:12px}
@@ -180,6 +188,9 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
  .study-cta a{padding:0 15px;font-size:14px}
  .study .hero-photo{order:1;margin:0}
  #family-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ main.wrap>.family,#cards-top{scroll-margin-top:68px}
+ .family-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;margin:0 -4px;padding:4px 4px 10px}
+ .family-list li{flex:0 0 84%;scroll-snap-align:start;scroll-margin-left:4px}
 }
 </style></head>
 <body>
@@ -225,7 +236,7 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
     <h2 class="browse-h">Pick a subject</h2>
     <div id="family-tiles"></div>
     <label for="family-pick">Browse by subject</label>
-    <select id="family-pick"><option value="none" selected>Choose a subject</option><option value="">All charts</option><option value="cards-top">Connections, amounts and levels</option></select>
+    <select id="family-pick"><option value="" selected>Choose a subject</option><option value="cards-top">Connections, amounts and levels</option></select>
     <details><summary>All chart links</summary>
       <nav class="site-nav" aria-label="Templates">
       <a href="/" aria-current="page">Library</a>
@@ -774,7 +785,7 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
   const groups = Array.from(document.querySelectorAll('main.wrap > section.family, #cards-top'));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(el) { el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
-  // One tile per subject. A subject's charts stay folded away until its tile is picked, so the page is short.
+  // One tile per subject. Every chart is on show below; a tile jumps to its subject.
   groups.forEach((group, i) => {
     const top = group.id === 'cards-top';
     const title = top ? 'Connections, amounts and levels' : group.querySelector('h2').textContent.trim();
@@ -784,49 +795,35 @@ main.wrap>.is-shut{position:absolute!important;inset:0 0 auto;height:0;margin:0;
     const count = group.querySelectorAll(top ? 'article' : '.family-list li, .card-tile').length;
     const tile = document.createElement('button');
     tile.type = 'button'; tile.className = 'ftile'; tile.dataset.family = group.id;
-    tile.style.setProperty('--i', i); tile.setAttribute('aria-pressed', 'false');
+    tile.style.setProperty('--i', i);
     const n = document.createElement('em'); n.textContent = count; n.setAttribute('aria-label', count + ' charts');
     const name = document.createElement('b'); name.textContent = title;
     const sub = document.createElement('span'); sub.textContent = note;
     tile.append(n, name, sub); tiles.append(tile);
   });
-  function applyFilter() {
-    const pick = picker.value;
-    groups.forEach(group => { group.classList.toggle('is-shut', pick === 'none' || (!!pick && group.id !== pick)); });
-    tiles.querySelectorAll('.ftile').forEach(tile => tile.setAttribute('aria-pressed', String(tile.dataset.family === pick)));
-    back.hidden = pick === 'none';
-    window.dispatchEvent(new Event('resize'));
-  }
-  picker.addEventListener('change', () => { applyFilter(); go(picker.value === 'none' ? document.getElementById('browse') : document.getElementById(picker.value) || groups[0]); });
+  // Every listed chart shows its picture (public/previews, drawn by tools/make-previews.cjs), light or dark to match the page.
+  document.querySelectorAll('.family-list a').forEach(link => {
+    const id = link.getAttribute('href').split('/')[2];
+    const box = document.createElement('picture'), dark = document.createElement('source'), img = new Image(640, 480);
+    dark.media = '(prefers-color-scheme: dark)'; dark.srcset = '/previews/' + id + '-dark.webp?v=1';
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+    img.onerror = () => box.remove(); // no picture yet: the name and words still show
+    box.append(dark, img); link.prepend(box);
+    img.src = '/previews/' + id + '-light.webp?v=1';
+  });
+  picker.addEventListener('change', () => { const to = document.getElementById(picker.value); picker.value = ''; if (to) go(to); });
   tiles.addEventListener('click', event => {
     const tile = event.target.closest('.ftile');
-    if (!tile) return;
-    const same = picker.value === tile.dataset.family;
-    picker.value = same ? 'none' : tile.dataset.family;
-    applyFilter();
-    if (!same) go(document.getElementById(tile.dataset.family));
+    if (tile) go(document.getElementById(tile.dataset.family));
   });
   back.addEventListener('click', () => go(document.getElementById('browse')));
-  function revealLinkedChart() {
-    if (!location.hash) return;
-    let id = location.hash.slice(1);
-    try { id = decodeURIComponent(id); } catch (_) { /* a broken link such as #% must not stop the page */ }
-    const target = document.getElementById(id);
-    const group = target && groups.find(item => item.contains(target));
-    if (group && group.classList.contains('is-shut')) {
-      picker.value = group.id;
-      applyFilter();
-      target.scrollIntoView();
-    }
-  }
-  picker.value = 'none';
-  applyFilter();
-  revealLinkedChart();
-  window.addEventListener('hashchange', revealLinkedChart);
-  document.querySelector('#browse .site-nav').addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (link && link.hash && link.hash === location.hash) revealLinkedChart();
-  });
+  // The way back to the tiles shows only while the charts are on screen.
+  const seen = new Set();
+  const watch = new IntersectionObserver(list => {
+    list.forEach(entry => seen[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+    back.hidden = !seen.size;
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  groups.forEach(group => watch.observe(group));
   const chart = window.BARCHART_DATA;
   const metrics = document.querySelectorAll('[data-metric]');
   function compare(id) {

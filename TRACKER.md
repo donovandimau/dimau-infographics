@@ -1,3 +1,14 @@
+## 2026-12-25 - Claude - Home page: every graph out in the open
+
+- Owner: "images are always better so graphs should all be out in the open". Replaces the folded subjects from 24 Dec.
+- Nothing is folded any more. All 27 subjects show, each with its live chart, and the 151 listed charts, which were text links, now each show a picture of themselves above their name (152 cards; Riverline is listed twice).
+- The subject tiles and the dropdown now jump to a subject instead of hiding the others. "All charts" left the dropdown because everything is always on show. "All subjects" appears while charts are on screen.
+- On a phone each subject's pictures are a sideways swipe row. The page is long again by choice (about 38,000px on desktop, 36,000px on a phone); pictures load only as they are reached.
+- New: `public/previews/` (302 pictures, light and dark, 4.6 MB in all) drawn from each chart's own demo page by `node tools/make-previews.cjs [ids]`. Run it for any new or changed chart; `tests/smoke.cjs` fails if a listed chart has no picture. When a picture is redrawn, raise `?v=` in `public/index.html`.
+- `sw.js` VERSION `2026-12-25-graphs-open`; it now keeps up to 260 pictures and fonts instead of 60. Nothing under `public/v1/` changed.
+- Seen, not changed: in Rankrace on a narrow screen the smallest bars' names and amounts overlap. That is in the chart itself.
+- To undo: revert the pull request.
+
 ## 2026-12-25 - Claude (Creator Builder) - Story studio: your own colours, font and words
 
 - "Make this mine" in the Story studio (`/stories/`) now has "Colours, font and words": bars, background and words, each by picker or exact code (#0a7d4b), four fonts every device already has (nothing is downloaded), and your own word for "Total". A "Colours and font" button above the chart leads there, and a small picture shows exactly what will be saved.

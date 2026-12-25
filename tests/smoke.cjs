@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '../public');
 const SHOTS = process.argv[2] || null;
 // SMOKE_ONLY=<regex> runs only the page checks whose names match (the catalogue and strict-policy checks always run)
 const ONLY = process.env.SMOKE_ONLY ? new RegExp(process.env.SMOKE_ONLY) : null;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.jsx': 'text/javascript' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.jsx': 'text/javascript' };
 const failures = [];
 const fail = m => { failures.push(m); console.log('  ✗ ' + m); };
 const pass = m => console.log('  ✓ ' + m);
@@ -50,22 +50,31 @@ const PAGES = [
       if (await p.getAttribute('[data-metric="chapters"]', 'aria-pressed') !== 'true') throw new Error('Chapters button did not switch the chart');
       const text = await p.evaluate(() => document.body.innerText);
       for (const w of ['value slots', 'shows its default', 'catalog.json']) if (text.includes(w)) throw new Error('internal wording on the page: ' + w);
-      // 24 Dec 2026: subjects are tiles and stay folded until picked, so the page is short
-      const tall = await p.evaluate(() => document.documentElement.scrollHeight);
-      if (tall > 7000) throw new Error('the library page is ' + tall + 'px tall; subjects should start folded');
+      // 25 Dec 2026: every chart is out in the open, each with its picture; the tiles and the list jump to a subject
       if (await p.locator('.ftile').count() < 27) throw new Error('subject tiles missing');
+      const shut = await p.evaluate(() => Array.from(document.querySelectorAll('main.wrap > section.family, #cards-top')).filter(s => s.offsetHeight < 200 || getComputedStyle(s).visibility === 'hidden').map(s => s.id).join());
+      if (shut) throw new Error('subjects not on show: ' + shut);
+      const noPicture = await p.evaluate(async () => {
+        const out = [];
+        await Promise.all(Array.from(document.querySelectorAll('.family-list a')).map(async a => {
+          const id = a.getAttribute('href').split('/')[2];
+          if (!a.querySelector('img')) out.push(id);
+          for (const look of ['light', 'dark']) if (!(await fetch('/previews/' + id + '-' + look + '.webp')).ok) out.push(id + '-' + look);
+        }));
+        return out.join();
+      });
+      if (noPicture) throw new Error('no picture (run node tools/make-previews.cjs): ' + noPicture);
+      const near = async id => { await p.waitForFunction(i => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 200, id, { timeout: 8000 }); };
       await p.click('.ftile[data-family="charts"]');
-      const open = await p.evaluate(() => Array.from(document.querySelectorAll('main.wrap > section.family:not(.is-shut), #cards-top:not(.is-shut)')).map(s => s.id).join());
-      if (open !== 'charts') throw new Error('picking Charts opened: ' + open);
-      if (await p.evaluate(() => document.querySelector('#pv-rankrace').getBoundingClientRect().width) < 200) throw new Error('the opened subject has no room to draw');
-      await p.selectOption('#family-pick', 'none');
-      await p.waitForTimeout(900);
-      const tilesTop = await p.evaluate(() => document.getElementById('browse').getBoundingClientRect().top);
-      if (Math.abs(tilesTop) > 200) throw new Error('"Choose a subject" left the tiles ' + Math.round(tilesTop) + 'px away');
+      await near('charts');
+      await p.click('#family-back');
+      await near('browse');
+      await p.selectOption('#family-pick', 'energy');
+      await near('energy');
       await p.goto(p.url().split('#')[0] + '#%');
       await p.reload();
       await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
-      return '33 live templates mounted; chart first, filter under it, subjects folded as tiles, no internal wording';
+      return '33 live templates mounted; chart first, filter under it, every chart on show with its picture, no internal wording';
   } },
   { url: '/video/', name: 'chart-video', check: async p => {
       await p.waitForSelector('#stage canvas', { timeout: 20000 });

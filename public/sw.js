@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-25-own-colours';              // bump on every release
+const VERSION = '2026-12-25-graphs-open';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
 const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 
@@ -50,7 +50,7 @@ workbox.routing.registerRoute(
   ({ request }) => request.destination === 'image' || request.destination === 'font',
   new workbox.strategies.CacheFirst({
     cacheName: APP + '-assets',
-    plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 60, maxAgeSeconds: 60 * 24 * 3600 }), new workbox.cacheableResponse.CacheableResponsePlugin({ statuses: [0, 200] })]
+    plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 260, maxAgeSeconds: 60 * 24 * 3600 }), new workbox.cacheableResponse.CacheableResponsePlugin({ statuses: [0, 200] })]
   })
 );
 workbox.routing.registerRoute(({ url }) => /supabase\.co|stripe\.com/.test(url.hostname), new workbox.strategies.NetworkOnly());
