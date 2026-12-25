@@ -3,14 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Story studio · Dimau Infographics</title>
-<link rel="stylesheet" href="studio.css?v=105a">
+<link rel="stylesheet" href="studio.css?v=111a">
 <script defer src="profiles.js?v=104b"></script>
 <script defer src="/templates/barchart/sample-data.js"></script>
 <script defer src="/templates/tilemap/sample-data.js"></script>
 <script defer src="/templates/riverline/sample-data.js"></script>
 <script defer src="workbook.js"></script>
 <script defer src="look.js?v=105a"></script>
-<script defer src="studio.js?v=105a"></script>
+<script defer src="words.js?v=111a"></script>
+<script defer src="studio.js?v=111a"></script>
 <script defer src="documents.js"></script>
 <script defer src="atlas.js"></script>
 <script defer src="review.js?v=104b"></script>
@@ -52,6 +53,7 @@
 <div id="chart"></div>
 <div class="line"><button id="prev" aria-label="Previous item">←</button><button id="play">Play story</button><button id="next" aria-label="Next item">→</button><label><input type="checkbox" id="voice"> Narrate</label></div>
 <p id="caption" aria-live="polite"></p>
+<details open id="inWords"><summary>In words</summary><p id="words"></p><button id="copyWords">Copy the words</button></details>
 <details><summary>Sources &amp; calculations</summary><p id="proof"></p><div id="table"></div></details>
 </article>
 <aside>

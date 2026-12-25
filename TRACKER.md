@@ -1,3 +1,11 @@
+## 2026-12-25 - Claude (Creator Builder) - Story studio: the chart in plain words
+
+- Under the chart in the Story studio (`/stories/`) there is now "In words": the title, how many items, the total, the highest with its share, the lowest, first to last when the names are times that run forwards, what changed since the original figures, and the source. "Copy the words" copies them for a caption. The page works them out by rule from the figures; no AI, nothing is sent.
+- A saved SVG now carries its title, the words and every figure for people using a screen reader; its drawing is as before. The offline presentation has an "In words" part. A PNG, GIF or MP4 cannot hold hidden words, so copy them.
+- Made-up examples say so first. No total or share is claimed for percentages, averages, temperatures, prices or rates (told from the unit and the title). For a table over time it names the period, and says if a figure was changed by hand. While "Predict a value" hides a figure the words are hidden too.
+- New: `public/stories/words.js`, `tests/story-words.test.mjs` (runs on every pull request), `tests/story-words.cjs` (real browser at 320, 390 and 1440). Nothing under `public/v1/` changed. `sw.js` VERSION `2026-12-25-story-words`.
+- Not done: the words are in English only, and the single template pages keep the line of words they already have. To undo: revert the pull request.
+
 ## 2026-12-25 - Claude (Creator Builder) - Story studio: your own colours, font and words
 
 - "Make this mine" in the Story studio (`/stories/`) now has "Colours, font and words": bars, background and words, each by picker or exact code (#0a7d4b), four fonts every device already has (nothing is downloaded), and your own word for "Total". A "Colours and font" button above the chart leads there, and a small picture shows exactly what will be saved.

@@ -1,0 +1,81 @@
+// The words under a Story studio chart. Run: node --test tests/story-words.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+const { describe, overTime } = createRequire(import.meta.url)('../public/stories/words.js');
+const read = f => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
+const chart = (pairs, more = {}) => ({ title: 'Market sales', unit: 'FJ$', labels: pairs.map(p => p[0]), values: pairs.map(p => p[1]), source: '', ...more });
+
+test('the whole reading of a plain chart', () => {
+  assert.equal(describe(chart([['Cassava', 168], ['Taro', 115], ['Bananas', 74.5]], { source: 'Suva market, May 2026' })),
+    'Market sales. 3 items. Total: FJ$357.50. Highest: Cassava, FJ$168 (47% of the total). Lowest: Bananas, FJ$74.50. Source: Suva market, May 2026.'.replaceAll('.50', '.5'));
+  assert.equal(describe(chart([['A', 1], ['B', 3]], { unit: 'min', title: 'How long?' })), 'How long? 2 items, counted in min. Total: 4. Highest: B, 3 (75% of the total). Lowest: A, 1.');
+  assert.match(describe(chart([['A', 1], ['B', 3]], { unit: '' })), /^Market sales\. 2 items\. Total: 4\./);
+});
+test('money signs go in front, other units are never glued to a number', () => {
+  for (const unit of ['£', '$', 'A$', 'NZ$', 'US$', '€']) assert.ok(describe(chart([['A', 1200], ['B', 1]], { unit })).includes('A, ' + unit + '1,200'), unit);
+  assert.match(describe(chart([['A', 1], ['B', 3]], { unit: 'bananas' })), /counted in bananas\..*Lowest: A, 1\./);
+});
+test('ties, all the same and all nothing', () => {
+  assert.match(describe(chart([['A', 5], ['B', 5], ['C', 1]])), /Highest: A and B, FJ\$5 each\. Lowest: C/);
+  assert.match(describe(chart([['A', 5], ['B', 5], ['C', 5], ['D', 1]])), /Highest: A, B and C, FJ\$5 each/);
+  assert.match(describe(chart([['A', 5], ['B', 5], ['C', 5], ['E', 5], ['D', 1]])), /Highest: A, B and 2 more, FJ\$5 each/);
+  assert.match(describe(chart([['A', 5], ['B', 5]])), /Both are the same: FJ\$5\.$/);
+  const none = describe(chart([['Jan', 0], ['Feb', 0], ['Mar', 0]]), { every: true });
+  assert.match(none, /Total: FJ\$0\. All 3 are the same: FJ\$0\./); assert.doesNotMatch(none, /NaN|Infinity|%/);
+});
+test('decimals add up without dust, and a share is never rounded to all or nothing', () => {
+  assert.match(describe(chart([['A', .1], ['B', .2]])), /Total: FJ\$0\.3\./);
+  assert.match(describe(chart([['A', 1e9], ['B', .01]])), /over 99\.9% of the total/);
+  assert.match(describe(chart([['A', 1e9], ['B', 0]])), /\(100% of the total\)/);
+  assert.match(describe(chart([['A', .01], ['B', 0]]), { before: { name: 'May', values: [1e9, 0] } }), /down FJ\$999,999,999\.99 \(over 99\.9%\)/);
+});
+test('things that do not add up get no total and no share', () => {
+  for (const more of [{ unit: '%' }, { unit: '°C' }, { unit: 'km/h' }, { unit: 'FJ$ per kg' }, { unit: 'average mm' }, { unit: 'percent' }, { title: 'Average pay' }, { title: 'Fish prices' }, { title: 'Fish price' }, { title: 'Price of fish' }, { title: 'Exchange rates' }, { title: 'Cost per person' }]) {
+    const t = describe(chart([['A', 40], ['B', 70]], more), { before: { name: 'May', values: [30, 70] } });
+    assert.doesNotMatch(t, /total/i, JSON.stringify(more)); assert.match(t, /Highest: B.*Compared with May: Biggest rise: A/);
+  }
+  assert.match(describe(chart([['A', 40], ['B', 70]], { unit: '%' })), /Highest: B, 70%\. Lowest: A, 40%\./);
+  for (const more of [{ unit: 'pages' }, { unit: 'litres' }, { title: 'Costs per month' }, { title: 'A price basket' }, { title: 'Operating hours' }]) assert.match(describe(chart([['A', 40], ['B', 70]], more)), /Total: /, JSON.stringify(more));
+});
+test('first to last is said only for times that run forwards', () => {
+  for (const yes of [['January', 'February', 'April'], ['Nov', 'Dec', 'Jan'], ['2019', '2020', '2024'], ['Week 1', 'Week 2', 'Week 10'], ['Q1', 'Q2'], ['Friday', 'Saturday', 'Sunday', 'Monday'], ['Dec 2025', 'Jan 2026'], ['2026-01-31', '2026-02-01']]) assert.equal(overTime(yes), true, yes.join());
+  for (const no of [['March', 'February'], ['2024', '2019'], ['Suva', 'Nadi'], ['May', 'Suva'], ['Jan', '2024'], ['Jan', 'January'], ['Week 2', 'Week 1'], ['Jan', 'Mar', 'Feb'], ['Jan 2026', 'Dec 2025'], ['12', '15'], ['March for women', 'April fair']]) assert.equal(overTime(no), false, no.join());
+  assert.match(describe(chart([['January', 120], ['February', 90], ['March', 168]])), /First to last: January FJ\$120, March FJ\$168, up FJ\$48 \(40%\)\./);
+  assert.match(describe(chart([['2024', 0], ['2025', 4]])), /up FJ\$4\./); // nothing to take a share of
+  assert.match(describe(chart([['2024', 4], ['2025', 9], ['2026', 4]])), /2026 FJ\$4, the same\./);
+});
+test('what changed since the original', () => {
+  const now = chart([['A', 10], ['B', 30], ['C', 20]]);
+  assert.match(describe(now, { before: { name: 'January', values: [10, 20, 25] } }), /Compared with January, the total is up FJ\$5 \(9\.1%\)\. Biggest rise: B, from FJ\$20 to FJ\$30\. Biggest fall: C, from FJ\$25 to FJ\$20\.$/);
+  assert.match(describe(now, { before: { name: 'January', values: [20, 20, 20] } }), /the total is the same\. Biggest rise: B, .* Biggest fall: A,/);
+  assert.match(describe(now, { before: { name: 'January', values: [5, 25, 20] } }), /Biggest rise: A and B, FJ\$5 each\.$/);
+  assert.match(describe(now, { before: { name: 'January', values: [10, 30, 20] } }), /Nothing is different from January\.$/);
+  assert.match(describe(now, { period: { name: 'April', changed: true } }), /Figures for April, with some changed by hand\./);
+  assert.match(describe(now, { period: { name: 'April', changed: false } }), /Figures for April\. Total/);
+});
+test('made-up figures say so first, and the word for the total is the person\'s own', () => {
+  assert.match(describe(chart([['A', 1], ['B', 2]]), { example: true }), /^Made-up example, not real figures\. /);
+  assert.match(describe(chart([['A', 1], ['B', 2]]), { total: 'Altogether:' }), /\. Altogether: FJ\$3\./);
+});
+test('a picture that stands alone lists every figure', () => {
+  const pairs = Array.from({ length: 100 }, (_, i) => ['Name ' + i, i]);
+  const t = describe(chart(pairs), { every: true });
+  for (const [n, v] of pairs) assert.ok(t.includes(n + ' FJ$' + v + (n === 'Name 99' ? '.' : ';')), n);
+  assert.doesNotMatch(describe(chart(pairs)), /Every figure/);
+});
+test('odd names cannot break or turn round a sentence', () => {
+  const t = describe(chart([['a\u202eb\u200b', 1], ['\ud83d', 2], ['<b>&', 3]], { title: 'One\r\ntwo\u0000', source: '\u2066x' }), { every: true });
+  assert.doesNotMatch(t, /[\u0000-\u001f\u200b\u202a-\u202e\u2066-\u2069]|[\ud800-\udfff]/); assert.match(t, /^One two\. /); assert.match(t, /<b>& FJ\$3/);
+  const t0 = performance.now(); describe(chart(Array.from({ length: 100 }, (_, i) => [' '.repeat(50000) + '1'.repeat(400) + i, i])), { every: true }); assert.ok(performance.now() - t0 < 1500);
+});
+test('every ready story reads well: no blanks, no broken numbers', () => {
+  const box = {}; new Function('window', read('stories/profiles.js'))(box);
+  for (const [k, p] of Object.entries(box.storyProfiles)) assert.doesNotMatch(describe({ title: p[0], unit: p[1], labels: p[2], values: p[3], source: 's' }, { every: true }), /undefined|NaN|null| {2}|\.\./, k);
+});
+test('the page, the saved list for no signal and the script agree on the file', () => {
+  const page = read('stories/index.html'), sw = read('sw.js');
+  for (const f of ['words.js', 'studio.js', 'studio.css']) { const tag = new RegExp(f.replace('.', '\\.') + '\\?v=(\\w+)'); assert.equal(tag.exec(page)[1], tag.exec(sw)[1], f); }
+  assert.ok(page.indexOf('words.js') < page.indexOf('studio.js?'), 'the words load before the page that uses them');
+});

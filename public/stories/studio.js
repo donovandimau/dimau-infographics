@@ -15,7 +15,7 @@ const kind=aliases[key]||key;
 const [title,unit,labels,values,template]=list[kind];
 let d={title,unit,labels,values,source:'Dimau worked example • illustrative values only'};
 let selected=0,mode='Bars',original=true,timer,toast,historyIndex=0,project=false,hidden=-1;
-let past=[],future=[],base,events=[],map;
+let past=[],future=[],base,events=[],map,periods=null,periodChart=null;
 let look=null;
 const ruler=document.createElement('canvas').getContext('2d');
 const msg=s=>{clearTimeout(toast);$('message').textContent=s;toast=setTimeout(()=>$('message').textContent='',5500)};
@@ -109,7 +109,7 @@ function note(i){
 const ns='http://www.w3.org/2000/svg';
 function shape(tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!=null)el.textContent=text;return el}
 function drawing(){
- const s=shape('svg',{viewBox:'0 0 720 300',role:'img','aria-label':mode+' · '+d.title});
+ const s=shape('svg',{viewBox:'0 0 720 300',role:'img','aria-label':mode+' · '+d.title,'aria-describedby':'words'});
  const vals=d.values,max=Math.max(1,...vals,...(original?base:[])),color=look?look.bar:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
  const tone=look&&Look.contrast(look.bg,'#000000')>7?42:60;
  const x=i=>22+676*i/(vals.length-1),y=n=>267-225*n/max;
@@ -138,6 +138,18 @@ function drawing(){
   s.append(shape('text',{x:360,y:162,'text-anchor':'middle',fill:'currentColor','font-size':36},sum(vals)?fmt(vals[selected]*100/sum(vals))+'%':'0'));
  }
  return s;
+}
+// What the chart shows, in words. `compare` adds what changed since the original figures (the gold ticks).
+function inWords({compare=false,every=false}={}){
+ if(typeof StoryWords==='undefined')return '';
+ const timed=periods&&d===periodChart,from=+$('startPeriod').value,to=+$('endPeriod').value;
+ const other=timed&&from!==to||d.values.some((v,i)=>v!==base[i]);
+ return StoryWords.describe(d,{
+  total:(look||Look.standard).total,every,
+  example:project?/illustrative|worked example|made[- ]?up|fictional/i.test(d.source):!reference(),
+  period:timed&&{name:periods.periods[to],changed:d.values.some((v,i)=>v!==periods.series[to][i])},
+  before:compare&&other?{name:timed?periods.periods[from]:'the original figures',values:base}:null
+ });
 }
 function chart(){
  const box=$('chart'),max=Math.max(1,...d.values,...(original?base:[]));
@@ -169,7 +181,7 @@ function render(){
  $('undo').disabled=!past.length;$('redo').disabled=!future.length;
  $('effect').textContent=pay()?'Customer FJ$50 → fee FJ$'+fmt(v[1])+' → seller FJ$'+fmt(v[0])+'.':limit()?(remaining<0?'Over budget by ':'Left over: ')+'FJ$'+fmt(Math.abs(remaining))+(kind==='budget'?' · FJ$'+fmt(round(12*remaining))+' over 12 identical months.':''):'Change this row to see its effect on the total.';
  $('proof').textContent=d.source+'. Total = sum of rows. Share = row ÷ total. '+(pay()?'Change tracks what the seller keeps. Seller = 50 − fee.':limit()?'Remaining = '+limit()+' − total.':'Change = total − original total.')+' Gold ticks mark original values. Trend connects rows in input order.';
- $('caption').textContent=note(i);$('answer').textContent='';chart();window.dispatchEvent(new Event('chartupdate'));
+ $('caption').textContent=note(i);$('answer').textContent='';$('words').textContent=inWords({compare:original});$('inWords').hidden=!$('words').textContent;chart();window.dispatchEvent(new Event('chartupdate'));
 }
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play story';if(window.speechSynthesis?.speaking)speechSynthesis.cancel()}
 function speak(){
@@ -289,7 +301,7 @@ function lookFrom(data){
 }
 function lookPicture(){
  if(!$('importer').open)return;
- const svg=artworkSvg();svg.setAttribute('role','img');svg.setAttribute('aria-label','The picture you will save: '+d.title);
+ const svg=artworkSvg();svg.removeAttribute('aria-labelledby');svg.setAttribute('aria-label','The picture you will save: '+d.title);
  $('lookPicture').replaceChildren(svg);
 }
 window.addEventListener('chartupdate',lookPicture);$('importer').addEventListener('toggle',lookPicture);
@@ -312,11 +324,18 @@ function download(file,ext){
 }
 $('project').onclick=()=>download(new Blob([JSON.stringify({...d,look},null,2)],{type:'application/json'}),'json');
 $('csv').onclick=()=>download(new Blob(['Label,Value\r\n'+d.labels.map((l,i)=>'"'+l.replace(/^\s*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'",'+d.values[i]).join('\r\n')],{type:'text/csv'}),'csv');
+$('copyWords').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('words').textContent);msg('Words copied.')}
+ catch{const all=document.createRange();all.selectNodeContents($('words'));getSelection().removeAllRanges();getSelection().addRange(all);msg('Could not copy by itself. The words are now selected, so you can copy them.')}
+};
 $('print').onclick=()=>window.print();
 $('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+'/stories/?topic='+kind);msg('Original example link copied.')}catch{msg('Clipboard unavailable.')}};
 function artworkSvg(){
  const w=1440,h=240+56*d.values.length,l=look||Look.standard,font=Look.fonts[l.font];
- const svg=shape('svg',{width:w,height:h,viewBox:'0 0 '+w+' '+h});
+ // Someone who cannot see the saved picture gets its words and every figure from the file itself.
+ const svg=shape('svg',{width:w,height:h,viewBox:'0 0 '+w+' '+h,role:'img','aria-labelledby':'story-title'}),said=inWords({every:true});
+ svg.append(shape('title',{id:'story-title'},d.title));
+ if(said){svg.setAttribute('aria-describedby','story-words');svg.append(shape('desc',{id:'story-words'},said))}
  svg.append(shape('rect',{width:w,height:h,fill:l.bg}));
  function line(x,y,text,size,max){
   const t=shape('text',{x,y,'font-size':size,fill:l.ink,'font-family':font.family,'font-weight':font.weight},text);
@@ -346,7 +365,6 @@ async function movie(format){
 }
 $('gif').onclick=()=>movie('gif');$('mp4').onclick=()=>movie('mp4');
 
-let periods=null;
 function usePeriods(table){
  periods=table;
  $('time').hidden=!table;
@@ -359,7 +377,7 @@ function usePeriods(table){
 function comparePeriods(){
  const a=+$('startPeriod').value,b=+$('endPeriod').value;
  const p={title:$('name').value,unit:$('unit').value,source:$('source').value,labels:periods.labels,values:periods.series[b].slice()};
- stop();d=validate(p);project=true;$('special').replaceChildren();fresh();
+ stop();d=periodChart=validate(p);project=true;$('special').replaceChildren();fresh();
  base=periods.series[a].slice();$('scrub').value=b;
  $('intro').textContent='Compare '+periods.periods[a]+' with '+periods.periods[b]+'. Gold ticks show the first selection. Moving the timeline resets temporary edits. Exports use the current period.';
  $('related').href='/templates/dumbbell/';mode='Bars';render();
@@ -386,10 +404,12 @@ $('web').onclick=()=>{
  if($('scenarioReport').checked&&$('scenarios').open&&!$('applyCase').disabled){
   paper.body.append(node('h2','What if'),node('p',$('outcome').textContent),$('caseTable').cloneNode(true));
  }
- const b=artwork();
+ const b=artwork(),words=inWords({compare:true});
  b.text().then(svg=>{
   const graphic=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
-  paper.body.append(graphic,node('h2','Explore each value'));
+  graphic.querySelector('desc')?.remove();paper.body.append(graphic);
+  if(words){const said=node('p',words);said.id='story-words';paper.body.append(node('h2','In words'),said)}
+  paper.body.append(node('h2','Explore each value'));
   d.labels.forEach((l,i)=>{const section=node('details');section.append(node('summary',l+' · '+money(d.values[i])),node('p',note(i)+' Original: '+money(base[i])));paper.body.append(section)});
   paper.body.append(node('h2','Evidence'),node('p',$('proof').textContent.replace('Gold ticks mark original values. Trend connects rows in input order.','')));
   download(new Blob(['<!doctype html><html lang="en"><head><meta charset="utf-8">'+paper.head.innerHTML+'</head><body>'+paper.body.innerHTML+'</body></html>'],{type:'text/html'}),'html');
