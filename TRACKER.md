@@ -16,6 +16,14 @@
 - New: `public/stories/look.js`, `tests/story-look.test.mjs` (runs on every pull request), `tests/story-look.cjs` (real browser at 320, 390, 820 and 1440). `tests/stories.cjs` could not pass on main because two headings now say "export"; its search is mended.
 - Not done: the single template pages and the Chart video page keep their own colours. To undo: revert the pull request.
 
+## 2026-12-25 - Claude (Creator Builder) - Six known faults in domutils closed
+
+- `domutils` comes in with `linkedom`, which `src/lib/svg-text.ts` uses to turn a chart into a picture. Copies up to 4.0.2 have six known faults (two high): a very deeply nested file could slow or stop them. Nothing suggests anyone used them here, and the live address serves only the plain files in `public/`.
+- No newer `linkedom` or `htmlparser2` 10 asks for the mended copy, so `overrides` in `package.json` holds every copy at 4.1.2. `npm audit` goes from 4 packages listed to none. No package was added by hand.
+- `htmlparser2` 10 was written for domutils 3 and uses it only to read news feeds, which this app does not do.
+- 20 pictures (the four ready templates, dark and light, SVG and PNG, full and card) and 7 odd or deeply nested files came out byte for byte the same before and after. Build, type check and tests pass.
+- Two tests in `tests/next-security.test.mjs` fail if an older copy comes back. To undo: revert the pull request.
+
 ## 2026-12-24 - Claude (Creator Builder) - Chart video: the slider and picture land on the card being edited
 
 - The page was wrong, not the test. After every change to card 2 or later, the new preview opened on card 1 and only then moved, so the first card and its time (0:04) flashed up for a moment. `DimauMotion.preview` now takes an optional `at` (seconds) and opens there. Without it nothing changes.

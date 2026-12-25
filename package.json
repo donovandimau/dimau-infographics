@@ -37,6 +37,7 @@
     "node": "24.x"
   },
   "overrides": {
+    "domutils": "^4.1.2",
     "fflate": "0.7.5"
   }
 }
