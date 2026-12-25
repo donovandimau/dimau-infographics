@@ -82,3 +82,24 @@ details button{margin:3px 1px}
 .present .worktools{display:none}
 .atlasgrid>*{min-width:0}
 @media (max-width:540px){.worktools button{flex-basis:43%}}
+#look{border:1px solid var(--rule);border-radius:14px;margin:14px 0;padding:4px 14px 14px;min-width:0}
+#look legend{font-weight:650;padding:0 6px}
+.lookrow{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(96px,112px);gap:8px;align-items:center;margin:8px 0}
+.lookrow label{margin:0}
+.lookrow input{margin:0!important;width:100%}
+.lookrow input[type=color]{padding:4px;height:44px;cursor:pointer}
+.lookrow input[aria-invalid=true]{border:2px solid #d9534a}
+#look input:not([type=color]),#look select{font-size:16px}
+#codeNote:empty,#lookState:empty{display:none}
+#codeNote,#lookWarn p{color:var(--ink)}
+#lookWarn{border:1px solid var(--gold);border-left-width:5px;border-radius:10px;padding:0 12px 10px;margin:10px 0}
+.lookcap{margin-bottom:6px}
+#lookPicture{max-height:230px;overflow:auto;border:1px solid var(--rule);border-radius:10px;margin-bottom:10px}
+#lookPicture svg{display:block;width:100%;height:auto}
+.looked{color:var(--ink)}
+.looked h1,.looked #readout,.looked #chart,.looked #chart button,.looked #chart text{font-family:var(--look-font);font-weight:var(--look-weight)}
+.looked #chart text{font-weight:var(--look-weight)}
+.looked button[aria-pressed=true]:not(.row),.looked #play{color:var(--on-bar)}
+.looked #status,.looked #delta{color:var(--ink)}
+@media print{article.looked{background:var(--panel)!important}article.looked *{color:var(--ink)!important}}
+@media(max-width:380px){.lookrow{grid-template-columns:minmax(0,1fr) 44px 92px;gap:6px}.lookrow label{font-size:13px}#look{padding-inline:10px}}

@@ -1,3 +1,13 @@
+## 2026-12-25 - Claude (Creator Builder) - Story studio: your own colours, font and words
+
+- "Make this mine" in the Story studio (`/stories/`) now has "Colours, font and words": bars, background and words, each by picker or exact code (#0a7d4b), four fonts every device already has (nothing is downloaded), and your own word for "Total". A "Colours and font" button above the chart leads there, and a small picture shows exactly what will be saved.
+- The same look is used on the chart card, SVG, PNG, print, offline presentation, GIF, MP4 and Film studio. It goes into project files and saved copies, and follows you between stories in the same tab. A file with a broken look is opened with your present colours, and says so.
+- A warning shows when the words (under 4.5 to 1) or the bars (under 3 to 1) are hard to see, with one button that puts it right. A wrong code changes nothing and says which colour is still used.
+- Until something is chosen, the chart, the saved pictures and the videos are as before. The old Accent picker is now "Bars": it colours the chart card, no longer the buttons of the whole page, and Light mode no longer wipes it.
+- Title, unit, names and source were already editable there and work as before. Nobody's words are translated. Nothing under `public/v1/` changed. `sw.js` VERSION `2026-12-25-own-colours`.
+- New: `public/stories/look.js`, `tests/story-look.test.mjs` (runs on every pull request), `tests/story-look.cjs` (real browser at 320, 390, 820 and 1440). `tests/stories.cjs` could not pass on main because two headings now say "export"; its search is mended.
+- Not done: the single template pages and the Chart video page keep their own colours. To undo: revert the pull request.
+
 ## 2026-12-24 - Claude (Creator Builder) - Chart video: the slider and picture land on the card being edited
 
 - The page was wrong, not the test. After every change to card 2 or later, the new preview opened on card 1 and only then moved, so the first card and its time (0:04) flashed up for a moment. `DimauMotion.preview` now takes an optional `at` (seconds) and opens there. Without it nothing changes.

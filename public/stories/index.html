@@ -3,17 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Story studio · Dimau Infographics</title>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=105a">
 <script defer src="profiles.js?v=104b"></script>
 <script defer src="/templates/barchart/sample-data.js"></script>
 <script defer src="/templates/tilemap/sample-data.js"></script>
 <script defer src="/templates/riverline/sample-data.js"></script>
 <script defer src="workbook.js"></script>
-<script defer src="studio.js?v=104b"></script>
+<script defer src="look.js?v=105a"></script>
+<script defer src="studio.js?v=105a"></script>
 <script defer src="documents.js"></script>
 <script defer src="atlas.js"></script>
 <script defer src="review.js?v=104b"></script>
-<script defer src="film.js"></script>
+<script defer src="film.js?v=105a"></script>
 <script defer src="scenarios.js?v=104b"></script>
 <script defer src="questions.js"></script>
 </head>
@@ -40,7 +41,7 @@
 <p>Heights show data, not terrain. These are historical snapshots. Population is from the Village Digital Hub series, which differs from counts embedded in the Fiji 3D Maps file. The map uses the latter only for shapes.</p>
 <p><a href="provinces.json" download>Fiji 3D Maps boundaries</a> · geoBoundaries gbOpen FJI ADM2 via Pacific Data Hub, CC BY 4.0, coast © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <a href="https://data.humdata.org/dataset/cod-ps-fji">Fiji Bureau of Statistics census</a> · <a href="https://data.unicef.org/wp-content/uploads/2025/05/FINAL_Fiji_Factsheet_9May2025.pdf">UNICEF education fact sheets</a> · <a href="https://www.parliament.gov.fj/wp-content/uploads/2025/04/Ministry-of-Education-Annual-Report-2022%E2%80%932023.pdf">Education report</a> · <a href="https://www.parliament.gov.fj/wp-content/uploads/2023/09/90-Ministry-of-Health-and-Medical-Services-Annual-Report-2019%E2%80%932020.pdf">Health report</a></p>
 </details></details>
-<div class="worktools"><button data-open="scenarios">What if?</button><button data-open="atlas">Fiji atlas</button><button data-open="film">Film studio</button><button data-open="room">Team review</button><button data-open="importer">Import data</button></div><div id="layout">
+<div class="worktools"><button data-open="scenarios">What if?</button><button data-open="atlas">Fiji atlas</button><button data-open="film">Film studio</button><button data-open="room">Team review</button><button data-open="importer">Import data</button><button data-open="importer" data-at="accent">Colours and font</button></div><div id="layout">
 <article>
 <div class="line"><small id="status"></small><img id="brandmark" alt="Project logo" hidden></div>
 <h1 id="title"></h1><p id="intro"></p>
@@ -69,7 +70,20 @@
 <p>One page at a time, up to 15 MB. English text recognition downloads its reader on first use. Documents stay on this device.</p>
 <button id="extract">Read this page</button><p id="scanNote" role="status"></p>
 <div id="review" hidden><label>Check the extracted rows<textarea rows="6" id="draftRows"></textarea></label><details><summary>Excluded lines</summary><p style="white-space:pre-wrap" id="excluded"></p></details><button id="transfer">Use reviewed rows</button></div>
-<label>Accent<input id="accent" type="color" value="#5de2cb"></label>
+<fieldset id="look"><legend>Colours, font and words</legend>
+<p>Match your shop, school or office. The chart and everything you save use these.</p>
+<div class="lookrow"><label for="accent">Bars</label><input id="accent" type="color" value="#5de2cb"><input id="barCode" aria-label="Colour code for the bars" maxlength="12" spellcheck="false" autocomplete="off" autocapitalize="off" value="#5de2cb"></div>
+<div class="lookrow"><label for="backdrop">Background</label><input id="backdrop" type="color" value="#091f32"><input id="bgCode" aria-label="Colour code for the background" maxlength="12" spellcheck="false" autocomplete="off" autocapitalize="off" value="#091f32"></div>
+<div class="lookrow"><label for="inkColour">Words</label><input id="inkColour" type="color" value="#ffffff"><input id="inkCode" aria-label="Colour code for the words" maxlength="12" spellcheck="false" autocomplete="off" autocapitalize="off" value="#ffffff"></div>
+<p id="codeNote" role="status"></p>
+<div id="lookWarn" role="status" hidden><p id="lookWarnText"></p><button id="mendLook">Make it easy to read</button></div>
+<label>Font<select id="lettering"></select></label>
+<label>Word for the total<input id="totalWord" maxlength="30" value="Total"></label>
+<p>To change the title, unit, names or source, edit them above and press Draw my chart.</p>
+<p class="lookcap">The picture you will save</p>
+<div id="lookPicture" tabindex="0" role="region" aria-label="Preview of the saved picture"></div>
+<button id="standardLook" disabled>Use the standard look</button><p id="lookState" role="status"></p>
+</fieldset>
 <label>Logo<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <button id="save">Save local copy</button><select id="versions" aria-label="Saved revisions" hidden></select><button id="restore">Open saved copy</button><button id="forget">Remove saved copies</button>
 </details>
