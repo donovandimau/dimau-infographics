@@ -59,3 +59,8 @@
 .site-head { display: flex; align-items: center; justify-content: flex-end; }
 .site-head > .wrap { flex: 1; min-width: 0; margin-right: 0; }
 @media (max-width: 720px) { .site-head { flex-wrap: wrap; } .site-head > .wrap { flex-basis: 100%; } }
+/* Browsers from before 2022 (told by accent-color) gave the preview no height, so it could not be seen. There the picture itself sets it. */
+@supports not (accent-color: red) {
+  .cv-stage, .cv-stage[data-size] { aspect-ratio: auto; min-height: 60px; }
+  .cv-stage canvas { width: auto; height: auto; max-width: 100%; max-height: 58vh; }
+}

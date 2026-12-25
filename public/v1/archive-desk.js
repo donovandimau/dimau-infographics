@@ -135,6 +135,13 @@
 .ad.narrow .ad-hud{width:100%;justify-content:space-between}
 .ad.narrow .ad-hud button{flex:1;padding:7px 6px}
 @media (prefers-reduced-motion:reduce){.ad-book{transition:none}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.ad-hud{background:var(--di-surface,#fff)}
+.ad-book::before{background:var(--ad-cloth);box-shadow:0 28px 56px rgba(30,30,28,.33),inset 0 0 0 2px var(--ad-brass)}
+.ad-badge{background:rgba(197,168,128,.18)}
+.ad[data-mode="watch"] .ad-book-zone{background:var(--ad-paper)}
+}
 `;
   function injectStyle() {
     if (document.getElementById('ad-style')) return;

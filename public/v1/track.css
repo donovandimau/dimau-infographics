@@ -62,3 +62,7 @@
 .st-slot.closed{background:repeating-linear-gradient(45deg,var(--di-bg,#eef7fb) 0 4px,var(--di-line,#c9dce8) 4px 6px);color:var(--di-muted,#4f6578);cursor:not-allowed}
 .st-slot.free{border-color:#1fa38a;color:#137a66}
 .st-slot[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.tl-hit{background:rgba(11,111,164,.22)}
+}

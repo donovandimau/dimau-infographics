@@ -33,7 +33,15 @@
   const words = t => (String(t).match(WORD) || []);
   const norm = w => w.toLowerCase().replace(/’/g, "'");
   const STOP = new Set(('a an and are as at be been but by can do does for from had has have he her his how i if in into is it its just me more most my no not of on one or our out so some than that the their them then there these they this to too up us was we what when which who will with you your yours all any also about after again before both each few he\'ll here i\'m it\'s let\'s off only other over own same she should such through under until very were where while why would could may might must shall can\'t don\'t isn\'t won\'t yes').split(/\s+/));
-  const sentences = t => String(t).replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[\p{Lu}\p{N}"“‘(])/u).map(s => s.trim()).filter(Boolean);
+  // A sentence ends at . ! or ? when the next word starts with a capital, a number, a quote or a bracket. The stop itself is matched and put
+  // back rather than looked back at: iPhones before iOS 16.4 cannot read a pattern that looks back, and one of those stops this whole file there.
+  const sentences = t => {
+    const s = String(t).replace(/\s+/g, ' '), out = [];
+    let from = 0;
+    for (const m of s.matchAll(/[.!?]\s+(?=[\p{Lu}\p{N}"“‘(])/gu)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; }
+    out.push(s.slice(from));
+    return out.map(x => x.trim()).filter(Boolean);
+  };
   function syllables(w) {
     w = norm(w).replace(/[^a-z]/g, ''); if (!w) return 0; if (w.length <= 3) return 1;
     w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
@@ -82,6 +90,12 @@
 .kl .r{text-overflow:ellipsis}
 .kl button:hover span,.kl button:focus-visible span{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 8%,transparent)}
 .kl button[aria-pressed="true"] span{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 16%,transparent)}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.dr mark{background:rgba(11,111,164,.22)}
+.kl button:hover span,.kl button:focus-visible span{background:rgba(11,111,164,.08)}
+.kl button[aria-pressed="true"] span{background:rgba(11,111,164,.16)}
+}
 `;
   function injectStyle() {
     if (document.getElementById('dr-style')) return;

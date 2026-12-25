@@ -31,6 +31,25 @@
   const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || PALETTE[i % PALETTE.length];
   const fitText = (t, w, size) => { const max = Math.max(3, Math.floor(w / (size * 0.56))); t = String(t); return t.length > max ? t.slice(0, max - 1) + '…' : t; };
 
+  // Browsers from before 2023 cannot mix two colours in a style, and a chart drawn that way came out black there.
+  // They get the mixed colour worked out here; everyone else gets color-mix() as before. p is the share of a, in percent.
+  const CAN_MIX = typeof CSS !== 'undefined' && !!CSS.supports && CSS.supports('color', 'color-mix(in srgb,#000,#fff)');
+  let pen;
+  function readColour(c) {
+    pen = pen || document.createElement('canvas').getContext('2d');
+    if (!pen) return null;
+    const on = base => { pen.fillStyle = base; pen.fillStyle = c; return pen.fillStyle; }, v = on('#000000');
+    if (v !== on('#ffffff')) return null; // a colour this browser does not know
+    return v[0] === '#' ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)).concat(1) : v.match(/[\d.]+/g).map(Number);
+  }
+  function mix(a, p, b) {
+    if (CAN_MIX) return 'color-mix(in srgb,' + a + ' ' + p + '%,' + b + ')';
+    const A = readColour(a), B = readColour(b), k = p / 100;
+    if (!A || !B) return a;
+    const alpha = A[3] * k + B[3] * (1 - k);
+    return 'rgba(' + [0, 1, 2].map(i => Math.round(alpha ? (A[i] * A[3] * k + B[i] * B[3] * (1 - k)) / alpha : 0)).join() + ',' + Math.round(alpha * 1000) / 1000 + ')';
+  }
+
   const STYLE = `
 .ds{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 .ds button,.ds select{font:inherit;color:inherit}
@@ -117,7 +136,7 @@
       const gap = 6, size = Math.min(110, (W - gap * (cols - 1)) / cols), H = rows * (size + gap);
       const ox = (W - (cols * (size + gap) - gap)) / 2;
       const vals = this.tiles.map(t => +t.value).filter(isFinite), lo = Math.min(...vals), hi = Math.max(...vals);
-      const valCol = v => 'color-mix(in srgb,' + T.accent + ' ' + Math.round(15 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 75) + '%,' + T.surface + ')';
+      const valCol = v => mix(T.accent, Math.round(15 + (hi > lo ? (v - lo) / (hi - lo) : 0.5) * 75), T.surface);
       const byGroup = id => { const g = this.groups.find(x => x.id === id); return g ? colorFor(this.el, g, g.i) : T.line; };
       let s = '';
       this.tiles.forEach(t => {
@@ -206,7 +225,7 @@
       let s = '';
       rects.forEach((r, i) => {
         const n = r.item, top = n.top || n, base = colorFor(this.el, top, top.ci || 0), pad = 2, sel = this.sel === n;
-        const shade = this.cur === this.root ? base : 'color-mix(in srgb,' + base + ' ' + (92 - (i % 4) * 12) + '%,' + T.surface + ')';
+        const shade = this.cur === this.root ? base : mix(base, 92 - (i % 4) * 12, T.surface);
         const fs = clamp(Math.min(r.w, r.h) / 6, 10.5, 17), lab = fitText(n.label, r.w - 14, fs);
         s += '<g class="ds-hot mo-tile" tabindex="0" role="button" data-k="' + esc(n.id) + '" style="animation-delay:' + (i * 25) + 'ms" aria-label="' + esc(n.label + ', ' + n.value + (n.kids.length ? ', ' + n.kids.length + ' inside' : '')) + '">' +
           '<rect x="' + f1(r.x + pad) + '" y="' + f1(r.y + pad) + '" width="' + f1(Math.max(0, r.w - pad * 2)) + '" height="' + f1(Math.max(0, r.h - pad * 2)) + '" rx="8" fill="' + shade + '"' + (sel ? ' stroke="' + T.fg + '" stroke-width="3"' : '') + '/>' +
@@ -313,7 +332,7 @@
       const weeks = Math.ceil((this.to - start + DAY) / (7 * DAY)), padL = 30, padT = 20;
       const cell = clamp(Math.floor((W - padL) / weeks) - 2, 6, 18), step = cell + 2, H = padT + 7 * step + 4;
       const vals = Object.values(d.days).map(Number).filter(isFinite), max = Math.max(...vals, 1);
-      const colour = v => (v <= 0 ? T.line : 'color-mix(in srgb,' + T.accent + ' ' + Math.round(25 + (v / max) * 75) + '%,' + T.surface + ')');
+      const colour = v => (v <= 0 ? T.line : mix(T.accent, Math.round(25 + (v / max) * 75), T.surface));
       let s = '', lastMonth = -1;
       ['Mon', '', 'Wed', '', 'Fri', '', ''].forEach((l, i) => { if (l && cell >= 9) s += '<text x="0" y="' + (padT + i * step + cell - 1) + '" font-size="10" fill="' + T.muted + '">' + l + '</text>'; });
       for (let t = start, i = 0; t <= this.to; t += DAY, i++) {

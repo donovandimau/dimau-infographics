@@ -96,6 +96,10 @@
 .gl-see{margin-top:6px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .gl-see button{border:0;background:none;padding:0 2px;color:var(--di-accent,#0b6fa4);font-weight:700;cursor:pointer;text-decoration:underline}
 .gl-term mark{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 22%,transparent);border-radius:3px;color:inherit}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.gl-term mark{background:rgba(11,111,164,.22)}
+}
 `;
   function injectStyle() {
     if (document.getElementById('dg-style')) return;

@@ -61,6 +61,12 @@
 .st-core.fresh .st-band{animation:st-in .35s both}
 @media (max-width:900px){.st{grid-template-columns:minmax(0,1fr)}.st-gauge{position:static}.st-crumbs{display:flex;flex-wrap:wrap;gap:4px}.st-crumbs button{width:auto}}
 @media (prefers-reduced-motion:reduce){.st-core{transition:none}.st-core.fresh .st-band{animation:none}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.st-crumbs button,.st-crumbs button:hover{background:var(--di-surface,#fff);border-left:5px solid var(--c,var(--di-line,#cfd6de))}
+.st-band{background:linear-gradient(90deg,var(--c) 0 7px,transparent 7px),var(--di-surface,#fff);padding-left:17px}
+.st-band:hover,.st-band.on{background:linear-gradient(90deg,var(--c) 0 12px,transparent 12px),var(--di-surface,#fff)}
+}
 `;
   function injectStyle() {
     if (document.getElementById('st-style')) return;

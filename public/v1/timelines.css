@@ -103,3 +103,9 @@
 .tl.narrow .sb-gap::before,.tl.narrow .sb-gap::after{left:9px}
 .tl.narrow .sb-item.ms .sb-dot{margin-left:-12px}
 @media (prefers-reduced-motion:reduce){.sb-card,.sb-fill,.sb-dot{transition:none}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.sb-card::after,.sb-item.r .sb-card::after,.tl.narrow .sb-card::after{background:var(--c);opacity:.6}
+.sb-meta span.sb-era{background:none;border-color:var(--c)}
+.sb.spot .sb-item.cur .sb-card{box-shadow:0 0 0 1px var(--c),0 16px 34px -18px rgba(0,0,0,.6)}
+}

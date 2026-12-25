@@ -72,3 +72,8 @@
 .dc.narrow .ss-graphic{grid-row:1;top:calc(var(--ss-top,0px) + 8px);height:min(46vh,340px);z-index:1;background:var(--di-bg,#eef7fb);border-radius:12px}
 .dc.narrow .ss-steps{grid-row:2;gap:40vh;padding:10vh 0 20vh;position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.rr-row,.pg-u,.pg-lab,.ss-step{transition:none!important}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.lg-table tr.lg-row:hover td{background:rgba(11,111,164,.06)}
+.lg-table tr.lg-detail td{background:rgba(11,111,164,.05)}
+}
