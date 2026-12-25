@@ -5,10 +5,15 @@
 - `public/v1/motion.js` rebuilt from `motion/`; main's own source builds to main's file byte for byte, so only this change is in it. Dimau Visuals does not use `preview`, so its copy can stay.
 - `tests/smoke.cjs` (chart-video) now notes every clock reading and each new picture, and picks a card mid-draw. It fails on the old page every time and passed 16 of 16 here; before, it failed about half the time.
 - To undo: revert the pull request.
+## 2026-12-24 - Claude (Creator Builder) - December security fixes for Next.js
+- Next.js goes from 16.4.6 to 16.5.3. The makers mended eight faults on 15 December 2026 (16.5.2 and 15.5.31), five of them serious. Nothing suggests anyone used them here.
+- Tests, type check and build pass. The home page, vault, studio and API were compared with main at 320, 390 and 1440 wide: same words and answers. The live address serves only the plain files in `public/`, so nothing changes there.
+- `tests/next-security.test.mjs` fails if an older Next.js comes back in `package.json` or the lock file.
+- No page, wording or setting was changed. To undo: revert the pull request.
 
 ## 2026-12-24 - Claude - Home page: short page, subjects as tiles, opening in the premium colours
 
-- Owner asked how to improve the page, then gave the go-ahead for the first two points. Not merged: draft PR, waiting for his merge.
+- Owner asked how to improve the page, then gave the go-ahead for the first two points. Merged on his instruction ("merge it") as PR #106 on 24 Dec and checked live at 390x844 and 1440x900: new headline, 27 tiles, picking a subject opens only that subject, no page errors, `sw.js` VERSION `2026-12-24-home-tiles` served. GitHub checks did not run on the PR (account billing lock); the same checks were run locally and passed, except `tests/render.test.ts`, which was not run.
 - Length: the page was about 32,000px on desktop and 44,000px on a phone. Each subject (26 families plus the four opening cards) is now a coloured tile under "Pick a subject" with its chart count. A subject's charts stay folded until its tile is picked; one subject shows at a time, with an "All subjects" button to go back. "All charts" in the dropdown still shows everything. Links such as `/#charts` or `/#pv-boxplot` open the right subject. Folded subjects keep their width (class `is-shut`, not `hidden`), so all 33 live charts still draw. The "Which apps use which" table scrolls inside a 420px box. Page is now about 3,000px on desktop and 4,600px on a phone.
 - Opening: new headline "Charts you can touch", one main button (Browse the charts) and "Add one to an app" (jumps to `#add`). Navy, sky and coral in place of the cream box and serif font. The FijiLearn chart, its label, source line and three links are kept; the chart still comes before the photo on a phone (Ops #2595), so on a phone the photo is below the first screen. Caption text sits on the photo. Header "Browse charts" link now readable in dark mode.
 - Nothing removed. No change under `public/v1/`. `sw.js` VERSION `2026-12-24-home-tiles`.
