@@ -33,3 +33,21 @@ test('every copy of Next.js in the lock file is mended', () => {
   assert.ok(versions.length > 0, 'no copy of next found in the lock file');
   for (const version of versions) assert.ok(mended(version), `the lock file holds next ${version}`);
 });
+
+// Six faults in domutils up to 4.0.2 let a deeply nested file slow or stop the part that turns charts into pictures.
+// Mended in 4.1.0 (https://github.com/advisories/GHSA-42h4-gpjh-8xhf and five more). linkedom's own parts still ask for
+// older copies, so package.json holds every copy at the mended one. This stops an old copy coming back.
+function domutilsMended(version) {
+  const m = /^(\d+)\.(\d+)\.\d+$/.exec(version);
+  return !!m && (+m[1] > 4 || (+m[1] === 4 && +m[2] >= 1));
+}
+test('the domutils rule tells mended copies from older ones', () => {
+  for (const good of ['4.1.0', '4.1.2', '4.2.0', '5.0.0']) assert.ok(domutilsMended(good), good);
+  for (const old of ['3.2.2', '4.0.2', '2.8.0', '4.1.0-beta.1', '', 'latest']) assert.ok(!domutilsMended(old), old);
+});
+test('every copy of domutils in the lock file is mended', () => {
+  const { packages } = JSON.parse(read('package-lock.json'));
+  const found = Object.entries(packages).filter(([path]) => /(^|\/)node_modules\/domutils$/.test(path));
+  assert.ok(found.length > 0, 'no copy found: if linkedom no longer uses domutils, these two tests and the override can go');
+  for (const [path, entry] of found) assert.ok(domutilsMended(entry.version), `${path} is ${entry.version}`);
+});
