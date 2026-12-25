@@ -26,11 +26,11 @@ const StoryWords=(()=>{
  const percentage=/[%％‰]|\b(percent\w*|pcts?|per cent)\b/i; // not "pc", which is also short for pieces
  const heat=/[°º℃℉]|\b(deg(rees?|c|f)?|celsius|centigrade|fahrenheit|kelvin|temperatures?|temps?)\b/i, warm=/[°º℃℉]|\b(celsius|fahrenheit)\b/i; // "Degrees awarded" is a count
  const goods='(?:kg|kilo|kilogram|gram|g|lb|pound|tonne|litre|l|gallon|metre|km|kilometre|mile|dozen|unit|item|piece|bottle|loaf|bag|bundle|heap|plate)s?';
- const each=new RegExp('\\b(average|avg|mean|median|typical|proportion|per (?:capita|hour|night|trip)|(?:per|each|every) (?:\\d+ ?)?(?:person|head|adult|child|student|pupil|household|'+goods+')|costs? (?:of|for) (?:an?|one|1) '+goods+')\\b','i');
+ const each=new RegExp('\\b(average|avg|mean|median|typical|proportion|per (?:capita|hour|night|trip)|(?:per|each|every) (?:\\d+ ?)?(?:person|head|adult|child|student|pupil|household|'+goods+')|costs? (?:of|for) (?:an?|one|1) '+goods+'|(?:an?|one|1) '+goods+' costs?|how much (?:is|are) (?!spent|paid|left|owed|made|sold))\\b','i');
  const measured=/\/|\b(per|rates?|ratio|index|years? old|yrs? old|yo|ages?|each|tall|high|deep|prices?|kmh|kph|kmph|mph|kmpl|mpg|knots?|kts?|bpm|hz|khz|mhz|ghz|db|hpa|kpa|mbar|mmhg|psi|bmi|ph)\b/i;
  const people=/^(people|persons?|men|women|children|adults|students|pupils|teachers|workers|staff|members|players|villagers|visitors|guests|customers|users|voters|patients|families|households|homes|houses|villages|schools|shops|cars|boats|vehicles|reviews|ratings|votes|answers|replies|responses|calls|sales|tickets|records)$/i;
  // What is measured one by one, wherever it is in the name of the thing: "Bread price list", "Ages in the team", "Top speed".
- const single=/\b(prices?|pricing|fares?|tariffs?|ages?|expectanc(?:y|ies)|life ?spans?|speeds?|velocit(?:y|ies)|heights?|altitudes?|elevations?|depths?|humidity|densit(?:y|ies)|pressures?|temperatures?|wages?|salar(?:y|ies)|rates?|ratings?|rank(?:s|ings?)?|ratios?|index|indices|inflation|bmi|gpa|iq|(?:hourly|minimum|starting) (?:pay|earnings|charges?|costs?|fees?)|(?:birth|body) ?weights?|(?:water|tide|river|sea|sound|noise) levels?)\b/g;
+ const single=/\b(prices?|pricing|fares?|tariffs?|ages?|expectanc(?:y|ies)|life ?spans?|speeds?|velocit(?:y|ies)|heights?|altitudes?|elevations?|depths?|humidity|densit(?:y|ies)|pressures?|temperatures?|wages?|salar(?:y|ies)|rates?|ratings?|rank(?:s|ings?)?|ratios?|index|indices|inflation|bmi|gpa|iq|(?:hourly|minimum|starting) (?:pay|earnings|charges?|costs?|fees?)|(?:birth|body|baby) ?weights?|(?:exam|test) (?:marks?|scores?)|shoe sizes?|pulse|(?:water|tide|river|sea|sound|noise) levels?)\b/g;
  // ...unless it only describes something that is counted: a price basket, age groups, speed cameras, wages paid.
  const counted=/\b(baskets?|groups?|bands?|brackets?|distribution|populations?|people|users|customers|homes|visitors|workers|earners|pensions?|pensioners?|cameras?|boats?|fines?|tickets?|sensors?|complaints?|claims?|reviews?|payments?|sales|sold|income|revenue|takings|budgets?|bills?|spending|subsid(?:y|ies))\b/;
  const money=/^(wages?|salar(y|ies)|fares?|tariffs?|rates?|(hourly|minimum|starting) .*)$/,settled=/\b(paid|collected|taken|owed|received|costs?|expenses?)\b/;
@@ -41,7 +41,7 @@ const StoryWords=(()=>{
   if(/\bhow (much older|old|tall|high|deep|fast|quick|hot|warm|cold|steep|dense)\b/.test(title))return true;
   return title.split(/[:;,()[\]–—|?!/]+|\s-+\s|\b(?:and|vs|versus)\b|&|\+/).some(part=>{
    if(/^\s*(by|at|with) /.test(part))return false;
-   const subject=part.split(/\b(?:of|for|in|at|by|from|to|with|on|across|between|during|since|until|over|per|around|among)\b/).find(t=>!opening.test(t))||'';
+   const subject=part.split(/\b(?:of|for|in|at|by|from|to|with|on|across|between|during|since|until|over|per|around|among|before|after|while|when|as|above|below|under|without)\b/).find(t=>!opening.test(t))||'';
    return [...subject.matchAll(single)].some(m=>{
     const rest=subject.slice(m.index+m[0].length);
     return !(counted.test(rest)||money.test(m[0])&&settled.test(rest));
