@@ -6,6 +6,7 @@
 - On a phone each subject's pictures are a sideways swipe row. The page is long again by choice (about 38,000px on desktop, 36,000px on a phone); pictures load only as they are reached.
 - New: `public/previews/` (302 pictures, light and dark, 4.6 MB in all) drawn from each chart's own demo page by `node tools/make-previews.cjs [ids]`. Run it for any new or changed chart; `tests/smoke.cjs` fails if a listed chart has no picture. When a picture is redrawn, raise `?v=` in `public/index.html`.
 - `sw.js` VERSION `2026-12-25-graphs-open`; it now keeps up to 260 pictures and fonts instead of 60. Nothing under `public/v1/` changed.
+- Strata's layers were squashed to a sliver in its half-width card on desktop; the page now gives them the full width.
 - Seen, not changed: in Rankrace on a narrow screen the smallest bars' names and amounts overlap. That is in the chart itself.
 - To undo: revert the pull request.
 
