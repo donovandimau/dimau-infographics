@@ -73,8 +73,8 @@ async function pdfText(file,pageNumber){
   return await readScan(canvas)
  }catch(e){
   if(/^Setting up fake worker failed/.test(e?.message))throw pdfLost();
-  // A fault inside the reader is no use to a person; what to do instead is.
-  throw /^(Type|Reference)Error$/.test(e?.name)?Error('This browser could not read the PDF. '+PHOTO_INSTEAD):e
+  // A person cannot use the reader's own fault text, so say what to do instead and keep the fault as the cause.
+  throw /^(Type|Reference)Error$/.test(e?.name)?Error('Something went wrong inside the PDF reader. '+PHOTO_INSTEAD,{cause:e}):e
  }finally{await job.destroy()}
 }
 async function inspectDocument(){

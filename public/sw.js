@@ -17,7 +17,7 @@ workbox.precaching.cleanupOutdatedCaches();
 // Save the home page and its styles on the first visit, so the site still opens offline.
 self.addEventListener('install', e => e.waitUntil(Promise.all([
   caches.open(APP + '-pages').then(c => c.addAll(['/', '/stories/'].map(path => new Request(path, { cache: 'reload' })))),
-  caches.open(APP + '-code').then(c => c.addAll(['studio.css?v=111a','profiles.js?v=104b','look.js?v=105a','words.js?v=111d','studio.js?v=111b','workbook.js','atlas.js','questions.js?v=111a','scenarios.js?v=111a','review.js?v=104b','documents.js?v=117a','film.js?v=111c'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
+  caches.open(APP + '-code').then(c => c.addAll(['studio.css?v=111a','profiles.js?v=104b','look.js?v=105a','words.js?v=111d','studio.js?v=111b','workbook.js','atlas.js','questions.js?v=111a','scenarios.js?v=111a','review.js?v=104b','documents.js?v=117b','film.js?v=111c'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
   caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js'].map(path => new Request(path, { cache: 'reload' })))),
   caches.open(APP + '-code').then(c => Promise.all(['/site.css', '/old-phones.js?v=20261225a'].map(path => c.add(new Request(path, { cache: 'reload' })))))
 ]).catch(() => {})));

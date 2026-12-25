@@ -41,6 +41,7 @@ const market = pdf([['Market takings', 'Dalo 1,240', 'Yaqona 860', 'Total 2,100'
       await p.locator('#transfer').click(); await p.locator('#apply').click(); assert.equal(await p.locator('#chart .row').count(), 2, name);
       assert.deepEqual(p.problems, [], name); await p.context().close(); console.log(name, 'passed');
     }
+    // A reader this browser cannot parse stands in for an old browser: 'let 1' fails in every one. A reader that is not reached says something else, below.
     for (const size of [[320, 568], [390, 844], [1440, 900]]) {
       const p = await open(size, p => p.route('**/pdf.min.mjs*', r => r.fulfill({ contentType: 'text/javascript', body: 'class A{static{}} let 1;' })));
       const [note] = await read(p, market);
@@ -57,7 +58,7 @@ const market = pdf([['Market takings', 'Dalo 1,240', 'Yaqona 860', 'Total 2,100'
     }
     console.log('line lost and back passed');
     const p = await open([390, 844], p => p.route('**/pdf.min.mjs*', r => r.fulfill({ contentType: 'text/javascript', body: 'export const GlobalWorkerOptions={},getDocument=()=>({promise:Promise.resolve({numPages:1,getPage:()=>nothing()}),destroy(){}})' })));
-    assert.equal((await read(p, market))[0], 'Unable to read the document. This browser could not read the PDF. Take a photo or a screenshot of the page and choose that here instead.');
+    assert.equal((await read(p, market))[0], 'Unable to read the document. Something went wrong inside the PDF reader. Take a photo or a screenshot of the page and choose that here instead.');
     console.log('fault inside the reader passed');
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
