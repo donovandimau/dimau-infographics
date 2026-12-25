@@ -1,3 +1,11 @@
+## 2026-12-25 - Claude - Rankrace: amounts no longer cover the names
+
+- Owner said yes to fixing the overlap on phones. Rankrace took a fixed 70px off every bar, so on a narrow screen small bars went below zero and their amounts slid over the names. It also drew small bars shorter than their real share, at every width.
+- Now the end of the track keeps room for the longest amount and the bars share the rest in proportion. The name column narrows on small screens (32%, never more than the 170px it was), so a very long name shortens with dots sooner on a phone.
+- `public/v1/charts.js` and `charts.css`, so every app using Rankrace gets it. No option, event or name changed. Loader 1.28.2.
+- The home page picture of Rankrace is redrawn (`?v=2`). `sw.js` VERSION `2026-12-25-rankrace`.
+- `tests/smoke.cjs` now fails if an amount covers a name or a bar, or runs off the edge. Also measured at 320, 390, 820 and 1440 wide through all eight weeks. To undo: revert the pull request.
+
 ## 2026-12-25 - Claude (Creator Builder) - Chart video: your own colours and font
 
 - Colours on the Chart video page (`/video/`) now has "My own" beside Light and Dark: bars and lines, background and words, each by picker or exact code, and four fonts. The preview, MP4 and GIF all use them, and they stay with the draft on that device.

@@ -807,11 +807,11 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
   document.querySelectorAll('.family-list a').forEach(link => {
     const id = link.getAttribute('href').split('/')[2];
     const box = document.createElement('picture'), dark = document.createElement('source'), img = new Image(640, 480);
-    dark.media = '(prefers-color-scheme: dark)'; dark.srcset = '/previews/' + id + '-dark.webp?v=1';
+    dark.media = '(prefers-color-scheme: dark)'; dark.srcset = '/previews/' + id + '-dark.webp?v=2';
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
     img.onerror = () => box.remove(); // no picture yet: the name and words still show
     box.append(dark, img); link.prepend(box);
-    img.src = '/previews/' + id + '-light.webp?v=1';
+    img.src = '/previews/' + id + '-light.webp?v=2';
   });
   picker.addEventListener('change', () => { const to = document.getElementById(picker.value); picker.value = ''; if (to) go(to); });
   tiles.addEventListener('click', event => {

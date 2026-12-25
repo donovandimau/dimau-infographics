@@ -1488,6 +1488,14 @@ const PAGES = [
       return '8 stages, total 206, filter by holder (mouse and keyboard), bar jumps to a stage, CSS file matches';
   } },
   { url: '/templates/rankrace/', name: 'rankrace', check: async p => {
+      for (const at of [0, 3.5, 7]) { // no amount may cover a name or a bar, or run off the end
+        await p.evaluate(i => window.timeline.seek(i), at); await p.waitForTimeout(500);
+        const clash = await p.evaluate(() => [...document.querySelectorAll('.rr-row:not(.out)')].filter(r => {
+          const box = c => r.querySelector(c).getBoundingClientRect(), v = box('.rr-val');
+          return v.left < box('.rr-name').right || v.left < box('.rr-fill').right || v.right > box('.rr-track').right + 1;
+        }).map(r => r.textContent).join());
+        if (clash) throw new Error('amounts overlap at ' + at + ': ' + clash);
+      }
       await p.evaluate(() => window.timeline.seek(7));
       const note = await p.textContent('.rr-note');
       if (!/leads in Week 8/.test(note)) throw new Error('no leader sentence: ' + note);
