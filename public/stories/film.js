@@ -4,8 +4,8 @@
  let snap,script,secs,voice,music,voiceURL,filmURL,mic,recording,animation,job,audio,feeds=[],active=false;
  const tell=text=>$('filmState').textContent=text;
  const duration=()=>secs*snap.values.length;
- function lines(value,x,y,w,size,max=2,color='#f1fbff',weight=500){
-  g.font=weight+' '+size+'px system-ui';g.fillStyle=color;let row='',all=[];
+ function lines(value,x,y,w,size,max=2,color=look?look.ink:'#f1fbff',weight=500){
+  g.font=weight+' '+size+'px '+(look?Look.fonts[look.font].family:'system-ui');g.fillStyle=color;let row='',all=[];
   for(const word of value.split(/\s+/)){
    if(row&&g.measureText(row+' '+word).width>w){all.push(row);row=word}else row+=(row?' ':'')+word
   }
@@ -22,29 +22,30 @@
   secs=Math.min(20,Math.max(2,+$('pace').value||5));
   [canvas.width,canvas.height]=({wide:[1280,720],square:[960,960],tall:[720,1280]})[$('aspect').value];
   timeline.max=duration();draw(+timeline.value);
-  tell(snap.labels.length+' chapters · '+fmt(duration())+' seconds · '+canvas.width+' × '+canvas.height)
+  tell(snap.labels.length+' chapters · '+fmt(duration())+' seconds · '+canvas.width+' × '+canvas.height+(look&&Look.sentence(look)?'. '+Look.sentence(look):''))
  }
  function draw(t){
   const w=canvas.width,h=canvas.height,pad=w*.065,wide=w>h;
   const i=Math.min(snap.values.length-1,Math.floor(t/secs)),n=snap.values[i],f=Math.min(1,(t-i*secs)/Math.min(1,secs*.45)),smooth=1-(1-f)**3;
-  const bg=g.createRadialGradient(w*(.68+.15*smooth),h*.28,1,w*.7,h*.3,w);bg.addColorStop(0,'#17485a');bg.addColorStop(1,'#041522');g.fillStyle=bg;g.fillRect(0,0,w,h);
-  const accent=$('accent').value;
-  lines(($('studioBrand').value||'Dimau Infographics')+'    /    '+(i+1)+' of '+snap.values.length,pad,h*.091,w*.68,22,1,accent,700);
+  const own=look&&Look.shades(look);
+  let bg=look?.bg;if(!own){bg=g.createRadialGradient(w*(.68+.15*smooth),h*.28,1,w*.7,h*.3,w);bg.addColorStop(0,'#17485a');bg.addColorStop(1,'#041522')}g.fillStyle=bg;g.fillRect(0,0,w,h);
+  const accent=(look||Look.standard).bar;
+  lines(($('studioBrand').value||'Dimau Infographics')+'    /    '+(i+1)+' of '+snap.values.length,pad,h*.091,w*.68,22,1,own?look.ink:accent,700);
   const logo=$('brandmark');
   if(!logo.hidden&&logo.naturalWidth){const k=Math.min(.14*w/logo.naturalWidth,.09*h/logo.naturalHeight);g.drawImage(logo,w-pad-k*logo.naturalWidth,h*.025,logo.naturalWidth*k,logo.naturalHeight*k)}
   lines(snap.title,pad,h*.19,w-2*pad,wide?44:39,2);
   const baseY=wide?h*.47:h*.38;
-  lines(snap.labels[i],pad,baseY,wide?w*.41:w-2*pad,wide?38:34,1,'#ffcf89',650);
-  lines(fmt(n)+' '+snap.unit,pad,baseY+(wide?88:68),wide?w*.4:w-2*pad,wide?70:57,1,'#f5ffff',750);
+  lines(snap.labels[i],pad,baseY,wide?w*.41:w-2*pad,wide?38:34,1,own?look.ink:'#ffcf89',650);
+  lines(fmt(n)+' '+snap.unit,pad,baseY+(wide?88:68),wide?w*.4:w-2*pad,wide?70:57,1,own?look.ink:'#f5ffff',750);
   const max=Math.max(1,...snap.values),start=Math.max(0,Math.min(i-2,snap.values.length-5)),x=wide?w*.54:pad,y=wide?h*.31:h*.49,bw=w-x-pad;
   for(let j=start;j<Math.min(start+5,snap.values.length);j++){
    const top=y+(j-start)*(wide?58:h*.046);
-   lines(snap.labels[j],x,top+17,bw,17,1,j===i?'white':'#c0d6df');
-   g.fillStyle='#345464';g.fillRect(x,top+25,bw,13);g.fillStyle=j===i?accent:'#7199ac';
+   lines(snap.labels[j],x,top+17,bw,17,1,own?j===i?look.ink:own.soft:j===i?'white':'#c0d6df');
+   g.fillStyle=own?own.field:'#345464';g.fillRect(x,top+25,bw,13);g.fillStyle=j===i?accent:own?own.rest:'#7199ac';
    g.fillRect(x,top+25,bw*snap.values[j]/max*(j===i?smooth:1),13);
   }
   lines(script[i]||snap.labels[i],pad,h*.78,w-2*pad,wide?25:23,wide?3:5);
-  lines(snap.source,pad,h*.958,w-2*pad,16,1,'#b4cddd');
+  lines(snap.source,pad,h*.958,w-2*pad,16,1,own?own.soft:'#b4cddd');
   g.fillStyle=accent;g.fillRect(0,h-7,w*t/duration(),7)
  }
  function stop(cancel=true){
@@ -128,6 +129,7 @@
   }catch{stream?.getTracks().forEach(t=>t.stop());mic=null;tell('Microphone unavailable. Choose an existing audio file instead.')}finally{recording=false}
  };
  function halt(){if(mic?.state==='recording')mic.stop();if(active)stop()}
+ window.addEventListener('chartupdate',()=>{if($('film').open&&snap&&!active)draw(+timeline.value)});
  $('film').ontoggle=()=>{if($('film').open)sync();else halt()};
  for(const id of ['aspect','pace','studioBrand','script'])$(id).onchange=()=>sync();
  timeline.oninput=()=>draw(+timeline.value);$('rescript').onclick=()=>sync(true);

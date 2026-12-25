@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-24-home-tiles';              // bump on every release
+const VERSION = '2026-12-25-own-colours';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
 const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 
@@ -17,7 +17,7 @@ workbox.precaching.cleanupOutdatedCaches();
 // Save the home page and its styles on the first visit, so the site still opens offline.
 self.addEventListener('install', e => e.waitUntil(Promise.all([
   caches.open(APP + '-pages').then(c => c.addAll(['/', '/stories/'].map(path => new Request(path, { cache: 'reload' })))),
-  caches.open(APP + '-code').then(c => c.addAll(['studio.css','profiles.js?v=104b','studio.js?v=104b','workbook.js','atlas.js','questions.js','scenarios.js?v=104b','review.js?v=104b','documents.js','film.js'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
+  caches.open(APP + '-code').then(c => c.addAll(['studio.css?v=105a','profiles.js?v=104b','look.js?v=105a','studio.js?v=105a','workbook.js','atlas.js','questions.js','scenarios.js?v=104b','review.js?v=104b','documents.js','film.js?v=105a'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
   caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js'].map(path => new Request(path, { cache: 'reload' })))),
   caches.open(APP + '-code').then(c => c.add(new Request('/site.css', { cache: 'reload' })))
 ]).catch(() => {})));

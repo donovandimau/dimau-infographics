@@ -33,7 +33,7 @@ const origin=process.env.STORY_ORIGIN||'http://127.0.0.1:8091';
  await click('save');await click('restore');
  await p.locator('summary').filter({hasText:'Ask about'}).click();await p.fill('#query','largest');await p.locator('#query').press('Enter');assert.match(await read('answer'),/30/);
  await p.locator('#test summary').click();await click('challenge');await p.fill('#guess','25');await p.locator('#guess').press('Enter');assert.match(await read('result'),/5 away/);
- await p.locator('summary').filter({hasText:'Export'}).click();
+ await p.locator('summary').filter({hasText:'Export & share'}).click();
  for(const id of ['csv','svg','png','project',...(width===1440?['gif','mp4']:[])]){
   const file=p.waitForEvent('download',{timeout:45000});await click(id);
   const dl=await file;const size=fs.statSync(await dl.path()).size;assert(size>10);console.log(width,id,size);
