@@ -1,3 +1,9 @@
+## 2026-12-24 - Claude (Creator Builder) - December security fixes for Next.js
+- Next.js goes from 16.4.6 to 16.5.3. The makers mended eight faults on 15 December 2026 (16.5.2 and 15.5.31), five of them serious. Nothing suggests anyone used them here.
+- Tests, type check and build pass. The home page, vault, studio and API were compared with main at 320, 390 and 1440 wide: same words and answers. The live address serves only the plain files in `public/`, so nothing changes there.
+- `tests/next-security.test.mjs` fails if an older Next.js comes back in `package.json` or the lock file.
+- No page, wording or setting was changed. To undo: revert the pull request.
+
 ## 2026-12-24 - Claude - Home page: short page, subjects as tiles, opening in the premium colours
 
 - Owner asked how to improve the page, then gave the go-ahead for the first two points. Merged on his instruction ("merge it") as PR #106 on 24 Dec and checked live at 390x844 and 1440x900: new headline, 27 tiles, picking a subject opens only that subject, no page errors, `sw.js` VERSION `2026-12-24-home-tiles` served. GitHub checks did not run on the PR (account billing lock); the same checks were run locally and passed, except `tests/render.test.ts`, which was not run.
