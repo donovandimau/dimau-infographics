@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/video/video.css?v=20261222b">
+<link rel="stylesheet" href="/video/video.css?v=20261225a">
 <script src="https://cdn.dimau-fintech.com/dimau-switcher.js" defer></script>
 </head>
 <body>
@@ -62,6 +62,19 @@
       <fieldset class="cv-seg"><legend>Colours</legend>
         <label><input type="radio" name="theme" value="light" checked><span>Light</span></label>
         <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        <label id="ownChoice" hidden><input type="radio" name="theme" value="own"><span>My own</span></label>
+      </fieldset>
+      <fieldset class="cv-own" id="own" hidden><legend>Your colours and font</legend>
+        <p class="cv-sample" id="sample" aria-hidden="true"><b>Your words</b><span id="slices"></span></p>
+        <div class="cv-colour"><label for="bar">Bars and lines</label><input id="bar" type="color"><input id="barCode" aria-label="Colour code for the bars and lines" maxlength="12" spellcheck="false" autocomplete="off" autocapitalize="off"></div>
+        <div class="cv-colour"><label for="bg">Background</label><input id="bg" type="color"><input id="bgCode" aria-label="Colour code for the background" maxlength="12" spellcheck="false" autocomplete="off" autocapitalize="off"></div>
+        <div class="cv-colour"><label for="ink">Words</label><input id="ink" type="color"><input id="inkCode" aria-label="Colour code for the words" maxlength="12" spellcheck="false" autocomplete="off" autocapitalize="off"></div>
+        <p class="cv-note" id="codeNote" role="status"></p>
+        <div class="cv-warn" id="lookWarn" role="status" hidden><p id="lookWarnText"></p><button class="btn" id="mend" type="button">Make it easy to read</button></div>
+        <label>Font <select id="font"></select></label>
+        <button class="btn" id="fromStory" type="button" hidden>Use my Story studio colours</button>
+        <p class="cv-note" id="ownNote" role="status"></p>
+        <small>A ring’s other slices get colours that go with these and can be told apart. Words on a photo stay white.</small>
       </fieldset>
       <h2 id="which">Card 1</h2>
       <label>Show as
@@ -93,7 +106,9 @@
 <script src="/templates/barchart/sample-data.js"></script>
 <script src="/templates/linechart/sample-data.js"></script>
 <script src="/v1/motion.js?v=20261224a"></script>
-<script src="/video/video.js?v=20261224a"></script>
+<script src="/stories/look.js?v=105a"></script>
+<script src="/video/colours.js?v=20261225a"></script>
+<script src="/video/video.js?v=20261225a"></script>
 <script src="/dimau-pwa.js" data-vendor="cdn" data-sw="/sw.js" defer></script>
 <script src="https://volau.dimau-fintech.com/dimau-consistency.js" defer></script>
 <script src="/dimau-share.js" defer></script>

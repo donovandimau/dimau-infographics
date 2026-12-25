@@ -5,6 +5,8 @@
   if (!M) { $('stage').textContent = 'The video maker did not load. Check your connection and open this page again.'; return; }
   var NAMES = { title: 'Title', number: 'Big number', bar: 'Bars', line: 'Line', area: 'Filled line', donut: 'Ring', picture: 'Picture' };
   var CHARTS = ['bar', 'line', 'area', 'donut'], FONT = 'Manrope, system-ui, sans-serif';
+  // The person's own colours need two more small files. Without them the page works as before, in Light and Dark.
+  var V = typeof VideoColours === 'undefined' ? null : VideoColours, L = V && Look;
 
   // The example uses the library's own real figures.
   function starter() {
@@ -21,7 +23,12 @@
   function restore() {
     try {
       var saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && Object.prototype.hasOwnProperty.call(NAMES, c.type); })) return saved;
+      if (saved && Array.isArray(saved.cards) && saved.cards.length && saved.cards.length <= M.LIMITS.cards && saved.cards.every(function (c) { return c && Object.prototype.hasOwnProperty.call(NAMES, c.type); })) {
+        // Colours that cannot be read are left out whole, and the video goes back to Light.
+        saved.look = V ? V.read(saved.look) : saved.look;
+        if (!saved.look) { delete saved.look; if (saved.theme === 'own') saved.theme = 'light'; }
+        return saved;
+      }
     } catch (e) { /* no saved copy, or storage is off */ }
     return null;
   }
@@ -33,7 +40,8 @@
   var story = restore() || starter(), at = 0, shown = null, turn = 0, timer = 0, job = null, playing = false;
 
   function toMotion() {
-    return { size: story.size, theme: story.theme, font: FONT, cards: story.cards.map(function (c, i) {
+    var own = V && story.theme === 'own' && story.look;
+    return { size: story.size, theme: own ? V.theme(own) : story.theme, font: own ? V.fonts[own.font].family : FONT, cards: story.cards.map(function (c, i) {
       var out = Object.assign({}, c);
       if (CHARTS.indexOf(c.type) >= 0) {
         try { out.points = M.parseRows(c.rows); } catch (e) { throw Error('Card ' + (i + 1) + ': ' + e.message); }
@@ -87,6 +95,7 @@
     $('remove').disabled = story.cards.length === 1;
     document.querySelectorAll('[name=size]').forEach(function (r) { r.checked = r.value === story.size; });
     document.querySelectorAll('[name=theme]').forEach(function (r) { r.checked = r.value === story.theme; });
+    showLook();
   }
   function changed(refill) {
     list();
@@ -153,7 +162,65 @@
     changed(true);
   };
   $('nophoto').onclick = function () { dropPhoto(story.cards[at]); changed(true); };
-  document.querySelectorAll('[name=size],[name=theme]').forEach(function (r) { r.onchange = function () { story[r.name] = r.value; changed(true); }; });
+  document.querySelectorAll('[name=size],[name=theme]').forEach(function (r) {
+    r.onchange = function () {
+      $('ownNote').textContent = '';
+      if (r.value === 'own' && !story.look) {
+        // Start from the colours set in the Story studio in this tab, or else from what is on the screen now.
+        var made = storyLook(), now = M.THEMES[story.theme] || M.THEMES.light;
+        if (made) $('ownNote').textContent = 'These are your Story studio colours.';
+        story.look = made || { bar: now.series[0], bg: now.bg, ink: now.ink, font: 'standard' };
+      }
+      story[r.name] = r.value;
+      changed(true);
+    };
+  });
+
+  // The person's own colours and font.
+  var PARTS = { bar: 'Bars and lines', bg: 'Background', ink: 'Words' };
+  function storyLook() {
+    try { return V && V.fromStory(JSON.parse(sessionStorage.getItem('dimau.story.look'))); } catch (e) { return null; }
+  }
+  function showLook() {
+    var l = story.look, on = !!V && story.theme === 'own' && !!l;
+    $('ownChoice').hidden = !V;
+    $('own').hidden = !on;
+    if (!on) return;
+    Object.keys(PARTS).forEach(function (k) { $(k).value = $(k + 'Code').value = l[k]; $(k + 'Code').removeAttribute('aria-invalid'); });
+    $('codeNote').textContent = '';
+    $('font').value = l.font;
+    $('sample').style.cssText = 'background:' + l.bg + ';color:' + l.ink;
+    $('sample').style.fontFamily = V.fonts[l.font].family;
+    $('slices').replaceChildren.apply($('slices'), V.slices(l).map(function (c) { var i = document.createElement('i'); i.style.background = c; return i; }));
+    var poor = L.sentence(l), made = storyLook();
+    $('lookWarnText').textContent = poor;
+    $('lookWarn').hidden = !poor;
+    $('fromStory').hidden = !made || ['bar', 'bg', 'ink', 'font'].every(function (k) { return made[k] === l[k]; });
+  }
+  function setLook(change, note) {
+    story.look = Object.assign({}, story.look, change);
+    $('ownNote').textContent = note || '';
+    showLook();
+    changed();
+  }
+  if (V) {
+    Object.keys(V.fonts).forEach(function (k) { $('font').append(new Option(V.fonts[k].name, k)); });
+    Object.keys(PARTS).forEach(function (k) {
+      var set = function (v) { var change = {}; change[k] = v; setLook(change); }, box = $(k + 'Code');
+      $(k).oninput = function () { set($(k).value); };
+      box.onchange = function () {
+        var c = L.code(box.value);
+        if (c) return set(c);
+        box.setAttribute('aria-invalid', 'true');
+        $('codeNote').textContent = PARTS[k] + ': that is not a colour code. Type # and six letters or numbers, like #0a7d4b. Still using ' + story.look[k] + '.';
+      };
+    });
+    $('font').onchange = function () { setLook({ font: $('font').value }); };
+    $('mend').onclick = function () { setLook(L.mended(story.look), 'Changed so everything can be read.'); $('bar').focus({ preventScroll: true }); };
+    $('fromStory').onclick = function () { setLook(storyLook(), 'These are your Story studio colours.'); $('bar').focus({ preventScroll: true }); };
+    // Coming back from the Story studio with the Back button: offer the colours chosen there.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) showLook(); });
+  }
   var move = function (by) { var c = story.cards.splice(at, 1)[0]; at += by; story.cards.splice(at, 0, c); changed(true); };
   $('earlier').onclick = function () { move(-1); };
   $('later').onclick = function () { move(1); };
@@ -171,6 +238,7 @@
     $('mp4').disabled = $('gif').disabled = true;
     $('cancel').hidden = $('progress').hidden = false;
     $('progress').value = 0;
+    var hard = V && story.theme === 'own' ? L.sentence(story.look) : '';
     $('status').textContent = 'Making your ' + format.toUpperCase() + '. Keep this page open.';
     try {
       file = await M.exportVideo(toMotion(), { format: format, signal: job.signal, onProgress: function (p) { $('progress').value = p; } });
@@ -181,7 +249,7 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-      $('status').textContent = 'Saved ' + name + '.' + format + ' (' + (file.size / 1048576).toFixed(1) + ' MB).';
+      $('status').textContent = 'Saved ' + name + '.' + format + ' (' + (file.size / 1048576).toFixed(1) + ' MB).' + (hard ? ' ' + hard : '');
     } catch (e) {
       $('status').textContent = e.name === 'AbortError' ? 'Cancelled.' : e.message;
     } finally {

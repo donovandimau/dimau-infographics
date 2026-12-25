@@ -253,7 +253,7 @@ The `.css` files are generated from the `STYLE` string inside each family file: 
 
 ## Chart videos
 
-`/video/` turns numbers into an animated video: cards (title, big number, bars, line, filled line, ring, picture), wide, square or tall, saved as MP4 or GIF. Everything is drawn in the visitor's browser; no file or number is uploaded. The draft stays in that browser, without photos.
+`/video/` turns numbers into an animated video: cards (title, big number, bars, line, filled line, ring, picture), wide, square or tall, saved as MP4 or GIF. Everything is drawn in the visitor's browser; no file or number is uploaded. The draft stays in that browser, without photos. Colours are Light, Dark or My own: exact codes for bars, background and words, four fonts, and a ring palette worked out from them (`public/video/colours.js`).
 
 Any app can use the same maker:
 
