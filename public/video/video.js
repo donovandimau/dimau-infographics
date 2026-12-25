@@ -98,10 +98,12 @@
   function setPlaying(on) { playing = on; $('play').textContent = on ? 'Pause' : 'Play'; }
 
   async function draw() {
-    var mine = ++turn, next, index = at;
+    var mine = ++turn, next, index = at, rest = startOf(index) + secondsOf(story.cards[index]) - 0.5;
     try {
       var host = document.createElement('div');
       next = await M.preview(host, toMotion(), {
+        // Open on the finished card being edited. Seeking there afterwards showed the first card for a moment.
+        at: index ? rest : undefined,
         onTime: function (s, length) { if (mine !== turn) return; $('seek').value = s; $('time').textContent = clock(s) + ' / ' + clock(length); },
         onState: function (on) { if (mine === turn) setPlaying(on); }
       });
@@ -113,6 +115,8 @@
       return;
     }
     if (mine !== turn) { next.destroy(); return; }
+    // Another card was picked while this was being drawn: draw that one, don't jump back.
+    if (index !== at) { next.destroy(); return draw(); }
     if (shown) shown.destroy();
     shown = next;
     $('error').textContent = '';
@@ -121,8 +125,6 @@
     $('seek').max = next.length;
     $('seek').disabled = $('play').disabled = false;
     setPlaying(false);
-    var rest = startOf(index) + secondsOf(story.cards[index]) - 0.5;
-    if (index) next.seek(rest);
     $('seek').value = rest;
     $('time').textContent = clock(rest) + ' / ' + clock(next.length);
   }
