@@ -29,7 +29,7 @@
   const i=Math.min(snap.values.length-1,Math.floor(t/secs)),n=snap.values[i],f=Math.min(1,(t-i*secs)/Math.min(1,secs*.45)),smooth=1-(1-f)**3;
   const own=look&&Look.shades(look);
   let bg=look?.bg;if(!own){bg=g.createRadialGradient(w*(.68+.15*smooth),h*.28,1,w*.7,h*.3,w);bg.addColorStop(0,'#17485a');bg.addColorStop(1,'#041522')}g.fillStyle=bg;g.fillRect(0,0,w,h);
-  const accent=(look||Look.standard).bar;
+  const accent=(look||(typeof plain==='undefined'?Look.standard:plain)).bar;
   lines(($('studioBrand').value||'Dimau Infographics')+'    /    '+(i+1)+' of '+snap.values.length,pad,h*.091,w*.68,22,1,own?look.ink:accent,700);
   const logo=$('brandmark');
   if(!logo.hidden&&logo.naturalWidth){const k=Math.min(.14*w/logo.naturalWidth,.09*h/logo.naturalHeight);g.drawImage(logo,w-pad-k*logo.naturalWidth,h*.025,logo.naturalWidth*k,logo.naturalHeight*k)}

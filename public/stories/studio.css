@@ -102,3 +102,5 @@ details button{margin:3px 1px}
 .looked #status,.looked #delta{color:var(--ink)}
 @media print{article.looked{background:var(--panel)!important}article.looked *{color:var(--ink)!important}}
 @media(max-width:380px){.lookrow{grid-template-columns:minmax(0,1fr) 44px 92px;gap:6px}.lookrow label{font-size:13px}#look{padding-inline:10px}}
+#words{color:var(--ink)}
+#copyWords{margin-bottom:12px}
