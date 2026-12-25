@@ -24,9 +24,31 @@ function getPairs(text){
  }
  return {pairs,skipped}
 }
+const PHOTO_INSTEAD='Take a photo or a screenshot of the page and choose that here instead.';
+// The PDF reader walks through a stream with "for await", which Chrome before 124 and many iPhones cannot do by themselves.
+function walkStreams(){
+ const streams=window.ReadableStream&&ReadableStream.prototype;
+ if(!streams||streams[Symbol.asyncIterator])return;
+ Object.defineProperty(streams,Symbol.asyncIterator,{configurable:true,writable:true,value:async function*(){
+  const reader=this.getReader();let over=false;
+  try{for(;;){
+   const part=await reader.read().catch(e=>{over=true;throw e});
+   if(part.done){over=true;return}
+   yield part.value
+  }}finally{if(!over)await reader.cancel();reader.releaseLock()}
+ }})
+}
+// A browser never asks again for a script it could not load, so each new try has its own address.
+let pdfTry='';
+const pdfLost=()=>{pdfTry='?try='+Date.now();return Error('The PDF reader could not load. Check the connection and press Read this page again.')};
+async function openPdfReader(){
+ walkStreams();
+ try{return await import('./vendor/pdf.min.mjs'+pdfTry)}
+ catch(e){throw e instanceof SyntaxError?Error('This browser is too old to read a PDF. '+PHOTO_INSTEAD):pdfLost()}
+}
 async function pdfText(file,pageNumber){
- const pdf=await import('./vendor/pdf.min.mjs');
- pdf.GlobalWorkerOptions.workerSrc='/stories/vendor/pdf.worker.min.mjs';
+ const pdf=await openPdfReader();
+ pdf.GlobalWorkerOptions.workerSrc='/stories/vendor/pdf.worker.min.mjs'+pdfTry;
  const job=pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,maxImageSize:16000000,stopAtErrors:true});
  try{
   const doc=await job.promise;
@@ -49,6 +71,10 @@ async function pdfText(file,pageNumber){
   const canvas=node('canvas');canvas.width=Math.ceil(view.width);canvas.height=Math.ceil(view.height);
   await page.render({canvasContext:canvas.getContext('2d'),viewport:view}).promise;
   return await readScan(canvas)
+ }catch(e){
+  if(/^Setting up fake worker failed/.test(e?.message))throw pdfLost();
+  // A fault inside the reader is no use to a person; what to do instead is.
+  throw /^(Type|Reference)Error$/.test(e?.name)?Error('This browser could not read the PDF. '+PHOTO_INSTEAD):e
  }finally{await job.destroy()}
 }
 async function inspectDocument(){

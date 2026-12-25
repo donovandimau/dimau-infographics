@@ -131,3 +131,22 @@ test('the front page keeps its words readable without oklch()', () => {
 test('a closed pop-up is hidden where the browser does not know pop-ups', () => {
   assert.match(read('old-phones.js'), /'dialog:not\(\[open\]\)\{display:none!important\}'/);
 });
+
+// A PDF in the Story studio: browsers from before 2024 cannot walk through a stream by themselves.
+test('a stream can be walked through where the browser cannot do it, and is let go afterwards', async () => {
+  const code = read('stories/documents.js').match(/function walkStreams\(\)\{[\s\S]*?\n\}\n/)[0];
+  class Old { constructor(parts, bad) { Object.assign(this, { parts: [...parts], bad, held: false, stopped: false }); }
+    getReader() { assert.ok(!this.held); this.held = true; const s = this;
+      return { async read() { if (s.parts.length) return { done: false, value: s.parts.shift() }; if (s.bad) throw s.bad; return { done: true }; },
+        async cancel() { if (s.bad) throw s.bad; s.stopped = true; }, releaseLock() { s.held = false; } }; } }
+  const run = Stream => vm.runInNewContext(code + 'walkStreams()', { window: { ReadableStream: Stream }, ReadableStream: Stream });
+  run(Old);
+  const seen = [], all = new Old([1, 2, 3]); for await (const v of all) seen.push(v);
+  assert.deepEqual([seen, all.held, all.stopped], [[1, 2, 3], false, false]);
+  const part = new Old([1, 2, 3]); for await (const v of part) if (v === 2) break;
+  assert.deepEqual([part.held, part.stopped], [false, true]);
+  const bad = new Old([1], Error('line lost')); await assert.rejects(async () => { for await (const v of bad); }, /line lost/); assert.equal(bad.held, false);
+  const own = () => {}; class New { [Symbol.asyncIterator]() {} } New.prototype[Symbol.asyncIterator] = own; run(New);
+  assert.equal(New.prototype[Symbol.asyncIterator], own, "a browser's own way is left alone");
+  run(undefined);
+});

@@ -1,3 +1,12 @@
+## 2026-12-25 - Claude (Creator Builder) - Story studio: a PDF can be read in browsers from before 2024
+
+- Reading a PDF in the Story studio (`/stories/`, Make this mine) stopped with "e is not async iterable" in every Chrome before 124. The PDF reader walks through a stream in a way those browsers lack; `documents.js` now gives it that, and the same page is read there as in a current Chrome. The reader itself is not changed and nothing is downloaded that was not before.
+- Browsers too old for the reader (Chrome 92, tried) say so in plain words and suggest a photo or screenshot of the page, which works there.
+- When the reader cannot be fetched, the page says to check the connection, and pressing Read this page again now works without opening the page afresh.
+- The messages for a wrong page number, a file too big, a locked PDF and a broken PDF are as before.
+- `documents.js` has a `?v=` label now. `sw.js` VERSION `2026-12-25-pdf-older-browsers`. Nothing under `public/v1/` changed.
+- New: `tests/story-pdf.cjs` (real browser; run it as its first lines say) and one test in `tests/old-phones.test.mjs`. Not tried: Safari, Firefox, a real phone. To undo: revert the pull request.
+
 ## 2026-12-25 - Claude (Creator Builder) - Works on iPhones and browsers from before 2023
 
 - The six word charts (`v1/words.js`) could not load on an iPhone before iOS 16.4, in any app: one text pattern looked behind itself. Sentences are now split another way, with the same result on 400,000 made-up texts.
