@@ -64,7 +64,8 @@ test('mix() gives the same colour the browser would, and color-mix() where it is
   assert.equal(copies[0], copies[1]);
   // A stand-in for the canvas: it keeps the last colour when it cannot read the new one, as browsers do.
   const known = { transparent: 'rgba(0, 0, 0, 0)', white: '#ffffff', 'rgb(10, 20, 30)': '#0a141e' };
-  const pen = { v: '#000000', set fillStyle(c) { if (/^#[0-9a-f]{6}$|^rgba/.test(c)) this.v = c; else if (known[c]) this.v = known[c]; }, get fillStyle() { return this.v; } };
+  const pen = { v: '#000000', set fillStyle(c) { if (/^#[0-9a-f]{6}$|^rgba/.test(c)) this.v = c; else if (known[c]) this.v = known[c]; }, get fillStyle() { return this.v; },
+    clearRect() {}, fillRect() {}, getImageData() { return { data: { 'oklch(0.72 0.18 36)': [255, 115, 78, 255] }[this.v] }; } };
   const box = supports => vm.runInNewContext('(function(){' + copies[0] + 'return mix})()', { CSS: { supports: () => supports }, document: { createElement: () => ({ getContext: () => pen }) } });
   const old = box(false);
   assert.equal(old('#0b6fa4', 25, '#ffffff'), 'rgba(194,219,232,1)');
@@ -76,6 +77,8 @@ test('mix() gives the same colour the browser would, and color-mix() where it is
   assert.equal(old('#000000', 50, 'oklch(1 0 0)'), 'rgba(128,128,128,1)');
   known['hsl(0, 0%, 100%)'] = 'rgb(255, 255, 255)'; // some browsers give a solid colour back this way
   assert.equal(old('#000000', 50, 'hsl(0, 0%, 100%)'), 'rgba(128,128,128,1)');
+  known['oklch(0.72 0.18 36)'] = 'oklch(0.72 0.18 36)'; // Safari 15.4 to 16.1 knows this colour but cannot mix
+  assert.equal(old('oklch(0.72 0.18 36)', 50, '#ffffff'), 'rgba(255,185,167,1)');
   assert.equal(box(true)('#0b6fa4', 25, '#ffffff'), 'color-mix(in srgb,#0b6fa4 25%,#ffffff)');
 });
 

@@ -45,6 +45,11 @@
     if (!pen) return null;
     const on = base => { pen.fillStyle = base; pen.fillStyle = c; return pen.fillStyle; }, v = on('#000000');
     if (v !== on('#ffffff')) return null; // a colour this browser does not know
+    if (!/^(#|rgb)/.test(v)) { // Safari 15.4 to 16.1 hands oklch() and the like back as written: paint one dot and read that
+      pen.clearRect(0, 0, 1, 1); pen.fillRect(0, 0, 1, 1);
+      const dot = pen.getImageData(0, 0, 1, 1).data;
+      return [dot[0], dot[1], dot[2], dot[3] / 255];
+    }
     const n = v[0] === '#' ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)) : v.match(/[\d.]+/g).map(Number);
     return n.length < 4 ? n.concat(1) : n;
   }
