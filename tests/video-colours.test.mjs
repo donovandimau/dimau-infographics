@@ -33,6 +33,8 @@ test('the video maker accepts every colour and font as they are', () => {
     const theme = V.theme({ ...good, font }), made = validate({ theme, font: V.fonts[font].family, cards: [{ type: 'title', title: 'A' }] });
     assert.deepEqual([made.theme.bg, made.theme.ink, made.theme.series], ['#fff8e7', '#112233', V.slices(good)]);
     assert.deepEqual([made.theme.muted, made.theme.rule], [theme.muted, theme.rule]);
+    assert.deepEqual([theme.muted, theme.rule], [Look.shades(good).soft, Look.shades(good).rule], 'quiet words and thin guide lines keep their own shades');
+    assert.notEqual(theme.rule, theme.muted); assert.notEqual(theme.rule, theme.ink);
     assert.ok(Look.contrast(theme.muted, theme.bg) >= 4.5);
     assert.equal(made.font, V.fonts[font].family);
   }

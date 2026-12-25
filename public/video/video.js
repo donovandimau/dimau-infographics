@@ -6,7 +6,8 @@
   var NAMES = { title: 'Title', number: 'Big number', bar: 'Bars', line: 'Line', area: 'Filled line', donut: 'Ring', picture: 'Picture' };
   var CHARTS = ['bar', 'line', 'area', 'donut'], FONT = 'Manrope, system-ui, sans-serif';
   // The person's own colours need two more small files. Without them the page works as before, in Light and Dark.
-  var V = typeof VideoColours === 'undefined' ? null : VideoColours, L = V && Look;
+  // So it does on the page a phone kept from before "My own", which a slow line opens with today's scripts (tests/video-old-page.cjs).
+  var V = typeof VideoColours === 'undefined' || !$('ownChoice') ? null : VideoColours, L = V && Look;
 
   // The example uses the library's own real figures.
   function starter() {
@@ -166,7 +167,7 @@
   $('nophoto').onclick = function () { dropPhoto(story.cards[at]); changed(true); };
   document.querySelectorAll('[name=size],[name=theme]').forEach(function (r) {
     r.onchange = function () {
-      $('ownNote').textContent = '';
+      if (V) $('ownNote').textContent = '';
       if (r.value === 'own' && !story.look) {
         // Start from the colours set in the Story studio in this tab, or else from what is on the screen now.
         var made = storyLook(), now = M.THEMES[story.theme] || M.THEMES.light;
@@ -185,8 +186,7 @@
   }
   function showLook() {
     var l = story.look, on = !!V && story.theme === 'own' && !!l;
-    $('ownChoice').hidden = !V;
-    $('own').hidden = !on;
+    if ($('ownChoice')) { $('ownChoice').hidden = !V; $('own').hidden = !on; }
     if (!on) return;
     Object.keys(PARTS).forEach(function (k) { $(k).value = $(k + 'Code').value = l[k]; $(k + 'Code').removeAttribute('aria-invalid'); });
     $('codeNote').textContent = '';

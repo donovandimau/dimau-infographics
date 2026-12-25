@@ -7,6 +7,7 @@
 - Light and Dark draw as before. `public/v1/motion.js` and `public/stories/` are not changed. `sw.js` is not changed: `/video/` always asks the network first, and the changed files have new `?v=` labels.
 - A video's headings are always bold, so the Story studio's Bold font comes across as Plain. Words on a photo stay white.
 - New: `public/video/colours.js`, `tests/video-colours.test.mjs` (runs on every pull request), `tests/video-colours.cjs` (real browser at 320, 390, 820 and 1440). To undo: revert the pull request.
+- On a slow line a returning visitor gets the page their phone kept with today's scripts. `video.js` then works as before, in Light and Dark. `tests/video-old-page.cjs` opens the kept pages: when `video.js` needs a new box, add the commit of the page being replaced.
 ## 2026-12-25 - Claude - Home page: every graph out in the open
 
 - Owner: "images are always better so graphs should all be out in the open". Replaces the folded subjects from 24 Dec.
