@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-const { describe, overTime } = createRequire(import.meta.url)('../public/stories/words.js');
+const { describe, overTime, gap } = createRequire(import.meta.url)('../public/stories/words.js');
 const read = f => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
 const chart = (pairs, more = {}) => ({ title: 'Market sales', unit: 'FJ$', labels: pairs.map(p => p[0]), values: pairs.map(p => p[1]), source: '', ...more });
 
@@ -45,8 +45,10 @@ test('things that do not add up get no total and no share', () => {
 test('told from the title: what is measured one by one gets no total, what is counted keeps it', () => {
   const total = (title, unit = 'FJ$') => /Total/.test(describe(chart([['Suva', 30], ['Nadi', 20], ['Labasa', 25]], { title, unit })));
   for (const no of ['Fuel price in Fiji', 'FUEL PRICE', 'Fuel price Suva 2026', 'Bread price list', 'Price for a loaf', 'What is the price of bread?', 'Comparison of fuel prices', 'Suva: price of taro', 'Bread prices went up', 'Changes in the price of bread', 'Ticket prices', 'Price paid for lunch', 'Taro price (per bundle)', 'Cost of a loaf', 'What a loaf costs', 'How much is a loaf of bread', 'Test scores', 'Cost per 100 km', 'Cost/litre',
-    'Age of chiefs', 'Ages in the team', 'Customer ages', 'How old are our chiefs?', 'Life expectancy', 'Heights of players', 'How tall are the players', 'Speed', 'Wind speed Nadi', 'Hourly wage', 'Minimum wage Fiji', 'Hourly pay', 'Teacher salaries', 'Bus fares', 'Sea temperature', 'Population density', 'Water depth', 'Blood pressure', 'Homes with power (%)', 'Percentages of homes']) assert.equal(total(no), false, no);
-  for (const yes of ['A price basket', 'Explore a household price basket', 'Sales at half price', 'Sales before the price rise', 'How much is spent', 'Rice sold at market price', 'Sales of high price items', 'The cost of living', 'What does a car cost each month?', 'Population by age', 'Tickets sold (by age)', 'Age groups in the village', 'Old age pensions', 'Speed cameras installed', 'Wages paid in May', 'Bus fares collected', 'Money spent on fares', 'Pages read', 'Garage sales', 'Build a trip budget', 'Bags sold each hour', 'Degrees awarded', 'Rent, food and bills', 'Food/drink sales']) assert.equal(total(yes), true, yes);
+    'Age of chiefs', 'Ages in the team', 'Customer ages', 'How old are our chiefs?', 'Life expectancy', 'Heights of players', 'How tall are the players', 'Speed', 'Wind speed Nadi', 'Hourly wage', 'Minimum wage Fiji', 'Hourly pay', 'Teacher salaries', 'Bus fares', 'Sea temperature', 'Population density', 'Water depth', 'Blood pressure', 'Homes with power (%)', 'Percentages of homes',
+    'Weight of the players', 'Weights of our rugby team', 'Player weights', 'My weight', 'Student marks', 'Marks in maths', 'Distance from Suva', 'Distance to school', 'Distances between towns', 'Cost of one coconut', 'Blood sugar', 'My blood sugar level', 'Battery level']) assert.equal(total(no), false, no);
+  for (const yes of ['A price basket', 'Explore a household price basket', 'Sales at half price', 'Sales before the price rise', 'How much is spent', 'Rice sold at market price', 'Sales of high price items', 'The cost of living', 'What does a car cost each month?', 'Population by age', 'Tickets sold (by age)', 'Age groups in the village', 'Old age pensions', 'Speed cameras installed', 'Wages paid in May', 'Bus fares collected', 'Money spent on fares', 'Pages read', 'Garage sales', 'Build a trip budget', 'Bags sold each hour', 'Degrees awarded', 'Rent, food and bills', 'Food/drink sales',
+    'Weight of fish caught', 'Weight of the harvest', 'Weight lifted by the players', 'Distance walked', 'Cost of the wedding', 'Cost of one week', 'My weight loss', 'Batteries sold', 'Blood sugar tests done', 'Sugar sold']) assert.equal(total(yes), true, yes);
   for (const unit of ['pct', 'PCT', 'Percentages', '％', 'C', 'F', 'ºC', 'deg C', 'kmh', 'kph', 'mph', 'knots', 'years old', 'FJ$ each', 'cm tall']) assert.equal(total('Results', unit), false, unit);
   for (const unit of ['c', 'pc', 'cents', 'kg', 'min', 'bags', 'points', 'pages', 'm²', 'units', '']) assert.equal(total('Results', unit), true, unit);
   assert.equal(total('Age of chiefs', 'people'), true); assert.equal(total('Read a rating distribution', 'reviews'), true);
@@ -64,6 +66,10 @@ test('a change in a percentage is said in percentage points, everywhere a change
     assert.match(two, /Biggest rise: Ba and Bua, 10 percentage points each\. Biggest fall: Ra and Nadi, 2 percentage points each\.$/);
     for (const t of [two, describe(chart([['2024', 4], ['2025', 6]], more))]) assert.doesNotMatch(t, /(up|down) [\d.]+%|\(\d/, unit); // no percentage of a percentage
   }
+  // Per thousand is not per hundred, and still no percentage of it.
+  assert.match(describe(chart([['2024', 4], ['2025', 6]], { title: 'Births', unit: '‰' })), /up 2\.$/);
+  assert.doesNotMatch(describe(chart([['Ba', 20], ['Bua', 30]], { title: 'Births', unit: '‰' }), { before: { name: '2024', values: [10, 20] } }), /percentage|Total/);
+  assert.equal(gap(2, '‰'), ''); assert.equal(gap(2, '%'), '2 percentage points');
   assert.match(describe(chart([['2024', 40], ['2025', 60]], { title: 'Homes with power (%)', unit: 'units' })), /up 20\.$/);
   assert.match(describe(chart([['2024', 4], ['2025', 6]])), /up FJ\$2 \(50%\)\.$/);
 });
@@ -108,6 +114,6 @@ test('every ready story reads well: no blanks, no broken numbers', () => {
 });
 test('the page, the saved list for no signal and the script agree on the file', () => {
   const page = read('stories/index.html'), sw = read('sw.js');
-  for (const f of ['words.js', 'studio.js', 'studio.css', 'scenarios.js', 'questions.js']) { const tag = new RegExp(f.replace('.', '\\.') + '\\?v=(\\w+)'); assert.equal(tag.exec(page)[1], tag.exec(sw)[1], f); }
+  for (const f of ['words.js', 'studio.js', 'studio.css', 'film.js', 'scenarios.js', 'questions.js']) { const tag = new RegExp(f.replace('.', '\\.') + '\\?v=(\\w+)'); assert.equal(tag.exec(page)[1], tag.exec(sw)[1], f); }
   assert.ok(page.indexOf('words.js') < page.indexOf('studio.js?'), 'the words load before the page that uses them');
 });
