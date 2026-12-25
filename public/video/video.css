@@ -46,7 +46,7 @@
 @media (max-width: 380px) { .cv-colour { grid-template-columns: minmax(0, 1fr) 44px 92px; gap: 6px; } .cv-edit .cv-colour label { font-size: 13px; } .cv-edit .cv-colour input:not([type="color"]) { padding-inline: 7px; } }
 .cv-note { font-weight: 600; font-size: 14px; }
 .cv-note:empty { display: none; }
-.cv-warn { display: grid; gap: 10px; padding: 10px 12px; border: 1px solid #c98a00; border-left-width: 5px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+.cv-warn { scroll-margin: 12px; display: grid; gap: 10px; padding: 10px 12px; border: 1px solid #c98a00; border-left-width: 5px; border-radius: 10px; font-weight: 600; font-size: 14px; }
 .cv-error { margin: 0; font-weight: 600; color: #a92a12; }
 .cv-error:empty { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cv-error { color: #ff9d85; } }

@@ -39,9 +39,11 @@
 
   var story = restore() || starter(), at = 0, shown = null, turn = 0, timer = 0, job = null, playing = false;
 
+  // A draft in the person's own colours is shown in Light when the files for them did not arrive; the draft keeps them.
+  function themeNow() { return story.theme === 'own' && !V ? 'light' : story.theme; }
   function toMotion() {
     var own = V && story.theme === 'own' && story.look;
-    return { size: story.size, theme: own ? V.theme(own) : story.theme, font: own ? V.fonts[own.font].family : FONT, cards: story.cards.map(function (c, i) {
+    return { size: story.size, theme: own ? V.theme(own) : themeNow(), font: own ? V.fonts[own.font].family : FONT, cards: story.cards.map(function (c, i) {
       var out = Object.assign({}, c);
       if (CHARTS.indexOf(c.type) >= 0) {
         try { out.points = M.parseRows(c.rows); } catch (e) { throw Error('Card ' + (i + 1) + ': ' + e.message); }
@@ -94,7 +96,7 @@
     $('later').disabled = at === story.cards.length - 1;
     $('remove').disabled = story.cards.length === 1;
     document.querySelectorAll('[name=size]').forEach(function (r) { r.checked = r.value === story.size; });
-    document.querySelectorAll('[name=theme]').forEach(function (r) { r.checked = r.value === story.theme; });
+    document.querySelectorAll('[name=theme]').forEach(function (r) { r.checked = r.value === themeNow(); });
     showLook();
   }
   function changed(refill) {
@@ -207,10 +209,13 @@
     Object.keys(V.fonts).forEach(function (k) { $('font').append(new Option(V.fonts[k].name, k)); });
     Object.keys(PARTS).forEach(function (k) {
       var set = function (v) { var change = {}; change[k] = v; setLook(change); }, box = $(k + 'Code');
+      // On a small phone the warning can open below the screen. Wait a moment, so a tap already on its way still lands.
+      var reveal = function () { setTimeout(function () { if (!$('lookWarn').hidden) $('lookWarn').scrollIntoView({ block: 'nearest' }); }, 200); };
       $(k).oninput = function () { set($(k).value); };
+      $(k).onchange = reveal;
       box.onchange = function () {
         var c = L.code(box.value);
-        if (c) return set(c);
+        if (c) { set(c); return reveal(); }
         box.setAttribute('aria-invalid', 'true');
         $('codeNote').textContent = PARTS[k] + ': that is not a colour code. Type # and six letters or numbers, like #0a7d4b. Still using ' + story.look[k] + '.';
       };
@@ -264,6 +269,7 @@
   $('cancel').onclick = function () { if (job) job.abort(); };
   window.addEventListener('beforeunload', function (e) { if (job) e.preventDefault(); });
 
+  if (story.theme !== themeNow()) $('status').textContent = 'Your own colours did not load, so this is in Light. Open the page again to get them back.';
   list();
   fill();
   draw();

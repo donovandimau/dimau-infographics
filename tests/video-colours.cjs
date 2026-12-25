@@ -22,7 +22,7 @@ const share = (px, want) => want.map(hex => { const c = [1, 3, 5].map(i => parse
 
       // Untouched: Light, with nothing of the new part showing.
       assert.equal(await id('own').isVisible(), false); await p.locator('#cards button').nth(1).click();
-      await drawn(() => type('rows', 'Suva, 40\nNadi, 25\nLabasa, 12\nLautoka, 9')); await drawn(() => id('type').selectOption('donut'));
+      await drawn(() => type('rows', 'Suva, 40\nNadi, 25\nLabasa, 22\nLautoka, 19\nBa, 18\nTavua, 17\nSigatoka, 16\nLevuka, 15')); await drawn(() => id('type').selectOption('donut'));
       let s = await seen('#fffdf7', '#08756e', '#c2472b'); assert.ok(s[0] > .5 && s[1] > .01 && s[2] > .01, 'Light as before ' + s);
 
       // My own starts from what is on the screen, so nothing jumps.
@@ -35,7 +35,7 @@ const share = (px, want) => want.map(hex => { const c = [1, 3, 5].map(i => parse
       await type('barCode', '#0A7D4B'); await type('bgCode', 'fff8e7'); await drawn(() => type('inkCode', '#123'));
       assert.deepEqual([await id('bar').inputValue(), await id('ink').inputValue()], ['#0a7d4b', '#112233']);
       const slices = await p.evaluate(() => VideoColours.slices(JSON.parse(localStorage.getItem('dimau-chart-video-v1')).look));
-      s = await seen('#fff8e7', ...slices.slice(0, 4)); assert.ok(s[0] > .5 && s.slice(1).every(n => n > .005), 'ring ' + s);
+      s = await seen('#fff8e7', ...slices); assert.equal(new Set(slices).size, 8); assert.ok(s[0] > .5 && s.slice(1).every(n => n > .005), 'ring ' + s);
       assert.equal(await p.locator('#slices i').count(), 8);
       await drawn(() => id('bar').evaluate(el => { el.value = '#aa0055'; el.dispatchEvent(new Event('input', { bubbles: true })); }));
       assert.equal(await id('barCode').inputValue(), '#aa0055'); assert.ok((await seen('#aa0055'))[0] > .01);
@@ -55,7 +55,7 @@ const share = (px, want) => want.map(hex => { const c = [1, 3, 5].map(i => parse
 
       // Hard to read: said beside the colours, and one tap puts it right.
       await type('inkCode', '#ffffff'); assert.match(await id('lookWarnText').innerText(), /words are hard to read.*darker/);
-      assert.ok(await inView('mend'), 'the repair button is on screen at ' + width);
+      await p.waitForTimeout(400); assert.ok(await inView('mend'), 'the repair button is on screen at ' + width);
       if (shots) await p.screenshot({ path: `${shots}/warn-${width}.png` });
       if (width === 1440) {
         await p.locator('#cards button').nth(2).click(); await id('remove').click(); await p.locator('#cards button').first().click(); await drawn(() => id('remove').click());
@@ -106,7 +106,11 @@ const share = (px, want) => want.map(hex => { const c = [1, 3, 5].map(i => parse
     assert.equal(await blocked.inputValue('#bg'), '#ffffff');
     for (const lost of ['**/look.js*', '**/colours.js*']) {
       const q = await b.newPage(); q.on('pageerror', e => errors.push(e.message)); await q.route(lost, r => r.abort());
-      await q.goto(origin + '/video/'); await q.waitForSelector('#stage canvas'); assert.equal(await q.locator('#ownChoice').isVisible(), false, lost); await q.close();
+      // A draft in the person's own colours: drawn in Light, said so, and the colours are still kept for next time.
+      await q.addInitScript(() => localStorage.setItem('dimau-chart-video-v1', JSON.stringify({ size: 'wide', theme: 'own', look: { bar: '#aa0055', bg: '#fff8e7', ink: '#112233', font: 'book' }, cards: [{ type: 'bar', title: 'Kept', rows: 'A, 1\nB, 2', seconds: 2 }] })));
+      await q.goto(origin + '/video/'); await q.waitForSelector('#stage canvas'); assert.equal(await q.locator('#ownChoice').isVisible(), false, lost);
+      assert.equal(await q.locator('[name=theme]:checked').inputValue(), 'light'); assert.match(await q.innerText('#status'), /own colours did not load.*in Light/);
+      await q.fill('#title', 'Changed'); assert.deepEqual(await q.evaluate(() => { const v = JSON.parse(localStorage.getItem('dimau-chart-video-v1')); return [v.theme, v.look.bar, v.cards[0].title]; }), ['own', '#aa0055', 'Changed']); await q.close();
     }
     assert.deepEqual(errors, []); console.log('no storage and lost files passed');
   } finally { await b.close(); }
