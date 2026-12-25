@@ -28,7 +28,7 @@ const StoryWords=(()=>{
  function moment(label){
   const t=label.toLowerCase().trim();let m;
   if(/^(1[89]|20)\d\d$/.test(t))return {kind:'year',at:+t};
-  if(/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(t))return {kind:'date',at:+t.replaceAll('-','')};
+  if(/^\d{4}-\d\d-\d\d$/.test(t)){const day=new Date(t+'T00:00:00Z');return !isNaN(day)&&day.toISOString().slice(0,10)===t?{kind:'date',at:+day}:null}
   if(m=/^(day|week|month|quarter|term|year|q) ?(\d{1,3})$/.exec(t))return {kind:m[1],at:+m[2]};
   if(m=/^(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?: ((?:19|20)\d\d))?$/.exec(t)){
    const n=months.indexOf(m[1].slice(0,3));return m[2]?{kind:'dated month',at:m[2]*12+n}:{kind:'month',at:n,loop:12};
@@ -49,6 +49,7 @@ const StoryWords=(()=>{
   return !loop||gone<loop;
  }
  function describe(chart,{total='Total',example=false,period=null,before=null,every=false}={}){
+  if(chart.values.length<2)return ''; // the studio draws two rows or more, so there is nothing to compare
   const unit=tidy(chart.unit),names=chart.labels.map(tidy),v=chart.values,all=sum(v),whole=adds(chart);
   // FJ$ goes in front and % behind. Any other unit is said once, so nobody reads "1 bananas".
   const front=/^[A-Za-z]{0,3}[$£€]$/.test(unit),amount=n=>front?unit+number(n):unit==='%'?number(n)+'%':number(n);
@@ -66,7 +67,9 @@ const StoryWords=(()=>{
    const ids=where(v,n);
    say(word+': '+who(ids)+', '+amount(n)+(ids.length>1?' each':'')+(whole&&word==='Highest'&&ids.length===1?' ('+percent(n/all)+' of the total)':'')+'.');
   }
-  const move=(from,to)=>{const gap=round(to-from);return (gap>0?'up ':'down ')+amount(Math.abs(gap))+(from>0&&unit!=='%'?' ('+percent(Math.abs(gap)/from)+')':'')};
+  // 10 to 20 degrees is not twice as warm, so a temperature gets the difference only.
+  const warmth=/°|\b(degrees?|celsius|temperatures?)\b/i.test(chart.unit+' '+chart.title);
+  const move=(from,to)=>{const gap=round(to-from);return (gap>0?'up ':'down ')+amount(Math.abs(gap))+(from>0&&unit!=='%'&&!warmth?' ('+percent(Math.abs(gap)/from)+')':'')};
   if(hi!==lo&&overTime(chart.labels)){
    const a=v[0],b=v.at(-1);
    say('First to last: '+names[0]+' '+amount(a)+', '+names.at(-1)+' '+amount(b)+', '+(a===b?'the same':move(a,b))+'.');

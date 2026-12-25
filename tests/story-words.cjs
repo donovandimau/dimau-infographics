@@ -27,7 +27,7 @@ const origin = process.env.STORY_ORIGIN || 'http://127.0.0.1:8091', shots = proc
       // They follow each change, undo, and the button that hides the original ticks.
       await go('budget'); await id('next').click(); await set('amount', '400');
       assert.match(await words(), /Total: FJ\$1,700\..*Compared with the original figures, the total is down FJ\$100 \(5\.6%\)\. Biggest fall: Food, from FJ\$500 to FJ\$400\./);
-      await id('compare').click(); assert.doesNotMatch(await words(), /Compared/); await id('compare').click();
+      await id('compare').click(); assert.doesNotMatch(await words(), /Compared/); assert.doesNotMatch(await save('web'), /Compared with/); await id('compare').click(); assert.match(await save('web'), /Compared with the original figures/);
       await id('undo').click(); assert.doesNotMatch(await words(), /Compared/); assert.match(await words(), /Total: FJ\$1,800/);
       await id('views').getByText('Share', { exact: true }).click();
       assert.equal(await p.locator('#chart svg').getAttribute('aria-describedby'), 'words');

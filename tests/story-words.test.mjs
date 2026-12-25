@@ -25,6 +25,7 @@ test('ties, all the same and all nothing', () => {
   const none = describe(chart([['Jan', 0], ['Feb', 0], ['Mar', 0]]), { every: true });
   assert.match(none, /Total: FJ\$0\. All 3 are the same: FJ\$0\./); assert.doesNotMatch(none, /NaN|Infinity|%/);
 });
+test('nothing to compare says nothing', () => { assert.equal(describe(chart([])), ''); assert.equal(describe(chart([['A', 1]])), ''); });
 test('decimals add up without dust, and a share is never rounded to all or nothing', () => {
   assert.match(describe(chart([['A', .1], ['B', .2]])), /Total: FJ\$0\.3\./);
   assert.match(describe(chart([['A', 1e9], ['B', .01]])), /over 99\.9% of the total/);
@@ -40,9 +41,11 @@ test('things that do not add up get no total and no share', () => {
   for (const more of [{ unit: 'pages' }, { unit: 'litres' }, { title: 'Costs per month' }, { title: 'A price basket' }, { title: 'Operating hours' }]) assert.match(describe(chart([['A', 40], ['B', 70]], more)), /Total: /, JSON.stringify(more));
 });
 test('first to last is said only for times that run forwards', () => {
-  for (const yes of [['January', 'February', 'April'], ['Nov', 'Dec', 'Jan'], ['2019', '2020', '2024'], ['Week 1', 'Week 2', 'Week 10'], ['Q1', 'Q2'], ['Friday', 'Saturday', 'Sunday', 'Monday'], ['Dec 2025', 'Jan 2026'], ['2026-01-31', '2026-02-01']]) assert.equal(overTime(yes), true, yes.join());
-  for (const no of [['March', 'February'], ['2024', '2019'], ['Suva', 'Nadi'], ['May', 'Suva'], ['Jan', '2024'], ['Jan', 'January'], ['Week 2', 'Week 1'], ['Jan', 'Mar', 'Feb'], ['Jan 2026', 'Dec 2025'], ['12', '15'], ['March for women', 'April fair']]) assert.equal(overTime(no), false, no.join());
+  for (const yes of [['January', 'February', 'April'], ['Nov', 'Dec', 'Jan'], ['2019', '2020', '2024'], ['Week 1', 'Week 2', 'Week 10'], ['Q1', 'Q2'], ['Friday', 'Saturday', 'Sunday', 'Monday'], ['Dec 2025', 'Jan 2026'], ['2026-01-31', '2026-02-01'], ['2024-02-29', '2024-03-01']]) assert.equal(overTime(yes), true, yes.join());
+  for (const no of [['March', 'February'], ['2024', '2019'], ['Suva', 'Nadi'], ['May', 'Suva'], ['Jan', '2024'], ['Jan', 'January'], ['Week 2', 'Week 1'], ['Jan', 'Mar', 'Feb'], ['Jan 2026', 'Dec 2025'], ['12', '15'], ['2026-02-31', '2026-03-01'], ['2026-01-00', '2026-01-02'], ['March for women', 'April fair']]) assert.equal(overTime(no), false, no.join());
   assert.match(describe(chart([['January', 120], ['February', 90], ['March', 168]])), /First to last: January FJ\$120, March FJ\$168, up FJ\$48 \(40%\)\./);
+  for (const more of [{ unit: '°C' }, { unit: 'degrees' }, { unit: 'C', title: 'Sea temperature' }]) assert.match(describe(chart([['May', 10], ['June', 20]], more)), /June 20, up 10\./);
+  assert.match(describe(chart([['May', 10], ['June', 20]], { title: 'Fish prices' })), /up FJ\$10 \(100%\)/); // a price can double
   assert.match(describe(chart([['2024', 0], ['2025', 4]])), /up FJ\$4\./); // nothing to take a share of
   assert.match(describe(chart([['2024', 4], ['2025', 9], ['2026', 4]])), /2026 FJ\$4, the same\./);
 });

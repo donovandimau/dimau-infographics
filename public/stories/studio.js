@@ -404,7 +404,7 @@ $('web').onclick=()=>{
  if($('scenarioReport').checked&&$('scenarios').open&&!$('applyCase').disabled){
   paper.body.append(node('h2','What if'),node('p',$('outcome').textContent),$('caseTable').cloneNode(true));
  }
- const b=artwork(),words=inWords({compare:true});
+ const b=artwork(),words=inWords({compare:original});
  b.text().then(svg=>{
   const graphic=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
   graphic.querySelector('desc')?.remove();paper.body.append(graphic);
