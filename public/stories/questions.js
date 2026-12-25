@@ -22,15 +22,17 @@
   if(n===undefined)n=exact>=0?-1:patterns.findIndex(p=>p.test(q));
   const idx=exact>=0?exact:d.labels.findIndex(l=>l.length>1&&q.includes(l.toLowerCase()));
   let result;
+  // Said in English only: nobody fluent has checked these words in the other languages.
+  const change=round(total-sum(base)),moved=lang.value==='en'&&typeof StoryWords!=='undefined'&&StoryWords.gap(change,d.unit)||money(change);
   if(n===1||n===2||n<0&&idx>=0){
    const a=n===1?hi:n===2?lo:v[idx],ids=n<0?[idx]:v.map((x,i)=>x===a?i:-1).filter(i=>i>=0);
    choose(ids[0]);result=(n<0?'':op[n]+' · ')+ids.map(i=>d.labels[i]).join(', ')+' = '+money(a);
   }else if(n===0)result=op[n]+' = '+money(total);
   else if(n===3)result=op[n]+' = '+fmt(total)+' ÷ '+v.length+' ≈ '+money(total/v.length);
-  else if(n===4)result=op[n]+' = '+fmt(total)+' − '+fmt(sum(base))+' = '+money(round(total-sum(base)));
+  else if(n===4)result=op[n]+' = '+fmt(total)+' − '+fmt(sum(base))+' = '+moved;
   else if(n===5)result=op[n]+' · '+fmt(lo)+' – '+money(hi);
   else return out.textContent=op.join(' · ');
-  out.textContent=result+(lang.value==='en'?' · '+['There are '+v.length+' items.','Average = total divided by the number of items.','Range '+fmt(lo)+' to '+money(hi),'Change from original total '+money(round(total-sum(base))),'Rows '+v.length+' · '+d.source][$('level').selectedIndex]:'');
+  out.textContent=result+(lang.value==='en'?' · '+['There are '+v.length+' items.','Average = total divided by the number of items.','Range '+fmt(lo)+' to '+money(hi),'Change from original total '+moved,'Rows '+v.length+' · '+d.source][$('level').selectedIndex]:'');
  }
  $('ask').onsubmit=e=>{e.preventDefault();solve()};
  lang.onchange=()=>{current?.abort();buttons()};buttons();

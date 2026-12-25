@@ -23,7 +23,7 @@
   if(pay())after[1-i]=round(50-n);
   const total=sum(after),difference=round(total-sum(d.values));
   const delta=round(n-v);
-  result.textContent=d.labels[i]+' moves from '+money(v)+' to '+money(n)+'. '+(pay()?'The seller keeps '+money(after[0])+' and the fee is '+money(after[1])+'. The payment stays at FJ$50.':'Total '+money(total)+' ('+(difference>0?'+':'')+money(difference)+'). '+(limit()?'Remaining '+money(round(limit()-total))+'. ':'')+(reference()?'Applying creates a separate editable copy.':''));
+  result.textContent=d.labels[i]+' moves from '+money(v)+' to '+money(n)+'. '+(pay()?'The seller keeps '+money(after[0])+' and the fee is '+money(after[1])+'. The payment stays at FJ$50.':'Total '+money(total)+' ('+(difference>0?'+':'')+(typeof StoryWords!=='undefined'&&StoryWords.gap(difference,d.unit)||money(difference))+'). '+(limit()?'Remaining '+money(round(limit()-total))+'. ':'')+(reference()?'Applying creates a separate editable copy.':''));
   const rows=[['Item','Now','What if','Change'],...d.labels.map((label,j)=>[label,d.values[j],after[j],round(after[j]-d.values[j])])];
   const grid=node('table');grid.style.tableLayout='fixed';grid.style.overflowWrap='anywhere';
   rows.forEach((row,j)=>{const tr=node('tr');for(const val of row)tr.append(node(j?'td':'th',typeof val==='number'?fmt(val):val));grid.append(tr)});
