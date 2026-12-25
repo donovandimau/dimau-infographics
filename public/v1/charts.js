@@ -50,7 +50,7 @@
 .rr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rr-frame{font:800 clamp(34px,6vw,64px)/1 var(--di-display,inherit);color:var(--di-accent,#0b6fa4);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .rr-board{position:relative;margin-top:10px}
-.rr-row{position:absolute;left:0;right:0;display:grid;grid-template-columns:minmax(80px,170px) minmax(0,1fr);gap:10px;align-items:center;transition:transform .45s cubic-bezier(.3,.7,.3,1),opacity .3s}
+.rr-row{position:absolute;left:0;right:0;display:grid;grid-template-columns:minmax(76px,min(170px,32%)) minmax(0,1fr);gap:10px;align-items:center;transition:transform .45s cubic-bezier(.3,.7,.3,1),opacity .3s}
 .rr-row.out{opacity:0;pointer-events:none}
 .rr-name{font-size:14px;font-weight:700;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rr-track{position:relative;height:100%}
@@ -181,16 +181,18 @@
       const top = Math.min(this.o.top, this.items.length), max = Math.max(...vals) || 1, rh = this.o.rowH;
       this.$board.style.height = top * rh + 'px';
       const fmt = v => fmtNum(v, { prefix: this.data.prefix, suffix: this.data.suffix, compact: this.data.compact });
+      // Keep room at the end of the track for the longest amount, so bars share what is left in proportion and no amount covers a name.
+      if (!this._room) this._room = Math.ceil(Math.max(...this.frames.map(f => Math.max(...this.items.map(it => fmt(+f.values[it.id] || 0).length)))) * 8.2) + 8;
       order.forEach((idx, rank) => {
-        const r = this.rows[idx], it = this.items[idx], w = (vals[idx] / max) * 100;
+        const r = this.rows[idx], it = this.items[idx], bar = '(100% - ' + this._room + 'px) * ' + Math.max(0, vals[idx] / max).toFixed(5);
         r.style.setProperty('--c', colorFor(this.el, it, idx));
         r.style.height = rh + 'px';
         r.style.transform = 'translateY(' + (Math.min(rank, top) * rh) + 'px)';
         r.classList.toggle('out', rank >= top);
-        r.querySelector('.rr-fill').style.width = 'calc(' + w + '% - 70px)';
+        r.querySelector('.rr-fill').style.width = 'calc(' + bar + ')';
         const val = r.querySelector('.rr-val');
         val.textContent = fmt(vals[idx]);
-        val.style.left = 'calc(' + w + '% - 64px)';
+        val.style.left = 'calc(' + bar + ' + 6px)';
         r.setAttribute('aria-label', (rank + 1) + '. ' + it.label + ': ' + fmt(vals[idx]));
       });
       const fi = Math.round(p);
