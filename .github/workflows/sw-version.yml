@@ -18,5 +18,6 @@ jobs:
       - run: node scripts/check-sw-version.mjs "origin/${{ github.base_ref }}"
       - run: node --test tests/pwa-first-visit.test.mjs
       - run: node --test tests/chart-rows.test.mjs
+      - run: node --test tests/video-colours.test.mjs
       - run: node --test tests/story-look.test.mjs
       - run: node --test tests/story-words.test.mjs

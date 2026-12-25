@@ -1,3 +1,13 @@
+## 2026-12-25 - Claude (Creator Builder) - Chart video: your own colours and font
+
+- Colours on the Chart video page (`/video/`) now has "My own" beside Light and Dark: bars and lines, background and words, each by picker or exact code, and four fonts. The preview, MP4 and GIF all use them, and they stay with the draft on that device.
+- It starts from the colours on the screen, or from the ones set in the Story studio in the same tab. If the Story studio has others later, a button offers them. Nothing is put on without being picked, and nothing is written back to the Story studio.
+- A ring needs up to eight colours. The first is the bar colour; the rest are worked out so each shows on the background (3 to 1 or more) and no two are as close as the closest pair in the Light or Dark sets.
+- Words or bars that are hard to see are pointed out, with one button that puts it right, and again after saving.
+- Light and Dark draw as before. `public/v1/motion.js` and `public/stories/` are not changed. `sw.js` is not changed: `/video/` always asks the network first, and the changed files have new `?v=` labels.
+- A video's headings are always bold, so the Story studio's Bold font comes across as Plain. Words on a photo stay white.
+- New: `public/video/colours.js`, `tests/video-colours.test.mjs` (runs on every pull request), `tests/video-colours.cjs` (real browser at 320, 390, 820 and 1440). To undo: revert the pull request.
+- On a slow line a returning visitor gets the page their phone kept with today's scripts. `video.js` then works as before, in Light and Dark. `tests/video-old-page.cjs` opens the kept pages: when `video.js` needs a new box, add the commit of the page being replaced.
 ## 2026-12-25 - Claude (Creator Builder) - Story studio: the chart in plain words
 
 - Under the chart in the Story studio (`/stories/`) there is now "In words": the title, how many items, the total, the highest with its share, the lowest, first to last when the names are times that run forwards, what changed since the original figures, and the source. "Copy the words" copies them for a caption. The page works them out by rule from the figures; no AI, nothing is sent.
