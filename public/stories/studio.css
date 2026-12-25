@@ -98,7 +98,6 @@ details button{margin:3px 1px}
 #lookPicture svg{display:block;width:100%;height:auto}
 .looked{color:var(--ink)}
 .looked h1,.looked #readout,.looked #chart,.looked #chart button,.looked #chart text{font-family:var(--look-font);font-weight:var(--look-weight)}
-.looked #chart text{font-weight:var(--look-weight)}
 .looked button[aria-pressed=true]:not(.row),.looked #play{color:var(--on-bar)}
 .looked #status,.looked #delta{color:var(--ink)}
 @media print{article.looked{background:var(--panel)!important}article.looked *{color:var(--ink)!important}}

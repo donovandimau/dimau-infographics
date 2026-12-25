@@ -91,7 +91,11 @@ const file = (name, data) => ({ name, mimeType: 'application/json', buffer: Buff
       // The film draws it, and it follows to another story and a reload in this tab.
       await id('film').locator('summary').first().click(); await p.waitForFunction(() => document.querySelector('#frame').getContext('2d').getImageData(3, 3, 1, 1).data[3]);
       assert.deepEqual(await id('frame').evaluate(c => [...c.getContext('2d').getImageData(3, 3, 1, 1).data]), [0, 17, 68, 255]);
-      if (width === 1440) for (const f of ['gif', 'mp4']) { await p.evaluate(() => { document.querySelector('#rows').value = 'Suva,40\nNadi,25'; document.querySelector('#apply').click(); }); assert.ok((await save(f)).length > 5000, f); if (shots) fs.writeFileSync(`${shots}/own.${f}`, await save(f)); }
+      if (width === 1440) for (const f of ['gif', 'mp4']) { await p.evaluate(() => { document.querySelector('#rows').value = 'Suva,40\nNadi,25'; document.querySelector('#apply').click(); }); const film = await save(f); assert.ok(film.length > 5000, f); if (shots) fs.writeFileSync(`${shots}/own.${f}`, film); }
+      // The picker alone reaches the film too: the line along the foot of the frame is drawn in the bar colour.
+      await id('seek').evaluate(el => { el.value = el.max; el.oninput(); });
+      await id('accent').evaluate(el => { el.value = '#ff8800'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+      assert.deepEqual(await id('frame').evaluate(c => [...c.getContext('2d').getImageData(3, c.height - 3, 1, 1).data]), [255, 136, 0, 255]);
       await p.goto(origin + '/stories/?topic=budget'); await p.waitForSelector('#chart .row'); assert.equal(await css('article', 'backgroundColor'), 'rgb(0, 17, 68)');
       await p.evaluate(() => sessionStorage.setItem('dimau.story.look', '{"bg":"javascript:1"}')); await p.reload(); await p.waitForSelector('#chart .row');
       assert.equal(await css('article', 'backgroundColor'), 'rgb(13, 36, 55)');
