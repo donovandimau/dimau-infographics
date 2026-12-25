@@ -45,12 +45,13 @@
     if (!pen) return null;
     const on = base => { pen.fillStyle = base; pen.fillStyle = c; return pen.fillStyle; }, v = on('#000000');
     if (v !== on('#ffffff')) return null; // a colour this browser does not know
-    return v[0] === '#' ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)).concat(1) : v.match(/[\d.]+/g).map(Number);
+    const n = v[0] === '#' ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)) : v.match(/[\d.]+/g).map(Number);
+    return n.length < 4 ? n.concat(1) : n;
   }
   function mix(a, p, b) {
     if (CAN_MIX) return 'color-mix(in srgb,' + a + ' ' + p + '%,' + b + ')';
-    const A = readColour(a), B = readColour(b), k = p / 100;
-    if (!A || !B) return a;
+    // An app's own colour that this browser cannot read gives the library's blue, on white, so the shades still tell figures apart.
+    const A = readColour(a) || [11, 111, 164, 1], B = readColour(b) || [255, 255, 255, 1], k = p / 100;
     const alpha = A[3] * k + B[3] * (1 - k);
     return 'rgba(' + [0, 1, 2].map(i => Math.round(alpha ? (A[i] * A[3] * k + B[i] * B[3] * (1 - k)) / alpha : 0)).join() + ',' + Math.round(alpha * 1000) / 1000 + ')';
   }

@@ -72,7 +72,10 @@ test('mix() gives the same colour the browser would, and color-mix() where it is
   assert.equal(old('rgb(10, 20, 30)', 50, 'white'), 'rgba(133,138,143,1)');
   assert.equal(old('rgba(200, 0, 0, 0.5)', 50, '#0000ff'), 'rgba(67,0,170,0.75)');
   assert.equal(old('transparent', 50, 'transparent'), 'rgba(0,0,0,0)');
-  assert.equal(old('oklch(0.5 0.1 20)', 50, '#ffffff'), 'oklch(0.5 0.1 20)');
+  assert.equal(old('oklch(0.5 0.1 20)', 25, '#ffffff'), old('#0b6fa4', 25, '#ffffff'), "a colour it cannot read gives the library's blue");
+  assert.equal(old('#000000', 50, 'oklch(1 0 0)'), 'rgba(128,128,128,1)');
+  known['hsl(0, 0%, 100%)'] = 'rgb(255, 255, 255)'; // some browsers give a solid colour back this way
+  assert.equal(old('#000000', 50, 'hsl(0, 0%, 100%)'), 'rgba(128,128,128,1)');
   assert.equal(box(true)('#0b6fa4', 25, '#ffffff'), 'color-mix(in srgb,#0b6fa4 25%,#ffffff)');
 });
 
