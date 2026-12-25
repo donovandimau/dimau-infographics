@@ -99,7 +99,7 @@
    const start=performance.now();
    function tick(now){
     if(!active)return;
-    const t=Math.min(duration(),begin+(now-start)/1000);timeline.value=t;draw(t);
+    const t=Math.min(duration(),begin+Math.max(0,now-start)/1000);timeline.value=t;draw(t);
     tell((exporting?'Recording':'Playing')+' · '+Math.floor(t)+' / '+duration()+' s');
     if(t>=duration()){stop(false);tell(exporting?'Finishing…':'Preview finished.');return}
     animation=requestAnimationFrame(tick)

@@ -1,3 +1,13 @@
+## 2026-12-25 - Claude (Creator Builder) - Works on iPhones and browsers from before 2023
+
+- The six word charts (`v1/words.js`) could not load on an iPhone before iOS 16.4, in any app: one text pattern looked behind itself. Sentences are now split another way, with the same result on 400,000 made-up texts.
+- The Story studio was empty and the Chart video preview did not open on Chrome before 93 and iPhones before iOS 15.4. Both pages now load `public/old-phones.js` first (the same file as in the other apps). The video preview also had no height there; it has now.
+- Colours: `color-mix()` and `oklch()` are not known before Chrome 111 and iOS 16.2 (15.4 for `oklch()`). There Almanac came out black, Stagepath's heading was white on white, Tidepool was empty, Strata had no colours, and the front page opening had no background or buttons. Each now has plain colours in an `@supports not` block; newer browsers draw as before.
+- When you add `color-mix()` to a family's STYLE, give that selector a plain colour in its `@supports not` block. A plain line just before it does not work when the colour holds a `var()`. In a script use `mix()` (`charts.js`, `showcase.js`). `tests/old-phones.test.mjs` fails otherwise.
+- Also mended: playing a film in the Story studio could stop at once when the screen's clock was a moment behind the start.
+- No template, option, event or name changed. Loader 1.28.3. `sw.js` VERSION `2026-12-25-older-phones`.
+- Looked at in a real Chrome 88 beside a current one: every template page at 390, the main ones at 320 and 1440, dark mode, 59 studio stories, a saved GIF. Not tried: a real old iPhone or Safari; reading a PDF or photo in the studio. A Chrome that old cannot make an MP4 and the page says so. To undo: revert the pull request.
+
 ## 2026-12-25 - Claude - Rankrace: amounts no longer cover the names
 
 - Owner said yes to fixing the overlap on phones. Rankrace took a fixed 70px off every bar, so on a narrow screen small bars went below zero and their amounts slid over the names. It also drew small bars shorter than their real share, at every width.

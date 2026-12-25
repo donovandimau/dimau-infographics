@@ -159,6 +159,17 @@
 .sp-s.sp-seq .sp-stage::before,.sp-s.sp-seq .sp-stage:nth-child(n)::before,.sp-s.sp-seq .sp-stage:last-child::before{display:block;left:-25px;right:auto;top:28px;width:16px;height:16px;border:4px solid var(--sp-card);border-radius:50%;background:var(--c);transform:none;opacity:1;box-shadow:0 0 0 2px var(--c)}
 .sp-s .sp-top{min-height:0;padding:12px 14px}.sp-s .sp-n{font-size:28px}.sp-s .sp-name{font-size:17px}
 @media (prefers-reduced-motion:reduce){.sp-bar i,.sp-stage,.sp-seg,.sp-chip,.sp-check input,.sp-pick{transition:none}.sp-select .sp-stage:hover,.sp-select .sp-stage[aria-pressed=true],.sp-stage.sp-flash{transform:none}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.sp-hero.sp-flat{background:var(--sp-hero,#0d2a36)}
+.sp-who span{background:var(--sp-bg);color:var(--sp-ink)}
+.sp-bar{background:var(--sp-line)}
+.sp-stage.sp-goal .sp-top{background:linear-gradient(120deg,transparent,rgba(0,0,0,.4)),var(--c)}
+.sp-stage.sp-after{background:var(--sp-card)}
+.sp-stage.sp-flash{box-shadow:0 14px 34px rgba(13,42,54,.25)}
+.sp-stage.sp-done .sp-top{background:var(--sp-bg);color:var(--sp-ink)}
+.sp-select .sp-stage[aria-pressed=true]{box-shadow:0 0 0 3px var(--c),0 14px 34px rgba(13,42,54,.2)}
+}
 `;
 
   function ensureStyle() {

@@ -194,6 +194,20 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
  .family-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;margin:0 -4px;padding:4px 4px 10px}
  .family-list li{flex:0 0 84%;scroll-snap-align:start;scroll-margin-left:4px}
 }
+/* Browsers from before 2023 cannot read oklch(): the same colours in the older way of writing them. Without it the opening had no background and its buttons could not be seen. */
+@supports not (color:oklch(0 0 0)){
+.study{--st-navy:#051729;--st-sky:#74d1ff;--st-coral:#ff734e;--st-ink:#f4f9fd;--st-mut:#c0d4e3;background:radial-gradient(120% 90% at 0% 0%,#004771,rgba(0,71,113,0) 60%),radial-gradient(80% 70% at 100% 100%,rgba(133,41,25,.5),rgba(133,41,25,0) 62%),var(--st-navy)}
+.study-cta a{border:1px solid rgba(116,209,255,.6)}
+.study-cta a:hover,.study-cta a:focus-visible{background:rgba(116,209,255,.18)}
+.study-cta .go{border-color:transparent;background:linear-gradient(110deg,var(--st-coral) 40%,#ffbc75 50%,var(--st-coral) 60%) 0 0/250% 100%}
+.study-cta .go:hover,.study-cta .go:focus-visible{background-color:var(--st-coral)}
+.study .hero-photo::after{background:linear-gradient(rgba(1,14,30,0),rgba(1,14,30,.88))}
+.study .chart-frame{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.study #subject-counts i{background:linear-gradient(90deg,#248fcc,var(--st-sky))}
+.ftile{--h2:calc(var(--i) * 47 + 199);border:1px solid hsla(var(--h2),70%,50%,.55);background:linear-gradient(135deg,hsla(var(--h2),90%,58%,.62),hsla(var(--h2),90%,58%,.14) 78%),var(--panel)}
+.ftile em{background:hsla(var(--h2),85%,68%,.4)}
+#family-back{color:#051729;background:#ff734e;box-shadow:0 8px 24px -8px rgba(5,23,41,.7)}
+}
 </style></head>
 <body>
 <header class="site-head">

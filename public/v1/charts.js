@@ -36,6 +36,26 @@
   }
   const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || PALETTE[i % PALETTE.length];
 
+  // Browsers from before 2023 cannot mix two colours in a style, and a chart drawn that way came out black there.
+  // They get the mixed colour worked out here; everyone else gets color-mix() as before. p is the share of a, in percent.
+  const CAN_MIX = typeof CSS !== 'undefined' && !!CSS.supports && CSS.supports('color', 'color-mix(in srgb,#000,#fff)');
+  let pen;
+  function readColour(c) {
+    pen = pen || document.createElement('canvas').getContext('2d');
+    if (!pen) return null;
+    const on = base => { pen.fillStyle = base; pen.fillStyle = c; return pen.fillStyle; }, v = on('#000000');
+    if (v !== on('#ffffff')) return null; // a colour this browser does not know
+    const n = v[0] === '#' ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)) : v.match(/[\d.]+/g).map(Number);
+    return n.length < 4 ? n.concat(1) : n;
+  }
+  function mix(a, p, b) {
+    if (CAN_MIX) return 'color-mix(in srgb,' + a + ' ' + p + '%,' + b + ')';
+    // An app's own colour that this browser cannot read gives the library's blue, on white, so the shades still tell figures apart.
+    const A = readColour(a) || [11, 111, 164, 1], B = readColour(b) || [255, 255, 255, 1], k = p / 100;
+    const alpha = A[3] * k + B[3] * (1 - k);
+    return 'rgba(' + [0, 1, 2].map(i => Math.round(alpha ? (A[i] * A[3] * k + B[i] * B[3] * (1 - k)) / alpha : 0)).join() + ',' + Math.round(alpha * 1000) / 1000 + ')';
+  }
+
   const STYLE = `
 .dc{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 .dc button{font:inherit;color:inherit}
@@ -109,6 +129,11 @@
 .dc.narrow .ss-graphic{grid-row:1;top:calc(var(--ss-top,0px) + 8px);height:min(46vh,340px);z-index:1;background:var(--di-bg,#eef7fb);border-radius:12px}
 .dc.narrow .ss-steps{grid-row:2;gap:40vh;padding:10vh 0 20vh;position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.rr-row,.pg-u,.pg-lab,.ss-step{transition:none!important}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.lg-table tr.lg-row:hover td{background:rgba(11,111,164,.06)}
+.lg-table tr.lg-detail td{background:rgba(11,111,164,.05)}
+}
 `;
   function injectStyle() {
     if (document.getElementById('dc-style')) return;
@@ -570,7 +595,7 @@
       const cell = (c, r) => {
         const v = r[c.id], fmt = x => fmtNum(+x, { prefix: c.prefix, suffix: c.suffix, decimals: c.decimals });
         if (c.type === 'bar') { const w = max[c.id] ? (100 * (+v || 0)) / max[c.id] : 0; const tg = r[this.cols.find(x => x.type === 'tag')?.id]; const tc = this.tags.get(tg); return '<td class="num"><div class="lg-bar" style="--c:' + (tc ? colorFor(this.el, tc, tc.i) : T.accent) + '"><i style="width:' + f1(Math.max(2, w * 0.7)) + '%"></i><span>' + esc(fmt(v)) + '</span></div></td>'; }
-        if (c.type === 'heat') { const k = max[c.id] > min[c.id] ? ((+v || 0) - min[c.id]) / (max[c.id] - min[c.id]) : 0.5; return '<td class="num"><span class="lg-heat" style="background:color-mix(in srgb,' + T.accent + ' ' + Math.round(8 + k * 62) + '%,transparent);color:' + (k > 0.6 ? T.surface : T.fg) + '">' + esc(fmt(v)) + '</span></td>'; }
+        if (c.type === 'heat') { const k = max[c.id] > min[c.id] ? ((+v || 0) - min[c.id]) / (max[c.id] - min[c.id]) : 0.5; return '<td class="num"><span class="lg-heat" style="background:' + mix(T.accent, Math.round(8 + k * 62), 'transparent') + ';color:' + (k > 0.6 ? T.surface : T.fg) + '">' + esc(fmt(v)) + '</span></td>'; }
         if (c.type === 'number') return '<td class="num" style="font-variant-numeric:tabular-nums">' + esc(fmt(v)) + '</td>';
         if (c.type === 'spark' && Array.isArray(v)) { const a = Math.min(...v), b = Math.max(...v), w = 90, h = 24, pts = v.map((y, i) => f1((i / (v.length - 1)) * w) + ',' + f1(h - 2 - ((y - a) / ((b - a) || 1)) * (h - 4))).join(' '); return '<td><svg width="' + w + '" height="' + h + '" aria-label="' + esc(c.label + ': ' + v.join(', ')) + '"><polyline points="' + pts + '" fill="none" stroke="' + T.accent + '" stroke-width="2"/></svg></td>'; }
         if (c.type === 'tag') { const t = this.tags.get(v); return '<td><span class="lg-tag" style="--c:' + (t ? colorFor(this.el, t, t.i) : T.muted) + '"><i></i>' + esc(t ? t.label : v) + '</span></td>'; }

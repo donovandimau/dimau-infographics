@@ -39,3 +39,10 @@
 .tp-v:hover .tp-note,.tp-v:focus-within .tp-note{opacity:1}
 @media (max-width:520px){.tp{--tp-h:190px}.tp-row{gap:12px}}
 @media (prefers-reduced-motion:reduce){.tp-water,.tp-pipe i{transition:none}.tp-water::before,.tp-pipe.flow-r i,.tp-pipe.flow-l i{animation:none}}
+/* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
+@supports not (color:color-mix(in srgb,#000,#fff)){
+.tp-glass{background:var(--di-surface,#fff)}
+.tp-water{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,transparent 60%,rgba(0,0,0,.2) 100%),var(--c)}
+.tp-water::before{background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent)}
+.tp-pipe{background:var(--di-line,#cfd6de)}
+}

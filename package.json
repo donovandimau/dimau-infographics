@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/security-headers.test.mjs tests/next-security.test.mjs tests/story-look.test.mjs tests/story-words.test.mjs && node tests/smoke.cjs && tsx tests/render.test.ts"
+    "test": "node --test tests/security-headers.test.mjs tests/next-security.test.mjs tests/story-look.test.mjs tests/story-words.test.mjs tests/old-phones.test.mjs && node tests/smoke.cjs && tsx tests/render.test.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {
