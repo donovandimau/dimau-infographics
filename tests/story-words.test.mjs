@@ -7,6 +7,8 @@ const { describe, overTime } = createRequire(import.meta.url)('../public/stories
 const read = f => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
 const chart = (pairs, more = {}) => ({ title: 'Market sales', unit: 'FJ$', labels: pairs.map(p => p[0]), values: pairs.map(p => p[1]), source: '', ...more });
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
 test('the whole reading of a plain chart', () => {
   assert.equal(describe(chart([['Cassava', 168], ['Taro', 115], ['Bananas', 74.5]], { source: 'Suva market, May 2026' })),
     'Market sales. 3 items. Total: FJ$357.50. Highest: Cassava, FJ$168 (47% of the total). Lowest: Bananas, FJ$74.50. Source: Suva market, May 2026.'.replaceAll('.50', '.5'));
@@ -40,12 +42,38 @@ test('things that do not add up get no total and no share', () => {
   assert.match(describe(chart([['A', 40], ['B', 70]], { unit: '%' })), /Highest: B, 70%\. Lowest: A, 40%\./);
   for (const more of [{ unit: 'pages' }, { unit: 'litres' }, { title: 'Costs per month' }, { title: 'A price basket' }, { title: 'Operating hours' }]) assert.match(describe(chart([['A', 40], ['B', 70]], more)), /Total: /, JSON.stringify(more));
 });
+test('told from the title: what is measured one by one gets no total, what is counted keeps it', () => {
+  const total = (title, unit = 'FJ$') => /Total/.test(describe(chart([['Suva', 30], ['Nadi', 20], ['Labasa', 25]], { title, unit })));
+  for (const no of ['Fuel price in Fiji', 'FUEL PRICE', 'Fuel price Suva 2026', 'Bread price list', 'Price for a loaf', 'What is the price of bread?', 'Comparison of fuel prices', 'Suva: price of taro', 'Bread prices went up', 'Changes in the price of bread', 'Ticket prices', 'Price paid for lunch', 'Taro price (per bundle)', 'Cost of a loaf', 'Cost per 100 km', 'Cost/litre',
+    'Age of chiefs', 'Ages in the team', 'Customer ages', 'How old are our chiefs?', 'Life expectancy', 'Heights of players', 'How tall are the players', 'Speed', 'Wind speed Nadi', 'Hourly wage', 'Minimum wage Fiji', 'Hourly pay', 'Teacher salaries', 'Bus fares', 'Sea temperature', 'Population density', 'Water depth', 'Blood pressure', 'Homes with power (%)', 'Percentages of homes']) assert.equal(total(no), false, no);
+  for (const yes of ['A price basket', 'Explore a household price basket', 'Sales at half price', 'Rice sold at market price', 'Sales of high price items', 'The cost of living', 'What does a car cost each month?', 'Population by age', 'Tickets sold (by age)', 'Age groups in the village', 'Old age pensions', 'Speed cameras installed', 'Wages paid in May', 'Bus fares collected', 'Money spent on fares', 'Pages read', 'Garage sales', 'Build a trip budget', 'Bags sold each hour', 'Degrees awarded', 'Rent, food and bills', 'Food/drink sales']) assert.equal(total(yes), true, yes);
+  for (const unit of ['pct', 'PCT', 'Percentages', '％', 'C', 'F', 'ºC', 'deg C', 'kmh', 'kph', 'mph', 'knots', 'years old', 'FJ$ each', 'cm tall']) assert.equal(total('Results', unit), false, unit);
+  for (const unit of ['c', 'pc', 'cents', 'kg', 'min', 'bags', 'points', 'pages', 'm²', 'units', '']) assert.equal(total('Results', unit), true, unit);
+  assert.equal(total('Age of chiefs', 'people'), true); assert.equal(total('Read a rating distribution', 'reviews'), true);
+  // The same people counted again a year later are not twice as many; new ones are.
+  const years = title => /Total/.test(describe(chart([['2024', 90], ['2025', 95]], { title, unit: 'people' })));
+  assert.equal(years('Population of Suva'), false); assert.equal(years('Members'), false); assert.equal(years('New members'), true); assert.equal(total('Population of three towns', 'people'), true);
+});
+test('a change in a percentage is said in percentage points, everywhere a change is said', () => {
+  for (const unit of ['%', 'percent', 'pct', 'Percentage', '% of homes']) {
+    const more = { title: 'Unemployment', unit }, sign = unit === '%' ? '%' : '';
+    assert.ok(describe(chart([['2024', 4], ['2025', 6]], more)).endsWith(`2024 4${sign}, 2025 6${sign}, up 2 percentage points.`), unit);
+    assert.match(describe(chart([['2024', 6], ['2025', 4.5]], more)), /down 1\.5 percentage points\.$/);
+    assert.match(describe(chart([['2024', 4], ['2025', 5]], more)), /up 1 percentage point\.$/);
+    const two = describe(chart([['Ba', 20], ['Bua', 30], ['Ra', 5], ['Nadi', 1]], more), { before: { name: '2024', values: [10, 20, 7, 3] } });
+    assert.match(two, /Biggest rise: Ba and Bua, 10 percentage points each\. Biggest fall: Ra and Nadi, 2 percentage points each\.$/);
+    for (const t of [two, describe(chart([['2024', 4], ['2025', 6]], more))]) assert.doesNotMatch(t, /(up|down) [\d.]+%|\(\d/, unit); // no percentage of a percentage
+  }
+  assert.match(describe(chart([['2024', 40], ['2025', 60]], { title: 'Homes with power (%)', unit: 'units' })), /up 20\.$/);
+  assert.match(describe(chart([['2024', 4], ['2025', 6]])), /up FJ\$2 \(50%\)\.$/);
+});
 test('first to last is said only for times that run forwards', () => {
   for (const yes of [['January', 'February', 'April'], ['Nov', 'Dec', 'Jan'], ['2019', '2020', '2024'], ['Week 1', 'Week 2', 'Week 10'], ['Q1', 'Q2'], ['Friday', 'Saturday', 'Sunday', 'Monday'], ['Dec 2025', 'Jan 2026'], ['2026-01-31', '2026-02-01'], ['2024-02-29', '2024-03-01']]) assert.equal(overTime(yes), true, yes.join());
   for (const no of [['March', 'February'], ['2024', '2019'], ['Suva', 'Nadi'], ['May', 'Suva'], ['Jan', '2024'], ['Jan', 'January'], ['Week 2', 'Week 1'], ['Jan', 'Mar', 'Feb'], ['Jan 2026', 'Dec 2025'], ['12', '15'], ['2026-02-31', '2026-03-01'], ['2026-01-00', '2026-01-02'], ['March for women', 'April fair']]) assert.equal(overTime(no), false, no.join());
   assert.match(describe(chart([['January', 120], ['February', 90], ['March', 168]])), /First to last: January FJ\$120, March FJ\$168, up FJ\$48 \(40%\)\./);
   for (const more of [{ unit: '°C' }, { unit: 'degrees' }, { unit: 'C', title: 'Sea temperature' }]) assert.match(describe(chart([['May', 10], ['June', 20]], more)), /June 20, up 10\./);
   assert.match(describe(chart([['May', 10], ['June', 20]], { title: 'Fish prices' })), /up FJ\$10 \(100%\)/); // a price can double
+  assert.doesNotMatch(describe(chart([...MONTHS, 'January'].map((m, i) => [m, i + 1]))), /First to last/); // a year and then January again
   assert.match(describe(chart([['2024', 0], ['2025', 4]])), /up FJ\$4\./); // nothing to take a share of
   assert.match(describe(chart([['2024', 4], ['2025', 9], ['2026', 4]])), /2026 FJ\$4, the same\./);
 });
@@ -72,6 +100,7 @@ test('odd names cannot break or turn round a sentence', () => {
   const t = describe(chart([['a\u202eb\u200b', 1], ['\ud83d', 2], ['<b>&', 3]], { title: 'One\r\ntwo\u0000', source: '\u2066x' }), { every: true });
   assert.doesNotMatch(t, /[\u0000-\u001f\u200b\u202a-\u202e\u2066-\u2069]|[\ud800-\udfff]/); assert.match(t, /^One two\. /); assert.match(t, /<b>& FJ\$3/);
   const t0 = performance.now(); describe(chart(Array.from({ length: 100 }, (_, i) => [' '.repeat(50000) + '1'.repeat(400) + i, i])), { every: true }); assert.ok(performance.now() - t0 < 1500);
+  for (const c of ['a', ' ', '1', 'of ', 'price ', 'how ', 'the ', 'is', '(', '%', 'a price ', 'change of ', ' / ']) { const t1 = performance.now(), long = c.repeat(400) + 'zz'; describe(chart([['a', 1], ['b', 2]], { title: long, unit: long })); assert.ok(performance.now() - t1 < 100, c); }
 });
 test('every ready story reads well: no blanks, no broken numbers', () => {
   const box = {}; new Function('window', read('stories/profiles.js'))(box);
@@ -79,6 +108,6 @@ test('every ready story reads well: no blanks, no broken numbers', () => {
 });
 test('the page, the saved list for no signal and the script agree on the file', () => {
   const page = read('stories/index.html'), sw = read('sw.js');
-  for (const f of ['words.js', 'studio.js', 'studio.css']) { const tag = new RegExp(f.replace('.', '\\.') + '\\?v=(\\w+)'); assert.equal(tag.exec(page)[1], tag.exec(sw)[1], f); }
+  for (const f of ['words.js', 'studio.js', 'studio.css', 'scenarios.js', 'questions.js']) { const tag = new RegExp(f.replace('.', '\\.') + '\\?v=(\\w+)'); assert.equal(tag.exec(page)[1], tag.exec(sw)[1], f); }
   assert.ok(page.indexOf('words.js') < page.indexOf('studio.js?'), 'the words load before the page that uses them');
 });

@@ -21,8 +21,41 @@ const StoryWords=(()=>{
   if(v<100&&v>99.9)return 'over 99.9%';
   return v.toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
  }
- // Percentages, averages, temperatures, prices and rates do not add up to anything, so no total or share is claimed for them.
- const adds=chart=>!/%|°|\/|\b(per|percent|percentage|average|avg|mean|median|rate|ratio|index|degrees?|celsius|years? old|age)\b/i.test(chart.unit)&&!/%|\b(average|median|percent|percentage|temperatures?|rates?|prices|price (?:of|per|by)|price$|per (kg|kilo|litre|person|head|hour|dozen|unit))\b/i.test(chart.title);
+ // Some figures do not add up to anything (percentages, averages, prices, ages, heights), so no total or share is claimed for them.
+ // Leaving a total out is never untrue and claiming a wrong one is, so an unclear title gets none.
+ const percentage=/[%％‰]|\b(percent\w*|pcts?|per cent)\b/i; // not "pc", which is also short for pieces
+ const heat=/[°º℃℉]|\b(deg(rees?|c|f)?|celsius|centigrade|fahrenheit|kelvin|temperatures?|temps?)\b/i, warm=/[°º℃℉]|\b(celsius|fahrenheit)\b/i; // "Degrees awarded" is a count
+ const goods='(?:kg|kilo|kilogram|gram|g|lb|pound|tonne|litre|l|gallon|metre|km|kilometre|mile|dozen|unit|item|piece|bottle|loaf|bag|bundle|heap|plate)s?';
+ const each=new RegExp('\\b(average|avg|mean|median|typical|proportion|per (?:capita|hour|night|trip)|(?:per|each|every) (?:\\d+ ?)?(?:person|head|adult|child|student|pupil|household|'+goods+')|costs? (?:of|for) (?:an?|one|1) '+goods+')\\b','i');
+ const measured=/\/|\b(per|rates?|ratio|index|years? old|yrs? old|yo|ages?|each|tall|high|deep|prices?|kmh|kph|kmph|mph|kmpl|mpg|knots?|kts?|bpm|hz|khz|mhz|ghz|db|hpa|kpa|mbar|mmhg|psi|bmi|ph)\b/i;
+ const people=/^(people|persons?|men|women|children|adults|students|pupils|teachers|workers|staff|members|players|villagers|visitors|guests|customers|users|voters|patients|families|households|homes|houses|villages|schools|shops|cars|boats|vehicles|reviews|ratings|votes|answers|replies|responses|calls|sales|tickets|records)$/i;
+ // What is measured one by one, wherever it is in the name of the thing: "Bread price list", "Ages in the team", "Top speed".
+ const single=/\b(prices?|pricing|fares?|tariffs?|ages?|expectanc(?:y|ies)|life ?spans?|speeds?|velocit(?:y|ies)|heights?|altitudes?|elevations?|depths?|humidity|densit(?:y|ies)|pressures?|temperatures?|wages?|salar(?:y|ies)|rates?|ratings?|rank(?:s|ings?)?|ratios?|index|indices|inflation|bmi|gpa|iq|(?:hourly|minimum|starting) (?:pay|earnings|charges?|costs?|fees?)|(?:birth|body) ?weights?|(?:water|tide|river|sea|sound|noise) levels?)\b/g;
+ // ...unless it only describes something that is counted: a price basket, age groups, speed cameras, wages paid.
+ const counted=/\b(baskets?|groups?|bands?|brackets?|distribution|populations?|people|users|customers|homes|visitors|workers|earners|pensions?|pensioners?|cameras?|boats?|fines?|tickets?|sensors?|complaints?|claims?|reviews?|payments?|sales|sold|income|revenue|takings|budgets?|bills?|spending|subsid(?:y|ies))\b/;
+ const money=/^(wages?|salar(y|ies)|fares?|tariffs?|rates?|(hourly|minimum|starting) .*)$/,settled=/\b(paid|collected|taken|owed|received|costs?|expenses?)\b/;
+ // Words that only introduce the real name of the thing: "Comparison of prices", "How has the change in price...".
+ const opening=/^\s*(?:(?:the|an?|my|our|your|this|see|show|compare|explore|review|look|looking|read|what|how|is|are|has|have|did|do|does|changes?|rises?|falls?|increases?|decreases?|drops?|trends?|differences?|comparisons?|comparing|lists?|tables?|charts?|graphs?|surveys?|stud(?:y|ies)|reports?|guides?|histor(?:y|ies)|summar(?:y|ies)|range|figures?|data|breakdown|movements?|latest|new|recent|big|biggest)(?:\s+|$))*$/;
+ /** Is a title about things measured one by one? Its subject comes before the first "of", "in", "at"...: "Sales at half price" is about sales. */
+ function apart(title){
+  if(/\bhow (much older|old|tall|high|deep|fast|quick|hot|warm|cold|steep|dense)\b/.test(title))return true;
+  return title.split(/[:;,()[\]–—|?!/]+|\s-+\s|\b(?:and|vs|versus)\b|&|\+/).some(part=>{
+   if(/^\s*(by|at|with) /.test(part))return false;
+   const subject=part.split(/\b(?:of|for|in|at|by|from|to|with|on|across|between|during|since|until|over|per|around|among)\b/).find(t=>!opening.test(t))||'';
+   return [...subject.matchAll(single)].some(m=>{
+    const rest=subject.slice(m.index+m[0].length);
+    return !(counted.test(rest)||money.test(m[0])&&settled.test(rest));
+   });
+  });
+ }
+ // The same people, money or stock counted again later: 2024 and 2025 are not two lots to add together.
+ const standing=/\b(populations?|balances?|debts?|net worth|subscribers|followers|members(hip)?|residents|inhabitants|in stock)\b/i,moved=/\b(new|joined|added|left|paid|born)\b/i;
+ function adds(unit,name,timed){
+  const title=name.replace(/ ?\/ ?/g,' per '); // "Cost/litre"
+  if([unit,title].some(t=>percentage.test(t)||each.test(t))||heat.test(unit)||warm.test(title)||/^[CFK]$/.test(unit)||measured.test(unit))return false;
+  if(timed&&standing.test(title)&&!moved.test(title))return false;
+  return people.test(unit)||!apart(title.toLowerCase());
+ }
  const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],days=['mon','tue','wed','thu','fri','sat','sun'];
  /** Where a label sits in time: {kind, at, loop}. Null when it is not a time. */
  function moment(label){
@@ -48,9 +81,11 @@ const StoryWords=(()=>{
   }
   return !loop||gone<loop;
  }
+ /** From 4% to 6% is up 2 percentage points, not up 2%. Empty when the unit is not a percentage. */
+ const gap=(n,unit)=>percentage.test(unit)?number(n)+' percentage point'+(Math.abs(n)===1?'':'s'):'';
  function describe(chart,{total='Total',example=false,period=null,before=null,every=false}={}){
   if(chart.values.length<2)return ''; // the studio draws two rows or more, so there is nothing to compare
-  const unit=tidy(chart.unit),names=chart.labels.map(tidy),v=chart.values,all=sum(v),whole=adds(chart);
+  const unit=tidy(chart.unit),names=chart.labels.map(tidy),v=chart.values,all=sum(v),timed=overTime(chart.labels),whole=adds(unit,tidy(chart.title),timed);
   // FJ$ goes in front and % behind. Any other unit is said once, so nobody reads "1 bananas".
   const front=/^[A-Za-z]{0,3}[$£€]$/.test(unit),amount=n=>front?unit+number(n):unit==='%'?number(n)+'%':number(n);
   const out=[],say=t=>out.push(t);
@@ -67,10 +102,11 @@ const StoryWords=(()=>{
    const ids=where(v,n);
    say(word+': '+who(ids)+', '+amount(n)+(ids.length>1?' each':'')+(whole&&word==='Highest'&&ids.length===1?' ('+percent(n/all)+' of the total)':'')+'.');
   }
-  // 10 to 20 degrees is not twice as warm, so a temperature gets the difference only.
-  const warmth=/°|\b(degrees?|celsius|temperatures?)\b/i.test(chart.unit+' '+chart.title);
-  const move=(from,to)=>{const gap=round(to-from);return (gap>0?'up ':'down ')+amount(Math.abs(gap))+(from>0&&unit!=='%'&&!warmth?' ('+percent(Math.abs(gap)/from)+')':'')};
-  if(hi!==lo&&overTime(chart.labels)){
+  const points=percentage.test(unit),gapWords=n=>gap(n,unit)||amount(n);
+  // 10 to 20 degrees is not twice as warm, and a percentage of a percentage misleads: those get the difference only.
+  const plain=points||!front&&percentage.test(chart.title)||heat.test(unit+' '+chart.title)||/^[CFK]$/.test(unit);
+  const move=(from,to)=>{const by=round(to-from);return (by>0?'up ':'down ')+gapWords(Math.abs(by))+(from>0&&!plain?' ('+percent(Math.abs(by)/from)+')':'')};
+  if(hi!==lo&&timed){
    const a=v[0],b=v.at(-1);
    say('First to last: '+names[0]+' '+amount(a)+', '+names.at(-1)+' '+amount(b)+', '+(a===b?'the same':move(a,b))+'.');
   }
@@ -83,7 +119,7 @@ const StoryWords=(()=>{
     for(const [word,n] of [['Biggest rise',Math.max(...gaps)],['Biggest fall',Math.min(...gaps)]]){
      if(word==='Biggest rise'?n<=0:n>=0)continue;
      const ids=where(gaps,n),i=ids[0];
-     say(word+': '+who(ids)+', '+(ids.length>1?amount(Math.abs(n))+' each':'from '+amount(before.values[i])+' to '+amount(v[i]))+'.');
+     say(word+': '+who(ids)+', '+(ids.length>1?gapWords(Math.abs(n))+' each':'from '+amount(before.values[i])+' to '+amount(v[i]))+'.');
     }
    }
   }
@@ -91,6 +127,6 @@ const StoryWords=(()=>{
   if(tidy(chart.source))say('Source: '+stop(tidy(chart.source)));
   return out.join(' ');
  }
- return {describe,overTime};
+ return {describe,overTime,gap};
 })();
 if(typeof module!=='undefined')module.exports=StoryWords;

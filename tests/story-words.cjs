@@ -48,6 +48,17 @@ const origin = process.env.STORY_ORIGIN || 'http://127.0.0.1:8091', shots = proc
       const web = await save('web'), q = await c.newPage(); await q.setContent(web);
       assert.equal(await q.locator('#story-words').count(), 1); assert.equal(await q.locator('p#story-words').innerText(), w); await q.close();
 
+      // A percentage moves by points, a price has no total, and the person's own word for the total is used.
+      await draw('2024,4\n2025,6', 'Unemployment', '%'); assert.match(await words(), /2024 4%, 2025 6%, up 2 percentage points\./); assert.match(await save('svg'), /up 2 percentage points\./);
+      await p.evaluate(() => { document.querySelector('#scenarios').open = true; document.querySelector('#caseMode').value = 'delta'; document.querySelector('#caseValue').value = 2; document.querySelector('#caseValue').oninput(); });
+      assert.match(await id('outcome').textContent(), /\(\+2 percentage points\)/); await p.evaluate(() => { document.querySelector('#scenarios').open = false; });
+      await id('amount').evaluate(a => { a.value = 5; a.dispatchEvent(new Event('change', { bubbles: true })); }); await p.evaluate(() => { document.querySelector('#query').value = 'change'; document.querySelector('#ask').onsubmit(new Event('submit')); });
+      assert.match(await id('answer').textContent(), /= 1 percentage point( |$)/); await press('undo'); assert.doesNotMatch(await words(), /Total/);
+      await draw('Suva,30\nNadi,20\nLabasa,25', 'Fuel price in Fiji'); assert.doesNotMatch(await words(), /Total|of the total/);
+      await p.evaluate(() => { const t = document.getElementById('totalWord'); t.value = 'Altogether'; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); });
+      await draw('A,1\nB,2'); assert.match(await words(), /Altogether: FJ\$3\./); assert.match(await save('svg'), /Altogether: FJ\$3\./);
+      await p.evaluate(() => { const t = document.getElementById('totalWord'); t.value = 'Total'; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); });
+
       // Typed marks stay as words everywhere.
       await draw('<img src=x onerror=alert(1)>,3\n"A & ""B""",2', '<b>T</b>'); assert.match(await words(), /^<b>T<\/b>\. .*Highest: <img src=x onerror=alert\(1\)>, FJ\$3/);
       const odd = await save('web'), o = await c.newPage(); let ran = false; o.on('dialog', d => { ran = true; d.dismiss(); }); await o.setContent(odd); await o.waitForTimeout(150); assert.equal(await o.locator('img, b').count(), 0); assert.equal(ran, false); await o.close();
