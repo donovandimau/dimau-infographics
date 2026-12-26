@@ -224,7 +224,7 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
-| — | — | nothing claimed | — |
+| 2026-12-26 | Codex | Site studies, interactive design and map exercises in 12 Story studio guides | codex/site-studies-12-guides-20261226 |
 
 ## Do not change
 - `/api/v1/*` request and response shapes: sister apps call them. Breaking changes go to `/api/v2/`.
