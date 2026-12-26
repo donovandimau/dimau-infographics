@@ -24,7 +24,7 @@ let server;
 const widths=[390,820,1440];
 const topics=['fiji-homes','fiji-3d','fiji-navigate','village','vanua-os','qele','vanua-grow','teitei','fijilearn','3d-studio','dimau-visuals','dimau-infographics'];
 const matrix=new Set(topics.flatMap(t=>widths.map(w=>t+'/'+w)));
-const mime={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const mime={'.js':'text/javascript','.mjs':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.txt':'text/plain','.ico':'image/x-icon','.mp4':'video/mp4','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
 async function start(){
  if(live)return 'https://infographics.dimau-fintech.com';
  server=createServer((req,res)=>{

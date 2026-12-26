@@ -1,6 +1,6 @@
 /* Dimau | Inside • 2026-12-26
  * Canonical source in dimau-infographics/public/stories. First-party builds include only their own models.
- * Orthographic 3D. On-demand local stills. No library, tracking, web storage or account access. */
+ * Orthographic 3D. On-demand local films and stills. No library, tracking, web storage or account access. */
 (function (global) {
   'use strict';
   const models = Object.create(null);
@@ -70,7 +70,9 @@ button:hover,select:hover{background:#354757}
 button.go,button[aria-pressed=true]{background:#f2d2a1;color:#1c1915;border-color:#f2d2a1}
 button.go:hover,button[aria-pressed=true]:hover{background:#ffe4ba}
 input,.steps progress{accent-color:#eabe80}
-.screenPlay{position:absolute;right:10px;top:10px;background:#060d15cf;color:white;display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid #ffffff70;border-radius:30px;min-width:88px;box-shadow:0 2px 14px #0003}
+.sceneFilm{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:3/2;pointer-events:none;object-fit:cover;display:block;background:#09121b}
+.photo.drua .sceneFilm{aspect-ratio:100/62.97}
+.screenPlay{position:absolute;z-index:1;right:10px;top:10px;background:#060d15cf;color:white;display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid #ffffff70;border-radius:30px;min-width:88px;box-shadow:0 2px 14px #0003}
 .screenPlay:before{content:'';width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
 .running .screenPlay:before{width:4px;height:12px;border:0;border-inline:3px solid currentColor}
 @container(max-width:490px){.screenPlay{top:5px;right:6px;min-width:44px;font-size:0;gap:0;padding:0}.bar{gap:5px}.bar strong{width:100%}.bar button{font-size:13px;padding-inline:8px}}
@@ -443,13 +445,15 @@ input,.steps progress{accent-color:#eabe80}
     }
   };
   const beat=3.6;
-  function showPhoto(ctx,w,h,s,photo,key){
+  function showPhoto(ctx,w,h,s,photo,key,onScreen){
     const {points,lines}=tours[key],i=s.part,label=points[i][2];
     const a=s.clock>=beat*points.length?1:s.clock/beat%1,progress=Math.min(1,(i+a)/points.length);
     const imageH=w*photo.naturalHeight/photo.naturalWidth;
     const X=x=>w*x,Y=y=>imageH*y,light='#ffe2a7',ivory='#fffaf1';
     ctx.save();
-    ctx.fillStyle='#09121b';ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#09121b';ctx.fillRect(0,imageH,w,h-imageH);
+    const pins=[],small=w<490;
+    if(!onScreen){
     ctx.drawImage(photo,0,0,w,imageH);
     const stroke=(pts,color,width,portion=1)=>{
       ctx.beginPath();
@@ -502,11 +506,9 @@ input,.steps progress{accent-color:#eabe80}
       }else track(Array.from({length:24},(_,j)=>[.524+.09*Math.cos(j*.17+phase*.45),.175+.133*Math.sin(j*.17+phase*.45)]),t);
     }
     ctx.shadowBlur=0;
-    const small=w<490;
     const shade=ctx.createLinearGradient(0,imageH+1,0,imageH-24);
     shade.addColorStop(0,'#09121b');shade.addColorStop(1,'#09121b00');
     ctx.fillStyle=shade;ctx.fillRect(0,imageH-25,w,26);
-    const pins=[];
     for(const [j,[x,y]] of points.entries()){
       const cx=X(x),cy=Y(y),on=i===j;
       ctx.beginPath();ctx.arc(cx,cy,on?11:7,0,tau);
@@ -516,6 +518,7 @@ input,.steps progress{accent-color:#eabe80}
       if(on){ctx.beginPath();ctx.arc(cx,cy,3.5,0,tau);ctx.fill();
         ctx.beginPath();ctx.arc(cx,cy,14+5*(.5-.5*Math.cos(a*tau*2)),0,tau);ctx.strokeStyle='#ffe1a699';ctx.stroke()}
       pins.push({index:j,x:cx,y:cy});
+    }
     }
     ctx.textAlign='left';ctx.textBaseline='alphabetic';
     ctx.fillStyle=light;ctx.font='650 '+(small?14:19)+'px system-ui';
@@ -581,6 +584,40 @@ input,.steps progress{accent-color:#eabe80}
     const filming=()=>mode===3&&!!photo;
     const photoMode=btn(state,'Scene',()=>change(3));
     photoMode.remove();
+    // Start networking only on actual intent. The still and its points remain usable offline.
+    let film=null;
+    function releaseFilm(){
+      const old=film;
+      if(!old)return;
+      film=null;
+      old.onplaying=old.onerror=null;
+      old.pause();
+      old.removeAttribute('src');
+      old.load();
+      old.remove();
+    }
+    function playFilm(){
+      if(!film){
+        const clip=film=el('video',scene,null,'sceneFilm');
+        clip.hidden=true;
+        clip.setAttribute('aria-hidden','true');
+        clip.tabIndex=-1;
+        clip.muted=clip.defaultMuted=clip.loop=clip.playsInline=true;
+        clip.setAttribute('playsinline','');
+        clip.disablePictureInPicture=true;
+        clip.preload='none';
+        clip.onplaying=()=>{
+          if(film!==clip||!frame||!filming()||clip.paused)return;
+          clip.hidden=false;
+          pins=[];
+        };
+        clip.onerror=()=>{if(film===clip)releaseFilm()};
+        clip.src="/stories/inside-"+chooser.value+".mp4";
+      }
+      const current=film;
+      const failed=()=>{if(film===current&&current.paused)releaseFilm()};
+      try{current.play()?.catch(failed)}catch{failed()}
+    }
     const barPlay=btn(scene,'Play',toggle,'screenPlay');
     function change(i){
       offer=false;pause();mode=i;redraw();
@@ -590,7 +627,7 @@ input,.steps progress{accent-color:#eabe80}
       if(filming()){pause();mode=0}
     }
     function loadPhoto(key){
-      photo=null;photoMode.remove();offer=!!ctx&&!model.static&&!!tours[key];
+      releaseFilm();photo=null;photoMode.remove();offer=!!ctx&&!model.static&&!!tours[key];
       if(!offer)return;
       const asset=new Image();
       asset.referrerPolicy='no-referrer';
@@ -623,6 +660,7 @@ input,.steps progress{accent-color:#eabe80}
       }
       scene.classList.add('running');
       play.textContent=barPlay.textContent='Pause';frame=requestAnimationFrame(loop);
+      if(filming())playFilm();
     }
     function stopPreview(){if(automatic)pause()}
     function leave(){hovering=false;stopPreview()}
@@ -633,7 +671,7 @@ input,.steps progress{accent-color:#eabe80}
     scene.onpointerleave=leave;
     motionPref?.addEventListener?.('change',stopPreview);
     const visibility=global.IntersectionObserver?new IntersectionObserver(items=>{
-      if(!items[items.length-1].isIntersecting)leave();
+      if(!items[items.length-1].isIntersecting){leave();if(film&&filming())pause()}
     }):null;
     visibility?.observe(canvas);
 
@@ -648,13 +686,16 @@ input,.steps progress{accent-color:#eabe80}
     btn(cameraBar,'Home view',()=>{showModel();stopPreview();view();redraw()});
     function view(){s.yaw=model.yaw;s.tilt=model.tilt||.32;s.zoom=1}
     function pause(){
+      if(film&&!film.paused)film.pause();
+      if(film)film.hidden=true;
       cancelAnimationFrame(frame);frame=0;last=0;automatic=false;
       scene.classList.remove('running');play.textContent=barPlay.textContent='Play';
+      if(film&&filming()&&!disposed)redraw();
     }
     function advance(dt){
       if(filming()){
         const end=beat*model.parts.length;
-        s.clock=Math.min(end,s.clock+dt);
+        s.clock=automatic?(s.clock+dt)%end:Math.min(end,s.clock+dt);
         s.part=Math.min(model.parts.length-1,Math.floor(s.clock/beat));
         return s.clock<end;
       }
@@ -668,7 +709,7 @@ input,.steps progress{accent-color:#eabe80}
     function loop(now){
       if(!host.isConnected||!host.getClientRects().length||document.hidden){pause();return}
       if(!last)last=now;
-      if(now-last>= (motionPref?.matches?200:33)){
+      if(now-last>= (motionPref?.matches?200:film&&!film.hidden?90:33)){
         const more=advance(Math.min(.32,(now-last)/1000));last=now;redraw();
         if(more===false){pause();return}
       }
@@ -751,8 +792,8 @@ input,.steps progress{accent-color:#eabe80}
       barPlay.hidden=scene.hidden;
       photoMode.setAttribute('aria-pressed',String(filming()));
       const canHover=hoverPref?.matches&&!motionPref?.matches;
-      write(help,filming()?(canHover?'Hover to play · ':'')+'Choose a point or drag to open 3D':(canHover?'Hover to play · ':'')+'Drag or use arrow keys to turn');
-      if(!model.sync)write(hint,filming()?'Follow the highlights, then use the 3D model to explore the parts.':model.hint);
+      write(help,filming()&&film&&!film.hidden?'Pause to explore the parts · Drag to open 3D':filming()?(canHover?'Hover to play · ':'')+'Choose a point or drag to open 3D':(canHover?'Hover to play · ':'')+'Drag or use arrow keys to turn');
+      if(!model.sync)write(hint,filming()?'Play the reconstruction. Pause to choose a point, or open the 3D model to explore.':model.hint);
       write(nextFrame,filming()?'Next part':'One step');
       controls.hidden=filming();
       steps.hidden=mode!==1;table.hidden=mode!==2;
@@ -806,7 +847,9 @@ input,.steps progress{accent-color:#eabe80}
       ctx.setTransform(scale,0,0,scale,0,0);
       if(filming()){
         canvas.setAttribute('aria-label',tours[chooser.value].alt+' '+label);
-        pins=showPhoto(ctx,w,h,s,photo,chooser.value);return;
+        const onScreen=film&&!film.hidden;
+        pins=showPhoto(ctx,w,h,s,photo,chooser.value,onScreen);
+        return;
       }
       canvas.setAttribute('aria-label',model.title+'. '+label+'. '+meter.textContent);
       const cam=camera(ctx,w,h,s,model.span);
@@ -829,7 +872,7 @@ input,.steps progress{accent-color:#eabe80}
         const distance=b=>Math.hypot(e.clientX-r.left-b.x,e.clientY-r.top-b.y);
         const p=pins.filter(b=>distance(b)<22).sort((a,b)=>distance(a)-distance(b))[0];
         if(p)choose(p.index);
-        else if(filming()&&e.pointerType==='touch')toggle();
+        else if(filming()&&(e.pointerType==='touch'||(film&&!film.hidden)))toggle();
       }
       drag=null;
     };
@@ -844,7 +887,7 @@ input,.steps progress{accent-color:#eabe80}
     document.addEventListener('visibilitychange',pause);
     init(choices[0]);
     return {pause,redraw,show(key){if(choices.includes(key))init(key)},dispose(){
-      disposed=true;pause();visibility?.disconnect();motionPref?.removeEventListener?.('change',stopPreview);
+      disposed=true;pause();releaseFilm();visibility?.disconnect();motionPref?.removeEventListener?.('change',stopPreview);
       if(resize)resize.disconnect();else global.removeEventListener('resize',redraw);
       document.removeEventListener('visibilitychange',pause);empty(root);
     }};

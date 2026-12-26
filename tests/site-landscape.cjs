@@ -24,7 +24,7 @@ async function renderedView(p,canvas,rect,path){
   const a=ctx.getImageData(0,0,64,40).data,tones=new Set();
   let dark=0,light=0;
   for(let i=0;i<a.length;i+=4){
-   const y=(a[i]*2+a[i+1]*7+a[i+2])/10;
+   const y=.2126*a[i]+.7152*a[i+1]+.0722*a[i+2];
    if(y<110)dark++;if(y>115)light++;
    tones.add((a[i]>>4)*256+(a[i+1]>>4)*16+(a[i+2]>>4));
   }

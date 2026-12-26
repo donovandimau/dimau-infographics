@@ -12,7 +12,7 @@ const StoryWords=(()=>{
  const round=n=>Math.round(n*100)/100,sum=a=>round(a.reduce((v,n)=>v+n,0));
  const number=n=>n.toLocaleString('en-GB',{maximumFractionDigits:2});
  // Line breaks, invisible direction marks and half characters from a file would spoil a sentence.
- const tidy=v=>[...String(v??'').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g,' ').replace(/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'')].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join('').replace(/\s+/g,' ').trim();
+ const tidy=v=>[...String(v??'').trim().replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g,' ').replace(/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'')].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join('').replace(/\s+/g,' ').trim();
  const stop=t=>/[.!?…]$/.test(t)?t:t+'.';
  const list=names=>names.length<3?names.join(' and '):names.slice(0,-1).join(', ')+' and '+names.at(-1);
  function percent(part){

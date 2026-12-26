@@ -64,5 +64,9 @@ async function run(b,[width,height]){
 }
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--disable-webgl']});
- try{await Promise.all(sizes.map(size=>run(b,size)))}finally{await b.close()}
+ try{
+  const outcomes=await Promise.allSettled(sizes.map(size=>run(b,size)));
+  const failures=outcomes.filter(o=>o.status==='rejected').map(o=>o.reason);
+  if(failures.length)throw new AggregateError(failures,'Planner workflow failed');
+ }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
