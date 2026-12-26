@@ -34,3 +34,14 @@ test('no other rule sets a second CSP', () => {
     assert.ok(!lines.some(l => /^Content-Security-Policy:/i.test(l)), `${p} must not add a second CSP`);
   }
 });
+
+test('search engines are told the site name, its address and who runs it', () => {
+  const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  const [site, company] = JSON.parse(blocks[0][1])['@graph'];
+  assert.equal(site.name, 'Dimau Infographics');
+  assert.equal(site.url, html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
+  assert.equal(site.publisher['@id'], company['@id']);
+  assert.equal(company.name, 'Dimau Group');
+});

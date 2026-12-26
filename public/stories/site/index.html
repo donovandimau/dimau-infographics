@@ -195,6 +195,62 @@ article.focused #drawing[data-scene=yes]{height:100dvh}
  .headline .actions{gap:6px}
 }
 
+/* The planner keeps file actions and the first experiment beside the model. */
+.headline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.headline>div:first-child{max-width:none}
+.headline .actions{align-items:center;gap:6px}
+.headline select{margin:0}
+.headline button,#result button,#recover button,#draftTools button{min-height:42px;touch-action:manipulation;border-radius:6px}
+#choose{color:var(--pine);background:white;border-color:var(--line)}
+#save{font-weight:650}
+#tryIt{padding:0;border:none;background:none;color:#06583e;font-weight:700;text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-right:14px;min-height:38px}
+#intro{font-size:15px;display:block;max-width:66ch}
+#lesson{min-height:38px}
+#recover,#result{display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:#ebf3eb;padding:10px 14px;margin:0 0 12px;border-left:3px solid #356348;color:var(--ink);font-size:14px}
+#recover span,#result span{flex:1 1 320px;font-weight:550}
+#keepTry,#resume{background:var(--pine);color:white}
+#draftTools{display:flex;align-items:center;gap:12px;color:var(--sub);font-size:13px}
+#draftTools button,#returnToView{border:none;background:transparent;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--pine)}
+#publish{scroll-margin:12px;outline-offset:3px;padding:22px}
+#publish h2{font-size:24px}
+#publish .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px}
+#publish .actions button{padding:12px 14px;line-height:1.3;text-align:left;display:flex;flex-direction:column;gap:5px;justify-content:center;border-radius:6px}
+#publish .actions button small{font-weight:400;font-size:13px;color:var(--sub)}
+#publish .actions button b{font-size:14px}
+#workspace #brushes{margin:0;padding:9px 10px;border-bottom:1px solid var(--line);background:#f7f8f4}
+#brushes button{border-radius:6px;padding:7px 10px;min-height:42px}
+#status{font-size:14px}
+@media(max-width:1100px){
+ .headline{grid-template-columns:1fr;gap:5px}
+ .headline .actions{width:100%}
+ .headline .actions label{flex:1;min-width:0}
+ #stamp{display:none}
+}
+@media(max-width:640px){
+ .headline{padding:0 11px;margin-top:7px;margin-bottom:9px;gap:5px}
+ .headline h1{font-size:26px;line-height:1.12;margin-top:0}
+ #intro{font-size:13px}
+ #tryIt,#lesson{font-size:13px;min-height:34px}
+ .headline .actions{gap:5px;display:flex;flex-wrap:nowrap}
+ .headline .actions button,.headline select{font-size:13px;min-height:42px;padding:7px 9px}
+ .headline select{padding-left:6px}
+ #workspace #brushes{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px}
+ #brushes button{font-size:11px;padding:4px 2px;gap:3px;justify-content:center;line-height:1.12}
+ #brushes .dot{width:8px;height:8px;flex-shrink:0}
+ #publish{padding:14px}
+ #publish .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #publish .actions button{padding:9px}
+ #publish .actions button small{font-size:12px}
+ #draftTools{margin:0 12px}
+ #result,#recover{padding:9px 12px}
+ #drawing[data-scene=yes]{height:clamp(312px,54vh,515px);min-height:312px}
+}
+@media(max-width:360px){
+ .headline .actions button{padding:6px}
+ #brushes .dot{display:none}
+ #brushes button{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -205,27 +261,31 @@ article.focused #drawing[data-scene=yes]{height:100dvh}
  <select id="topic"></select>
 </header>
 <main>
+ <div id="recover" hidden><span id="recoverText"></span><button id="resume">Resume draft</button><button id="discard">Discard draft</button></div>
  <div class="headline">
-  <div><p class="eyebrow" id="stamp"></p><h1 id="title"></h1><p id="intro"></p><button id="lesson" hidden></button></div>
+  <div><p class="eyebrow" id="stamp"></p><h1 id="title"></h1><p id="intro"></p><button id="tryIt" hidden></button><button id="lesson" hidden></button></div>
   <div class="actions">
-   <label>Site<select id="site"><option value="home">House &amp; garden</option><option value="farm">Growing beds</option><option value="village">Village space</option><option value="map">Saunaka, Nadi</option><option value="blank">Empty plot</option></select></label>
-   <button id="choose" title="Open a saved plan or a GeoJSON file">Open file</button><input type="file" id="file" accept=".geojson,.json,application/json,application/geo+json" hidden>
+   <label><span class="sr">Site</span><select id="site"><option value="home">House &amp; garden</option><option value="farm">Growing beds</option><option value="village">Village space</option><option value="map">Saunaka, Nadi</option><option value="blank">Empty plot</option></select></label>
+   <button id="choose" title="Open a saved plan or a GeoJSON file">Open</button>
+   <button id="save" title="Download an editable copy of this plan">Save</button>
+   <button id="goExport" aria-controls="publish">Export</button><input type="file" id="file" accept=".geojson,.json,application/json,application/geo+json" hidden>
   </div>
  </div>
+ <div id="result" hidden><span id="resultText" role="status"></span><button id="undoTry">Undo change</button><button id="keepTry">Keep</button></div>
  <div id="workspace">
   <article>
    <div id="tabs" role="group" aria-label="Choose a view">
     <button data-mode="plan">Plan</button><button data-mode="model">3D view</button><button data-mode="layers">Layers</button><button data-mode="section">Section</button><button data-mode="water">Rain</button><button data-mode="board">Board</button>
    </div>
+   <div id="brushes" role="group" aria-label="Choose what to draw" hidden></div>
    <div class="frame">
     <div id="views3d" hidden>
      <div class="views"><button id="lens-garden">Garden</button><button id="lens-walk">Eye level</button><button id="lens-site">Aerial</button></div>
      <div class="closer"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="focus" aria-pressed="false">Expand</button></div>
     </div>
-    <img id="still" width="960" height="600" hidden alt="Still image of the starting layout before edits"><p id="noScene" hidden>Drawing mode. This device could not load the live 3D scene. Save edits before reloading. <button id="retry">Reload</button></p>
+    <img id="still" width="960" height="600" hidden alt="Still image of the starting layout before edits"><p id="noScene" hidden>Drawing mode. Live 3D is unavailable. Save before reloading. <button id="retry">Reload</button></p>
     <div id="drawing" tabindex="0" role="group" aria-describedby="hint" aria-label="Site drawing"></div>
    </div>
-   <div id="brushes" role="group" aria-label="Choose what to draw" hidden></div>
    <div class="strip">
     <div class="actions" id="editTools"><button id="undo">Undo</button><button id="redo">Redo</button><label class="tick"><input type="checkbox" id="cluster">Group trees</label></div>
     <div class="turn" id="turn"><button id="play">Play turn</button><label for="angle">Rotate</label><input id="angle" min="-180" max="180" type="range"><output for="angle" id="angleOut"></output></div>
@@ -234,6 +294,7 @@ article.focused #drawing[data-scene=yes]{height:100dvh}
     <button id="before">Show starting plan</button>
    </div>
    <p id="hint"></p><p id="status" role="status" aria-live="polite"></p>
+   <div id="draftTools" hidden><span id="draftState"></span><button id="clearDraft">Clear draft</button></div>
    <div id="stats"></div>
    <div class="subline"><span id="route"></span><button id="primary">Edit plan</button></div>
   </article>
@@ -275,15 +336,21 @@ article.focused #drawing[data-scene=yes]{height:100dvh}
    </section>
   </aside>
  </div>
- <section id="publish">
-  <div><h2>Take your work with you</h2><p id="exportText">Save the plan to keep editing it, or share a drawing.</p></div>
+ <section id="publish" aria-labelledby="exportTitle" tabindex="-1">
+  <div><h2 id="exportTitle">Export your work</h2><p id="exportText">Save the plan to keep editing it, or share a drawing.</p></div>
+  <button id="returnToView">Return to the view</button>
   <div class="actions">
-   <button id="save">Save plan</button><button id="vector">Diagram SVG</button><button id="png">PNG image</button><button id="obj">3D model · OBJ</button><button id="movie">Diagram turn</button><button id="chart">Chart data</button><button id="print">Print board</button>
+   <button id="png"><b>PNG image</b><small id="pngHelp">Save the current view as a picture.</small></button>
+   <button id="print"><b>Print board</b><small>Review the drawings together or print to PDF.</small></button>
+   <button id="vector"><b>Diagram SVG</b><small>Edit lines and shapes in a vector editor.</small></button>
+   <button id="obj"><b>3D model · OBJ</b><small>Export simplified geometry in metres.</small></button>
+   <button id="movie"><b>Diagram turn</b><small>Download a rotating SVG drawing.</small></button>
+   <button id="chart"><b>Chart data</b><small>Open the totals in Story studio.</small></button>
   </div>
  </section>
  <section class="foot">
   <details><summary>Open your own map</summary><p>Choose Open file and select a local GeoJSON FeatureCollection with up to 600 features, 12,000 coordinates, 800 shapes and 2 MB. Use WGS84 longitude, latitude, and simple polygons without holes, points or lines. Keep the site within 10 km of the centre. Buildings, roads, trees, green space and water use common OpenStreetMap tags. Other lines appear under Transport. Each shape counts once if the mean of its corners lies inside the radius. Heights use floor counts where present and otherwise assume a single floor. Map data stays on this device.</p></details>
-  <details><summary>How to use the numbers</summary><p>Each square is 2 m by 2 m. Surface totals count every square once, including hidden layers. The tree figure counts its ground squares, not the canopy. Paths use the shortest connected sequence of horizontal and vertical squares from A to B, measured between cell centres. This is a drawing exercise. It does not provide travel directions, property boundaries, site levels or construction advice.</p><p>Choose Chart data to save the totals as a local project. In Story studio, choose Make this mine and open the JSON file. A saved plan preserves the grid, section heights and palette. Camera and lighting settings are temporary. OBJ exports the visible geometry in metres with Z up, local coordinates and simplified tree crowns. Building heights are examples.</p></details>
+  <details><summary>How to use the numbers</summary><p>Each square is 2 m by 2 m. Surface totals count every square once, including hidden layers. The tree figure counts its ground squares, not the canopy. Paths use the shortest connected sequence of horizontal and vertical squares from A to B, measured between cell centres. This is a drawing exercise. It does not provide travel directions, property boundaries, site levels or construction advice.</p><p>Choose Chart data to save the totals as a local project. In Story studio, choose Make this mine and open the JSON file. Save downloads an editable JSON plan with the grid, section, colours, camera, materials, visible layers and rainfall. Open accepts earlier plan files too. Edited practice plans can be resumed in this browser tab when session storage is available. Use Clear draft to remove the recovery copy. Download a file to keep it after closing the tab. Imported maps stay in memory only. OBJ exports the visible geometry in metres with Z up, local coordinates and simplified tree crowns. Building heights are examples.</p></details>
   <details><summary>Sources and credits</summary><p>3D rendering uses <a href="./coast/THREE-LICENSE.txt">Three.js</a>. <a href="./coast/SOURCES.txt">Photography, materials and planting credits</a>. Practice scenery is illustrative. The buildings around Saunaka use mapped outlines. The roof styles, lighting, surrounding planting and sky are visual examples.</p><p>Saunaka is a subset of the Fiji 3D Maps Nadi snapshot of 4 September 2026. Building footprints © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer" target="_blank">ODbL 1.0</a>. <button id="source">Save the source GeoJSON</button></p><p>Practice plans and software by Dimau. Techniques studied in the <a href="https://www.youtube.com/@LandSpaceArchitecture/shorts" target="_blank" rel="noreferrer">LandSpace Architecture Shorts</a> include separated site layers, grouped tree drawing, sections and rain gardens.</p></details>
  </section>
 </main>
@@ -487,7 +554,8 @@ function scene(s,prefix='board'){
  const highZ=Math.max(1,...items.map(f=>z(f.t)+high(f.t,f.levels,f.k)));
  const scale=plan&&!mapped?20:Math.min(815/sx,540/(sy*depth+highZ*rise));
  const project=(p,h=0)=>{const [u,v]=turn(p);return [500+u*scale,(plan?338:326+highZ*rise*.5*scale)+(v*depth-h*rise)*scale]};
- const id=prefix+'-pave',c=s.palette;
+ const drafting=['#d5ddca','#a79b84','#ddd6c7','#829578','#80a59e','#588881','#446851','#50798a'];
+ const id=prefix+'-pave',c=s.palette.map((value,i)=>value===S.colours[i]?drafting[i]:value);
  const pat=s.pattern==='Check'?box(0,0,10,10,shade(c[2],.82))+box(10,10,10,10,shade(c[2],.82)):
  s.pattern==='Stone'?circle([5,5],4,shade(c[2],.85))+circle([15,15],4,shade(c[2],.85)):
  s.pattern==='Stripe'?box(0,0,4,20,shade(c[2],.85)):'<path d="M0 0H20M0 10H20M5 0V10M15 10V20" fill="none" stroke="'+shade(c[2],.78)+'" stroke-width="1"/>';
@@ -498,7 +566,7 @@ function scene(s,prefix='board'){
   for(let j=-4;j<=4;j++){const r=s.radius*j/5,q=Math.sqrt(s.radius*s.radius-r*r);for(let a of [[[-q,r],[q,r]],[[r,-q],[r,q]]])b+=line(a.map(p=>project(p)),'#ccdad2')}
  }else{
   const edge=shape(-21,-15,42,30);
-  if(!plan)b+=pg(edge.map(p=>project(p,-.7)),'#88785d');
+  if(!plan)b+=pg(edge.map(p=>project(p,-.28)),'#788278');
   b+=pg(edge.map(p=>project(p)),'#e4e7d8',muted);
   for(let i=0;i<=W;i++)b+=line([project([i*2-21,-15]),project([i*2-21,15])],'#b0bfb3',.7);
   for(let j=0;j<=H;j++)b+=line([project([-21,j*2-15]),project([21,j*2-15])],'#b0bfb3',.7);
@@ -523,14 +591,31 @@ function scene(s,prefix='board'){
    if(!mapped&&[4,5].includes(t))floor+=line([project([p[0]-.71,p[1]],base),project([p[0]+.71,p[1]],base)],'#ffffff',1.6,'stroke-dasharray="6 3"');
    if(!mapped&&t===3)for(let n of [-.5,0,.5])floor+=line([project([p[0]-.72,p[1]+n],base),project([p[0]+.72,p[1]+n],base)],shade(fill,.75),1.4);
    if(!mapped&&t===6){
-    const a=project(p,base+h),r=scale*(s.crown==='Narrow' ? .70 : 1.29)*(.91+k%4*.05);
-    let crown=plan?'':line([project(p,base),a],'#6b533b',3.3);
-    if(s.crown==='Palm'){
-     for(let j=0;j<9;j++){let u=rad(40*j+k*3);crown+=pg([[a[0],a[1]],[a[0]+r*.72*Math.cos(u-.31),a[1]+r*.72*Math.sin(u-.31)],[a[0]+1.4*r*Math.cos(u),a[1]+1.4*r*Math.sin(u)],[a[0]+r*.55*Math.cos(u+.28),a[1]+r*.55*Math.sin(u+.28)]],shade(fill,.93+j%3*.22))}
+    // The diagram uses a repeatable canopy outline and fine branch lines at plot scale.
+    const a=project(p,base+h),r=scale*(s.crown==='Narrow'?.69:1.31)*(.9+k%5*.046);
+    const flared=s.crown==='Palm',aspect=plan?1:s.crown==='Narrow'?1.8:flared?.52:.86;
+    const basePoint=project(p,base);
+    const reach=(t,d)=>[a[0]+Math.cos(t)*r*d,a[1]+Math.sin(t)*r*d*aspect];
+    let crown=plan?'':line([basePoint,reach(1.63,.36),a],'#504e42',Math.max(1,scale*.083));
+    const wave=t=>.92+.062*Math.sin(t*7+k)+.051*Math.cos(t*13+k*3)+.048*Math.sin(t*29+k);
+    if(flared){
+     for(let j=0;j<13;j++){
+      const t=j*2.4+k*.72,d=1.07+.22*Math.sin(j*5.2);
+      const leaf=[a,reach(t-.21,d*.45),reach(t-.14,d*.78),reach(t,d),reach(t+.08,d*.68),reach(t+.11,d*.42)];
+      crown+=pg(leaf,shade(fill,.81+.054*(j%7)),shade(fill,.72));
+      crown+=line([a,reach(t-.06,d*.72),reach(t,d)],'#d2d5b5',.55);
+     }
     }else{
-     crown+=circle(a,r,shade(fill,.83),'stroke="#f7f9dd" stroke-width="0.9"');
-     for(let j=0;j<6;j++)crown+=circle([a[0]+r*.39*Math.cos(j*1.047),a[1]+r*.39*Math.sin(j*1.047)],r*.54,shade(fill,1+j*.055+k%5*.026));
-     crown+=circle([a[0]-.2*r,a[1]-.3*r],r*.46,shade(fill,1.45));
+     const rim=Array.from({length:96},(_,j)=>{const t=j*Math.PI/48;return reach(t,wave(t))});
+     crown+=pg(rim,shade(fill,1.13),shade(fill,.68));
+     for(let j=0;j<18;j++){
+      const t=j*Math.PI/9+k;
+      const u=reach(t,.34),tip=reach(t+.11,wave(t)*.93);
+      crown+=line([a,u,tip],shade(fill,.64),.75);
+      crown+=line([reach(t,.48),reach(t-.15,wave(t-.15)*.8)],shade(fill,1.62),.75);
+     }
+     const inner=Array.from({length:80},(_,j)=>{const t=j*Math.PI/40;return reach(t,wave(t+.7)*.68)});
+     crown+=pg(inner,'none',shade(fill,1.54));
     }
     solids.push({y,shape:crown,t});
    }else if(t===1&&!plan){
@@ -544,7 +629,7 @@ function scene(s,prefix='board'){
      }
      block+=pg([bottom[i],bottom[j],top[j],top[i]],shade(fill,top[i][1]<top[j][1] ? .68 : .84),shade(fill,.61));
     }
-    block+=pg(top,fill,shade(fill,mapped ? .72 : .95));
+    block+=pg(top,fill,shade(fill,mapped ? .72 : .98));
     solids.push({y,shape:block,t});
    }
    if((t===1||t===6)&&!split&&s.sun<90){
@@ -717,13 +802,201 @@ const ticks=[...document.querySelectorAll('[data-mode]')];
 const modelView=()=>s.mode==='model'||s.mode==='layers';
 function stop(){clearInterval(spin);spin=0;show('play','Play turn')}
 function copy(){return {format:'dimau-site-1',cells:s.cells.slice(),heights:s.heights.slice(),palette:s.palette.slice()}}
-function mark(){past.push(copy());if(past.length>60)past.shift();future.length=0;changed=true}
+// Saved plans extend the original grid format. Only explicitly recognised settings are read.
+const ranges={angle:[-180,180],tilt:[3,80],zoom:[.6,2.2],sun:[15,90],light:[0,360],roof:[2,8],tree:[2,10],gap:[0,18],station:[0,20],mm:[0,200],depth:[0,250]};
+const choicesForPlan={layout:['home','village','farm','blank','saved'],mode:['model','layers','water','plan','section','board'],lens:['site','walk','garden'],pattern:['Brick','Check','Stripe','Stone'],crown:['Round','Palm','Narrow']};
+function optionsFor(source){
+ const o={};
+ for(const k of Object.keys(ranges))o[k]=source[k];
+ for(const k of Object.keys(choicesForPlan))o[k]=source[k];
+ return {...o,route:source.route,studyRain:!!source.studyRain,show:source.show.slice()};
+}
+function savedPlan(){return {...copy(),settings:optionsFor(s)}}
+function readPlan(data){
+ const grid=S.checked(data);
+ if(data.settings===undefined)return grid;
+ const prefs=data.settings,invalid=()=>{throw Error('Some plan settings are invalid. The open plan is unchanged.')};
+ if(!prefs||typeof prefs!=='object'||Array.isArray(prefs))invalid();
+ for(const [k,[lo,hi]] of Object.entries(ranges)){
+  if(!Number.isFinite(prefs[k])||prefs[k]<lo||prefs[k]>hi)invalid();
+ }
+ if(!Number.isInteger(prefs.station))invalid();
+ for(const [k,values] of Object.entries(choicesForPlan))if(!values.includes(prefs[k]))invalid();
+ if(typeof prefs.route!=='boolean'||typeof prefs.studyRain!=='boolean'||!Array.isArray(prefs.show)||
+    prefs.show.length!==8||prefs.show.some(x=>typeof x!=='boolean'))invalid();
+ return {...grid,...optionsFor(prefs)};
+}
+function openPlan(plan){
+ load(plan.layout||'saved',plan.mode||'plan',plan);
+}
+let pendingDraft=null,dirty=false,checkpoint='',draftId='',lastAction=null;
+const draftKey=()=> 'dimau.site.draft.1.'+key;
+function readDraft(){
+ pendingDraft=null;draftId=draftKey();
+ if(s.map)return;
+ try{
+  const raw=window.sessionStorage.getItem(draftId);
+  if(raw&&raw.length<50000)pendingDraft=readPlan(JSON.parse(raw));
+ }catch{}
+}
+function saveDraft(){
+ if(!s||s.map||!dirty||pendingDraft||draftId!==draftKey())return;
+ try{
+  const raw=JSON.stringify(savedPlan());
+  if(raw!==checkpoint){window.sessionStorage.setItem(draftId,raw);checkpoint=raw}
+  show('draftState','Draft kept in this tab');
+ }catch{show('draftState','Use Save to keep this plan')}
+ hide('draftTools',false);
+}
+function change(){
+ if(s.map)return;
+ dirty=true;changed=true;saveDraft();
+}
+function removeDraft(){
+ try{window.sessionStorage.removeItem(draftId)}catch{return false}
+ checkpoint='';pendingDraft=null;dirty=false;
+ hide('recover',true);hide('draftTools',true);return true;
+}
+function refreshDraft(){
+ hide('recover',!pendingDraft);
+ if(pendingDraft)show('recoverText',changed?'Save this plan or resume the previous draft.':'An earlier edit is available in this tab.');
+}
+$('resume').onclick=()=>{
+ if(!pendingDraft||!permit())return;
+ const plan=pendingDraft;openPlan(plan);pendingDraft=null;dirty=true;changed=true;
+ refreshDraft();saveDraft();note('Draft restored. Choose Save to keep a file.');
+};
+$('discard').onclick=()=>{
+ if(!pendingDraft)return;
+ if(confirm('Remove the previous draft from this tab?')){
+  const keep=dirty;
+  if(removeDraft()&&keep){dirty=true;saveDraft()}
+ }
+};
+$('clearDraft').onclick=()=>{
+ if(confirm('Remove this tab’s recovery copy? The plan stays open. New edits will create a new draft.')){
+  if(removeDraft())note('Recovery copy removed. Save a file to keep the plan.');
+ }
+};
+window.addEventListener?.('pagehide',saveDraft);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()});
+document.addEventListener('change',event=>{
+ const target=event.target;
+ if(['topic','site','file','level','cluster','radius'].includes(target.id)||s.map||original)return;
+ if(target.closest?.('aside, #rainbar, #turn, #trail')){leaveResult();change()}
+});
+$('goExport').onclick=()=>{
+ stop();
+ $('publish').scrollIntoView({block:'start'});$('publish').focus({preventScroll:true});
+};
+$('returnToView').onclick=()=>{el.scrollIntoView({block:'center'});el.focus({preventScroll:true})};
+
+// One reversible experiment for each exercise. The starting figures come from the open plan.
+const experiments={
+ 'fiji-homes':['Add a rain garden','Trade four paving squares for a planted basin.'],
+ 'fiji-3d':['Look closer','See how many mapped buildings lie within 80 metres of the hall.'],
+ 'fiji-navigate':['Test a closure','Close one paving square and check whether both entrances still connect.'],
+ village:['Plant the green','Turn four grass squares into a shared garden.'],
+ 'vanua-os':['Isolate buildings','See the buildings without the paths, water and planting layers.'],
+ qele:['Compare land use','Convert four grass squares into space for planting.'],
+ 'vanua-grow':['Add a tree row','Try four trees beside the beds and measure the ground they occupy.'],
+ teitei:['Test a detour','Move part of the access path around a new growing bed.'],
+ fijilearn:['Double the rain','Change the rainfall and see how much water the garden can hold.'],
+ '3d-studio':['Try morning light','Compare light and shade on the same buildings from a different direction.'],
+ 'dimau-visuals':['Separate layers','Look at paths, buildings and planting as separate layers.'],
+ create:['Preview board','Check the plan, model, section and land use figures together.']
+};
+let guided=false;
+function refreshTry(){
+ const experiment=experiments[key];
+ hide('tryIt',!guided||original||!!lastAction||!experiment);
+ hide('result',!lastAction);
+ if(lastAction){show('resultText',lastAction.message);show('undoTry',lastAction.edit?'Undo change':'Return to view')}
+ if(guided&&experiment)show('tryIt',key==='fijilearn'&&(!s.mm||s.mm>100)?'Try 40 mm of rain':experiment[0]);
+}
+function leaveResult(){lastAction=null;refreshTry()}
+function snapshot(){return {...copy(),...optionsFor(s),radius:s.radius}}
+function restoreSnapshot(item){
+ stop();Object.assign(s,item);s.cursor=-1;original=false;sync();render();
+}
+function experiment(){
+ if(!guided||original||lastAction)return;
+ stop();
+ const before=snapshot(),totals=S.amounts(s.cells),water=()=>S.rain(s.cells,s.mm,s.depth),old=water();
+ let message='',edit=false;
+ const distance=()=>{const path=S.path(s.cells);return path.length?(path.length-1)*S.M:0};
+ const initial=distance();
+ const set=(points,type)=>{for(const [x,y] of points)s.cells[y*S.W+x]=type};
+ const next=(mode)=>{s.mode=mode;s.cursor=-1};
+ const starting=S.make(s.layout);
+ const untouched=points=>points.every(([x,y])=>s.cells[y*S.W+x]===starting[y*S.W+x]);
+ const occupied=()=>{note('This part of the site has already changed. Your edits are intact. Open Plan to choose other squares.');$('status').scrollIntoView({block:'nearest'});};
+ if(key==='fiji-3d'){
+  const count=()=>s.map.out.filter(f=>f.t===1&&f.kind==='Polygon'&&f.distance<=s.radius).length;
+  const was=count(),from=s.radius;s.radius=80;next('model');
+  message=was+' buildings within '+from+' m. '+count()+' within 80 m. Heights are illustrative.';
+ }else if(key==='fiji-homes'){
+  const tiles=[[3,9],[4,9],[3,10],[4,10]];
+  if(!untouched(tiles))return occupied();
+  set(tiles,4);edit=true;s.show[4]=true;next('model');
+  const r=water();
+  message='16 m² of paving became a rain garden. At '+s.mm+' mm of rain, overflow changes from '+fmt(old.excess)+' L to '+fmt(r.excess)+' L.';
+ }else if(key==='fiji-navigate'){
+  if(!initial)return occupied();
+  const path=S.path(s.cells),cell=path[Math.floor(path.length/2)];
+  s.cells[cell]=0;edit=true;s.route=true;s.show[2]=true;next('plan');
+  message=initial+' m before closure. '+(distance()?'The new route is '+distance()+' m.':'The route is broken. Undo or draw a path between A and B.');
+ }else if(key==='village'||key==='qele'){
+  const tiles=[[10,9],[11,9],[10,10],[11,10]];
+  if(!untouched(tiles))return occupied();
+  set(tiles,3);edit=true;s.show[3]=true;next('model');
+  message='Planting increases from '+fmt(totals[3])+' m² to '+fmt(S.amounts(s.cells)[3])+' m². The entrances stay in place.';
+ }else if(key==='vanua-os'){
+  s.show=s.show.map((_,i)=>i===0||i===1);next('model');
+  message='Building footprints cover '+fmt(totals[1])+' m². Hidden layers still count towards the site total.';
+ }else if(key==='vanua-grow'){
+  const tiles=[[5,12],[8,12],[11,12],[14,12]];
+  if(!untouched(tiles))return occupied();
+  set(tiles,6);edit=true;s.show[6]=true;cameraPreset('site');next('model');
+  message='Four trees added. Tree squares cover '+fmt(S.amounts(s.cells)[6])+' m², up from '+fmt(totals[6])+' m².';
+ }else if(key==='teitei'){
+  const tiles=[[9,6],[10,6],[11,6],[10,7]];
+  if(!initial||!untouched(tiles))return occupied();
+  set(tiles.slice(0,3),2);set([[10,7]],3);edit=true;s.route=true;s.show[2]=true;next('model');
+  message='The route changes from '+initial+' m to '+distance()+' m. The growing beds now cover '+fmt(S.amounts(s.cells)[3])+' m².';
+ }else if(key==='fijilearn'){
+  const from=s.mm;s.mm=from>0&&from<=100?from*2:40;next('water');
+  message=from+' mm to '+s.mm+' mm of rain. Water above capacity changes from '+fmt(old.excess)+' L to '+fmt(water().excess)+' L.';
+ }else if(key==='3d-studio'){
+  s.sun=26;s.light=68;next('model');
+  message='Light from 68° at 26° elevation. Drag to inspect the veranda. The sun settings are illustrative.';
+ }else if(key==='dimau-visuals'){
+  s.gap=12;next('layers');message='The layers are separated for reading. Ground levels and building heights have not changed.';
+ }else if(key==='create'){
+  next('board');message='Review the four sections together. Choose Export for the print and image options.';
+ }
+ if(!message)return;
+ if(edit){past.push(before);if(past.length>60)past.shift();future.length=0;change()}
+ lastAction={before,message,edit};
+ sync();render();note('');$('result').scrollIntoView({block:'nearest'});
+}
+$('tryIt').onclick=experiment;
+$('undoTry').onclick=()=>{
+ if(!lastAction)return;
+ const {before,edit}=lastAction;lastAction=null;
+ if(edit){undo(past,future);return}
+ restoreSnapshot(before);
+};
+$('keepTry').onclick=()=>{if(!lastAction)return;leaveResult();if(!s.map)change();note('Your current view is kept.')};
+
+function mark(){leaveResult();dirty=true;past.push(snapshot());if(past.length>60)past.shift();future.length=0;changed=true}
 function undo(from,to){
  if(!from.length||original)return;
- to.push(copy());Object.assign(s,from.pop());s.cursor=-1;stop();sync();render();note('Plan updated.');
+ leaveResult();to.push(snapshot());restoreSnapshot(from.pop());change();note('Plan updated.');
 }
 function permit(){return !changed||confirm('Replace the current drawing? Save the plan first if you want a copy.')}
 function load(layout,mode,imported,demonstration=false){
+ saveDraft();lastAction=null;guided=demonstration;dirty=false;checkpoint='';hide('draftTools',true);
  loader++;stop();original=false;held=false;down=null;changed=false;past.length=future.length=0;
  s=D.makeState(layout);s.mode=mode;
  if(layout==='map'||layout==='local'){
@@ -731,7 +1004,7 @@ function load(layout,mode,imported,demonstration=false){
   if(s.local)s.radius=s.map.reach;
   $('radius').max=s.local?s.map.reach:160;
  }else if(layout==='blank')s.cells.fill(0);
- if(layout==='saved')Object.assign(s,imported);
+
  s.zoom=1;s.lens='garden';
  if(modern){
   if(demonstration)s.mode='model';
@@ -750,7 +1023,9 @@ function load(layout,mode,imported,demonstration=false){
    s.studyRain=key==='fijilearn';
   }
  }
+ if(imported&&!s.map)Object.assign(s,imported);
  baseline=copy();tag=S.topic(key);
+ readDraft();refreshDraft();
  hide('lesson',!modern||!demonstration||tag[2]==='model');
  if(modern)show('lesson',({plan:'Edit the plan',water:'Test the rainfall',layers:'Separate layers'})[tag[2]]||'Edit plan');
  $('topic').value=key;
@@ -760,7 +1035,7 @@ function load(layout,mode,imported,demonstration=false){
  $('site').value=layout;
  show('stamp',s.map?(s.local?'Your map  /  Local file':'Nadi  /  4 September 2026'):'Practice site  /  42 × 30 metres');
  show('title',demonstration?tag[0]:s.map?(s.local?'Explore your own map':'Saunaka, Nadi'):$('site').selectedOptions[0].textContent);
- show('intro',demonstration?tag[3]:s.map?'The outlines come from map data. Building heights are illustrative.':'Draw the first change on the plan. The model, section and figures update together.');
+ show('intro',demonstration?experiments[key][1]:s.map?'The outlines come from map data. Building heights are illustrative.':'Draw the first change on the plan. The model, section and figures update together.');
  $('home').href=$('back').href='https://infographics.dimau-fintech.com/stories/?topic='+key;
  note('');sync();render();
 }
@@ -776,7 +1051,7 @@ function sync(){
  $('level').value=s.heights[s.station];
 }
 function view(mode){
- stop();if(s.map&&['section','water'].includes(mode))return;
+ stop();leaveResult();if(s.map&&['section','water'].includes(mode))return;
  if(mode!=='model'&&document.body.classList?.contains('expanded'))$('focus').click();
  s.mode=mode;s.cursor=-1;original=false;down=null;held=false;note('');sync();render();
 }
@@ -813,8 +1088,9 @@ function scenery(current){
  hide('views3d',!active);
  hide('noScene',current.mode!=='model'||active);
  el.dataset.scene=active?'yes':'no';
- const starter=['home','map','farm','village'].includes(current.layout)&&!changed;
+ const starter=guided&&['home','map','farm','village'].includes(current.layout)&&!changed;
  if(!active){
+  el.style.backgroundImage='';
   if(current.mode==='model'&&starter&&location.protocol==='https:'){
    $('still').src='./coast/'+current.layout+'-start.webp';hide('still',false)
   }else hide('still',true);
@@ -833,7 +1109,7 @@ function scenery(current){
    if(el.firstChild===canvas){
     el.dataset.ready='true';canvas.dataset.triangles=String(triangles);
    }
-  },fallback)).then(m=>{engine=m;loading=false;paint()}).catch(fallback);
+  },fallback)).then(m=>{engine=m;loading=false;paint();update()}).catch(fallback);
  }else if(engine)engine.render(current);
  return true;
 }
@@ -867,6 +1143,11 @@ function paint(){
  if(s.mode==='section')$('locator').innerHTML=D.scene({...current,mode:'plan',guide:true,cursor:-1,route:false},'locator');
 }
 function update(){
+ refreshTry();
+ if(pendingDraft)refreshDraft();
+ show('pngHelp',s.mode==='model'&&!unavailable?'Save the current 3D camera view.':'Save the drawing as a picture.');
+ $('png').disabled=s.mode==='model'&&!unavailable&&!engine;
+ if(key==='fijilearn'&&guided)show('tryIt',s.mm>0&&s.mm<=100?'Double the rain':'Try 40 mm of rain');
  for(const id of ['garden','walk','site'])$('lens-'+id).setAttribute('aria-pressed',String(s.lens===id));
  $('zoom-in').disabled=s.zoom>=2.2;$('zoom-out').disabled=s.zoom<=.6;
  show('lens-garden',s.map?'District':s.layout==='farm'?'Field':s.layout==='village'?'Village':'Garden');
@@ -874,7 +1155,7 @@ function update(){
  const mode=s.mode,geo=!!s.map,edit=!geo&&mode==='plan',v=original?{...s,...baseline}:s;
  for(const b of ticks){b.hidden=geo&&['section','water'].includes(b.dataset.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
  const showWater=mode==='water',section=mode==='section';
- hide('brushes',!edit);hide('editTools',geo||(!edit&&!section));hide('trail',!section);hide('rainbar',!showWater);
+ hide('brushes',!edit);hide('editTools',geo||(!edit&&!section&&!past.length&&!future.length));hide('trail',!section);hide('rainbar',!showWater);
  hide('tiltGroup',!modelView()&&mode!=='board');hide('turn',!modelView());hide('before',geo);hide('save',geo);hide('radiusGroup',!geo);
  hide('styleGroup',showWater||section);hide('rainGroup',!showWater);hide('gapGroup',mode!=='layers');hide('sectionGroup',!section);hide('plants',geo);
  hide('lighting',mode==='layers');hide('legendWrap',showWater);hide('movie',geo&&s.map.out.length>180);
@@ -914,12 +1195,12 @@ function update(){
   const comparison=delta===0?'Same overflow as the starting plan.':fmt(Math.abs(delta))+' L '+(delta<0?'less':'more')+' overflow than the starting plan.';
   show('route',showWater?comparison:(link.length?'A to B is '+fmt((link.length-1)*S.M)+' m along connected paths.':'A and B are disconnected. Draw paths to join the entrances.')+' Rainfall is set to '+fmt(s.mm)+' mm.');
  }
- show('exportText',geo?'Save this drawing or its feature counts. GeoJSON stays on this device.':'Save the grid, section and colours to reopen later. Chart data opens in Story studio.');
+ show('exportText',geo?'Export the current view or mapped feature counts. GeoJSON stays on this device.':'Choose a format below. Use Save above for a plan you can reopen and edit.');
 }
-function render(){paint();update()}
+function render(){paint();update();if(dirty&&!original)saveDraft()}
 function nextPaint(){if(!drawFrame)drawFrame=requestAnimationFrame(()=>{drawFrame=0;render()})}
 for(const k of Object.keys(units))$(k).oninput=()=>{
- if(k==='angle')stop();s[k]=Number($(k).value);out(k);
+ if(lastAction)leaveResult();if(k==='angle')stop();s[k]=Number($(k).value);out(k);
  if(k==='station')$('level').value=s.heights[s.station];
  nextPaint();
 };
@@ -943,7 +1224,7 @@ $('play').onclick=()=>{
 };
 if(window.parent&&window.parent!==window){
  $('home').target=$('back').target='_blank';
- window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===window.parent&&e.data==='dimau-site-pause')stop()});
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===window.parent&&e.data==='dimau-site-pause'){stop();saveDraft()}});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function at(e){
@@ -971,7 +1252,11 @@ el.onpointermove=e=>{
  if(!held||!e.isPrimary)return;
  if(down)setTurn(down[1]+(e.clientX-down[0])*.56);else stroke(e);
 };
-el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>{held=false;down=null};
+el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>{
+ if(held&&!down&&changed)change();
+ if(held&&down&&dirty)saveDraft();
+ held=false;down=null
+};
 el.onkeydown=e=>{
  if(modelView()&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();setTurn(s.angle+(e.key==='ArrowLeft'?-10:10));return}
  if(s.mode!=='plan'||s.map||original)return;
@@ -990,9 +1275,9 @@ $('file').onchange=async()=>{
   if(f.size>2000000)throw Error('Choose a site file under 2 MB.');
   const obj=JSON.parse(await f.text());if(request!==loader)return;
   const geo=obj&&obj.type==='FeatureCollection';
-  const checked=geo?(S.geo(obj),obj):S.checked(obj);
+  const checked=geo?(S.geo(obj),obj):readPlan(obj);
   if(!permit())return;
-  load(geo?'local':'saved',geo?'model':'plan',checked);note('File opened here. Nothing was uploaded.');
+  if(geo)load('local','model',checked);else openPlan(checked);note('File opened here. Nothing was uploaded.');
  }catch(err){note(err instanceof SyntaxError?'This file could not be read as JSON. Your drawing is unchanged.':err.message)}
 };
 function download(name,b){
@@ -1002,7 +1287,11 @@ function download(name,b){
 function json(name,obj){download(name,new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))}
 function svg(){const a=original?{...s,...baseline}:s;return new Blob([a.mode==='board'?D.board(a):D.draw({...a,cursor:-1})],{type:'image/svg+xml;charset=utf-8'})}
 $('source').onclick=()=>json('Saunaka-ODbL.geojson',window.SaunakaData);
-$('save').onclick=()=>json('Dimau-Plan.json',copy());
+$('save').onclick=()=>{
+ if(s.map||original)return;
+ stop();json('Dimau-Plan.json',savedPlan());
+ note('Download started. Choose Open to load the JSON plan again.');
+};
 $('vector').onclick=()=>download('Dimau-'+s.mode+'.svg',svg());
 $('chart').onclick=()=>{json('Site-Chart.json',D.schedule(original?{...s,...baseline}:s));note('Open the JSON in Story studio under Make this mine.')};
 $('obj').onclick=()=>{try{download('Dimau-Massing.obj',new Blob([D.modelFile(original?{...s,...baseline}:s)],{type:'text/plain'}))}catch(e){note(e.message)}};
