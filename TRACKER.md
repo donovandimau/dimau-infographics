@@ -1,3 +1,7 @@
+## 26 December 2026 · Codex · Full-motion study films
+
+Story Studio plays five four-second silent MP4 reconstructions. They include simulated sea scenes and rendered engineering mechanisms. The other topics keep their data charts. Hover starts playback and leaving pauses it. Touch and keyboard users can press Play. Reduced motion disables automatic previews. The annotated still and 3D model remain available when a clip cannot load.
+
 ## 26 December 2026 · Codex · Guided scenes and hover playback
 
 The five study subjects in Story studio offer guided scene overlays, a textured 3D model, steps and tables. The other 3D charts can turn on hover while keeping their measurements, selections and sources. The scene stills load locally on demand.
@@ -232,7 +236,6 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
-| 2026-12-26 | Codex | Silent full-motion scene films, hover and touch playback | codex/inside-films-20261226 |
 | — | — | nothing claimed | — |
 
 ## Do not change

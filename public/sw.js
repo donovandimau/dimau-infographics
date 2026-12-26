@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-26-guided-scenes-3';              // bump on every release
+const VERSION = '2026-12-26-study-films-1';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
 const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 
@@ -17,7 +17,7 @@ workbox.precaching.cleanupOutdatedCaches();
 // Save the home page and its styles on the first visit, so the site still opens offline.
 self.addEventListener('install', e => e.waitUntil(Promise.all([
   caches.open(APP + '-pages').then(c => c.addAll(['/', '/stories/'].map(path => new Request(path, { cache: 'reload' })))),
-  caches.open(APP + '-code').then(c => c.addAll(['site-entry.js?v=coast1','inside.js?v=1','practice.js?v=1','explore-model.js?v=1','studio.css?v=111a','profiles.js?v=inside2','look.js?v=105a','words.js?v=111d','studio.js?v=111b','workbook.js','atlas.js','questions.js?v=111a','scenarios.js?v=111a','review.js?v=104b','documents.js?v=117b','film.js?v=111c'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
+  caches.open(APP + '-code').then(c => c.addAll(['site-entry.js?v=coast1','inside.js?v=3','practice.js?v=1','explore-model.js?v=1','studio.css?v=111a','profiles.js?v=inside2','look.js?v=105a','words.js?v=111d','studio.js?v=111b','workbook.js','atlas.js','questions.js?v=111a','scenarios.js?v=111a','review.js?v=104b','documents.js?v=117b','film.js?v=111c'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
   caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js'].map(path => new Request(path, { cache: 'reload' })))),
   caches.open(APP + '-code').then(c => Promise.all(['/site.css', '/old-phones.js?v=20261225a'].map(path => c.add(new Request(path, { cache: 'reload' })))))
 ]).catch(() => {})));
