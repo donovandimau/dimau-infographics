@@ -215,6 +215,7 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-26 | Codex | Add interactive models to Story studio with local project data (draft review only) | codex/inside-models-20261226 |
 | — | — | nothing claimed | — |
 
 ## Do not change
