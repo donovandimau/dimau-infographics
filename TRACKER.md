@@ -4,8 +4,8 @@ Pull request #118. Owner hold. Build and test only.
 
 - Open How it works in /stories/ or add &tool=inside to an existing topic link. Use the same chart selection and figures in a 3D display, steps or proportional comparisons, and a table. The practice button changes one example and can restore its starting value. No trial button for imports or reference data. Hidden during prediction challenges.
 - The public source is in stories/inside.js, practice.js and explore-model.js. The three teaching topics start with the machines, drua and ark respectively. Project rows use text nodes. The bridge goes through the existing editor and undo history. No server, account, billing or v1 changes.
-- Local Chromium exercised all 64 topic keys at 390, 820 and 1440 CSS pixels, including view changes, undo, imports and challenge visibility. The original stories browser test also passed, including exports. The 28 targeted look, words and header tests passed. No whole-site build, physical phone, Safari, Firefox, deployment or production check.
-- Related changes are in Volau #453, FijiLearn #624, Fiji History #1202 and Fijian Bible #718. Publication and existing review gates remain with the owner.
+- Local Chromium exercised all 64 topic keys at 390, 820 and 1440 CSS pixels, including view changes, undo, imports and challenge visibility. The original stories browser test also passed, including exports. The 59 targeted local tests passed. These include all 52 tests in the service worker workflow. The hosted job reported a failure before any steps ran. No whole-site build, physical phone, Safari, Firefox, deployment or production check.
+- Related changes are in Volau #453, FijiLearn #624, Fiji History #1202 Fijian Bible #718 and Galala #54. Seventeen examples were revised against the app descriptions. Publication and existing review gates remain with the owner.
 
 ## 2026-12-25 - Claude (Creator Builder) - Story studio: a PDF can be read in browsers from before 2024
 

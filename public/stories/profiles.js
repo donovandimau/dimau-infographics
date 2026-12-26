@@ -241,21 +241,19 @@ window.storyProfiles = {
   "storyscroll"
  ],
  "fiji-transport-services": [
-  "Where does the trip take time?",
-  "min",
+  "Add up a day of takings",
+  "FJ$",
   [
-   "Moving",
-   "Signals",
-   "Queues",
-   "Stops"
+   "Morning",
+   "Afternoon",
+   "Evening"
   ],
   [
-   28,
-   6,
-   14,
-   4
+   80,
+   55,
+   45
   ],
-  "routeline"
+  "ledger"
  ],
  "fiji-navigate": [
   "Compare travel stages",
@@ -292,53 +290,51 @@ window.storyProfiles = {
   "pacific-backhaul-node-map"
  ],
  "lawa": [
-  "Prepare a case file",
+  "Check the source of a law",
   "min",
   [
-   "Reading",
-   "Records",
-   "Chronology",
-   "Review"
+   "Search by topic",
+   "Read the section",
+   "Check the Act"
   ],
   [
-   45,
-   30,
-   20,
-   25
+   4,
+   8,
+   5
   ],
   "flowchart"
  ],
  "myfiji": [
-  "Plan a service visit",
+  "Find a service in MyFiji",
   "min",
   [
-   "Travel",
-   "Queue",
-   "Appointment"
+   "Browse by task",
+   "Check availability",
+   "Save favourites"
   ],
   [
-   20,
-   15,
-   10
+   3,
+   2,
+   1
   ],
   "checklist"
  ],
  "dimau-ventures": [
-  "Review operating costs",
+  "Plan a month of UK costs",
   "£",
   [
-   "Staff",
-   "Services",
-   "Premises",
-   "Travel"
+   "Rent",
+   "Household bills",
+   "Repayments",
+   "Deposit savings"
   ],
   [
-   3200,
-   450,
-   950,
-   200
+   850,
+   220,
+   150,
+   100
   ],
-  "kpitiles"
+  "budgetplan"
  ],
  "dimau-group": [
   "Plan a portfolio review",
@@ -373,19 +369,19 @@ window.storyProfiles = {
   "bulletbar"
  ],
  "bula-score": [
-  "Review weekly points",
-  "points",
+  "Compare the parts of a purchase",
+  "FJ$",
   [
-   "Learning",
-   "Participation",
-   "Feedback"
+   "Deposit",
+   "Instalments combined",
+   "Fees"
   ],
   [
-   15,
-   10,
-   5
+   100,
+   450,
+   25
   ],
-  "goalmeter"
+  "paysplit"
  ],
  "lavo": [
   "Plan weekly spending",
@@ -484,19 +480,19 @@ window.storyProfiles = {
   "checklist"
  ],
  "vanua-os": [
-  "Plan community work",
-  "hours",
+  "Prepare a village records review",
+  "min",
   [
-   "Water",
-   "Tracks",
-   "Gardens",
-   "Hall"
+   "Households",
+   "Consent",
+   "Parcels",
+   "Follow-up"
   ],
   [
-   16,
    20,
-   14,
-   8
+   10,
+   15,
+   10
   ],
   "roadmap"
  ],
@@ -516,17 +512,17 @@ window.storyProfiles = {
   "seasonwheel"
  ],
  "teitei": [
-  "Plan a harvest",
-  "kg",
+  "Compare farm machine hours",
+  "hours",
   [
-   "Cassava",
-   "Taro",
-   "Yams"
+   "Planter",
+   "Dryer",
+   "Tractor"
   ],
   [
-   70,
-   55,
-   20
+   5,
+   8,
+   4
   ],
   "harvestplan"
  ],
@@ -546,19 +542,19 @@ window.storyProfiles = {
   "floorplan"
  ],
  "ika-ni-viti": [
-  "Record a catch",
-  "kg",
+  "Learn to recognise a fish",
+  "min",
   [
-   "Morning",
-   "Midday",
-   "Afternoon"
+   "Compare photos",
+   "Listen to names",
+   "Review species notes"
   ],
   [
-   12,
-   7,
-   9
+   5,
+   3,
+   4
   ],
-  "tidecurve"
+  "sequence"
  ],
  "vitiauto": [
   "What does a car cost each month?",
@@ -576,51 +572,49 @@ window.storyProfiles = {
   "pricerise"
  ],
  "viti-dispatch": [
-  "Check delivery times",
+  "Trace a pickup and ride",
   "min",
   [
-   "Assign",
+   "Request",
+   "Wait for driver",
    "Pickup",
-   "Travel",
-   "Handover"
+   "Ride"
   ],
   [
-   3,
-   10,
-   25,
-   4
+   2,
+   8,
+   2,
+   18
   ],
   "stagepath"
  ],
  "sala": [
-  "Compare travel costs",
-  "FJ$",
+  "Check a vehicle record",
+  "min",
   [
-   "Bus",
-   "Taxi",
-   "Ferry"
-  ],
-  [
-   6,
-   18,
-   25
-  ],
-  "duel"
- ],
- "fiji-guide": [
-  "Plan a day out",
-  "hours",
-  [
-   "Travel",
-   "Sightseeing",
-   "Meals",
-   "Beach"
+   "Registration",
+   "Roadworthiness",
+   "Insurance"
   ],
   [
    2,
+   4,
+   3
+  ],
+  "checklist"
+ ],
+ "fiji-guide": [
+  "Choose a demo to try",
+  "min",
+  [
+   "Find a route",
+   "Explore MyFiji",
+   "Start a collection"
+  ],
+  [
+   4,
    3,
-   1,
-   2
+   5
   ],
   "dayclock"
  ],
@@ -674,32 +668,32 @@ window.storyProfiles = {
   "wordtree"
  ],
  "mataka": [
-  "Plan tomorrow",
+  "Plan your morning",
   "min",
   [
-   "Learning",
-   "Work",
-   "Rest"
+   "Morning brief",
+   "Choose three tasks",
+   "Focus time"
   ],
   [
-   50,
-   180,
-   40
+   10,
+   15,
+   45
   ],
   "slotgrid"
  ],
  "raica": [
-  "Compare audience attention",
-  "views",
+  "Compare local reports",
+  "reports",
   [
-   "Morning",
-   "Afternoon",
-   "Evening"
+   "Water cuts",
+   "Power cuts",
+   "Shop prices"
   ],
   [
-   40,
-   65,
-   105
+   4,
+   7,
+   5
   ],
   "heatgrid"
  ],
@@ -755,19 +749,19 @@ window.storyProfiles = {
   "pricerise"
  ],
  "demo": [
-  "Plan a voice session",
-  "seconds",
+  "Check an answer from Volau",
+  "min",
   [
-   "Greeting",
-   "Question",
-   "Explanation",
-   "Recap"
+   "Ask a question",
+   "Read the answer",
+   "Check the source",
+   "Follow up"
   ],
   [
+   1,
+   2,
    4,
-   8,
-   24,
-   6
+   2
   ],
   "sequence"
  ],
@@ -804,17 +798,19 @@ window.storyProfiles = {
   "checklist"
  ],
  "corpus": [
-  "Plan archive work",
-  "pages",
+  "Explore a collection review queue",
+  "records",
   [
-   "Index",
-   "Transcribe",
-   "Review"
+   "Awaiting review",
+   "On hold",
+   "Approved",
+   "Rejected"
   ],
   [
-   25,
-   16,
-   12
+   24,
+   5,
+   13,
+   2
   ],
   "treeline"
  ],
@@ -836,19 +832,23 @@ window.storyProfiles = {
   "servetime"
  ],
  "digital": [
-  "Plan a digital launch",
-  "hours",
+  "Explore five digital services",
+  "min",
   [
-   "Design",
-   "Build",
-   "Testing"
+   "Identity",
+   "Data exchange",
+   "Payments",
+   "MyFiji",
+   "Village services"
   ],
   [
-   12,
-   35,
-   15
+   5,
+   5,
+   8,
+   4,
+   3
   ],
-  "burndown"
+  "sequence"
  ],
  "lessons": [
   "Time a video lesson",
@@ -917,19 +917,21 @@ window.storyProfiles = {
   "slidestory"
  ],
  "galala": [
-  "Plan a performance",
-  "min",
+  "See where your money went",
+  "FJ$",
   [
-   "Rehearsal",
-   "Sound check",
-   "Performance"
+   "Groceries",
+   "Travel",
+   "Bills",
+   "Other"
   ],
   [
-   30,
-   15,
-   25
+   85,
+   25,
+   55,
+   15
   ],
-  "sequence"
+  "cashcalendar"
  ],
  "reels": [
   "Cut a short reel",
