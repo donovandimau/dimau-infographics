@@ -6,17 +6,45 @@ const topics={'fiji-homes':'home','fiji-3d':'map',village:'village','vanua-grow'
  'fiji-navigate':'home','vanua-os':'village',qele:'village',teitei:'farm',fijilearn:'home',
  '3d-studio':'village','dimau-visuals':'home','dimau-infographics':'home'};
 const sizes=[[390,844],[820,1180],[1440,900]];
+// Inspect pixels from the visible viewport. An allocated canvas or a loading still is insufficient.
+async function renderedView(p,canvas,rect,path){
+ const image=await p.screenshot({path,timeout:90000,animations:'disabled'});
+ assert.equal(await canvas.evaluate(el=>getComputedStyle(el).opacity),'1');
+ const data=await p.evaluate(async({src,rect})=>{
+  const pixels=Uint8Array.from(atob(src),c=>c.charCodeAt(0));
+  const bitmap=await createImageBitmap(new Blob([pixels],{type:'image/png'}));
+  const sample=document.createElement('canvas');sample.width=64;sample.height=40;
+  const ctx=sample.getContext('2d');
+  const scale=bitmap.width/window.innerWidth;
+  const top=Math.max(0,rect.y+rect.height*.10);
+  const bottom=Math.min(innerHeight,rect.y+rect.height*.76);
+  if(bottom-top<90)throw Error('Scene does not fit the viewport');
+  ctx.drawImage(bitmap,(rect.x+rect.width*.09)*scale,top*scale,rect.width*.82*scale,(bottom-top)*scale,0,0,64,40);
+  bitmap.close();
+  const a=ctx.getImageData(0,0,64,40).data,tones=new Set();
+  let dark=0,light=0;
+  for(let i=0;i<a.length;i+=4){
+   const y=(a[i]*2+a[i+1]*7+a[i+2])/10;
+   if(y<110)dark++;if(y>115)light++;
+   tones.add((a[i]>>4)*256+(a[i+1]>>4)*16+(a[i+2]>>4));
+  }
+  return {tones:tones.size,dark,light};
+ },{src:image.toString('base64'),rect});
+ assert.ok(data.tones>=18&&data.light>=8&&data.dark>=8,'Blank, obscured or unfinished scene '+JSON.stringify(data));
+ return data.tones;
+}
 async function run(b,[width,height]){
- const mobile=width<1000,p=await b.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,serviceWorkers:'block',reducedMotion:'reduce'});
- const press=l=>mobile?l.tap():l.click();
- const errors=[];p.on('pageerror',e=>errors.push(e.message));
- p.setDefaultTimeout(65000);
- const f=p.frameLocator('#site-frame iframe'),field=id=>f.locator('#'+id);
  const snap=process.env.SITE_SCREENSHOTS;
  const seen=[];
  for(const [topic,layout] of Object.entries(topics)){
   if(process.env.ONLY&&!process.env.ONLY.split(',').includes(topic+'-'+width))continue;
-  const row={topic,width,height};errors.length=0;
+  // Use a fresh context for each visit so inactive 3D canvases cannot accumulate.
+  const mobile=width<1000,p=await b.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,serviceWorkers:'block',reducedMotion:'reduce'});
+  const press=l=>mobile?l.tap():l.click();
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  p.setDefaultTimeout(65000);
+  const f=p.frameLocator('#site-frame iframe'),field=id=>f.locator('#'+id);
+  const row={topic,width,height};
   try{
    const r=await p.goto(origin+'/stories/?topic='+topic+'&tool=site',{waitUntil:'domcontentloaded',timeout:100000});
    assert.ok(r.ok());
@@ -34,7 +62,10 @@ async function run(b,[width,height]){
    row.triangles=Number(await canvas.getAttribute('data-triangles'));assert.ok(row.triangles>5000);
    row.title=await field('title').innerText();
    await canvas.evaluate(el=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(()=>res()))));
-   if(snap)await p.screenshot({path:snap+'/'+width+'-'+topic+'.png',timeout:90000});
+   row.colours=await renderedView(p,canvas,rect,snap?snap+'/'+width+'-'+topic+'.png':undefined);
+   assert.ok(await field('tryIt').isVisible());
+   assert.ok(await field('goExport').isVisible());
+   if(topic!=='fiji-3d')assert.ok(await field('save').isVisible());
    if(['fiji-navigate','teitei'].includes(topic)){
     assert.equal(await field('routeOn').isChecked(),true);
     await press(field('routeOn'));
@@ -67,22 +98,30 @@ async function run(b,[width,height]){
     const data=fs.readFileSync(await download.path());assert.ok(data.length>26000);
     assert.equal(data.readUInt32BE(0),0x89504e47);row.png=data.length;
     await press(f.locator('[data-mode=plan]'));await press(field('brushes').getByRole('button',{name:'Buildings',exact:true}));await press(field('drawing'));
+    await field('draftTools').waitFor();
+    await f.locator('[data-mode=model]').scrollIntoViewIfNeeded();
     await press(f.locator('[data-mode=model]'));await canvas.waitFor();assert.notEqual(Number(await canvas.getAttribute('data-triangles')),row.triangles);
     await press(p.locator('#site-panel summary'));assert.ok(!await p.locator('#site-panel').evaluate(el=>el.open));
    }
    assert.deepEqual(errors,[]);row.pass=true;
   }catch(e){
-   row.error=e.message.slice(0,460);row.errors=errors.slice(0,2);process.exitCode=1;
+   row.error=e.message.slice(0,1200);row.errors=errors.slice(0,2);process.exitCode=1;
    if(snap)await p.screenshot({path:snap+'/error-'+width+'-'+topic+'.png',timeout:9000}).catch(()=>{});
   }
+  await p.close();
   console.log(JSON.stringify(row));seen.push(row);if(row.error&&process.env.FAIL_FAST)break;
  }
- await p.close();return seen;
+ return seen;
 }
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:process.env.SOFTWARE_GL?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]});
  try{
-  const results=(await Promise.all(sizes.filter(([w])=>!process.env.WIDTH||+process.env.WIDTH===w).map(size=>run(b,size)))).flat();
+  const results=[];
+  for(const size of sizes){
+   if(process.env.WIDTH&&+process.env.WIDTH!==size[0])continue;
+   results.push(...await run(b,size));
+   if(process.env.FAIL_FAST&&process.exitCode)break;
+  }
   console.log('3D visual checks '+results.filter(r=>r.pass).length+' of '+results.length+' on '+origin);
   if(!results.length)process.exitCode=1;
  }finally{await b.close()}
