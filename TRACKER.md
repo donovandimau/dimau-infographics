@@ -203,9 +203,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 
 ## Current state
 
-26 December 2026 · Codex · In progress on codex/landscape-webgl-20261226 — site planner 3D renderer and visual verification for the twelve connected guides. Owner authorised GitHub, local checks, merge and release without an Ops claim.
-
-Site studies are built into twelve guide topics under public/stories, including Qele through Vanua OS. The Cloudflare release marker identifies the deployed revision.
+Site studies use an editable WebGL landscape with a drawing fallback for twelve guide topics under public/stories, including Qele through Vanua OS. The Cloudflare release marker identifies the deployed revision.
 
 Public root sitemap prepared on the review branch; no release or Search Console action.
 - Status: v1 live since 11 Nov 2026; Infographics Fiji v2 (Next.js app + render API) merged as PR #4; v1.8–v1.12 merged 12 Nov 2026 (73 templates); v1.13 Places to v1.22 Money merged 12 Nov 2026 as PRs #18–#27 (#24 Metrics landed through #27) — 133 templates in 24 families live, loader 1.22.0 verified on production; v1.23 Stagepath merged as PR #30; v1.24 Weather merged 13 Nov 2026 as PR #31 — 140 templates in 25 families live, loader 1.24.0 verified on production; v1.25 Sport, v1.26 Food and v1.27 Energy merged 13 Nov 2026 as PRs #33, #34 and #36 — 158 templates in 28 families live, loader 1.27.0 verified on production; strict style policy support (PR #38, loader 1.28.0) and Pathfinder's 7-group first question (PR #39) merged 13 Nov 2026 and verified on production
@@ -241,6 +239,13 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 - 2026-11-11 — Claude — v1 built on `build-v1` and merged by Donovan as PR #1; `npm test` passes at 1360px and 390px. Ops card, room artifact and Command Room post recorded. Rollout row added via Dimau-Ops-Room PR #429. Vercel project NOT created: the automated setup was refused by a permission check, so after approval someone imports this repo in Vercel (team donovandimau-3468s-projects, no build step) and sets the live address on the card. `dimau-pwa.js` was copied unchanged from fiji-planner (md5 cd3f4845…).
 
 ## Done
+
+### 26 December 2026 · Codex · Editable 3D landscape in twelve guides
+
+- Owner authorised the GitHub route without an Ops claim, local checks, merge and production verification. Branch codex/landscape-webgl-20261226. This change covers the shared site planner. Existing holds on other work remain in place.
+- The live camera uses the same editable plot and building data as the diagrams. The four examples have starting stills, orbit and aerial views, shadows and textured materials. The three practice sites also have an eye-level camera. PNG saves the rendered view. SVG and OBJ remain diagram and geometry exports. Credits and the Three.js licence are stored with the assets.
+- The Saunaka example uses mapped building outlines with illustrative finishes and planting. A practice site is not survey data. LandSpace visual previews were available for 234 entries. Full-length playback was unavailable. No third-party video frames ship in this release.
+- Exercise the renderer with tests/site-landscape.cjs and the drawing fallback with tests/site-studies.cjs. The new tests require the actual scene canvas, check the selected topic and plan and exercise touch or mouse rotation, camera changes, edits, PNG export and closing the planner on the home route. Production revision can be checked at /ops-build.json.
 
 ### 26 December 2026 · Codex · Site studies for twelve Story studio topics
 

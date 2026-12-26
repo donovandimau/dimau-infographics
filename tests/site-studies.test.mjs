@@ -12,7 +12,7 @@ const profiles=JSON.parse(read('profiles.js').split(' = ')[1].trim().replace(/;$
 const studio=read('studio.js');
 const valid=vm.runInNewContext('const round=n=>Math.round(n*100)/100;'+studio.match(/function valid\(n\)[^\n]+/)[0]+'\n'+studio.match(/function validate\(p\)\{[\s\S]*?\n\}/)[0]+';validate');
 const fiji=S.geo(source,true);
-test('portable document, no runtime dependencies',()=>{
+test('portable drawing tools work even when the optional WebGL module is unavailable',()=>{
  assert.equal(scripts.length,4);assert.doesNotMatch(html,/<script src=|<link rel="stylesheet"|\bfetch\(|XMLHttpRequest/);
  const ids=Array.from(html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g),m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
@@ -35,7 +35,7 @@ test('launcher follows every studio topic and hides on imports or challenges',()
  }
  assert.equal(seen.size,12);
  assert.match(read('index.html'),/id="site-study" target="_blank" rel="noopener noreferrer"/);
- assert.match(read('../sw.js'),/site-entry\.js\?v=1/);
+ assert.match(read('../sw.js'),/site-entry\.js\?v=coast1/);
 });
 for(const layout of ['home','farm','village','blank']){
  test(layout+' grid conserves area across edits and grouped canopy placement',()=>{

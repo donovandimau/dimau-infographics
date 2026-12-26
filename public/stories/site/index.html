@@ -109,6 +109,92 @@ section p:last-child{margin-bottom:0}
 @page{size:landscape;margin:7mm}
 @media print{header,main,footer{display:none}#printPage{display:block!important}#printPage svg{width:100%;height:93vh}}
 
+:root{--pine:#173b33;--ink:#193730;--back:#f8f8f3;--cream:#eeeee7;--teal:#22664d}
+main,header,footer{width:min(1520px,96%)}
+header{padding:12px 0}
+header .eyebrow{letter-spacing:.18em}
+.headline{margin:18px 0 16px;gap:15px}
+.headline>div:first-child{max-width:66%}
+.headline .actions{align-items:end}
+h1{font-size:clamp(26px,3.1vw,46px);margin:4px 0 6px}
+#intro{display:inline;margin:0 6px 0 0;line-height:1.4}
+#lesson{color:#095540;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:26px}
+#workspace{grid-template-columns:minmax(0,1fr) minmax(248px,24%);gap:14px}
+article,section{border-radius:12px;padding:16px}
+article{padding:0 0 14px;overflow:hidden}
+article>:not(.frame){margin-left:14px;margin-right:14px}
+article #tabs{margin:0;gap:0;padding:0;background:white;border-bottom:1px solid #dee6df}
+#tabs button{position:relative;border:0;border-radius:0;min-height:46px;background:#fff;color:#46615b}
+#tabs button[aria-pressed=true]{color:#103f32;background:#eff4ee;box-shadow:inset 0 -3px #246748}
+.frame{position:relative;border:0;margin:0;border-radius:0;isolation:isolate}
+#drawing{border-radius:0}
+#drawing[data-scene=yes]{background:#283e32;height:clamp(360px,53vh,700px);min-height:330px;overflow:hidden}
+#drawing canvas{width:100%;height:100%;display:block;pointer-events:none;transition:opacity .28s}
+#drawing[data-scene=yes][data-ready=loading] canvas{opacity:0}
+#drawing[data-scene=yes][data-ready=loading]:before{content:'Preparing the landscape…';display:grid;place-items:center;position:absolute;inset:0;color:white;text-shadow:0px 1px 5px #000;font-size:14px}
+#views3d{position:absolute;inset:auto 0 0;display:flex;gap:6px;padding:32px 13px 12px;justify-content:space-between;background:linear-gradient(transparent,#0b1c1580);z-index:3;pointer-events:none}
+.views,.closer{display:flex;gap:2px;pointer-events:auto;align-items:center;border-radius:8px;overflow:hidden}
+#views3d button{touch-action:manipulation;background:#0d201fcd;backdrop-filter:blur(10px);font-size:13px;color:white;border:0;border-radius:0;min-height:42px;min-width:40px;padding:9px 13px}
+#views3d button:hover,#views3d [aria-pressed=true]{background:#fffdf3;color:#15332c}
+#views3d button[aria-label]{font-size:19px;padding:4px 8px}
+#views3d button:focus-visible{outline:2px solid #78cbb6;outline-offset:-3px}
+#noScene{padding:10px;margin:0}
+#before{margin:0}
+#hint{font-size:13px}
+#stats{margin-top:9px}
+#control h2{font-size:23px}
+#control{background:#ffffff}
+body.expanded{overflow:hidden}
+body.expanded article.focused{position:fixed;inset:0;z-index:99;padding:0;border:0}
+article.focused>:not(.frame){display:none}
+article.focused #drawing[data-scene=yes]{height:100dvh}
+@media(max-width:960px){
+ #workspace{grid-template-columns:minmax(0,1fr)}
+ .headline>div:first-child{max-width:100%}
+ .headline{margin:13px 0}
+ #drawing[data-scene=yes]{height:clamp(355px,58vh,640px)}
+}
+@media(max-width:640px){
+ main,header,footer{width:100%}
+ header{padding:8px 13px;display:grid;grid-template-columns:1fr auto}
+ header .eyebrow{display:none}
+ header select{width:auto;max-width:46vw;min-height:40px;font-size:13px}
+ #home{font-size:16px}
+ .headline{padding:0 12px;gap:8px}
+ .headline .actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+ .headline label{font-size:0}
+ .headline select{margin:0}
+ #intro{font-size:13px}
+ .eyebrow{font-size:10px}
+ #tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #tabs button{min-height:44px;font-size:12px;padding:2px;letter-spacing:-.035em}
+ #tabs:has([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #drawing[data-scene=yes]{height:clamp(320px,58vh,520px)}
+ #views3d{padding:35px 8px 9px;flex-wrap:wrap}
+ #views3d button{min-width:34px;padding:6px 8px;font-size:12px}
+ .views,.closer{gap:1px}
+ article{border-radius:0;border-width:1px 0}
+ article>:not(.frame){margin-left:11px;margin-right:11px}
+ aside,footer{padding:0 12px}
+}
+@media(max-width:365px){
+ #views3d button{min-width:30px;padding:6px;font-size:11px}
+ #views3d button[aria-label]{padding:4px}
+ #views3d{padding:30px 5px 6px}
+ #tabs button{font-size:11px;min-width:0}
+}
+#still{width:100%;height:auto;display:block}
+#drawing[data-scene=yes]{background-size:cover;background-position:center}
+#drawing[data-scene=yes][data-ready=loading]:before{background:#0a1a153d;font-weight:600}
+#drawing[data-scene=yes][data-ready=loading] canvas{transition:none}
+#drawing[data-scene=yes][data-ready=true] canvas{opacity:1}
+@media(max-width:640px){
+ .headline{margin:9px 0 11px}
+ #intro{line-height:1.38}
+ header{padding:5px 12px}
+ .headline .actions{gap:6px}
+}
+
 </style>
 </head>
 <body>
@@ -120,7 +206,7 @@ section p:last-child{margin-bottom:0}
 </header>
 <main>
  <div class="headline">
-  <div><p class="eyebrow" id="stamp"></p><h1 id="title"></h1><p id="intro"></p></div>
+  <div><p class="eyebrow" id="stamp"></p><h1 id="title"></h1><p id="intro"></p><button id="lesson" hidden></button></div>
   <div class="actions">
    <label>Site<select id="site"><option value="home">House &amp; garden</option><option value="farm">Growing beds</option><option value="village">Village space</option><option value="map">Saunaka, Nadi</option><option value="blank">Empty plot</option></select></label>
    <button id="choose" title="Open a saved plan or a GeoJSON file">Open file</button><input type="file" id="file" accept=".geojson,.json,application/json,application/geo+json" hidden>
@@ -129,9 +215,14 @@ section p:last-child{margin-bottom:0}
  <div id="workspace">
   <article>
    <div id="tabs" role="group" aria-label="Choose a view">
-    <button data-mode="plan">Plan</button><button data-mode="model">3D</button><button data-mode="layers">Layers</button><button data-mode="section">Section</button><button data-mode="water">Rain</button><button data-mode="board">Board</button>
+    <button data-mode="plan">Plan</button><button data-mode="model">3D view</button><button data-mode="layers">Layers</button><button data-mode="section">Section</button><button data-mode="water">Rain</button><button data-mode="board">Board</button>
    </div>
    <div class="frame">
+    <div id="views3d" hidden>
+     <div class="views"><button id="lens-garden">Garden</button><button id="lens-walk">Eye level</button><button id="lens-site">Aerial</button></div>
+     <div class="closer"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="focus" aria-pressed="false">Expand</button></div>
+    </div>
+    <img id="still" hidden alt="Still image of the starting layout before edits"><p id="noScene" hidden>Drawing mode. This device could not load the live 3D scene. Save edits before reloading. <button id="retry">Reload</button></p>
     <div id="drawing" tabindex="0" role="group" aria-describedby="hint" aria-label="Site drawing"></div>
    </div>
    <div id="brushes" role="group" aria-label="Choose what to draw" hidden></div>
@@ -150,7 +241,7 @@ section p:last-child{margin-bottom:0}
    <section id="control">
     <h2 id="sideTitle">Drawing options</h2>
     <div id="radiusGroup"><label for="radius">Radius <output id="radiusOut" for="radius"></output></label><input type="range" min="10" max="160" step="1" id="radius"><p id="centre"></p></div>
-    <div id="tiltGroup"><label for="tilt">Viewing angle <output for="tilt" id="tiltOut"></output></label><input type="range" min="15" max="80" id="tilt"></div>
+    <div id="tiltGroup"><label for="tilt">Viewing angle <output for="tilt" id="tiltOut"></output></label><input type="range" min="3" max="80" id="tilt"></div>
     <div id="gapGroup"><label for="gap">Layer spacing <output for="gap" id="gapOut"></output></label><input type="range" min="0" max="18" id="gap"></div>
     <div id="rainGroup">
      <label for="depth">Available storage depth <output for="depth" id="depthOut"></output></label><input type="range" id="depth" min="0" max="250" step="5">
@@ -187,13 +278,13 @@ section p:last-child{margin-bottom:0}
  <section id="publish">
   <div><h2>Take your work with you</h2><p id="exportText">Save the plan to keep editing it, or share a drawing.</p></div>
   <div class="actions">
-   <button id="save">Save plan</button><button id="vector">SVG drawing</button><button id="png">PNG image</button><button id="obj">3D model · OBJ</button><button id="movie">Animated SVG</button><button id="chart">Chart data</button><button id="print">Print board</button>
+   <button id="save">Save plan</button><button id="vector">Diagram SVG</button><button id="png">PNG image</button><button id="obj">3D model · OBJ</button><button id="movie">Diagram turn</button><button id="chart">Chart data</button><button id="print">Print board</button>
   </div>
  </section>
  <section class="foot">
   <details><summary>Open your own map</summary><p>Choose Open file and select a local GeoJSON FeatureCollection with up to 600 features, 12,000 coordinates, 800 shapes and 2 MB. Use WGS84 longitude, latitude, and simple polygons without holes, points or lines. Keep the site within 10 km of the centre. Buildings, roads, trees, green space and water use common OpenStreetMap tags. Other lines appear under Transport. Each shape counts once if the mean of its corners lies inside the radius. Heights use floor counts where present and otherwise assume a single floor. Map data stays on this device.</p></details>
   <details><summary>How to use the numbers</summary><p>Each square is 2 m by 2 m. Surface totals count every square once, including hidden layers. The tree figure counts its ground squares, not the canopy. Paths use the shortest connected sequence of horizontal and vertical squares from A to B, measured between cell centres. This is a drawing exercise. It does not provide travel directions, property boundaries, site levels or construction advice.</p><p>Choose Chart data to save the totals as a local project. In Story studio, choose Make this mine and open the JSON file. A saved plan preserves the grid, section heights and palette. Camera and lighting settings are temporary. OBJ exports the visible geometry in metres with Z up, local coordinates and simplified tree crowns. Building heights are examples.</p></details>
-  <details><summary>Sources and credits</summary><p>Saunaka is a subset of the Fiji 3D Maps Nadi snapshot of 4 September 2026. Building footprints © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer" target="_blank">ODbL 1.0</a>. <button id="source">Save the source GeoJSON</button></p><p>Practice plans and software by Dimau. Techniques studied in the <a href="https://www.youtube.com/@LandSpaceArchitecture/shorts" target="_blank" rel="noreferrer">LandSpace Architecture Shorts</a> include separated site layers, grouped tree drawing, sections and rain gardens.</p></details>
+  <details><summary>Sources and credits</summary><p>3D rendering uses <a href="./coast/THREE-LICENSE.txt">Three.js</a>. <a href="./coast/SOURCES.txt">Photography, materials and planting credits</a>. Practice scenery is illustrative. The buildings around Saunaka use mapped outlines. The roof styles, lighting, surrounding planting and sky are visual examples.</p><p>Saunaka is a subset of the Fiji 3D Maps Nadi snapshot of 4 September 2026. Building footprints © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer" target="_blank">ODbL 1.0</a>. <button id="source">Save the source GeoJSON</button></p><p>Practice plans and software by Dimau. Techniques studied in the <a href="https://www.youtube.com/@LandSpaceArchitecture/shorts" target="_blank" rel="noreferrer">LandSpace Architecture Shorts</a> include separated site layers, grouped tree drawing, sections and rain gardens.</p></details>
  </section>
 </main>
 <div id="printPage"></div>
@@ -641,7 +732,15 @@ function load(layout,mode,imported,demonstration=false){
   $('radius').max=s.local?s.map.reach:160;
  }else if(layout==='blank')s.cells.fill(0);
  if(layout==='saved')Object.assign(s,imported);
+ s.zoom=1;s.lens='garden';
+ if(modern){
+  if(demonstration)s.mode='model';
+  if(s.mode==='model')cameraPreset('garden');
+  s.crown='Palm';s.sun=32;s.light=126;
+ }
  baseline=copy();tag=S.topic(key);
+ hide('lesson',!modern||!demonstration||tag[2]==='model');
+ if(modern)show('lesson',({plan:'Edit the plan',water:'Test the rainfall',layers:'Separate layers'})[tag[2]]||'Edit plan');
  $('topic').value=key;
  const fileOption=$('site').querySelector('option[data-file]');
  if(fileOption)fileOption.remove();
@@ -666,6 +765,7 @@ function sync(){
 }
 function view(mode){
  stop();if(s.map&&['section','water'].includes(mode))return;
+ if(mode!=='model'&&document.body.classList?.contains('expanded'))$('focus').click();
  s.mode=mode;s.cursor=-1;original=false;down=null;held=false;note('');sync();render();
 }
 ticks.forEach(t=>{t.onclick=()=>view(t.dataset.mode)});
@@ -687,12 +787,78 @@ function stats(records){
  const children=records.map(([a,b])=>{const n=pick('div','');n.append(pick('span',a),pick('b',b));return n});
  $('stats').replaceChildren(...children);
 }
+const canvas=document.createElement('canvas');
+const modern=typeof window.WebGL2RenderingContext!=='undefined'&&location.protocol!=='file:'&&!!canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+let engine=null,loading=false,unavailable=!modern;
+function fallback(){
+ unavailable=true;loading=false;
+ if(engine){engine.dispose();engine=null}
+ if(document.body.classList.contains('expanded'))$('focus').click()
+ paint();update();
+}
+function scenery(current){
+ const active=current.mode==='model'&&!unavailable;
+ hide('views3d',!active);
+ hide('noScene',current.mode!=='model'||active);
+ el.dataset.scene=active?'yes':'no';
+ const starter=['home','map','farm','village'].includes(current.layout)&&!changed;
+ if(!active){
+  if(current.mode==='model'&&starter&&location.protocol==='https:'){
+   $('still').src='./coast/'+current.layout+'-start.webp';hide('still',false)
+  }else hide('still',true);
+  return false;
+ }
+ hide('still',true);
+ el.style.backgroundImage=starter&&!engine?'url("./coast/'+current.layout+'-start.webp")':'';
+ if(el.firstChild!==canvas){
+  el.replaceChildren(canvas);
+  el.dataset.ready='loading';
+ }
+ if(!engine&&!loading){
+  loading=true;
+  canvas.setAttribute('aria-label','Interactive landscape. Drag or use left and right arrow keys to rotate.');
+  import('./coast/landscape.js?v=coast1').then(mod=>mod.openScene(canvas,triangles=>{
+   if(el.firstChild===canvas){
+    el.dataset.ready='true';canvas.dataset.triangles=String(triangles);
+   }
+  },fallback)).then(m=>{engine=m;loading=false;paint()}).catch(fallback);
+ }else if(engine)engine.render(current);
+ return true;
+}
+function cameraPreset(lens){
+ s.lens=lens;s.zoom=1;
+ const home=s.layout==='home',farm=s.layout==='farm',map=!!s.map;
+ s.angle=lens==='site'?-10:home?27:farm?22:map?-23:14;
+ s.tilt=lens==='site'?60:lens==='walk'?4:map?32:home?12:farm?21:15;
+}
+for(const id of ['garden','site','walk'])$('lens-'+id).onclick=()=>{
+ stop();cameraPreset(id);sync();render()
+};
+for(const id of ['in','out'])$('zoom-'+id).onclick=()=>{
+ stop();s.zoom=Math.min(2.2,Math.max(.6,s.zoom*(id==='in'?1.19:1/1.19)));paint();update()
+};
+$('focus').onclick=()=>{
+ const selected=el.closest('article').classList.toggle('focused');
+ $('focus').textContent=selected?'Close':'Expand';
+ $('focus').setAttribute('aria-pressed',String(selected));
+ document.body.classList.toggle('expanded',selected);
+ el.focus({preventScroll:true})
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('expanded'))$('focus').click()});
+$('retry').onclick=()=>location.reload();
+$('lesson').onclick=()=>{view(tag[2]==='model'?'plan':tag[2]);el.scrollIntoView({block:'nearest'})};
+
 function paint(){
  const current=original?{...s,...baseline,cursor:-1}:s;
+ if(scenery(current))return;
  el.innerHTML=current.mode==='board'?D.board(current):D.draw(current);
  if(s.mode==='section')$('locator').innerHTML=D.scene({...current,mode:'plan',guide:true,cursor:-1,route:false},'locator');
 }
 function update(){
+ for(const id of ['garden','walk','site'])$('lens-'+id).setAttribute('aria-pressed',String(s.lens===id));
+ $('zoom-in').disabled=s.zoom>=2.2;$('zoom-out').disabled=s.zoom<=.6;
+ show('lens-garden',s.map?'District':s.layout==='farm'?'Field':s.layout==='village'?'Village':'Garden');
+ hide('lens-walk',!!s.map);
  const mode=s.mode,geo=!!s.map,edit=!geo&&mode==='plan',v=original?{...s,...baseline}:s;
  for(const b of ticks){b.hidden=geo&&['section','water'].includes(b.dataset.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
  const showWater=mode==='water',section=mode==='section';
@@ -719,13 +885,14 @@ function update(){
  show('shadow','A vertical '+fmt(s.roof)+' m wall casts a '+fmt(s.roof/Math.tan(s.sun*Math.PI/180))+' m shadow on level ground. Direction runs clockwise from north. This is a manual light study.');
  let hint=original?'Viewing the starting design. Return to your changes to edit. ':edit?'Tap or drag to paint. Use the arrow keys to choose a square and Space to draw. Each square covers 4 m².':modelView()?'Drag sideways or use the arrow keys to turn the drawing.':section?'Read across the orange marker on the plan and section.':showWater?'Change the rainfall and available storage to see what remains.':mode==='board'?'The board combines three drawings and a schedule. Use Print board for a paper copy.':'Switch layers on or off to isolate features.';
  if(mode==='layers')hint+=' Layer spacing separates the diagram, with no change to actual heights.';
+  if(mode==='model'&&!unavailable)hint='Drag to orbit, or use the left and right arrow keys. PNG saves this view. SVG and OBJ export the study geometry.';
  show('hint',hint);
  if(geo){
   const items=s.map.out.filter(f=>f.distance<=s.radius),b=items.filter(f=>f.t===1&&f.kind==='Polygon');
   const area=b.reduce((n,f)=>n+S.area(f.points),0);
   stats([['In radius',fmt(items.length)],['Buildings',fmt(b.length)],['Footprints',fmt(Math.round(area))+' m²']]);
   show('centre',s.local?'Centred on the imported extent.':'Centred on Saunaka Village Community Hall. Radius uses the mean of each outline’s corners.');
-  show('route',(s.local?'Local file. ':'© OpenStreetMap contributors · ODbL 1.0. ')+ 'Areas are approximate. Display heights use one floor unless levels are supplied.');
+  show('route',(s.local?'Local file. ':'© OpenStreetMap contributors · ODbL 1.0. ')+ 'Heights, roof finishes and planting are illustrative. Only the outlines are mapped.');
  }else{
   if(showWater)stats([['Rain on hard surfaces',fmt(r.run)+' L'],['Storage available',fmt(r.store)+' L'],['Over capacity',fmt(r.excess)+' L']]);
   else if(section){const p=S.profile(v.heights,s.station);stats([['Along section',p.distance+' m'],['Level',fmt(p.elevation)+' m'],['Segment slope',fmt(p.slope)+'%']]);show('readPoint','Point '+(s.station+1)+' of '+S.W+' at '+p.distance+' metres. Sample level '+fmt(p.elevation)+' m.')}
@@ -829,6 +996,10 @@ $('chart').onclick=()=>{json('Site-Chart.json',D.schedule(original?{...s,...base
 $('obj').onclick=()=>{try{download('Dimau-Massing.obj',new Blob([D.modelFile(original?{...s,...baseline}:s)],{type:'text/plain'}))}catch(e){note(e.message)}};
 $('movie').onclick=()=>{stop();download('Dimau-Site-Turn.svg',new Blob([D.animation(original?{...s,...baseline}:s)],{type:'image/svg+xml'}))};
 $('png').onclick=()=>{
+ if(s.mode==='model'&&engine&&!unavailable){
+  engine.capture(b=>b?download('Dimau-Landscape.png',b):note('Use Diagram SVG to export the drawing.'));
+  return;
+ }
  const url=URL.createObjectURL(svg()),img=new Image();
  img.onload=()=>{
   URL.revokeObjectURL(url);const canvas=pick('canvas','');canvas.width=2200;canvas.height=Math.round(canvas.width*img.height/img.width);

@@ -1,0 +1,41 @@
+Dimau Site Studies
+3D materials and rendering credits
+
+The scene is generated from the current site plan. The four loading stills
+are local renders of the starting designs. The lighting, plants, structures
+and surrounding scenery are illustrative. The sky is a lighting reference
+and does not identify a location in Fiji.
+
+Three.js r180 (three 0.180.0)
+https://github.com/mrdoob/three.js/tree/r180
+The two local JavaScript modules are distributed under the MIT licence.
+See THREE-LICENSE.txt in this directory.
+
+Poly Haven
+https://polyhaven.com/license
+CC0 materials and environment, resized and converted to WebP.
+Files with -n use the OpenGL normal maps for those materials.
+
+lawn       https://polyhaven.com/a/grass_ground
+edge       https://polyhaven.com/a/leafy_grass
+bark       https://polyhaven.com/a/bark_willow
+clad       https://polyhaven.com/a/white_planks_clean
+deck       https://polyhaven.com/a/wood_planks
+earth      https://polyhaven.com/a/dirt_aerial_02
+pavers     https://polyhaven.com/a/rectangular_paving
+stone      https://polyhaven.com/a/precast_stone_paving
+thatch     https://polyhaven.com/a/reed_roof_03
+shingle    https://polyhaven.com/a/gravel_floor_03
+sky        https://polyhaven.com/a/ingwe_beach_sunny
+
+The tree, canopy and reed textures are local renders made with Blender
+using the following CC0 models.
+
+https://polyhaven.com/a/island_tree_02
+https://polyhaven.com/a/shrub_02
+
+The Saunaka study uses building outlines from OpenStreetMap contributors.
+See the plan's Sources and credits for the underlying data.
+https://www.openstreetmap.org/copyright
+
+No LandSpace video or storyboard imagery is included in the planner.
