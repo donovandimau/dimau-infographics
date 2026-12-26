@@ -232,7 +232,7 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
-| — | — | nothing claimed | — |
+| 26 Dec 2026 | Codex | Planner actions, edit recovery, save fidelity and release checks for the twelve shared sites | codex/planner-workflow-20261226 |
 
 ## Do not change
 - `/api/v1/*` request and response shapes: sister apps call them. Breaking changes go to `/api/v2/`.
