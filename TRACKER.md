@@ -1,3 +1,12 @@
+## 26 December 2026 · Codex · How it works in Story studio
+
+Pull request #118. Owner hold. Build and test only.
+
+- Open How it works in /stories/ or add &tool=inside to an existing topic link. Use the same chart selection and figures in a 3D display, steps or proportional comparisons, and a table. The practice button changes one example and can restore its starting value. No trial button for imports or reference data. Hidden during prediction challenges.
+- The public source is in stories/inside.js, practice.js and explore-model.js. The three teaching topics start with the machines, drua and ark respectively. Project rows use text nodes. The bridge goes through the existing editor and undo history. No server, account, billing or v1 changes.
+- Local Chromium exercised all 64 topic keys at 390, 820 and 1440 CSS pixels, including view changes, undo, imports and challenge visibility. The original stories browser test also passed, including exports. The 28 targeted look, words and header tests passed. No whole-site build, physical phone, Safari, Firefox, deployment or production check.
+- Related changes are in Volau #453, FijiLearn #624, Fiji History #1202 and Fijian Bible #718. Publication and existing review gates remain with the owner.
+
 ## 2026-12-25 - Claude (Creator Builder) - Story studio: a PDF can be read in browsers from before 2024
 
 - Reading a PDF in the Story studio (`/stories/`, Make this mine) stopped with "e is not async iterable" in every Chrome before 124. The PDF reader walks through a stream in a way those browsers lack; `documents.js` now gives it that, and the same page is read there as in a current Chrome. The reader itself is not changed and nothing is downloaded that was not before.
@@ -215,7 +224,6 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
-| 2026-12-26 | Codex | Add interactive models to Story studio with local project data (draft review only) | codex/inside-models-20261226 |
 | — | — | nothing claimed | — |
 
 ## Do not change
