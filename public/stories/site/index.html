@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Site studies · Dimau Infographics</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#113e39;--ink:#173632;--teal:#006c61;--sub:#485f5b;--line:#c9d6ce;--back:#edf2ef;--cream:#f6f5ec;font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--back);accent-color:var(--teal)}
+body{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+main,header,footer{width:min(1440px,94%);margin:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden],#printPage{display:none!important}
+header,footer,.headline,.actions,.strip,.subline,#tabs,#brushes,#publish,.turn,.tick,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header,footer{padding:18px 0;gap:20px}
+header{border-bottom:1px solid var(--line)}
+header select{margin-left:auto;max-width:min(100%,285px)}
+#home{font-weight:750;font-size:20px;letter-spacing:-.045em;text-decoration:none;color:var(--pine)}
+#home span{font-weight:450}
+footer,.subline,.strip,.headline,#publish{justify-content:space-between}
+footer{font-size:14px;padding-bottom:32px}
+.eyebrow{font:650 11px/1.6 system-ui,sans-serif;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:0}
+h1,h2{font:normal clamp(34px,4.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.045em;color:var(--pine);margin:.14em 0 .25em}
+h2{font-size:26px;letter-spacing:-.03em;margin:0 0 14px}
+p{margin:7px 0 14px;font-size:14px;line-height:1.53;color:var(--sub)}
+.headline{margin:26px 0 22px;align-items:end}
+#intro{font-size:16px;max-width:68ch;margin-bottom:0}
+.headline .actions{align-items:end}
+label,output,button,input,select,summary,.turn{font:550 14px/1.4 system-ui,sans-serif}
+label{display:block}
+output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}
+button,input,select{font-size:14px;min-height:44px;max-width:100%;min-width:0;color:var(--pine);border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 13px}
+label select{display:block;width:100%;margin-top:4px}
+input[type=range]{width:100%;margin:0;padding:0;background:none;cursor:pointer;height:41px;min-height:41px}
+input[type=checkbox]{width:20px;height:20px;margin:0;min-height:20px}
+input[type=color]{width:44px;min-height:40px;cursor:pointer;padding:4px;border:1px solid var(--line)}
+input[type=number]{width:120px}
+button,summary,select,.tick{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--teal);background:#e5f6ee;color:var(--pine)}
+button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true],#primary,#save,#choose{background:var(--pine);color:#fff;border-color:var(--pine)}
+#primary:hover,#save:hover,#choose:hover,button[aria-pressed=true]:hover{background:#006256;color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,#drawing:focus-visible{outline:3px solid #1179b9;outline-offset:3px}
+#workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,27%);gap:18px;align-items:start}
+article,section{padding:clamp(14px,1.65vw,23px);border:1px solid #d3ded7;border-radius:20px;background:#fff;min-width:0}
+aside{display:grid;gap:14px;min-width:0}
+section p:last-child{margin-bottom:0}
+.frame{border-radius:12px;background:var(--cream);margin-top:13px;border:1px solid #ecebe1}
+#drawing{position:relative;border-radius:12px}
+#drawing svg,#locator svg{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+#drawing[data-draw=yes]{touch-action:none;cursor:crosshair}
+#drawing[data-turn=yes]{touch-action:pan-y;cursor:grab}
+#drawing[data-turn=yes]:active{cursor:grabbing}
+#tabs{gap:5px}
+#tabs button{flex:1;min-width:max-content;border-color:transparent}
+#tabs button:not([aria-pressed=true]){background:#f2f6f3}
+#tabs button:not([aria-pressed=true]):hover{background:#dfede5}
+#brushes{gap:6px;margin:12px 0}
+#brushes button{display:flex;gap:6px;align-items:center;justify-content:center;padding:7px 9px;font-size:13px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #0002}
+.strip{margin:14px 0 5px;gap:8px}
+.turn{flex:1;flex-wrap:nowrap;min-width:min(100%,285px)}
+.turn input{flex:1;min-width:45px}
+.turn output{min-width:56px;text-align:right}
+#hint{max-width:85ch}
+#status:empty{margin:0}
+#status{font-weight:650;color:#834012}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);gap:12px;padding:16px 0}
+#stats span{display:block;font-size:13px;color:var(--sub)}
+#stats b{display:block;font:500 clamp(20px,2vw,32px)/1.3 Georgia,serif;letter-spacing:-.035em;margin:2px 0;overflow-wrap:anywhere}
+.subline{font-size:14px;margin-top:16px}
+#route{max-width:70%;color:var(--sub)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 17px}
+.tick{min-height:44px;gap:8px}
+#lighting,#legend+.actions,#locator{margin-top:14px}
+.row{padding:4px 0;border-top:1px solid #edf1ee;gap:6px}
+.row .tick{flex:1}
+.row span{font-size:13px;font-variant-numeric:tabular-nums}
+#publish{margin:18px 0 12px;background:#dfeae3}
+#publish h2{margin-bottom:4px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.foot summary{padding:10px 0;min-height:44px}
+.foot details{min-width:0}
+#locator{padding:5px;background:var(--cream);border-radius:9px}
+@media(max-width:975px){
+ #workspace{grid-template-columns:1fr}aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .headline{margin:18px 0}h1{font-size:40px}
+ .foot{grid-template-columns:1fr;gap:4px}
+ #route{max-width:100%}
+}
+@media(max-width:640px){
+ header{gap:8px;justify-content:space-between;padding:12px 0}header select{max-width:100%;width:100%}
+ aside{grid-template-columns:1fr}h1{font-size:32px}#intro{font-size:14px}
+ #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#tabs button{min-width:0;padding:6px}
+ .headline .actions{width:100%}.headline label{flex:1;min-width:0}
+ .strip .actions{gap:7px}.strip{margin-top:10px}
+ .turn{min-width:100%;gap:6px}
+ .turn button{padding:9px}
+ #brushes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #brushes button{justify-content:start;padding:7px}
+ article,section{padding:12px;border-radius:14px}
+ #stats{gap:5px}#stats b{font-size:19px}#stats span{font-size:12px}
+ #workspace{gap:12px}#drawing[data-draw=yes]{touch-action:pinch-zoom}
+ .subline button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@page{size:landscape;margin:7mm}
+@media print{header,main,footer{display:none}#printPage{display:block!important}#printPage svg{width:100%;height:93vh}}
+
+</style>
+</head>
+<body>
+<header>
+ <a id="home" href="https://infographics.dimau-fintech.com/stories/" rel="noreferrer">Dimau <span>Infographics</span></a>
+ <span class="eyebrow">Site studies</span>
+ <label class="sr" for="topic">Choose a starting point</label>
+ <select id="topic"></select>
+</header>
+<main>
+ <div class="headline">
+  <div><p class="eyebrow" id="stamp"></p><h1 id="title"></h1><p id="intro"></p></div>
+  <div class="actions">
+   <label>Site<select id="site"><option value="home">House &amp; garden</option><option value="farm">Growing beds</option><option value="village">Village space</option><option value="map">Saunaka, Nadi</option><option value="blank">Empty plot</option></select></label>
+   <button id="choose" title="Open a saved plan or a GeoJSON file">Open file</button><input type="file" id="file" accept=".geojson,.json,application/json,application/geo+json" hidden>
+  </div>
+ </div>
+ <div id="workspace">
+  <article>
+   <div id="tabs" role="group" aria-label="Choose a view">
+    <button data-mode="plan">Plan</button><button data-mode="model">3D</button><button data-mode="layers">Layers</button><button data-mode="section">Section</button><button data-mode="water">Rain</button><button data-mode="board">Board</button>
+   </div>
+   <div class="frame">
+    <div id="drawing" tabindex="0" role="group" aria-describedby="hint" aria-label="Site drawing"></div>
+   </div>
+   <div id="brushes" role="group" aria-label="Choose what to draw" hidden></div>
+   <div class="strip">
+    <div class="actions" id="editTools"><button id="undo">Undo</button><button id="redo">Redo</button><label class="tick"><input type="checkbox" id="cluster">Group trees</label></div>
+    <div class="turn" id="turn"><button id="play">Play turn</button><label for="angle">Rotate</label><input id="angle" min="-180" max="180" type="range"><output for="angle" id="angleOut"></output></div>
+    <div class="turn" id="trail"><label for="station">A to B</label><input id="station" type="range" min="0" max="20"><output id="stationOut" for="station"></output></div>
+    <div class="turn" id="rainbar"><label for="mm">Rainfall</label><input id="mm" type="range" min="0" max="200" step="5"><output for="mm" id="mmOut"></output></div>
+    <button id="before">Show starting plan</button>
+   </div>
+   <p id="hint"></p><p id="status" role="status" aria-live="polite"></p>
+   <div id="stats"></div>
+   <div class="subline"><span id="route"></span><button id="primary">Edit plan</button></div>
+  </article>
+  <aside>
+   <section id="control">
+    <h2 id="sideTitle">Drawing options</h2>
+    <div id="radiusGroup"><label for="radius">Radius <output id="radiusOut" for="radius"></output></label><input type="range" min="10" max="160" step="1" id="radius"><p id="centre"></p></div>
+    <div id="tiltGroup"><label for="tilt">Viewing angle <output for="tilt" id="tiltOut"></output></label><input type="range" min="15" max="80" id="tilt"></div>
+    <div id="gapGroup"><label for="gap">Layer spacing <output for="gap" id="gapOut"></output></label><input type="range" min="0" max="18" id="gap"></div>
+    <div id="rainGroup">
+     <label for="depth">Available storage depth <output for="depth" id="depthOut"></output></label><input type="range" id="depth" min="0" max="250" step="5">
+     <p id="waterText"></p><p>Each millimetre falling on a square metre adds one litre. For practice, every litre from roofs and paths enters empty, connected basins and channels. The example ignores soil absorption, rainfall on the beds, drainage rates and terrain. It cannot predict flooding or size a drain.</p>
+     <a href="https://www.epa.gov/sites/default/files/2021-04/documents/green_streets_design_manual_feb_2021_web_res_small_508.pdf#page=75" target="_blank" rel="noreferrer">About planted drainage ↗</a>
+    </div>
+    <div id="sectionGroup">
+     <p id="readPoint"></p><label for="level">Level at this point in metres</label>
+     <div class="actions"><input id="level" type="number" min="-2000" max="2000" step="0.1"><button id="setLevel">Set level</button></div>
+     <div id="locator"></div>
+     <p>The line cuts straight across the centre row. Moving the marker reads the adjacent slope. These heights describe only this cross-section.</p>
+    </div>
+    <div id="styleGroup">
+     <label for="roof">Height per floor <output for="roof" id="roofOut"></output></label><input id="roof" type="range" min="2" max="8" step=".5">
+     <div id="plants">
+      <div class="two"><label>Tree form<select id="crown"><option>Round</option><option>Palm</option><option>Narrow</option></select></label>
+      <label>Paving<select id="pattern"><option>Brick</option><option>Stone</option><option>Stripe</option><option>Check</option></select></label></div>
+      <label for="tree">Tree height <output id="treeOut" for="tree"></output></label><input id="tree" type="range" min="2" max="10" step=".5">
+      <label class="tick"><input type="checkbox" id="routeOn" checked>Show path between entrances</label>
+     </div>
+     <div id="lighting">
+      <label for="sun">Sun height <output for="sun" id="sunOut"></output></label><input id="sun" type="range" min="15" max="90">
+      <label for="light">Sun direction <output for="light" id="lightOut"></output></label><input id="light" type="range" min="0" max="360">
+      <p id="shadow"></p>
+     </div>
+    </div>
+   </section>
+   <section id="legendWrap">
+    <h2>Layers</h2><p id="legendNote"></p><div id="legend"></div>
+    <div class="actions"><button id="all">Show all</button><button id="palette">Reset colours</button><button id="mono">Monochrome</button></div>
+   </section>
+  </aside>
+ </div>
+ <section id="publish">
+  <div><h2>Take your work with you</h2><p id="exportText">Save the plan to keep editing it, or share a drawing.</p></div>
+  <div class="actions">
+   <button id="save">Save plan</button><button id="vector">SVG drawing</button><button id="png">PNG image</button><button id="obj">3D model · OBJ</button><button id="movie">Animated SVG</button><button id="chart">Chart data</button><button id="print">Print board</button>
+  </div>
+ </section>
+ <section class="foot">
+  <details><summary>Open your own map</summary><p>Choose Open file and select a local GeoJSON FeatureCollection with up to 600 features, 12,000 coordinates, 800 shapes and 2 MB. Use WGS84 longitude, latitude, and simple polygons without holes, points or lines. Keep the site within 10 km of the centre. Buildings, roads, trees, green space and water use common OpenStreetMap tags. Other lines appear under Transport. Each shape counts once if the mean of its corners lies inside the radius. Heights use floor counts where present and otherwise assume a single floor. Map data stays on this device.</p></details>
+  <details><summary>How to use the numbers</summary><p>Each square is 2 m by 2 m. Surface totals count every square once, including hidden layers. The tree figure counts its ground squares, not the canopy. Paths use the shortest connected sequence of horizontal and vertical squares from A to B, measured between cell centres. This is a drawing exercise. It does not provide travel directions, property boundaries, site levels or construction advice.</p><p>Choose Chart data to save the totals as a local project. In Story studio, choose Make this mine and open the JSON file. A saved plan preserves the grid, section heights and palette. Camera and lighting settings are temporary. OBJ exports the visible geometry in metres with Z up, local coordinates and simplified tree crowns. Building heights are examples.</p></details>
+  <details><summary>Sources and credits</summary><p>Saunaka is a subset of the Fiji 3D Maps Nadi snapshot of 4 September 2026. Building footprints © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer" target="_blank">ODbL 1.0</a>. <button id="source">Save the source GeoJSON</button></p><p>Practice plans and software by Dimau. Techniques studied in the <a href="https://www.youtube.com/@LandSpaceArchitecture/shorts" target="_blank" rel="noreferrer">LandSpace Architecture Shorts</a> include separated site layers, grouped tree drawing, sections and rain gardens.</p></details>
+ </section>
+</main>
+<div id="printPage"></div>
+<footer>Dimau Group <a href="https://infographics.dimau-fintech.com/stories/" id="back" rel="noreferrer">Open Story studio ↗</a></footer>
+<script>
+/* Dimau site drawing and measurement model. No network or browser dependencies. */
+(function (scope) {
+'use strict';
+const W=21,H=15,M=2, full=W*H, d2r=Math.PI/180;
+const categories=['Grass','Buildings','Paths','Planting','Rain gardens','Swales','Trees','Water'];
+const colours=['#b7cb96','#edb36a','#d4bfa7','#609869','#64b7c2','#30939d','#317456','#4185ab'];
+const themes={
+  'fiji-homes':['Plan a house and garden','home','model','Try replacing four paving squares with a rain garden. Watch the water figures change.'],
+  'fiji-3d':['Explore buildings in Nadi','map','model','Turn the mapped buildings, adjust the radius or open your own GeoJSON.'],
+  'fiji-navigate':['Connect two entrances','home','plan','Draw a path from A to B. Removing one square can break the link.'],
+  'fijilearn':['Where does the rain go?','home','water','Compare a bowl that holds water with a channel that carries it. Change the rainfall.'],
+  'village':['Plan a shared space','village','model','Test the route between the two entrances and compare space for gatherings and planted beds.'],
+  'vanua-os':['Review a village layout','village','layers','Separate the paths, planting and buildings for a community discussion. This is a practice plan.'],
+  'qele':['Compare land uses','village','plan','Draw the areas people need and compare the totals. No boundaries or titles are inferred.'],
+  'vanua-grow':['Lay out growing beds','farm','plan','Try a tree row beside the beds, then compare the planting area.'],
+  'teitei':['Plan field access','farm','plan','Connect the entrance to the far side of the field. Check the space left for crops.'],
+  'dimau-visuals':['Make a layered site diagram','home','layers','Colour the layers, set their spacing and save an editable drawing.'],
+  '3d-studio':['Stage a site walkthrough','village','model','Set a camera angle and play a slow turn. Save a view or an animated drawing.'],
+  'create':['Build a presentation board','home','layers','Combine the plan, model, section and area schedule in one editable board.']
+};
+function topic(k) {
+  if(k==='dimau-infographics'||k==='basics')k='create';else if(k==='learn')k='fijilearn';
+  return Object.prototype.hasOwnProperty.call(themes,k)?themes[k]:null;
+}
+function make(layout='home') {
+ const a=Array(full).fill(0);
+ const rect=(x,y,w,h,v)=>{for(let j=y;j<y+h;j++) for(let i=x;i<x+w;i++)a[j*W+i]=v};
+ if(layout==='farm'){
+  for(let y=1;y<13;y+=4)for(let x=2;x<18;x+=4)rect(x,y,3,3,3);
+  rect(1,0,17,1,6);rect(1,12,3,2,1);rect(18,1,1,13,5);rect(19,10,2,4,4);
+ }else if(layout==='village'){
+  rect(1,1,19,12,3);rect(2,2,17,10,0);
+  for(let x of [3,9,15]){rect(x,2,3,3,1);rect(x+1,5,1,3,2)}
+  rect(3,9,5,3,1);rect(4,8,1,1,2);rect(14,9,4,3,4);rect(18,7,1,6,5);
+  for(let x=1;x<21;x+=2)rect(x,13,1,1,6);
+ }else{
+  rect(1,1,19,12,3);rect(2,2,17,10,0);rect(3,3,7,5,1);rect(10,4,2,4,2);
+  rect(2,8,7,3,2);rect(13,3,4,2,3);rect(13,9,4,2,4);rect(17,8,1,4,5);
+  rect(3,11,5,1,5);rect(8,11,2,2,4);rect(12,12,7,1,3);
+  for(let [x,y] of [[2,1],[5,1],[7,1],[11,2],[13,1],[16,2],[18,1],[18,4],[15,5],[18,10],[12,11],[3,12],[5,13],[2,6],[1,4]])rect(x,y,1,1,6);
+ }
+ rect(0,7,2,1,2);rect(19,7,2,1,2);
+ if(layout==='home'){rect(1,7,1,2,2);rect(9,8,3,1,2);rect(12,7,8,1,2)}
+ else rect(0,7,W,1,2);
+ return a;
+}
+function amounts(a) {let counts=categories.map(()=>0);for(let t of a)counts[t]+=M*M;return counts}
+function rain(a,mm,depth){
+ const sizes=amounts(a),run=(sizes[1]+sizes[2])*mm,store=(sizes[4]+sizes[5])*depth;
+ return {run,store,caught:Math.min(run,store),excess:Math.max(0,run-store)};
+}
+function path(a) {
+ const first=7*W,last=first+W-1;
+ if(a[first]!==2||a[last]!==2)return [];
+ const q=[first],p=new Map([[first,-1]]);
+ for(let i=0;i<q.length;i++){
+  const k=q[i];if(k===last){const found=[];for(let j=k;j!==-1;j=p.get(j))found.unshift(j);return found}
+  for(let j of [k-1,k+1,k-W,k+W]){
+   if(j<0||j>=full||Math.abs(j%W-k%W)>1||a[j]!==2||p.has(j))continue;
+   p.set(j,k);q.push(j);
+  }
+ }
+ return [];
+}
+function edit(cells,k,type,cluster){
+ const a=cells.slice();if(!Number.isInteger(k)||k<0||k>=full||!Number.isInteger(type)||type<0||type>=categories.length)return a;
+ const x=k%W,y=Math.floor(k/W);
+ const points=cluster&&type===6?[[0,0],[-1,1],[1,0],[0,-1]]:[[0,0]];
+ for(const [dx,dy] of points){
+  const j=k+dx+W*dy;if(x+dx<0||x+dx>=W||y+dy<0||y+dy>=H)continue;
+  if((dx||dy)&&![0,3].includes(a[j]))continue;
+  a[j]=type;
+ }
+ return a;
+}
+function checked(obj) {
+ if(!obj||obj.format!=='dimau-site-1'||!Array.isArray(obj.cells)||obj.cells.length!==full||
+    obj.cells.some(x=>!Number.isInteger(x)||x<0||x>7)||!Array.isArray(obj.heights)||obj.heights.length!==W||
+    obj.heights.some(x=>!Number.isFinite(x)||Math.abs(x)>2000)||!Array.isArray(obj.palette)||obj.palette.length!==8||
+    obj.palette.some(x=>typeof x!=='string'||!/^#[0-9a-f]{6}$/i.test(x)))throw Error('Choose a saved Dimau site plan. The current plan is unchanged.');
+ return {cells:obj.cells.slice(),heights:obj.heights.slice(),palette:obj.palette.slice()};
+}
+function profile(v,k) {
+ const j=Math.max(1,k);return {distance:k*M,elevation:v[k],slope:(v[j]-v[j-1])/M*100};
+}
+function area(poly){return Math.abs(poly.reduce((s,p,i)=>{const q=poly[(i+1)%poly.length];return s+p[0]*q[1]-p[1]*q[0]},0)/2)}
+function centre(points) {let n=points.length;return points.reduce((v,p)=>[v[0]+p[0]/n,v[1]+p[1]/n],[0,0])}
+function classify(p,kind) {
+ if(p.building&&p.building!=='no')return 1;
+ if(p.water||p.waterway||p.natural==='water')return 7;
+ if(p.highway||p.railway||kind==='LineString')return 2;
+ if(p.natural==='tree'||p.natural==='wood')return 6;
+ if(p.leisure||p.landuse==='grass'||p.landuse==='forest'||p.natural==='grassland')return 3;
+ return 0;
+}
+function geo(g,useHall=false){
+ const fail=m=>{throw Error(m)};
+ if(!g||g.type!=='FeatureCollection'||!Array.isArray(g.features)||!g.features.length||g.features.length>600)
+  fail('Choose a GeoJSON FeatureCollection of 1–600 features.');
+ const points=[],out=[];
+ const position=p=>{
+   if(!Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>85)fail('Use longitude and latitude in decimal degrees between 85° S and 85° N.');
+   if(points.length>=12000)fail('Choose a smaller site with at most 12,000 points.');
+   points.push(p);return p;
+ };
+ let hall;
+ for(const f of g.features){
+  if(!f||f.type!=='Feature'||!f.geometry)fail('Every feature needs geometry.');
+  const {type,coordinates:c}=f.geometry,p=f.properties||{};
+  if(!Array.isArray(c)||!c.length)fail('Each feature needs coordinates.');
+  const add=(kind,a)=>{
+   if(out.length>=800)fail('Use a smaller collection with at most 800 separate shapes.');
+   const t=classify(p,kind);
+   if(kind==='Polygon'){
+    if(!Array.isArray(a)||a.length!==1)fail('Import simple polygons without holes.');
+    a=a[0];
+    if(!Array.isArray(a)||a.length<4)fail('Each polygon needs a closed outline.');
+    a=a.map(position);
+    if(a[0][0]!==a[a.length-1][0]||a[0][1]!==a[a.length-1][1])fail('Close each polygon before importing.');
+    a=a.slice(0,-1);
+   }else if(kind==='Point')a=[position(a)];
+   else if(kind==='LineString'&&Array.isArray(a)&&a.length>1)a=a.map(position);
+   else fail('Choose points, lines or simple polygons.');
+   const item={kind,t,points:a,levels:Math.max(1,Math.min(50,parseInt(p.levels||p['building:levels'],10)||1))};
+   if(useHall&&f.id==='way/437235173')hall=item;
+   out.push(item);
+  };
+  if(['MultiPolygon','MultiLineString','MultiPoint'].includes(type))c.forEach(s=>add(type.slice(5),s));else add(type,c);
+ }
+ const ref=points[0][0],diff=x=>(x-ref+540)%360-180;
+ const xs=points.map(p=>diff(p[0])),ys=points.map(p=>p[1]);
+ const origin=hall?centre(hall.points):[ref+(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+ const project=p=>[(diff(p[0])-diff(origin[0]))*111195*Math.cos(origin[1]*d2r),(origin[1]-p[1])*111195];
+ let reach=0;
+ for(const f of out){
+  f.points=f.points.map(project);
+  for(const p of f.points)reach=Math.max(reach,Math.hypot(...p));
+  if(f.kind==='Polygon'&&area(f.points)<0.01)fail('A footprint has zero or negligible area.');
+  f.distance=Math.hypot(...centre(f.points));
+ }
+ if(reach>10000)fail('Choose a local area within 10 km of its centre.');
+ return {out,reach:Math.max(20,Math.ceil(reach)),origin:[(origin[0]+540)%360-180,origin[1]]};
+}
+const api={W,H,M,full,categories,colours,themes,topic,make,amounts,rain,path,edit,checked,profile,area,geo};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else scope.DimauSite=api;
+})(typeof window==='undefined'?null:window);
+
+</script>
+<script>
+/* Orthographic site drawings in metres. Exports use the same geometry as the screen. */
+(function(scope){
+'use strict';
+const S=typeof module!=='undefined'&&module.exports?require('./model.js'):scope.DimauSite;
+const {W,H,M,categories,amounts,path,rain,area}=S;
+const one=n=>+n.toFixed(1),pt=p=>p.map(one).join(','),coords=p=>p.map(pt).join(' ');
+const fmt=n=>one(n).toLocaleString('en-GB'),rad=n=>n*Math.PI/180;
+const ink='#183c3d',muted='#456461',paper='#f6f5ec',sea='#09798a',gold='#b2652b';
+function label(x,y,t,size=18,col=ink,align='start',weight=500){
+ return '<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" text-anchor="'+align+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+col+'">'+t+'</text>';
+}
+function pg(ps,c,stroke='none',extra=''){return '<polygon points="'+coords(ps)+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="0.8" '+extra+'/>'}
+function line(ps,c,w=1,extra=''){return '<polyline points="'+coords(ps)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>'}
+function circle(p,r,c,extra=''){return '<circle cx="'+one(p[0])+'" cy="'+one(p[1])+'" r="'+one(r)+'" fill="'+c+'" '+extra+'/>'}
+function box(x,y,w,h,c,r=0){return '<rect x="'+one(x)+'" y="'+one(y)+'" width="'+one(w)+'" height="'+one(h)+'" rx="'+r+'" fill="'+c+'"/>'}
+function shade(c,f){return '#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('')}
+function page(w,h,title,body,bg=paper){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'"><title>'+title+'</title>'+box(0,0,w,h,bg)+body+'</svg>'}
+const shape=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+const screen=(x,y)=>[80+40*x,38+40*y];
+const treeHeight=(k,s)=>s.tree*(0.8+(k*47%13)*0.026);
+function makeState(layout='home'){
+ return {layout,cells:S.make(layout),palette:S.colours.slice(),heights:Array.from({length:W},(_,j)=>one(3.4+1.9*Math.sin(j/5)-j*.13)),
+  mode:'model',angle:-28,tilt:34,gap:4,sun:45,light:138,roof:4,tree:5,crown:'Round',pattern:'Brick',station:10,
+  show:categories.map(()=>true),mm:40,depth:100,radius:160,route:true,guide:false,cursor:-1};
+}
+function scene(s,prefix='board'){
+ const plan=s.mode==='plan',split=s.mode==='layers',mapped=!!s.map,az=rad(plan?0:s.angle);
+ const co=Math.cos(az),si=Math.sin(az),turn=([x,y])=>[x*co-y*si,x*si+y*co];
+ const items=[];let width=42,height=30;
+ if(mapped){
+  for(const f of s.map.out)if(f.distance<=s.radius&&s.show[f.t])items.push(f);
+  width=height=2*s.radius;
+ }else{
+  for(let k=0;k<W*H;k++){
+   const t=s.cells[k];if(!s.show[t])continue;
+   const i=k%W,j=Math.floor(k/W);
+   items.push({kind:'Polygon',points:shape(i*M-21,j*M-15,M,M),k,t,levels:1});
+  }
+ }
+ const z=t=>split?([0,3,1,2,1,1,2,1][t]*s.gap):0;
+ const high=(t,l,k)=>plan?0:t===1?l*s.roof:t===6?treeHeight(k||0,s):t===3?0.36:0.06;
+ const extent=mapped?Math.max(10,s.radius,...items.flatMap(f=>f.points.map(p=>Math.hypot(...p)))):0;
+ const sx=mapped?2*extent:width*Math.abs(co)+height*Math.abs(si);
+ const sy=mapped?2*extent:height*Math.abs(co)+width*Math.abs(si);
+ const depth=plan?1:Math.sin(rad(s.tilt)),rise=plan?0:Math.cos(rad(s.tilt));
+ const highZ=Math.max(1,...items.map(f=>z(f.t)+high(f.t,f.levels,f.k)));
+ const scale=plan&&!mapped?20:Math.min(815/sx,540/(sy*depth+highZ*rise));
+ const project=(p,h=0)=>{const [u,v]=turn(p);return [500+u*scale,(plan?338:326+highZ*rise*.5*scale)+(v*depth-h*rise)*scale]};
+ const id=prefix+'-pave',c=s.palette;
+ const pat=s.pattern==='Check'?box(0,0,10,10,shade(c[2],.82))+box(10,10,10,10,shade(c[2],.82)):
+ s.pattern==='Stone'?circle([5,5],4,shade(c[2],.85))+circle([15,15],4,shade(c[2],.85)):
+ s.pattern==='Stripe'?box(0,0,4,20,shade(c[2],.85)):'<path d="M0 0H20M0 10H20M5 0V10M15 10V20" fill="none" stroke="'+shade(c[2],.78)+'" stroke-width="1"/>';
+ let b='<defs><pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse">'+box(0,0,20,20,c[2])+pat+'</pattern></defs>';
+ if(mapped){
+  const ring=Array.from({length:81},(_,i)=>[Math.cos(i*Math.PI/40)*s.radius,Math.sin(i*Math.PI/40)*s.radius]);
+  b+=pg(ring.map(p=>project(p)),'#e4eae1','#86a9a0','stroke-dasharray="5 5"');
+  for(let j=-4;j<=4;j++){const r=s.radius*j/5,q=Math.sqrt(s.radius*s.radius-r*r);for(let a of [[[-q,r],[q,r]],[[r,-q],[r,q]]])b+=line(a.map(p=>project(p)),'#ccdad2')}
+ }else{
+  const edge=shape(-21,-15,42,30);
+  if(!plan)b+=pg(edge.map(p=>project(p,-.7)),'#88785d');
+  b+=pg(edge.map(p=>project(p)),'#e4e7d8',muted);
+  for(let i=0;i<=W;i++)b+=line([project([i*2-21,-15]),project([i*2-21,15])],'#b0bfb3',.7);
+  for(let j=0;j<=H;j++)b+=line([project([-21,j*2-15]),project([21,j*2-15])],'#b0bfb3',.7);
+ }
+ const layerNames=['Ground','Structures','Circulation','Beds','Basin','Channel','Canopy','Open-water'];
+ const mid=ps=>ps.reduce((a,p)=>[a[0]+p[0]/ps.length,a[1]+p[1]/ps.length],[0,0]);
+ items.sort((a,b)=>turn(mid(a.points))[1]-turn(mid(b.points))[1]);
+ const ground=[],solids=[],shadows=[];
+ const clip=prefix+'-boundary';
+ const contour=mapped?Array.from({length:81},(_,i)=>[Math.cos(i*Math.PI/40)*extent,Math.sin(i*Math.PI/40)*extent]):shape(-21,-15,42,30);
+ b+='<defs><clipPath id="'+clip+'">'+pg(contour.map(p=>project(p)),'white')+'</clipPath></defs>';
+ for(const t of [0,2,7,5,4,3,6,1]){
+  let floor='';
+  for(const f of items){
+   if(f.t!==t)continue;
+   const {points:ps,kind,k}=f,base=z(t),h=high(t,f.levels,k),bottom=ps.map(p=>project(p,base)),top=ps.map(p=>project(p,base+h));
+   const fill=c[t],p=mid(ps),y=turn(p)[1];
+   if(kind==='Point'){floor+=circle(project(p,base),6,fill,'stroke="#193e39"');continue}
+   if(kind==='LineString'){floor+=line(bottom,fill,3.5,'stroke-linejoin="round"');continue}
+   if(!mapped&&t===6)floor+=pg(bottom,c[0],shade(c[0],.94));
+   else floor+=pg(bottom,t===2&&!mapped?'url(#'+id+')':fill,shade(fill,(t===1||mapped) ? .68 : .92));
+   if(!mapped&&[4,5].includes(t))floor+=line([project([p[0]-.71,p[1]],base),project([p[0]+.71,p[1]],base)],'#ffffff',1.6,'stroke-dasharray="6 3"');
+   if(!mapped&&t===3)for(let n of [-.5,0,.5])floor+=line([project([p[0]-.72,p[1]+n],base),project([p[0]+.72,p[1]+n],base)],shade(fill,.75),1.4);
+   if(!mapped&&t===6){
+    const a=project(p,base+h),r=scale*(s.crown==='Narrow' ? .70 : 1.29)*(.91+k%4*.05);
+    let crown=plan?'':line([project(p,base),a],'#6b533b',3.3);
+    if(s.crown==='Palm'){
+     for(let j=0;j<9;j++){let u=rad(40*j+k*3);crown+=pg([[a[0],a[1]],[a[0]+r*.72*Math.cos(u-.31),a[1]+r*.72*Math.sin(u-.31)],[a[0]+1.4*r*Math.cos(u),a[1]+1.4*r*Math.sin(u)],[a[0]+r*.55*Math.cos(u+.28),a[1]+r*.55*Math.sin(u+.28)]],shade(fill,.93+j%3*.22))}
+    }else{
+     crown+=circle(a,r,shade(fill,.83),'stroke="#f7f9dd" stroke-width="0.9"');
+     for(let j=0;j<6;j++)crown+=circle([a[0]+r*.39*Math.cos(j*1.047),a[1]+r*.39*Math.sin(j*1.047)],r*.54,shade(fill,1+j*.055+k%5*.026));
+     crown+=circle([a[0]-.2*r,a[1]-.3*r],r*.46,shade(fill,1.45));
+    }
+    solids.push({y,shape:crown,t});
+   }else if(t===1&&!plan){
+    let block='';
+    for(let i=0;i<ps.length;i++){
+     const j=(i+1)%ps.length,dx=top[j][0]-top[i][0];
+     if((dx>0)===((ps.reduce((v,o,m)=>v+o[0]*ps[(m+1)%ps.length][1]-o[1]*ps[(m+1)%ps.length][0],0))>0))continue;
+     if(!mapped){
+      const edge=[-W,1,W,-1][i];
+      if(!(edge===1&&k%W===W-1)&&!(edge===-1&&k%W===0)&&s.cells[k+edge]===1)continue;
+     }
+     block+=pg([bottom[i],bottom[j],top[j],top[i]],shade(fill,top[i][1]<top[j][1] ? .68 : .84),shade(fill,.61));
+    }
+    block+=pg(top,fill,shade(fill,mapped ? .72 : .95));
+    solids.push({y,shape:block,t});
+   }
+   if((t===1||t===6)&&!split&&s.sun<90){
+    const length=(plan?(t===1?s.roof*f.levels:treeHeight(k||0,s)):h)/Math.tan(rad(s.sun));
+    const shift=v=>project([v[0]-Math.sin(rad(s.light))*length,v[1]+Math.cos(rad(s.light))*length]);
+    if(t===6&&!mapped)shadows.push(circle(shift(p),scale*1.13,ink));
+    else {
+     const cast=ps.map(shift);shadows.push(pg(cast,ink));
+     for(let i=0;i<ps.length;i++){const j=(i+1)%ps.length;shadows.push(pg([bottom[i],bottom[j],cast[j],cast[i]],ink))}
+    }
+   }
+  }
+  if(floor)ground.push('<g id="'+prefix+'-'+layerNames[t]+'">'+floor+'</g>');
+ }
+ b+=ground.join('')+'<g id="'+prefix+'-shade" clip-path="url(#'+clip+')" opacity=".15">'+shadows.join('')+'</g>';
+ if(split)solids.sort((a,b)=>z(a.t)-z(b.t)||a.y-b.y);else solids.sort((a,b)=>a.y-b.y);
+ b+='<g id="'+prefix+'-volume">'+solids.map(v=>v.shape).join('')+'</g>';
+ if(!mapped){
+  const centre=k=>project([k%W*2-20,Math.floor(k/W)*2-14],z(2)+.1);
+  if(s.route&&s.show[2]){
+   const route=path(s.cells);if(route.length)b+=line(route.map(centre),'#1e424b',3,'stroke-dasharray="6 5"');
+   for(let i of [0,20]){const a=centre(7*W+i);b+=circle(a,14,ink)+label(a[0],a[1]+6,i?'B':'A',16,'white','middle',700)}
+  }
+  if(plan&&s.cursor>=0)b+=pg(shape((s.cursor%W)*2-21,Math.floor(s.cursor/W)*2-15,2,2).map(p=>project(p)),'none',ink,'style="stroke-width:4"');
+  if(s.guide){const x=s.station*2-20;b+=line([project([-20,0]),project([20,0])],gold,3,'stroke-dasharray="7 6"')+circle(project([x,0]),10,gold,'stroke="white" stroke-width="3"')}
+ }else{
+   b+=circle(project([0,0]),5,sea,'stroke="white" stroke-width="2"');
+   if(!items.length)b+=label(500,315,'No visible features in this radius',22,ink,'middle');
+ }
+ const n=turn([0,-1]),ny=n[1]*depth,u=45/Math.hypot(n[0],ny);
+ b+=line([[960,86],[960+u*n[0]*.54,86+ny*u*.54]],ink,3)+label(960+u*n[0]*.83,92+u*ny*.83,'N',19,ink,'middle',700);
+ const bar=mapped?Math.pow(10,Math.floor(Math.log10(135/scale))):5;
+ if(plan)b+=line([[80,653],[80+scale*bar,653]],ink,4)+label(88+scale*bar,659,fmt(bar)+' m',17);
+ b+=label(944,659,mapped?(s.local?'Local GeoJSON':'© OpenStreetMap contributors · ODbL 1.0 · 4 Sep 2026'):'Practice plot  /  42 × 30 m',17,ink,'end');
+ return page(1000,680,mapped?'Local map with approximate display heights':'Practice site drawing in metres',b);
+}
+function section(s){
+ const xy=i=>[70+i*43,370-(s.heights[i]-lo)*factor],lo=Math.min(...s.heights),hi=Math.max(...s.heights),factor=230/Math.max(6,hi-lo+Math.max(s.tree,s.roof)),p=s.heights.map((_,i)=>xy(i));
+ let b=label(66,57,'Centre line  /  A to B',25,ink,'start',700)+label(930,57,'Vertical scale varies',18,muted,'end');
+ for(let i=0;i<=20;i+=5)b+=line([[70+i*43,85],[70+i*43,415]],'#c9d4c9')+label(70+i*43,453,2*i+' m',19,muted,'middle');
+ b+=pg([...p,[930,410],[70,410]],'#d5be97')+line(p,ink,3);
+ for(let i=0;i<W;i++){
+  let t=s.cells[7*W+i],a=p[i],h=t===1?s.roof:t===6?s.tree:t===3?.5:.1;
+  if(!s.show[t])continue;
+  b+=box(a[0]-20,a[1]-h*factor,40,h*factor+1,s.palette[t]);
+ }
+ const a=p[s.station],r=S.profile(s.heights,s.station);
+ b+=line([[a[0],89],[a[0],412]],gold,2,'stroke-dasharray="6 6"')+circle(a,8,gold,'stroke="white" stroke-width="3"');
+ b+=label(500,517,fmt(r.distance)+' m along    /    '+fmt(r.elevation)+' m level    /    '+fmt(r.slope)+'% segment slope',24,ink,'middle',700);
+ b+=label(500,561,'Illustrative heights at 2 m spacing. Edit the samples to change this section.',18,muted,'middle');
+ return page(1000,594,'Illustrative section through the centre row',b);
+}
+function water(s){
+ const r=rain(s.cells,s.mm,s.depth),ratio=r.store?Math.min(1,r.caught/r.store):0;
+ let b=label(60,60,'Rain garden',29,ink,'start',700)+label(510,60,'Bioswale',29,ink,'start',700);
+ b+=label(60,97,'Collects water in a shallow basin',21,muted)+label(510,97,'Slows water along a planted channel',21,muted);
+ for(let j of [0,1]){
+  let x=j?510:60,curve=j?[[0,185],[100,201],[104,195],[109,217],[242,233],[246,224],[255,251],[410,267]]:[[0,175],[60,185],[125,263],[285,263],[350,185],[410,175]];
+  let pts=curve.map(([u,v])=>[u+x,v]);
+  b+=pg([...pts,[x+410,399],[x,399]],'#bcac95');
+  for(let [dy,c] of [[62,'#d9bb87'],[15,'#638252']])b+=pg([...pts,...pts.map(([u,v])=>[u,v+dy]).reverse()],c);
+  if(j&&s.mm>0&&amounts(s.cells)[5])b+=line(pts.map(([u,v])=>[u,v-6]),sea,4+ratio*10);
+  if(!j&&ratio&&amounts(s.cells)[4])b+=pg([[x+125-65*ratio,263-78*ratio],[x+285+65*ratio,263-78*ratio],[x+285,263],[x+125,263]],'#54bbce');
+  if(s.mm>0)for(let i=0;i<11;i++){const xx=x+3+i*38; b+=line([[xx,123],[xx-5,138+s.mm*.22]],sea,2.5)}
+  b+=label(x+205,373,'Planted soil  /  gravel',18,ink,'middle',700);
+ }
+ const frac=r.run?r.caught/r.run:0;
+ b+=label(60,447,'Water from roofs and paths',21,ink)+label(920,447,fmt(r.run)+' L',25,ink,'end',700);
+ b+=box(60,470,860,24,r.run?'#c97239':'#d8dfd5',4)+box(60,470,860*frac,24,sea,4);
+ b+=label(60,539,fmt(r.caught)+' L held',23,sea,'start',700)+label(920,539,fmt(r.excess)+' L above capacity',23,'#934a23','end',700);
+ return page(1000,585,'Rain garden basin and bioswale channel with a simplified water balance',b);
+}
+function draw(s,id='site'){return s.mode==='water'?water(s):s.mode==='section'?section(s):scene(s,id)}
+function schedule(s){
+ if(!s.map)return {labels:categories.slice(),values:amounts(s.cells),unit:'m²',title:'Practice plot by surface',source:'Illustrative 42 × 30 m plan. Exclusive surface classes, including tree positions.'};
+ const names=['Other','Buildings','Transport','Green space','Trees','Water'],ids=[0,1,2,3,6,7];
+ return {labels:names,values:ids.map(t=>s.map.out.filter(f=>f.t===t&&f.distance<=s.radius).length),unit:'shapes',title:'Mapped features within '+s.radius+' m',source:s.local?'Local GeoJSON · mean of vertices within the selected radius':'Saunaka · © OpenStreetMap contributors · ODbL 1.0 · 4 Sep 2026 · mean of corners'};
+}
+function board(s){
+ const wrap=(svg,x,y,w,h)=>svg.replace('width="1000" height="680"','x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"');
+ const data=schedule(s),m=s.map;
+ let b=label(50,70,m?(s.local?'Local map study':'Saunaka  /  Nadi'):'Site study  /  Practice plot',40,ink,'start',700);
+ b+=label(1550,65,'DIMAU     /     SITE STUDIES',19,muted,'end',700);
+ b+=line([[50,98],[1550,98]],muted)+label(50,145,'01    Plan',23)+label(815,145,!m&&s.mode==='layers'?'02    Separated layers':'02    Model',23);
+ b+=wrap(scene({...s,mode:'plan',cursor:-1,guide:false},'top'),35,156,740,503)+wrap(scene({...s,mode:!m&&s.mode==='layers'?'layers':'model'},'angled'),810,156,740,503);
+ b+=label(50,707,m?'03    Separated layers':'03    Ground section',23);
+ b+=m?wrap(scene({...s,mode:'layers'},'separated'),85,715,635,430):section(s).replace('width="1000" height="594"','x="30" y="718" width="760" height="436"');
+ b+=label(815,707,'04    '+data.title,23);
+ data.labels.forEach((name,i)=>{
+  const y=765+i*40;
+  b+=label(815,y,name,19)+box(1005,y-17,355*data.values[i]/Math.max(1,...data.values),18,s.palette[m?[0,1,2,3,6,7][i]:i],2)+label(1530,y,fmt(data.values[i])+' '+data.unit,19,ink,'end');
+ });
+ b+=label(815,1108,'Totals include hidden layers. Heights and shadows are illustrative.',17,muted);
+ b+=label(50,1180,data.source,18,muted);
+ return page(1600,1210,'Dimau site presentation board',b);
+}
+function animation(s){
+ const frames=24;let b='';
+ for(let i=0;i<frames;i++){
+  const vals=Array.from({length:frames+1},(_,j)=>j%frames===i?1:0).join(';');
+  b+='<g opacity="'+(i===0?1:0)+'"><animate attributeName="opacity" values="'+vals+'" calcMode="discrete" dur="8s" repeatCount="indefinite"/>'+scene({...s,mode:'model',angle:s.angle+i*360/frames},'turn'+i)+'</g>';
+ }
+ return page(1000,680,'Rotating site model',b);
+}
+
+/* Z up, metres. One named mesh per active polygon and a line or vertex for paths and points. */
+function modelFile(s){
+ const lines=['# Dimau Site Studies | metres | east X, north Y, up Z',
+  s.map?(s.local?'# Imported GeoJSON, local projection':'# Saunaka | OpenStreetMap contributors | ODbL 1.0 | 2026-09-04 | https://www.openstreetmap.org/copyright'):'# Practice drawing, no survey data',
+  '# Heights are illustrative. Visible layers only.'];
+ let count=0,objects=0;
+ const vertex=(p,z)=>{lines.push('v '+[p[0],-p[1],z].map(v=>v.toFixed(4)).join(' '));return ++count};
+ const face=arr=>lines.push('f '+arr.join(' '));
+ const block=(pts,h,t,start=0)=>{
+  const q=pts.slice();
+  if(q.reduce((sum,p,i)=>{const n=q[(i+1)%q.length];return sum+p[0]*n[1]-p[1]*n[0]},0)>0)q.reverse();
+  lines.push('o '+categories[t].replaceAll(' ','_')+'_'+(++objects));
+  const base=q.map(p=>vertex(p,start));
+  if(h===0){face(base);return}
+  const top=q.map(p=>vertex(p,start+h));face(base.slice().reverse());face(top);
+  base.forEach((p,i)=>{const n=(i+1)%base.length;face([p,base[n],top[n],top[i]])});
+ };
+ if(s.map){
+  for(const f of s.map.out){
+   if(!s.show[f.t]||f.distance>s.radius)continue;
+   if(f.kind==='Polygon')block(f.points,f.t===1?f.levels*s.roof:0,f.t);
+   else{lines.push('o Feature_'+(++objects));lines.push((f.kind==='Point'?'p ':'l ')+f.points.map(p=>vertex(p,0)).join(' '))}
+  }
+ }else{
+  s.cells.forEach((t,k)=>{
+   if(!s.show[t])return;
+   const x=k%W*2-21,y=Math.floor(k/W)*2-15;
+   block(shape(x,y,2,2),t===1?s.roof:t===3?.35:0,t);
+   if(t===6){
+    const height=treeHeight(k,s),r=s.crown==='Narrow'?.65:1.18;
+    block(shape(x+.9,y+.9,.2,.2),height*.7,t);
+    block(Array.from({length:10},(_,i)=>[x+1+r*Math.cos(i*Math.PI/5),y+1+r*Math.sin(i*Math.PI/5)]),height*.3,t,height*.7);
+   }
+  });
+ }
+ if(!objects)throw Error('Show at least one layer with visible features before exporting.');
+ return lines.join('\n')+'\n';
+}
+const api={modelFile,makeState,scene,draw,board,animation,schedule,section,water,fmt};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else scope.SiteDrawing=api;
+})(typeof window==='undefined'?null:window);
+
+</script>
+<script>
+window.SaunakaData={"type":"FeatureCollection","name":"Saunaka, Nadi · buildings within 160 m of the community hall by mean of corners","attribution":"© OpenStreetMap contributors","licence":"Open Database License (ODbL) 1.0","source":"https://www.openstreetmap.org/copyright","sourceSnapshot":"2026-09-04T18:56:36Z","features":[{"type":"Feature","id":"way/437234432","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430344,-17.792225],[177.430319,-17.792236],[177.430257,-17.79217],[177.430279,-17.792153],[177.430272,-17.792133],[177.430353,-17.792073],[177.430426,-17.792169],[177.430344,-17.792225]]]}},{"type":"Feature","id":"way/437234454","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430456,-17.792173],[177.430369,-17.792242],[177.430467,-17.792382],[177.430521,-17.792318],[177.430456,-17.792173]]]}},{"type":"Feature","id":"way/437234460","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.430491,-17.792511],[177.430574,-17.792443],[177.430506,-17.792368],[177.430423,-17.792436],[177.430491,-17.792511]]]}},{"type":"Feature","id":"way/437234509","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.430501,-17.792619],[177.430587,-17.792576],[177.430651,-17.792693],[177.430566,-17.792736],[177.430501,-17.792619]]]}},{"type":"Feature","id":"way/437234594","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430416,-17.792662],[177.430483,-17.792637],[177.430526,-17.792741],[177.430458,-17.792766],[177.430416,-17.792662]]]}},{"type":"Feature","id":"way/437234638","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430244,-17.792506],[177.430262,-17.792493],[177.430249,-17.792477],[177.430328,-17.792421],[177.430412,-17.792529],[177.43034,-17.79258],[177.430325,-17.79256],[177.430295,-17.792571],[177.430244,-17.792506]]]}},{"type":"Feature","id":"way/437234667","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430267,-17.792318],[177.430332,-17.79227],[177.430387,-17.792334],[177.430325,-17.792383],[177.430267,-17.792318]]]}},{"type":"Feature","id":"way/437234671","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430301,-17.792277],[177.430243,-17.79233],[177.430156,-17.792237],[177.430221,-17.792185],[177.430301,-17.792277]]]}},{"type":"Feature","id":"way/437234706","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429935,-17.792338],[177.429993,-17.792288],[177.43004,-17.792293],[177.430142,-17.7924],[177.430062,-17.79247],[177.429935,-17.792338]]]}},{"type":"Feature","id":"way/437234715","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430361,-17.792645],[177.43026,-17.792708],[177.430375,-17.792876],[177.430454,-17.792827],[177.430461,-17.79279],[177.430361,-17.792645]]]}},{"type":"Feature","id":"way/437235047","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429861,-17.792515],[177.429772,-17.79257],[177.42984,-17.79267],[177.429929,-17.792615],[177.429861,-17.792515]]]}},{"type":"Feature","id":"way/437235082","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430111,-17.79281],[177.430162,-17.792879],[177.430244,-17.792824],[177.430194,-17.792755],[177.430111,-17.79281]]]}},{"type":"Feature","id":"way/437235154","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429714,-17.792601],[177.429635,-17.792529],[177.429533,-17.792629],[177.429613,-17.792702],[177.429714,-17.792601]]]}},{"type":"Feature","id":"way/437235164","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.42994,-17.792638],[177.429884,-17.792692],[177.429903,-17.792741],[177.429974,-17.792678],[177.42994,-17.792638]]]}},{"type":"Feature","id":"way/437235173","properties":{"building":"public","name":"Saunaka Village Community Hall","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430322,-17.793048],[177.430597,-17.7929],[177.430624,-17.792945],[177.430604,-17.792955],[177.430654,-17.793041],[177.430529,-17.793108],[177.430583,-17.793199],[177.430452,-17.793269],[177.430322,-17.793048]]]}},{"type":"Feature","id":"way/437235175","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429994,-17.792926],[177.429965,-17.792948],[177.429931,-17.792907],[177.429896,-17.792933],[177.429915,-17.792956],[177.429893,-17.792972],[177.430011,-17.793115],[177.430097,-17.793051],[177.429994,-17.792926]]]}},{"type":"Feature","id":"way/437235176","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429198,-17.792652],[177.429157,-17.792601],[177.429183,-17.79258],[177.429149,-17.792544],[177.429209,-17.792501],[177.42929,-17.792598],[177.42924,-17.792645],[177.429228,-17.792633],[177.429198,-17.792652]]]}},{"type":"Feature","id":"way/437235214","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429776,-17.792841],[177.42972,-17.792869],[177.429728,-17.792915],[177.429696,-17.792944],[177.429761,-17.793009],[177.429857,-17.792922],[177.429776,-17.792841]]]}},{"type":"Feature","id":"way/437235238","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429333,-17.792535],[177.429285,-17.792476],[177.429313,-17.792454],[177.429325,-17.792471],[177.429335,-17.792463],[177.429355,-17.792481],[177.429384,-17.79246],[177.429394,-17.792475],[177.429419,-17.79246],[177.42943,-17.792471],[177.429356,-17.792522],[177.429333,-17.792535]]]}},{"type":"Feature","id":"way/437235239","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430927,-17.792183],[177.431168,-17.792145],[177.431195,-17.792304],[177.431173,-17.792314],[177.431179,-17.792347],[177.430979,-17.792388],[177.430927,-17.792183]]]}},{"type":"Feature","id":"way/437235271","properties":{"building":"public","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430782,-17.793095],[177.43081,-17.793209],[177.430944,-17.793179],[177.430916,-17.793065],[177.430782,-17.793095]]]}},{"type":"Feature","id":"way/437235275","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429641,-17.792784],[177.429691,-17.792834],[177.429597,-17.79292],[177.429547,-17.79287],[177.429641,-17.792784]]]}},{"type":"Feature","id":"way/437235278","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.431201,-17.792236],[177.431293,-17.792216],[177.43133,-17.792389],[177.43122,-17.792401],[177.431201,-17.792236]]]}},{"type":"Feature","id":"way/437235285","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429279,-17.792425],[177.429325,-17.792387],[177.429293,-17.792351],[177.429239,-17.792384],[177.429279,-17.792425]]]}},{"type":"Feature","id":"way/437235286","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429439,-17.792692],[177.429325,-17.792742],[177.429419,-17.792835],[177.429504,-17.792757],[177.429439,-17.792692]]]}},{"type":"Feature","id":"way/437235309","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430592,-17.792046],[177.430654,-17.792032],[177.430663,-17.792049],[177.430733,-17.792039],[177.430774,-17.792056],[177.430783,-17.79213],[177.430763,-17.792135],[177.430781,-17.792202],[177.430686,-17.792224],[177.430686,-17.792201],[177.430604,-17.792219],[177.430587,-17.792147],[177.430615,-17.79215],[177.430592,-17.792046]]]}},{"type":"Feature","id":"way/437235310","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429469,-17.792822],[177.429444,-17.792842],[177.429479,-17.792886],[177.429506,-17.792856],[177.429469,-17.792822]]]}},{"type":"Feature","id":"way/437235346","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429404,-17.792323],[177.429518,-17.792245],[177.429542,-17.79227],[177.429433,-17.792351],[177.429404,-17.792323]]]}},{"type":"Feature","id":"way/437235347","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429626,-17.792923],[177.429573,-17.792961],[177.429617,-17.793019],[177.429666,-17.792974],[177.429626,-17.792923]]]}},{"type":"Feature","id":"way/437235352","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430737,-17.791842],[177.4309,-17.791835],[177.430917,-17.792034],[177.430871,-17.792044],[177.430871,-17.792101],[177.430795,-17.792101],[177.43079,-17.792041],[177.430771,-17.792034],[177.430746,-17.792024],[177.430739,-17.791985],[177.430758,-17.79198],[177.430737,-17.791842]]]}},{"type":"Feature","id":"way/437235359","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429521,-17.792362],[177.429492,-17.792331],[177.429551,-17.792284],[177.429582,-17.792313],[177.429521,-17.792362]]]}},{"type":"Feature","id":"way/437235360","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430853,-17.792968],[177.430804,-17.792883],[177.430832,-17.792869],[177.430768,-17.792757],[177.430672,-17.792807],[177.430688,-17.792834],[177.43061,-17.792875],[177.430668,-17.792977],[177.430772,-17.792923],[177.43081,-17.79299],[177.430853,-17.792968]]]}},{"type":"Feature","id":"way/437235361","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431145,-17.792851],[177.431116,-17.792885],[177.431198,-17.792948],[177.431294,-17.792833],[177.431169,-17.792737],[177.431101,-17.792817],[177.431145,-17.792851]]]}},{"type":"Feature","id":"way/437235362","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431188,-17.793083],[177.431245,-17.793018],[177.43133,-17.793086],[177.431272,-17.793151],[177.431188,-17.793083]]]}},{"type":"Feature","id":"way/437235369","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429812,-17.793028],[177.429837,-17.793013],[177.429922,-17.793099],[177.429839,-17.793159],[177.429772,-17.79309],[177.429812,-17.793028]]]}},{"type":"Feature","id":"way/437235372","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429643,-17.792229],[177.429609,-17.792185],[177.429644,-17.792158],[177.429636,-17.792147],[177.429668,-17.792125],[177.429732,-17.792202],[177.429643,-17.792229]]]}},{"type":"Feature","id":"way/437235387","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431194,-17.793101],[177.431135,-17.793162],[177.431107,-17.793138],[177.431083,-17.793163],[177.431045,-17.793131],[177.431072,-17.793103],[177.431012,-17.793051],[177.431067,-17.792993],[177.431194,-17.793101]]]}},{"type":"Feature","id":"way/437235388","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430981,-17.791874],[177.431101,-17.791849],[177.431119,-17.791884],[177.431162,-17.791877],[177.43117,-17.791909],[177.431128,-17.791919],[177.431139,-17.79195],[177.431169,-17.791946],[177.431181,-17.791978],[177.43113,-17.792004],[177.431153,-17.792083],[177.431087,-17.792093],[177.431066,-17.792017],[177.430994,-17.792027],[177.430981,-17.791962],[177.430997,-17.791956],[177.430981,-17.791874]]]}},{"type":"Feature","id":"way/437235496","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429785,-17.792163],[177.429727,-17.792073],[177.429844,-17.79199],[177.429884,-17.792039],[177.429824,-17.79209],[177.429876,-17.792125],[177.429785,-17.792163]]]}},{"type":"Feature","id":"way/437235537","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431182,-17.793182],[177.431124,-17.793263],[177.431178,-17.793298],[177.431152,-17.793318],[177.431207,-17.793354],[177.431283,-17.793247],[177.431182,-17.793182]]]}},{"type":"Feature","id":"way/437235563","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430824,-17.791596],[177.430958,-17.791572],[177.430994,-17.791731],[177.430878,-17.791754],[177.430873,-17.791705],[177.43084,-17.791707],[177.430824,-17.791596]]]}},{"type":"Feature","id":"way/437235564","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429692,-17.79205],[177.429766,-17.79199],[177.429735,-17.791933],[177.429696,-17.791955],[177.429686,-17.791945],[177.429638,-17.791982],[177.429692,-17.79205]]]}},{"type":"Feature","id":"way/437235568","properties":{"building":"public","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429994,-17.7933],[177.430071,-17.79326],[177.430019,-17.793196],[177.42995,-17.793239],[177.429994,-17.7933]]]}},{"type":"Feature","id":"way/437235585","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429962,-17.792026],[177.429902,-17.791971],[177.429931,-17.791929],[177.429906,-17.791902],[177.429919,-17.791893],[177.42994,-17.791905],[177.429962,-17.791885],[177.430021,-17.79194],[177.429983,-17.791971],[177.429998,-17.79199],[177.429962,-17.792026]]]}},{"type":"Feature","id":"way/437235588","properties":{"building":"public","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429981,-17.793316],[177.429904,-17.793365],[177.429858,-17.793303],[177.429943,-17.79326],[177.429981,-17.793316]]]}},{"type":"Feature","id":"way/437235589","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430371,-17.791616],[177.430443,-17.791687],[177.430364,-17.791785],[177.430342,-17.791764],[177.430332,-17.79178],[177.430305,-17.791766],[177.430289,-17.791788],[177.430234,-17.791749],[177.430279,-17.791705],[177.430261,-17.79169],[177.430371,-17.791616]]]}},{"type":"Feature","id":"way/437235594","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431114,-17.793408],[177.431074,-17.793464],[177.431141,-17.7935],[177.431173,-17.793451],[177.431149,-17.793441],[177.431168,-17.793415],[177.431114,-17.793408]]]}},{"type":"Feature","id":"way/437235595","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430087,-17.791938],[177.429993,-17.791857],[177.430058,-17.791787],[177.430147,-17.791873],[177.430087,-17.791938]]]}},{"type":"Feature","id":"way/437235597","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429594,-17.793118],[177.429548,-17.793156],[177.429592,-17.793204],[177.42963,-17.793167],[177.429594,-17.793118]]]}},{"type":"Feature","id":"way/437235715","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429453,-17.792922],[177.42932,-17.793044],[177.429436,-17.793158],[177.429569,-17.793035],[177.429453,-17.792922]]]}},{"type":"Feature","id":"way/437235718","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429669,-17.79194],[177.429698,-17.791924],[177.429672,-17.791895],[177.429636,-17.791929],[177.429669,-17.79194]]]}},{"type":"Feature","id":"way/437235772","properties":{"building":"residential","levels":"2"},"geometry":{"type":"Polygon","coordinates":[[[177.431264,-17.793704],[177.431315,-17.793607],[177.431176,-17.793528],[177.431136,-17.793579],[177.431157,-17.793594],[177.431141,-17.793627],[177.431264,-17.793704]]]}},{"type":"Feature","id":"way/437235775","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429338,-17.792821],[177.429407,-17.792918],[177.429356,-17.792951],[177.429308,-17.792951],[177.429274,-17.792862],[177.429338,-17.792821]]]}},{"type":"Feature","id":"way/437235783","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431157,-17.792463],[177.431236,-17.792452],[177.431257,-17.792589],[177.431159,-17.792602],[177.431145,-17.792493],[177.431165,-17.792493],[177.431157,-17.792463]]]}},{"type":"Feature","id":"way/437235797","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.43135,-17.793426],[177.43128,-17.793523],[177.43138,-17.793581],[177.431439,-17.793482],[177.43135,-17.793426]]]}},{"type":"Feature","id":"way/437235798","properties":{"building":"commercial","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.43131,-17.792549],[177.431355,-17.792486],[177.431419,-17.792524],[177.431401,-17.792557],[177.431358,-17.792585],[177.43131,-17.792549]]]}},{"type":"Feature","id":"way/437235979","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431465,-17.793691],[177.431401,-17.793773],[177.43146,-17.793824],[177.431511,-17.793781],[177.431495,-17.79376],[177.431519,-17.793737],[177.431465,-17.793691]]]}},{"type":"Feature","id":"way/437235980","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429238,-17.792882],[177.429302,-17.792985],[177.429231,-17.793025],[177.429167,-17.792921],[177.429238,-17.792882]]]}},{"type":"Feature","id":"way/437236134","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429114,-17.792935],[177.428979,-17.793039],[177.428996,-17.793058],[177.42898,-17.793071],[177.42906,-17.793165],[177.429211,-17.793048],[177.429114,-17.792935]]]}},{"type":"Feature","id":"way/437236137","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431572,-17.793438],[177.431527,-17.793492],[177.431593,-17.793543],[177.431639,-17.793489],[177.431572,-17.793438]]]}},{"type":"Feature","id":"way/437236139","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429265,-17.793091],[177.429328,-17.79315],[177.429254,-17.793231],[177.429197,-17.793162],[177.429265,-17.793091]]]}},{"type":"Feature","id":"way/437236141","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429446,-17.793183],[177.429338,-17.793263],[177.429466,-17.793419],[177.429574,-17.793339],[177.429555,-17.793316],[177.429581,-17.793297],[177.429542,-17.79325],[177.429516,-17.79327],[177.429446,-17.793183]]]}},{"type":"Feature","id":"way/437236142","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431728,-17.79333],[177.431649,-17.793421],[177.431686,-17.79345],[177.431723,-17.793408],[177.431763,-17.793439],[177.431805,-17.793391],[177.431728,-17.79333]]]}},{"type":"Feature","id":"way/437236144","properties":{"building":"public","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429775,-17.793454],[177.429753,-17.793406],[177.429627,-17.793456],[177.429669,-17.793535],[177.429691,-17.793525],[177.429712,-17.793563],[177.429785,-17.793525],[177.429751,-17.793466],[177.429775,-17.793454]]]}},{"type":"Feature","id":"way/437236150","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.43147,-17.793291],[177.431538,-17.793344],[177.431671,-17.793189],[177.431603,-17.793136],[177.43147,-17.793291]]]}},{"type":"Feature","id":"way/437236151","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429653,-17.793689],[177.429552,-17.793557],[177.42942,-17.793659],[177.429511,-17.793776],[177.429653,-17.793689]]]}},{"type":"Feature","id":"way/437236157","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431653,-17.79377],[177.431681,-17.793717],[177.43181,-17.793779],[177.431736,-17.793853],[177.431688,-17.793829],[177.431705,-17.793795],[177.431653,-17.79377]]]}},{"type":"Feature","id":"way/437236158","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429203,-17.793352],[177.429269,-17.793298],[177.42935,-17.793388],[177.429284,-17.793442],[177.429203,-17.793352]]]}},{"type":"Feature","id":"way/437236198","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.429181,-17.793364],[177.429135,-17.793405],[177.42911,-17.79338],[177.429096,-17.793393],[177.42921,-17.793507],[177.42927,-17.793454],[177.429181,-17.793364]]]}},{"type":"Feature","id":"way/437236202","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429239,-17.79328],[177.429171,-17.793194],[177.429155,-17.793224],[177.429126,-17.793194],[177.429057,-17.79323],[177.429089,-17.793263],[177.429063,-17.793272],[177.429132,-17.793358],[177.429239,-17.79328]]]}},{"type":"Feature","id":"way/437236237","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.432069,-17.793096],[177.432,-17.793183],[177.431918,-17.793124],[177.431987,-17.793037],[177.432069,-17.793096]]]}},{"type":"Feature","id":"way/437236331","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.43153,-17.793708],[177.431497,-17.793684],[177.431578,-17.793584],[177.431659,-17.793643],[177.431599,-17.793717],[177.431551,-17.793682],[177.43153,-17.793708]]]}},{"type":"Feature","id":"way/437236402","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431879,-17.792917],[177.431795,-17.79287],[177.431826,-17.79282],[177.431923,-17.792874],[177.43194,-17.792847],[177.431989,-17.792875],[177.431975,-17.792897],[177.432014,-17.792918],[177.431958,-17.793009],[177.43193,-17.792993],[177.431917,-17.793014],[177.431845,-17.792974],[177.431879,-17.792917]]]}},{"type":"Feature","id":"way/437236420","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429566,-17.79387],[177.429676,-17.793807],[177.429759,-17.793952],[177.429663,-17.794008],[177.429566,-17.79387]]]}},{"type":"Feature","id":"way/437236430","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431749,-17.792837],[177.431645,-17.792987],[177.431564,-17.792935],[177.431668,-17.792785],[177.431749,-17.792837]]]}},{"type":"Feature","id":"way/437367880","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.431512,-17.792809],[177.431466,-17.792772],[177.43145,-17.792791],[177.431402,-17.792752],[177.431459,-17.792687],[177.431554,-17.792762],[177.431512,-17.792809]]]}},{"type":"Feature","id":"way/437369083","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.429721,-17.79362],[177.429837,-17.793566],[177.429915,-17.793712],[177.429802,-17.793771],[177.429721,-17.79362]]]}},{"type":"Feature","id":"way/437369799","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431778,-17.792894],[177.431692,-17.793006],[177.431769,-17.793059],[177.431854,-17.792947],[177.431849,-17.792916],[177.431809,-17.792893],[177.431778,-17.792894]]]}},{"type":"Feature","id":"way/437370365","properties":{"building":"residential","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.431549,-17.792818],[177.431525,-17.79286],[177.431575,-17.792886],[177.431599,-17.792843],[177.431549,-17.792818]]]}},{"type":"Feature","id":"way/437387135","properties":{"building":"public","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430857,-17.793522],[177.430932,-17.793506],[177.430869,-17.793248],[177.430794,-17.793264],[177.430857,-17.793522]]]}},{"type":"Feature","id":"way/437387483","properties":{"building":"public","levels":"1"},"geometry":{"type":"Polygon","coordinates":[[[177.430833,-17.792292],[177.430806,-17.792361],[177.430704,-17.792376],[177.430846,-17.792625],[177.430949,-17.792602],[177.430992,-17.792535],[177.430833,-17.792292]]]}},{"type":"Feature","id":"way/437388607","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.430376,-17.792627],[177.430446,-17.792575],[177.430423,-17.792541],[177.430349,-17.792584],[177.430376,-17.792627]]]}},{"type":"Feature","id":"way/437388849","properties":{"building":"house"},"geometry":{"type":"Polygon","coordinates":[[[177.430652,-17.793066],[177.430658,-17.793112],[177.430706,-17.793087],[177.430701,-17.79303],[177.430652,-17.793066]]]}},{"type":"Feature","id":"way/718253624","properties":{"building":"yes"},"geometry":{"type":"Polygon","coordinates":[[[177.431458,-17.793977],[177.43158,-17.793907],[177.431633,-17.79399],[177.431515,-17.79406],[177.431458,-17.793977]]]}}]};
+
+</script>
+<script>
+(function(){
+'use strict';
+const S=window.DimauSite,D=window.SiteDrawing,$=id=>document.getElementById(id),el=$('drawing'),fmt=D.fmt;
+const pick=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+const choices={'fiji-homes':'Fiji Homes','fiji-3d':'Fiji 3D Maps','fiji-navigate':'Fiji Navigate',village:'Village Digital Hub','vanua-os':'Vanua OS',qele:'Qele','vanua-grow':'VanuaGrow',teitei:'Teitei',fijilearn:'FijiLearn','3d-studio':'Dimau Studios','dimau-visuals':'Dimau Visuals',create:'Dimau Infographics'};
+const params=new URLSearchParams(location.search);
+let key=params.get('topic')||'fiji-homes';
+if(!S.topic(key))key='fiji-homes';
+if(key==='learn')key='fijilearn';if(key==='dimau-infographics'||key==='basics')key='create';
+let s,baseline,brush=4,held=false,changed=false,original=false,spin=0,tag,down=null,latest,drawFrame=0,loader=0;
+const past=[],future=[];
+for(const [k,n] of Object.entries(choices))$('topic').add(new Option(n,k));
+const note=text=>{$('status').textContent=text};
+const hide=(id,h)=>{$(id).hidden=!!h};
+const show=(id,text)=>{$(id).textContent=text};
+const ticks=[...document.querySelectorAll('[data-mode]')];
+const modelView=()=>s.mode==='model'||s.mode==='layers';
+function stop(){clearInterval(spin);spin=0;show('play','Play turn')}
+function copy(){return {format:'dimau-site-1',cells:s.cells.slice(),heights:s.heights.slice(),palette:s.palette.slice()}}
+function mark(){past.push(copy());if(past.length>60)past.shift();future.length=0;changed=true}
+function undo(from,to){
+ if(!from.length||original)return;
+ to.push(copy());Object.assign(s,from.pop());s.cursor=-1;stop();sync();render();note('Plan updated.');
+}
+function permit(){return !changed||confirm('Replace the current drawing? Save the plan first if you want a copy.')}
+function load(layout,mode,imported,demonstration=false){
+ loader++;stop();original=false;held=false;down=null;changed=false;past.length=future.length=0;
+ s=D.makeState(layout);s.mode=mode;
+ if(layout==='map'||layout==='local'){
+  s.local=layout==='local';s.map=S.geo(s.local?imported:window.SaunakaData,!s.local);
+  if(s.local)s.radius=s.map.reach;
+  $('radius').max=s.local?s.map.reach:160;
+ }else if(layout==='blank')s.cells.fill(0);
+ if(layout==='saved')Object.assign(s,imported);
+ baseline=copy();tag=S.topic(key);
+ $('topic').value=key;
+ const fileOption=$('site').querySelector('option[data-file]');
+ if(fileOption)fileOption.remove();
+ if(['local','saved'].includes(layout)){const o=new Option(layout==='local'?'My GeoJSON':'My saved plan',layout);o.dataset.file='yes';$('site').add(o)}
+ $('site').value=layout;
+ show('stamp',s.map?(s.local?'Your map  /  Local file':'Nadi  /  4 September 2026'):'Practice site  /  42 × 30 metres');
+ show('title',demonstration?tag[0]:s.map?(s.local?'Explore your own map':'Saunaka, Nadi'):$('site').selectedOptions[0].textContent);
+ show('intro',demonstration?tag[3]:s.map?'The outlines come from map data. Building heights are illustrative.':'Draw the first change on the plan. The model, section and figures update together.');
+ $('home').href=$('back').href='https://infographics.dimau-fintech.com/stories/?topic='+key;
+ note('');sync();render();
+}
+function selectTopic(k){key=k;let t=S.topic(k);load(t[1],t[2],null,true)}
+$('site').onchange=()=>{if(permit())load($('site').value,$('site').value==='blank'?'plan':'model');else $('site').value=s.layout};
+$('topic').onchange=()=>{if(permit())selectTopic($('topic').value);else $('topic').value=key};
+const units={angle:'°',tilt:'°',sun:'°',light:'°',tree:' m',roof:' m',gap:' m',station:' m',mm:' mm',depth:' mm',radius:' m'};
+function out(k){show(k+'Out',fmt(s[k]*(k==='station'?2:1))+units[k])}
+function sync(){
+ for(const k of Object.keys(units)){$(k).value=s[k];out(k)}
+ for(const k of ['crown','pattern'])$(k).value=s[k];
+ $('routeOn').checked=s.route;
+ $('level').value=s.heights[s.station];
+}
+function view(mode){
+ stop();if(s.map&&['section','water'].includes(mode))return;
+ s.mode=mode;s.cursor=-1;original=false;down=null;held=false;note('');sync();render();
+}
+ticks.forEach(t=>{t.onclick=()=>view(t.dataset.mode)});
+const inputs=[],dots=[],labels=[];
+for(const [i,name] of S.categories.entries()){
+ const row=pick('div','');row.className='row';
+ const lab=pick('label','');lab.className='tick';
+ const cb=pick('input','');cb.type='checkbox';cb.checked=true;
+ cb.onchange=()=>{s.show[i]=cb.checked;paint();update()};
+ const text=pick('span',name);lab.append(cb,text);
+ const n=pick('span',''),colour=pick('input','');colour.type='color';colour.setAttribute('aria-label',name+' colour');
+ colour.onchange=()=>{if(!s.map)mark();s.palette[i]=colour.value;render()};
+ row.append(lab,n,colour);$('legend').append(row);inputs.push({row,cb,n,colour,text});labels.push(name);
+ const b=pick('button',''),dot=pick('span','');dot.className='dot';b.append(dot,document.createTextNode(name));dots.push([b,dot]);
+ b.onclick=()=>{brush=i;s.show[i]=true;update();paint();note('Selected '+name.toLowerCase()+'. Choose a square on the plan.')};
+ $('brushes').append(b);
+}
+function stats(records){
+ const children=records.map(([a,b])=>{const n=pick('div','');n.append(pick('span',a),pick('b',b));return n});
+ $('stats').replaceChildren(...children);
+}
+function paint(){
+ const current=original?{...s,...baseline,cursor:-1}:s;
+ el.innerHTML=current.mode==='board'?D.board(current):D.draw(current);
+ if(s.mode==='section')$('locator').innerHTML=D.scene({...current,mode:'plan',guide:true,cursor:-1,route:false},'locator');
+}
+function update(){
+ const mode=s.mode,geo=!!s.map,edit=!geo&&mode==='plan',v=original?{...s,...baseline}:s;
+ for(const b of ticks){b.hidden=geo&&['section','water'].includes(b.dataset.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode))}
+ const showWater=mode==='water',section=mode==='section';
+ hide('brushes',!edit);hide('editTools',geo||(!edit&&!section));hide('trail',!section);hide('rainbar',!showWater);
+ hide('tiltGroup',!modelView()&&mode!=='board');hide('turn',!modelView());hide('before',geo);hide('save',geo);hide('radiusGroup',!geo);
+ hide('styleGroup',showWater||section);hide('rainGroup',!showWater);hide('gapGroup',mode!=='layers');hide('sectionGroup',!section);hide('plants',geo);
+ hide('lighting',mode==='layers');hide('legendWrap',showWater);hide('movie',geo&&s.map.out.length>180);
+ $('undo').disabled=original||!past.length;$('redo').disabled=original||!future.length;
+ $('save').disabled=original;$('setLevel').disabled=original;$('palette').disabled=$('mono').disabled=original;
+ $('cluster').disabled=original||brush!==6;
+ el.dataset.draw=edit&&!original?'yes':'no';el.dataset.turn=modelView()?'yes':'no';
+ show('before',original?'Back to my changes':'Show starting plan');
+ $('before').setAttribute('aria-pressed',String(original));
+ show('sideTitle',showWater?'Follow the water':section?'Read the ground':geo?'Map settings':'Drawing options');
+ show('legendNote',geo?'Switch shapes on or off. Counts include hidden shapes.':'Show or recolour a surface. Totals include hidden layers.');
+ const a=S.amounts(v.cells),r=S.rain(v.cells,s.mm,s.depth),link=S.path(v.cells);
+ inputs.forEach(({row,cb,n,colour,text},i)=>{
+  row.hidden=geo&&[4,5].includes(i);cb.checked=s.show[i];colour.value=v.palette[i];colour.disabled=original;
+  text.textContent=geo?['Other','Buildings','Transport','Green space','','','Trees','Water'][i]:labels[i];
+  n.textContent=geo?s.map.out.filter(f=>f.t===i&&f.distance<=s.radius).length:fmt(a[i])+' m²';
+  dots[i][0].setAttribute('aria-pressed',String(brush===i));dots[i][0].disabled=original;dots[i][1].style.backgroundColor=v.palette[i];
+ });
+ show('primary',geo?(mode==='plan'?'See in 3D':'View plan'):edit?'See in 3D':'Edit plan');
+ show('shadow','A vertical '+fmt(s.roof)+' m wall casts a '+fmt(s.roof/Math.tan(s.sun*Math.PI/180))+' m shadow on level ground. Direction runs clockwise from north. This is a manual light study.');
+ let hint=original?'Viewing the starting design. Return to your changes to edit. ':edit?'Tap or drag to paint. Use the arrow keys to choose a square and Space to draw. Each square covers 4 m².':modelView()?'Drag sideways or use the arrow keys to turn the drawing.':section?'Read across the orange marker on the plan and section.':showWater?'Change the rainfall and available storage to see what remains.':mode==='board'?'The board combines three drawings and a schedule. Use Print board for a paper copy.':'Switch layers on or off to isolate features.';
+ if(mode==='layers')hint+=' Layer spacing separates the diagram, with no change to actual heights.';
+ show('hint',hint);
+ if(geo){
+  const items=s.map.out.filter(f=>f.distance<=s.radius),b=items.filter(f=>f.t===1&&f.kind==='Polygon');
+  const area=b.reduce((n,f)=>n+S.area(f.points),0);
+  stats([['In radius',fmt(items.length)],['Buildings',fmt(b.length)],['Footprints',fmt(Math.round(area))+' m²']]);
+  show('centre',s.local?'Centred on the imported extent.':'Centred on Saunaka Village Community Hall. Radius uses the mean of each outline’s corners.');
+  show('route',(s.local?'Local file. ':'© OpenStreetMap contributors · ODbL 1.0. ')+ 'Areas are approximate. Display heights use one floor unless levels are supplied.');
+ }else{
+  if(showWater)stats([['Rain on hard surfaces',fmt(r.run)+' L'],['Storage available',fmt(r.store)+' L'],['Over capacity',fmt(r.excess)+' L']]);
+  else if(section){const p=S.profile(v.heights,s.station);stats([['Along section',p.distance+' m'],['Level',fmt(p.elevation)+' m'],['Segment slope',fmt(p.slope)+'%']]);show('readPoint','Point '+(s.station+1)+' of '+S.W+' at '+p.distance+' metres. Sample level '+fmt(p.elevation)+' m.')}
+  else stats([['Buildings',fmt(a[1])+' m²'],['Planted ground',fmt(a[0]+a[3]+a[4]+a[5]+a[6])+' m²'],['Rain on roofs & paths',fmt(r.run)+' L']]);
+  show('waterText',fmt(a[4])+' m² of rain gardens and '+fmt(a[5])+' m² of swales hold up to '+fmt(r.store)+' litres in this example.');
+  const delta=r.excess-S.rain(baseline.cells,s.mm,s.depth).excess;
+  const comparison=delta===0?'Same overflow as the starting plan.':fmt(Math.abs(delta))+' L '+(delta<0?'less':'more')+' overflow than the starting plan.';
+  show('route',showWater?comparison:(link.length?'A to B is '+fmt((link.length-1)*S.M)+' m along connected paths.':'A and B are disconnected. Draw paths to join the entrances.')+' Rainfall is set to '+fmt(s.mm)+' mm.');
+ }
+ show('exportText',geo?'Save this drawing or its feature counts. GeoJSON stays on this device.':'Save the grid, section and colours to reopen later. Chart data opens in Story studio.');
+}
+function render(){paint();update()}
+function nextPaint(){if(!drawFrame)drawFrame=requestAnimationFrame(()=>{drawFrame=0;render()})}
+for(const k of Object.keys(units))$(k).oninput=()=>{
+ if(k==='angle')stop();s[k]=Number($(k).value);out(k);
+ if(k==='station')$('level').value=s.heights[s.station];
+ nextPaint();
+};
+for(const k of ['crown','pattern'])$(k).onchange=()=>{s[k]=$(k).value;paint()};
+$('routeOn').onchange=()=>{s.route=$('routeOn').checked;paint()};
+$('setLevel').onclick=()=>{
+ const n=$('level').valueAsNumber;
+ if(!Number.isFinite(n)||Math.abs(n)>2000){note('Use a level between −2,000 and 2,000 metres.');return}
+ mark();s.heights[s.station]=Math.round(n*10)/10;sync();render();note('Section level updated.');
+};
+$('before').onclick=()=>{original=!original;stop();render();note(original?'Starting grid, levels and colours shown. Your edits are kept.':'Showing your changes.')};
+$('all').onclick=()=>{s.show.fill(true);render()};
+$('mono').onclick=()=>{if(!s.map)mark();s.palette=['#e9e9e3','#959b9c','#bfc5c4','#a9b0aa','#b7bebe','#757d7e','#445151','#606c74'];render()};
+$('palette').onclick=()=>{if(!s.map)mark();s.palette=S.colours.slice();render()};
+$('primary').onclick=()=>{view(s.mode==='plan'?'model':'plan');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})};
+$('undo').onclick=()=>undo(past,future);$('redo').onclick=()=>undo(future,past);
+function setTurn(n){s.angle=Math.round(((n+540)%360+360)%360-180);$('angle').value=s.angle;out('angle');paint()}
+$('play').onclick=()=>{
+ if(spin){stop();return}
+ show('play','Pause');spin=setInterval(()=>setTurn(s.angle+3),125);
+};
+if(window.parent&&window.parent!==window){
+ $('home').target=$('back').target='_blank';
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===window.parent&&e.data==='dimau-site-pause')stop()});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function at(e){
+ const b=el.getBoundingClientRect(),x=Math.floor(((e.clientX-b.left)*1000/b.width-80)/40),y=Math.floor(((e.clientY-b.top)*680/b.height-38)/40);
+ return x<0||x>=S.W||y<0||y>=S.H?-1:y*S.W+x;
+}
+function ink(k){
+ if(k<0||original)return;
+ s.cells=S.edit(s.cells,k,brush,$('cluster').checked);s.show[brush]=true;s.cursor=k;
+}
+function stroke(e){
+ const end=at(e);if(end<0||end===latest)return;
+ const start=latest<0?end:latest,x=start%S.W,y=Math.floor(start/S.W),dx=end%S.W-x,dy=Math.floor(end/S.W)-y,steps=Math.max(1,Math.abs(dx),Math.abs(dy));
+ for(let i=1;i<=steps;i++)ink(Math.round(x+dx*i/steps)+S.W*Math.round(y+dy*i/steps));
+ latest=end;nextPaint();
+}
+el.onpointerdown=e=>{
+ if(e.button!==0||held||!e.isPrimary)return;
+ if(modelView()){stop();down=[e.clientX,s.angle]}
+ else if(s.mode==='plan'&&!s.map&&!original&&at(e)!==-1){mark();latest=-1;stroke(e)}
+ else return;
+ held=true;el.setPointerCapture(e.pointerId);
+};
+el.onpointermove=e=>{
+ if(!held||!e.isPrimary)return;
+ if(down)setTurn(down[1]+(e.clientX-down[0])*.56);else stroke(e);
+};
+el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>{held=false;down=null};
+el.onkeydown=e=>{
+ if(modelView()&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();setTurn(s.angle+(e.key==='ArrowLeft'?-10:10));return}
+ if(s.mode!=='plan'||s.map||original)return;
+ const k=s.cursor<0?157:s.cursor;
+ let x=k%S.W,y=Math.floor(k/S.W);
+ if(e.key==='ArrowLeft')x=Math.max(0,x-1);else if(e.key==='ArrowRight')x=Math.min(S.W-1,x+1);
+ else if(e.key==='ArrowUp')y=Math.max(0,y-1);else if(e.key==='ArrowDown')y=Math.min(S.H-1,y+1);
+ else if(e.key==='Enter'||e.key===' '){mark();ink(k)}else return;
+ e.preventDefault();s.cursor=y*S.W+x;render();note('Column '+(x+1)+', row '+(y+1)+'. '+S.categories[s.cells[s.cursor]]+'.');
+};
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return;
+ const request=++loader;
+ try{
+  if(f.size>2000000)throw Error('Choose a site file under 2 MB.');
+  const obj=JSON.parse(await f.text());if(request!==loader)return;
+  const geo=obj&&obj.type==='FeatureCollection';
+  const checked=geo?(S.geo(obj),obj):S.checked(obj);
+  if(!permit())return;
+  load(geo?'local':'saved',geo?'model':'plan',checked);note('File opened here. Nothing was uploaded.');
+ }catch(err){note(err instanceof SyntaxError?'This file could not be read as JSON. Your drawing is unchanged.':err.message)}
+};
+function download(name,b){
+ const url=URL.createObjectURL(b),a=pick('a','');a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function json(name,obj){download(name,new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))}
+function svg(){const a=original?{...s,...baseline}:s;return new Blob([a.mode==='board'?D.board(a):D.draw({...a,cursor:-1})],{type:'image/svg+xml;charset=utf-8'})}
+$('source').onclick=()=>json('Saunaka-ODbL.geojson',window.SaunakaData);
+$('save').onclick=()=>json('Dimau-Plan.json',copy());
+$('vector').onclick=()=>download('Dimau-'+s.mode+'.svg',svg());
+$('chart').onclick=()=>{json('Site-Chart.json',D.schedule(original?{...s,...baseline}:s));note('Open the JSON in Story studio under Make this mine.')};
+$('obj').onclick=()=>{try{download('Dimau-Massing.obj',new Blob([D.modelFile(original?{...s,...baseline}:s)],{type:'text/plain'}))}catch(e){note(e.message)}};
+$('movie').onclick=()=>{stop();download('Dimau-Site-Turn.svg',new Blob([D.animation(original?{...s,...baseline}:s)],{type:'image/svg+xml'}))};
+$('png').onclick=()=>{
+ const url=URL.createObjectURL(svg()),img=new Image();
+ img.onload=()=>{
+  URL.revokeObjectURL(url);const canvas=pick('canvas','');canvas.width=2200;canvas.height=Math.round(canvas.width*img.height/img.width);
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  canvas.toBlob(blob=>blob?download('Dimau-Site.png',blob):note('PNG unavailable. Try SVG drawing.'),'image/png');
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);note('Could not make the picture. Try SVG drawing.')};img.src=url;
+};
+window.onbeforeprint=()=>{stop();$('printPage').innerHTML=D.board(original?{...s,...baseline}:s)};
+window.onafterprint=()=>{$('printPage').replaceChildren()};
+$('print').onclick=()=>window.print();
+selectTopic(key);
+})();
+
+</script>
+</body>
+</html>
