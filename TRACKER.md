@@ -240,6 +240,10 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 
 ## Done
 
+### 26 December 2026 · Codex · Stable editing while the starting preview loads
+
+During production checks on #121, a slow starting image moved the fallback drawing between pointer measurement and desktop drag. Reserve the rendered image dimensions before download. Run tests/site-preview.cjs to compare the Nadi drawing position before and after the delayed image loads on desktop, tablet and phone. Same GitHub release authorisation and scope as #121.
+
 ### 26 December 2026 · Codex · Editable 3D landscape in twelve guides
 
 - Owner authorised the GitHub route without an Ops claim, local checks, merge and production verification. Branch codex/landscape-webgl-20261226. This change covers the shared site planner. Existing holds on other work remain in place.
