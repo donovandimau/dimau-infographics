@@ -1,3 +1,7 @@
+## In progress · 26 December 2026 · Codex · Ops 4262
+
+Make the interactive story and its first steps easier to explore on agent/codex/make-the-interactive-story-and-its-first-steps-easier-to-explore/1
+
 ## 26 December 2026 · Codex · How it works in Story studio
 
 Pull request #118. Owner hold. Build and test only.
