@@ -1,6 +1,8 @@
-## In progress · 26 December 2026 · Codex · Ops 4262
+## 26 December 2026 · Codex · Ops 4262 · Put the interactive story ahead of optional explanations
 
-Make the interactive story and its first steps easier to explore on agent/codex/make-the-interactive-story-and-its-first-steps-easier-to-explore/1
+Bring the actual chart and editable example forward in Story studio. Retain the existing study, editor, presentation and undo controls. Preload the new local script alongside the other story tools for offline visits.
+
+59 checks passed on the LF copy including first-visit, story and old-phone checks. Three newline-sensitive assertions also failed on the original Windows checkout. Checked the fee control by keyboard. The browser suite passed 323 checks and the render tests passed. Phone and desktop checked in Chrome against a local candidate. Physical devices, signed-in use and production delivery are unverified.
 
 ## 26 December 2026 · Codex · How it works in Story studio
 
