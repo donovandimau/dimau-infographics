@@ -203,6 +203,8 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 
 ## Current state
 
+26 December 2026 · Codex · In progress on codex/landscape-webgl-20261226 — site planner 3D renderer and visual verification for the twelve connected guides. Owner authorised GitHub, local checks, merge and release without an Ops claim.
+
 Site studies are built into twelve guide topics under public/stories, including Qele through Vanua OS. The Cloudflare release marker identifies the deployed revision.
 
 Public root sitemap prepared on the review branch; no release or Search Console action.
