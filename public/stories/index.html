@@ -22,7 +22,22 @@
 <script defer src="inside.js?v=1"></script>
 <script defer src="practice.js?v=1"></script>
 <script defer src="explore-model.js?v=1"></script>
-<script defer src="site-entry.js?v=1"></script>
+<script defer src="site-entry.js?v=coast1"></script>
+<style>
+ #site-panel:not([hidden])>summary{cursor:pointer}
+ #site-panel[open]:not([hidden]){position:fixed;inset:0;border:0;padding:0;margin:0;z-index:1000;display:grid;grid-template-rows:auto minmax(0,1fr);background:linear-gradient(#163b35 46px,#f8f8f3 46px);border-radius:0;max-height:none;overflow:hidden}
+ body:has(#site-panel[open]:not([hidden])){overflow:hidden}
+ #site-panel[open]>summary{display:block;box-sizing:border-box;touch-action:manipulation;width:fit-content;min-height:46px;line-height:46px;padding:0 14px;background:#163b35;color:#faf9f4;font-size:14px}
+ #site-panel[open]>summary:before{content:'‹  Back to Story studio'}
+ #site-panel[open]>summary::-webkit-details-marker,#site-panel[open]>summary>*{display:none}
+ #site-panel[open]>p{position:absolute;right:14px;top:0;line-height:46px;margin:0;color:#d7e2db;font-size:13px}
+ #site-panel[open]>p a{color:#fffde7}
+ #site-panel[open] #site-land{top:46px;z-index:4;right:0;padding:0 12px;background:#214d43;line-height:34px}
+ #site-panel[open]:has(#site-land:not([hidden])) #site-frame{padding-top:34px}
+ #site-panel[open] #site-frame{height:calc(100dvh - 46px);box-sizing:border-box;min-height:0}
+ #site-panel[open] iframe{height:100%!important;min-height:0!important;border-radius:0!important;width:100%;display:block}
+ @media(max-width:900px){#site-panel[open]>p:not(#site-land){font-size:0}#site-panel[open] #site-study{font-size:0}#site-panel[open] #site-study:before{content:'New tab ↗';font-size:13px}#site-panel[open] #site-land{font-size:12px}}
+ </style>
 </head>
 <body>
 <header><a href="/" class="brand">◒ &nbsp; Dimau Infographics</a><div><button id="theme">Light mode</button><button id="present">Present</button></div></header>
@@ -33,9 +48,9 @@
 <div id="inside-stage">The chart and the original data are also available below.</div>
 </details>
 <details id="site-panel" class="feature" hidden>
-<summary><b id="site-label"></b> <span>Plan, 3D model and printable drawing</span></summary>
+<summary><b id="site-label"></b> <span>Interactive 3D landscape, site plan and printable board</span></summary>
 <p><a id="site-study" target="_blank" rel="noopener noreferrer">Open in a separate tab ↗</a> · Save your work before changing stories.</p>
-<p id="site-land" hidden><a href="./?topic=qele&amp;tool=site" target="_blank" rel="noopener noreferrer">Qele · Compare land uses on a practice plot ↗</a></p>
+<p id="site-land" hidden><a href="./?topic=qele&amp;tool=site" target="_blank" rel="noopener noreferrer">Qele · Compare land uses ↗</a></p>
 <div id="site-frame"></div>
 </details>
 <details id="atlas" class="feature">

@@ -1,4 +1,4 @@
-// Exercise the integrated planner with Chromium at three viewport sizes.
+// Exercise every control, export and recovery path in the drawing fallback with Chromium at three viewport sizes.
 // CHROME_PATH selects a local test executable. STORY_ORIGIN selects the public Worker or a local static server.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const origin=process.env.STORY_ORIGIN||'http://127.0.0.1:8091';
@@ -117,7 +117,7 @@ async function run(browser,[width,height]){
  await page.close();return report;
 }
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
+ const browser=await chromium.launch({args:['--disable-webgl'],executablePath:process.env.CHROME_PATH||undefined});
  try{
   const reports=(await Promise.all(widths.map(size=>run(browser,size)))).flat();
   console.log('Verified '+reports.filter(r=>r.pass).length+' of 36 topic × size pairs on '+origin);
