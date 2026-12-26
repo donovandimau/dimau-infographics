@@ -87,7 +87,7 @@ async function suite(name){
    r.screenshotSHA256=createHash('sha256').update(image).digest('hex');
    if(name==='site-landscape'){
     assert.ok(r.triangles>5000&&r.colours>=18);
-    if(r.topic==='fiji-homes')assert.ok(r.png>26000);
+    if(r.topic==='fiji-homes')assert.ok(r.png>26000&&r.rotation===true);
     if(['teitei','fiji-navigate'].includes(r.topic))assert.equal(r.route,true);
    }
   }

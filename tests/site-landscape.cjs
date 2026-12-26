@@ -76,6 +76,10 @@ async function run(b,[width,height]){
     row.route=true;
    }
    if(topic==='fiji-homes'){
+    // Capture only scenery, excluding the button strip, angle control and header.
+    const clip={x:rect.x+.22*rect.width,y:rect.y+.20*rect.height,width:rect.width*.56,height:rect.height*.44};
+    const scenePixels=()=>p.screenshot({clip,timeout:60000,animations:'disabled'});
+    const startingView=await scenePixels();
     const angle=await field('angle').inputValue();
     const point=t=>({x:rect.x+t*rect.width,y:rect.y+rect.height*.42});
     if(mobile){
@@ -90,7 +94,12 @@ async function run(b,[width,height]){
     assert.notEqual(await field('angle').inputValue(),angle);
     // Finish the pointer-capture cycle and the draw caused by the gesture before tapping.
     await canvas.evaluate(el=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(()=>res()))));
+    const rotatedView=await scenePixels();
+    assert.ok(!rotatedView.equals(startingView),'Angle changed without a visible rotation');
     await press(field('lens-site'));await f.locator('#lens-site[aria-pressed=true]').waitFor({timeout:30000});assert.equal(await field('tilt').inputValue(),'60');
+    await canvas.evaluate(el=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(()=>res()))));
+    assert.ok(!(await scenePixels()).equals(rotatedView),'Aerial camera did not change the picture');
+    row.rotation=true;
     await press(field('zoom-in'));await press(field('focus'));assert.equal(await field('focus').getAttribute('aria-pressed'),'true');
     await press(field('focus'));await press(field('lens-walk'));await f.locator('#lens-walk[aria-pressed=true]').waitFor({timeout:30000});assert.equal(await field('tilt').inputValue(),'4');
     const pending=p.waitForEvent('download',{timeout:90000});await press(field('png'));
