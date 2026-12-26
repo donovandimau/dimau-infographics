@@ -1,3 +1,6 @@
+## 2026-12-26 - Claude - Easier to find on Google
+Owner approved on 26 Dec 2026. The front page now tells search engines the site's name, what it does and that Dimau Group runs it (a small block in the page head). Nothing on the screen changed.
+
 ## 26 December 2026 · Codex · Full-motion study films
 
 Story Studio plays five four-second silent MP4 reconstructions. They include simulated sea scenes and rendered engineering mechanisms. The other topics keep their data charts. Hover starts playback and leaving pauses it. Touch and keyboard users can press Play. Reduced motion disables automatic previews. The annotated still and 3D model remain available when a clip cannot load.
