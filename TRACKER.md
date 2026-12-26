@@ -232,6 +232,7 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-26 | Codex | Silent full-motion scene films, hover and touch playback | codex/inside-films-20261226 |
 | — | — | nothing claimed | — |
 
 ## Do not change
