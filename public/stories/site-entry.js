@@ -38,7 +38,13 @@
   frame.src=link.href;
   host.appendChild(frame);
  };
- panel.addEventListener('toggle',update);
+ panel.addEventListener('toggle',()=>{
+  update();
+  const summary=panel.firstElementChild;
+  if(!summary)return;
+  if(panel.open)summary.setAttribute('aria-label','Back to Story studio');
+  else summary.removeAttribute('aria-label');
+ });
  if(typeof params!=='undefined'&&params.get('tool')==='site')panel.open=true;
  window.addEventListener('chartupdate',update);
  new MutationObserver(update).observe(layout,{attributes:true,attributeFilter:['class']});
