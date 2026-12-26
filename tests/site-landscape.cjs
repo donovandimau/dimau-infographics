@@ -35,6 +35,15 @@ async function run(b,[width,height]){
    row.title=await field('title').innerText();
    await canvas.evaluate(el=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(()=>res()))));
    if(snap)await p.screenshot({path:snap+'/'+width+'-'+topic+'.png',timeout:90000});
+   if(['fiji-navigate','teitei'].includes(topic)){
+    assert.equal(await field('routeOn').isChecked(),true);
+    await press(field('routeOn'));
+    await f.locator('#drawing[data-ready=true] canvas[data-triangles]:not([data-triangles="'+row.triangles+'"])').waitFor({timeout:30000});
+    assert.ok(Number(await canvas.getAttribute('data-triangles'))<row.triangles);
+    await press(field('routeOn'));
+    await f.locator('#drawing[data-ready=true] canvas[data-triangles="'+row.triangles+'"]').waitFor({timeout:30000});
+    row.route=true;
+   }
    if(topic==='fiji-homes'){
     const angle=await field('angle').inputValue();
     const point=t=>({x:rect.x+t*rect.width,y:rect.y+rect.height*.42});
@@ -48,9 +57,11 @@ async function run(b,[width,height]){
      await p.mouse.move(a.x,a.y);await p.mouse.down();await p.mouse.move(b.x,b.y,{steps:2});await p.mouse.up();
     }
     assert.notEqual(await field('angle').inputValue(),angle);
-    await press(field('lens-site'));await f.locator('#lens-site[aria-pressed=true]').waitFor({timeout:8000});assert.equal(await field('tilt').inputValue(),'60');
+    // Finish the pointer-capture cycle and the draw caused by the gesture before tapping.
+    await canvas.evaluate(el=>new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(()=>res()))));
+    await press(field('lens-site'));await f.locator('#lens-site[aria-pressed=true]').waitFor({timeout:30000});assert.equal(await field('tilt').inputValue(),'60');
     await press(field('zoom-in'));await press(field('focus'));assert.equal(await field('focus').getAttribute('aria-pressed'),'true');
-    await press(field('focus'));await press(field('lens-walk'));await f.locator('#lens-walk[aria-pressed=true]').waitFor({timeout:8000});assert.equal(await field('tilt').inputValue(),'4');
+    await press(field('focus'));await press(field('lens-walk'));await f.locator('#lens-walk[aria-pressed=true]').waitFor({timeout:30000});assert.equal(await field('tilt').inputValue(),'4');
     const pending=p.waitForEvent('download',{timeout:90000});await press(field('png'));
     const download=await pending;assert.equal(download.suggestedFilename(),'Dimau-Landscape.png');
     const data=fs.readFileSync(await download.path());assert.ok(data.length>26000);

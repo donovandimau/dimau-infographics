@@ -737,6 +737,18 @@ function load(layout,mode,imported,demonstration=false){
   if(demonstration)s.mode='model';
   if(s.mode==='model')cameraPreset('garden');
   s.crown='Palm';s.sun=32;s.light=126;
+  s.route=demonstration&&['fiji-navigate','teitei'].includes(key);
+  if(demonstration){
+   const shot={
+    'fiji-navigate':['site',0,68,1.09],teitei:['site',8,53,1.02],
+    qele:['site',-24,69,1.02],'vanua-os':['site',31,41,1.07],
+    '3d-studio':['garden',-17,11,1.06],fijilearn:['garden',-17,31,.85],
+    'dimau-visuals':['site',-32,48,1.08],create:['garden',42,30,.72]
+   }[key];
+   if(shot)[s.lens,s.angle,s.tilt,s.zoom]=shot;
+   if(key==='3d-studio'){s.sun=18;s.light=104}
+   s.studyRain=key==='fijilearn';
+  }
  }
  baseline=copy();tag=S.topic(key);
  hide('lesson',!modern||!demonstration||tag[2]==='model');
@@ -826,7 +838,7 @@ function scenery(current){
  return true;
 }
 function cameraPreset(lens){
- s.lens=lens;s.zoom=1;
+ s.studyRain=false;s.lens=lens;s.zoom=1;
  const home=s.layout==='home',farm=s.layout==='farm',map=!!s.map;
  s.angle=lens==='site'?-10:home?27:farm?22:map?-23:14;
  s.tilt=lens==='site'?60:lens==='walk'?4:map?32:home?12:farm?21:15;

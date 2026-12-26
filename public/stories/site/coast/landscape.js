@@ -36,6 +36,16 @@ async function materials(maxAnisotropy){
   bank[key]=surface(key,{map,normalMap,normalScale:new T.Vector2(.64,.64),
     alphaTest:cutout?.35:0,shadowSide:T.DoubleSide,roughness:key==='deck'?.57:.94});
  }));
+ bank.wayfinding=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,toneMapped:false});
+ for(const label of ['A','B']){
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#113930';ctx.fillRect(0,0,128,128);
+  ctx.fillStyle='#f7ecd3';ctx.fillRect(0,118,128,10);
+  ctx.fillStyle='white';ctx.font='600 84px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(label,64,88);
+  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;textures.push(tex);
+  bank[label]=new T.SpriteMaterial({map:tex,toneMapped:false,depthWrite:false});
+ }
  bank.solid=surface('timber');
  bank.metal=surface('standing-seam',{roughness:.49,metalness:.29});
  bank.glass=surface('glazing',{roughness:.12,metalness:.71,envMapIntensity:1.42});
@@ -400,6 +410,21 @@ function siteMesh(s,bank){
    }
   }
   if(s.show[1])for(const obj of objects)house(...obj,!scale);
+  // Route overlays follow the exact cell centres used by the distance readout.
+  if(s.route&&s.show[2]){
+   const route=window.DimauSite.path(s.cells);
+   const centre=k=>[(k%21)*2-20,Math.floor(k/21)*2-14];
+   for(let i=1;i<route.length;i++){
+    const [a,b]=centre(route[i-1]),[x,z]=centre(route[i]);
+    for(const [w,y,c] of [[.52,.084,0x163932],[.29,.098,0xffe499]]){
+     plane('wayfinding',(a+x)*.5,y,(b+z)*.5,Math.abs(x-a)+w,Math.abs(z-b)+w,c);
+    }
+   }
+   for(const [label,x] of [['A',-20],['B',20]]){
+    const sign=new T.Sprite(bank[label]);
+    sign.position.set(x,.3,0);sign.center.set(.5,0);sign.renderOrder=3;root.add(sign);
+   }
+  }
   // The practice setting continues beyond the plot edge. These trees are scenery only.
   for(let n=0;n<154;n++){
    const a=n*2.4,dist=40+rng()*46;
@@ -437,11 +462,11 @@ function siteMesh(s,bank){
   g.setAttribute('color',new T.Float32BufferAttribute(c,3));
   g.computeVertexNormals();g.computeBoundingSphere();
   const mesh=new T.Mesh(g,bank[key]);
-  mesh.castShadow=!['lawn','edge','earth','shade','pool','shingle','pavers','stone'].includes(key);
+  mesh.castShadow=!['wayfinding','lawn','edge','earth','shade','pool','shingle','pavers','stone'].includes(key);
   mesh.receiveShadow=key!=='shade';
   root.add(mesh);
  }
- return {root,extent,dispose(){root.children.forEach(m=>m.geometry.dispose())}};
+ return {root,extent,dispose(){root.children.forEach(m=>{if(m.isMesh)m.geometry.dispose()})}};
 }
 
 export async function openScene(canvas,drawn,failed){
@@ -475,7 +500,7 @@ export async function openScene(canvas,drawn,failed){
    if(canvas.width!==Math.floor(W*ratio)||canvas.height!==Math.floor(H*ratio)){
     renderer.setPixelRatio(ratio);renderer.setSize(W,H,false);
    }
-   const signature=[s.layout,s.radius,s.roof,s.tree,s.crown,s.pattern,s.palette,s.show,s.cells,s.mm].join('|');
+   const signature=[s.layout,s.route,s.radius,s.roof,s.tree,s.crown,s.pattern,s.palette,s.show,s.cells,s.mm].join('|');
    if(lastKey!==signature||lastMap!==s.map){
     if(model){scene.remove(model.root);model.dispose()}
     model=siteMesh(s,bank);scene.add(model.root);lastMap=s.map;lastKey=signature;sunKey=null;
@@ -483,7 +508,7 @@ export async function openScene(canvas,drawn,failed){
    const ext=model.extent,geo=!!s.map;
    const aspect=W/H,overview=s.lens==='site',a=s.angle*rad,elevation=s.tilt*rad;
    const home=s.layout==='home',farm=s.layout==='farm',village=s.layout==='village';
-   const target=geo?v(0,1,0):overview?v(0,1.8,0):home?v(-7.3,2.45,-3.05):farm?v(-1,1,0):village?v(1,2,-4):v(0,1,0);
+   const target=geo?v(0,1,0):overview?v(0,1.8,0):home&&s.studyRain?v(5.7,1.3,3.2):home?v(-7.3,2.45,-3.05):farm?v(-1,1,0):village?v(1,2,-4):v(0,1,0);
    const tall=Math.min(1.55,1/Math.min(aspect,1));
    const span=(geo?ext*(overview?2.5:1.14):overview?56:home?22.3:farm?32:village?36:40);
    const fov=Math.min(70,Math.max(35,48*tall));
@@ -509,6 +534,10 @@ export async function openScene(canvas,drawn,failed){
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate=true;
     sunKey=sk;
+   }
+   for(const item of model.root.children)if(item.isSprite){
+    const h=Math.max(19,Math.min(29,W*.046));
+    item.scale.setScalar(2*item.position.distanceTo(camera.position)*Math.tan(fov*rad*.5)*h/H);
    }
    renderer.render(scene,camera);drawn(renderer.info.render.triangles);
   }catch(e){dead=true;failed(e)}
