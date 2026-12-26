@@ -1,3 +1,7 @@
+## 26 December 2026 · Codex · Full-motion study films
+
+Story Studio plays five four-second silent MP4 reconstructions. They include simulated sea scenes and rendered engineering mechanisms. The other topics keep their data charts. Hover starts playback and leaving pauses it. Touch and keyboard users can press Play. Reduced motion disables automatic previews. The annotated still and 3D model remain available when a clip cannot load.
+
 ## 26 December 2026 · Codex · Ops 4262 · Put the interactive story ahead of optional explanations
 
 Bring the actual chart and editable example forward in Story studio. Retain the existing study, editor, presentation and undo controls. Preload the new local script alongside the other story tools for offline visits.

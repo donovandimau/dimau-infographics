@@ -10,11 +10,14 @@ async function run(browser,width,height){
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   const keys=['ark','drua','motor','transformer','arm'];
-  let offline=false;
+  let offline=false,missingFilm=false;
   await p.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!=='https://localhost')return route.abort();
     if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><main style="max-width:1050px;margin:auto"></main>'});
+    if(!offline&&!missingFilm&&keys.some(k=>u.pathname==='/stories/inside-'+k+'.mp4')){
+      return route.fulfill({path:path.join(folder,path.basename(u.pathname)),contentType:'video/mp4'});
+    }
     if(!offline&&keys.some(k=>u.pathname==='/stories/inside-'+k+'.webp')){
       assert.equal(route.request().headers().referer,undefined);
       return route.fulfill({path:path.join(folder,path.basename(u.pathname))});
@@ -35,8 +38,16 @@ async function run(browser,width,height){
     await root.locator('.photo').waitFor();
     await canvas.scrollIntoViewIfNeeded();
     await stopped();
+    assert.equal(await root.locator('video').count(),0,'load the film only on demand');
     if(touch)await action(play);else await canvas.hover();
     await playing();
+    const video=root.locator('video');
+    await video.waitFor({state:'visible'});
+    await p.waitForFunction(()=>{
+      const v=document.querySelector('main').shadowRoot.querySelector('video');
+      return v&&!v.paused&&v.currentTime>.12&&v.videoWidth>=900&&v.getVideoPlaybackQuality().totalVideoFrames>=2;
+    });
+    assert.ok(await video.evaluate((v,key)=>v.muted&&v.playsInline&&v.loop&&v.currentSrc.endsWith('/inside-'+key+'.mp4'),key));
     await p.waitForFunction(()=>{
       const s=document.querySelector('main').shadowRoot;
       const c=s.querySelector('canvas'),ctx=c.getContext('2d');
@@ -44,6 +55,7 @@ async function run(browser,width,height){
     });
     if(touch)await action(play);else await p.mouse.move(0,0);
     await stopped();
+    assert.ok(await video.evaluate(v=>v.paused&&v.hidden));
     await click('Next part');
     assert.match(await root.locator('.text h3').innerText(),/^2/);
     await click('3D model');
@@ -58,6 +70,13 @@ async function run(browser,width,height){
       await p.mouse.move(0,0);await p.emulateMedia({reducedMotion:'no-preference'});
     }
   }
+  missingFilm=true;
+  await p.evaluate(()=>window.demo.show('ark'));
+  await root.locator('.photo').waitFor();
+  await action(play);await playing();
+  await root.locator('video').waitFor({state:'detached'});
+  assert.ok(await canvas.isVisible());
+  await action(play);await stopped();
   await p.evaluate(()=>window.demo.dispose());
   offline=true;
   await p.reload();
