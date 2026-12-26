@@ -24,12 +24,12 @@ async function check(browser,width,height){
     const result=await page.evaluate(()=>{
       const root=document.querySelector('#inside-stage').shadowRoot;
       const select=root.querySelector('select');
-      const buttons=root.querySelectorAll('section > .bar button');
       const issues=[];
       if(!select.hidden){
         if(root.querySelector('canvas').clientHeight<1)issues.push('missing interactive model');
         select.value='story';select.dispatchEvent(new Event('change'));
       }
+      const buttons=root.querySelectorAll('section > .bar button');
       buttons[1].click();
       const items=root.querySelectorAll('.steps button');
       items[1].click();

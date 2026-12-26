@@ -1,3 +1,9 @@
+## 26 December 2026 · Codex · Guided scenes and hover playback
+
+The five study subjects in Story studio offer guided scene overlays, a textured 3D model, steps and tables. The other 3D charts can turn on hover while keeping their measurements, selections and sources. The scene stills load locally on demand.
+
+Chromium at 390, 820 and 1440 CSS pixels. Desktop hover starts the tour and leaving pauses it. Reduced motion keeps manual play. Touch controls, steps, tables and the 3D model were checked. The moving overlays use still images. Physical devices and publication are separate checks.
+
 ## 26 December 2026 · Codex · How it works in Story studio
 
 Pull request #118. Owner hold. Build and test only.
