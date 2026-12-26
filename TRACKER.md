@@ -216,6 +216,8 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 
 ## Current state
 
+Each of the twelve site studies offers a reversible exercise. The planner saves the view and study settings with the editable grid and can recover practice edits from the same tab. Use node scripts/check-site-release.mjs locally and append --live followed by the deployed Git commit for a production check.
+
 Site studies use an editable WebGL landscape with a drawing fallback for twelve guide topics under public/stories, including Qele through Vanua OS. The Cloudflare release marker identifies the deployed revision.
 
 Public root sitemap prepared on the review branch; no release or Search Console action.
@@ -252,6 +254,12 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 - 2026-11-11 — Claude — v1 built on `build-v1` and merged by Donovan as PR #1; `npm test` passes at 1360px and 390px. Ops card, room artifact and Command Room post recorded. Rollout row added via Dimau-Ops-Room PR #429. Vercel project NOT created: the automated setup was refused by a permission check, so after approval someone imports this repo in Vercel (team donovandimau-3468s-projects, no build step) and sets the live address on the card. `dimau-pwa.js` was copied unchanged from fiji-planner (md5 cd3f4845…).
 
 ## Done
+
+### 26 December 2026 · Codex · Guided changes and reliable planner checks
+
+Owner authorised the shared guide release via GitHub without an Ops claim, after local checks. Open, Save and Export sit beside the site selector. See the effect of a change, undo it or keep working. Restoring a practice plan checks its dimensions, colours, layers, camera, materials, planting and water settings. Older grid files still open. Drafts use per-topic session storage where available and exclude imported maps. Save a file before closing the tab. Without WebGL the technical drawing remains editable.
+
+The release command serves public files locally, checks late images and missing 3D resources, exercises file recovery and guided changes, and records viewport screenshots for all twelve topics in drawing and 3D modes at 390, 820 and 1440 CSS pixels. Inspect the screenshots as well as verification.json. In live mode it requires the deployed revision before and after testing. Chromium emulation does not establish hardware performance.
 
 ### 26 December 2026 · Codex · Stable editing while the starting preview loads
 
