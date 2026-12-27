@@ -1,3 +1,17 @@
+## 27 December 2026 - Claude - Search, Help me pick, true counts, own numbers
+
+- Owner approved the change and the merge on 27 Dec 2026.
+- Header of the front page and all 158 chart pages: "Search charts" (also Ctrl+K or Cmd+K) and "Help me pick" (Pathfinder in a glass pop-up). Both live in `public/find.js` and `public/find.css` and read `catalog.json`. The "Browse charts" header link went, because the main button does the same.
+- **Every chart stays out in the open** (owner, 25 Dec). A suggestion to show one subject at a time was not followed.
+- "Which apps use which" is now "Live in Dimau apps": only the apps that use a chart, by name. All 158 are in a fold underneath.
+- Counts can no longer go stale: `scripts/build-library-samples.mjs` writes the eleven samples that describe this library from `catalog.json`; `npm test` fails if one is out of date. `catalog.json` gained `families` (id, label, since) and an optional `since` on a chart. They had stood at 133 charts in 23 parts; now 158 in 27.
+- Mended: Factwall said FijiLearn has 133 chapters. The catalogue export adds up to 109, and the script now works it out from the same file as the front-page chart.
+- Factwall shows its real figures from the start and counts up when scrolled to, so it is never stuck at 0. Loader 1.28.4; no option, event or name changed.
+- Chart pages: HTML and React code tabs with a copy button, and "Try your own numbers" (edit the example data, draw it on the page; nothing is sent or saved). The four signal cards keep their own value editor.
+- Story studio heading on the front page now uses the site's own font.
+- `npm test`: 323 browser checks at 1360px and 390px, plus the render tests, all passing. Own numbers were tried on all 154 chart pages that have the box. Not tried: a real phone, Safari, Firefox.
+- `sw.js` VERSION `2026-12-27-search-live-counts`. To undo: revert the pull request.
+
 ## 2026-12-26 - Claude - Easier to find on Google
 Owner approved on 26 Dec 2026. The front page now tells search engines the site's name, what it does and that Dimau Group runs it (a small block in the page head). Nothing on the screen changed.
 

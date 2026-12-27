@@ -182,6 +182,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var col = function (n) { return n.c.col; };
   var DATA = window.CITY_DATA;
+  DIDemo.listen('lanternfield');
   var lf = new Lanternfield($('field'), DATA, { lensRadius: 115, startAt: 'grid' });
   window.lanternfield = lf;
   DIDemo.usePanel($('use'), 'lanternfield'); DIDemo.tips();

@@ -75,4 +75,4 @@ Bump the minor version for a new family (1.27.0 → 1.28.0); patch for fixes.
 - Then follow the `ship-dimau-infographics` skill: commit, draft PR, watch checks, wait for Donovan to merge, verify production, close out TRACKER and the Ops card.
 
 ## Known leftovers
-- Self-describing samples (Factwall, Kpitiles, Estimator, Treeline, Sunburst, Radialbars, Streamgraph, Annotline, Waffle, Wordbars, Keyline, Circlepack) still state the v1.22 count. Either update them all from `catalog.json` in one change or leave them, but say which in TRACKER.
+- Samples that describe this library (Factwall, Kpitiles, Estimator, Treeline, Sunburst, Radialbars, Streamgraph, Annotline, Waffle, Wordbars, Keyline) are written by `node scripts/build-library-samples.mjs` from `catalog.json`; never edit them by hand. A new family needs its smoke test count in `CHECKS` and a line in `NOTES` in that script. Circlepack states the file sizes at v1.22 and is dated as such.

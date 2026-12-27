@@ -1,7 +1,7 @@
-/* Real data: this library (catalog.json, v1.22.0), every family and template. */
+/* Real data: this library (catalog.json, v1.28.4), every family and template. */
 window.TREELINE_DATA = {
  "root": {
-  "label": "Dimau Infographics 1.22.0",
+  "label": "Dimau Infographics 1.28.4",
   "children": [
    {
     "label": "Explore: the first four",
@@ -50,6 +50,11 @@ window.TREELINE_DATA = {
       "label": "Waypath",
       "sub": "Step-by-step processes, learning paths, onboarding and journeys, with or without dates.",
       "link": "/templates/waypath/"
+     },
+     {
+      "label": "Stagepath",
+      "sub": "Processes where it matters who holds each step and how long it takes: leases, applications, approvals, onboarding, imports.",
+      "link": "/templates/stagepath/"
      }
     ]
    },
@@ -755,6 +760,146 @@ window.TREELINE_DATA = {
       "label": "Pricerise",
       "sub": "Savings and pension talks, school economics, pay negotiations.",
       "link": "/templates/pricerise/"
+     }
+    ]
+   },
+   {
+    "label": "Weather",
+    "children": [
+     {
+      "label": "Tidecurve",
+      "sub": "Fishing and reef walks, boat ramps and landings, village and school sea safety, coastal works.",
+      "link": "/templates/tidecurve/"
+     },
+     {
+      "label": "Warmstripes",
+      "sub": "Climate and rainfall pages, school science, reports and covers, any yearly measure against its usual level.",
+      "link": "/templates/warmstripes/"
+     },
+     {
+      "label": "Stormtrack",
+      "sub": "Cyclone season pages, school lessons, after-storm reports, emergency and insurance briefings.",
+      "link": "/templates/stormtrack/"
+     },
+     {
+      "label": "Uvday",
+      "sub": "Health and school pages, beach and sport events, outdoor work planning, tourism.",
+      "link": "/templates/uvday/"
+     },
+     {
+      "label": "Feelslike",
+      "sub": "Heat warnings, outdoor work and sport, schools, health and farm pages.",
+      "link": "/templates/feelslike/"
+     },
+     {
+      "label": "Forecastrow",
+      "sub": "Town and village pages, event and market planning, farming, school trips.",
+      "link": "/templates/forecastrow/"
+     }
+    ]
+   },
+   {
+    "label": "Sport",
+    "children": [
+     {
+      "label": "Scoreworm",
+      "sub": "Match reports, club and school sport pages, commentary, coaching reviews.",
+      "link": "/templates/scoreworm/"
+     },
+     {
+      "label": "Pitchmap",
+      "sub": "Match analysis, coaching sessions, club newsletters, school sport.",
+      "link": "/templates/pitchmap/"
+     },
+     {
+      "label": "Splitpace",
+      "sub": "Running clubs, school athletics, fun runs, training plans, swimming and cycling splits.",
+      "link": "/templates/splitpace/"
+     },
+     {
+      "label": "Bracket",
+      "sub": "Tournaments, school and club competitions, quiz nights, prediction games.",
+      "link": "/templates/bracket/"
+     },
+     {
+      "label": "Teamsheet",
+      "sub": "Match-day posts, club and school team pages, programmes, coaching.",
+      "link": "/templates/teamsheet/"
+     },
+     {
+      "label": "Medaltable",
+      "sub": "Games and championships, school sports days, inter-house competitions.",
+      "link": "/templates/medaltable/"
+     }
+    ]
+   },
+   {
+    "label": "Food",
+    "children": [
+     {
+      "label": "Recipescale",
+      "sub": "Recipe pages, school cooking, community kitchens, events and fundraisers.",
+      "link": "/templates/recipescale/"
+     },
+     {
+      "label": "Seasonwheel",
+      "sub": "Market and farm pages, school gardens, menus, fishing and planting calendars.",
+      "link": "/templates/seasonwheel/"
+     },
+     {
+      "label": "Platesplit",
+      "sub": "Health and school lessons, canteen menus, community nutrition talks.",
+      "link": "/templates/platesplit/"
+     },
+     {
+      "label": "Labelcard",
+      "sub": "Shop and product pages, school lessons, canteens and food businesses.",
+      "link": "/templates/labelcard/"
+     },
+     {
+      "label": "Harvestplan",
+      "sub": "School and community gardens, farm extension, market gardeners.",
+      "link": "/templates/harvestplan/"
+     },
+     {
+      "label": "Servetime",
+      "sub": "Cooking lessons, event catering, family meals, recipe pages.",
+      "link": "/templates/servetime/"
+     }
+    ]
+   },
+   {
+    "label": "Energy",
+    "children": [
+     {
+      "label": "Appliancecost",
+      "sub": "Power bill explainers, energy-saving lessons, household budgeting, community talks.",
+      "link": "/templates/appliancecost/"
+     },
+     {
+      "label": "Solarday",
+      "sub": "Solar sales and lessons, community energy projects, choosing when to run appliances.",
+      "link": "/templates/solarday/"
+     },
+     {
+      "label": "Backuptime",
+      "sub": "Cyclone and outage preparedness, solar and battery sales, clinics and schools.",
+      "link": "/templates/backuptime/"
+     },
+     {
+      "label": "Tariffsteps",
+      "sub": "Bill explainers, utility and council pages, energy lessons.",
+      "link": "/templates/tariffsteps/"
+     },
+     {
+      "label": "Meterreading",
+      "sub": "Household and business energy tracking, water meters, landlords and tenants.",
+      "link": "/templates/meterreading/"
+     },
+     {
+      "label": "Payback",
+      "sub": "Solar, efficient appliances and insulation; any spend-to-save decision.",
+      "link": "/templates/payback/"
      }
     ]
    },

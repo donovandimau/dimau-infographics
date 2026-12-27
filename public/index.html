@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/find.css?v=1">
 <style>
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 8px; }
 .hero .panel { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
@@ -80,9 +81,8 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4f4c5369aae141099c17ea319c3fb7b9"}'></script>
 <style>
 .site-head .wrap{justify-content:space-between}
-.browse-jump,.chart-frame a{color:#0f5265;text-underline-offset:4px;font-weight:650}
+.chart-frame a{color:#0f5265;text-underline-offset:4px;font-weight:650}
 .study{margin-top:20px;padding:clamp(14px,3vw,34px);border-block:3px solid #153f4e;background:#fffdf7;color:#183542;display:grid;grid-template-columns:1fr 1.7fr;gap:24px;align-items:center}
-.study h1{font:normal clamp(31px,4vw,54px)/1.07 Georgia,serif!important;letter-spacing:-.025em;color:#183542;margin:0}
 .study-heading p{margin:12px 0;line-height:1.4}
 .study-heading small{display:block;font-size:13px;margin-top:12px}
 .study .hero-photo{margin:0 0 16px;max-width:412px;box-shadow:none;border-radius:0}
@@ -107,7 +107,6 @@ main.wrap>[hidden]{display:none!important}
  .study-heading p{margin:8px 0;font-size:15px}
  .study-heading small{margin:0}
  .site-head .wrap{gap:6px;flex-wrap:wrap}
- .site-head .browse-jump{font-size:14px}
  #subject-counts li{grid-template-columns:96px minmax(40px,1fr) 2ch;font-size:13px}
 }
 .discover{margin:16px 0 0}
@@ -117,12 +116,12 @@ main.wrap>[hidden]{display:none!important}
 </style>
 <script src="/dimau-deck.js?v=20261223-deck33" defer></script>
 <script src="/discover-deck.js?v=20261223-story1" defer></script>
-<style>@media(max-width:480px){.site-head .wide{display:none}.site-head .mark{gap:8px;white-space:nowrap}.site-head .mark b{font-size:15px}.site-head .browse-jump{white-space:nowrap}.site-head .pulse-jump{padding:0 0 0 6px}.site-head .wrap{column-gap:8px;flex-wrap:nowrap}}@media(max-width:374px){.site-head .wrap{flex-wrap:wrap}}.pulse-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 12px;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none}.pulse-jump::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f7d6b}.pulse-jump[data-alerts]:not([data-alerts="0"])::before{background:#c0392b}.pulse-jump[data-alerts]:not([data-alerts="0"])::after{content:attr(data-alerts)}.pulse-jump:hover{text-decoration:underline}</style>
+<style>@media(max-width:480px){.site-head .wide{display:none}.site-head .mark{gap:8px;white-space:nowrap}.site-head .mark b{font-size:15px}.site-head .pulse-jump{padding:0 0 0 6px}.site-head .wrap{column-gap:8px;row-gap:8px}}@media(max-width:374px){.site-head .wrap{flex-wrap:wrap}}.pulse-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 12px;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none}.pulse-jump::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f7d6b}.pulse-jump[data-alerts]:not([data-alerts="0"])::before{background:#c0392b}.pulse-jump[data-alerts]:not([data-alerts="0"])::after{content:attr(data-alerts)}.pulse-jump:hover{text-decoration:underline}</style>
 <script src="https://cdn.dimau-fintech.com/dimau-switcher.js" defer></script>
 <style>.site-head{display:flex;align-items:center;justify-content:flex-end}.site-head>.wrap{flex:1;min-width:0;margin-right:0}.site-head dimau-app-switcher~.dimau-share-disclosure{margin-inline-start:0}@media(max-width:720px){.site-head{flex-wrap:wrap}.site-head>.wrap{flex-basis:100%}}</style>
 <style>
 .story-start{background:radial-gradient(ellipse at top right,#155262,#091d31 70%);padding:clamp(20px,3vw,38px);border-radius:22px;color:#ecf7ff;margin:20px 0}
-.story-start h2{font:normal clamp(28px,4vw,48px)/1.12 Georgia,serif;color:#fff;margin:8px 0 20px;letter-spacing:-.025em}
+.story-start h2{font:800 clamp(26px,3.6vw,44px)/1.1 var(--display);color:#fff;margin:8px 0 20px;letter-spacing:-.025em}
 .story-start small{font-weight:700;color:#84e8d2;text-transform:uppercase;letter-spacing:.13em}
 .story-start div{display:flex;gap:9px;flex-wrap:wrap}
 .story-start a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:10px 15px;min-height:46px;border:1px solid #668495;border-radius:24px;font:600 14px/1.2 system-ui}
@@ -130,7 +129,6 @@ main.wrap>[hidden]{display:none!important}
 </style>
 <style>
 /* 24 Dec 2026: opening in the Dimau premium colours (navy, sky, coral) and subjects as tiles. 25 Dec 2026: every chart is out in the open; the tiles jump to a subject. */
-.browse-jump{color:var(--accent)}
 .study{--st-navy:oklch(0.2 0.045 250);--st-sky:oklch(0.82 0.11 232);--st-coral:oklch(0.72 0.18 36);--st-ink:oklch(0.98 0.008 240);--st-mut:oklch(0.86 0.03 240);
  border:0;border-radius:22px;color:var(--st-ink);box-shadow:var(--shadow);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,36px);align-items:stretch;
  background:radial-gradient(120% 90% at 0% 0%,oklch(0.38 0.1 240),transparent 60%),radial-gradient(80% 70% at 100% 100%,oklch(0.42 0.13 32 / .5),transparent 62%),var(--st-navy)}
@@ -209,12 +207,18 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
 .ftile em{background:hsla(var(--h2),85%,68%,.4)}
 #family-back{color:#051729;background:#ff734e;box-shadow:0 8px 24px -8px rgba(5,23,41,.7)}
 }
+.study h1{margin:0}
+#live-apps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+#live-apps li{padding:14px 16px;border-radius:16px;background:var(--panel-2);border:1px solid var(--rule)}
+#live-apps b{display:block;font:700 16px/1.2 var(--display)}
+#live-apps a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;font-weight:600}
+.all-uses summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700}
 </style></head>
 <body>
 <header class="site-head">
   <div class="wrap">
     <a class="mark" href="/" aria-label="Dimau Infographics home"><img src="/icons/icon.svg" alt=""><b>Dimau Infographics</b></a>
-    <a class="browse-jump" href="#browse">Browse<span class="wide"> charts</span> ↓</a>
+    <div class="fd-btns"><button type="button" class="fd-open" data-find>Search charts</button><button type="button" class="fd-open" data-pick>Help me pick</button></div>
     <!-- Pulse opens from here, so its floating button (which covered a heading) hides itself. -->
     <a class="pulse-jump" href="https://pulse.dimau-fintech.com/?lens=fintech" data-dimau-pulse="" aria-label="Pulse: live alerts, weather and news">Pulse</a>
   </div>
@@ -751,13 +755,14 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
     <div class="panel stack">
       <h2>Add one to an app</h2>
       <p>Load the shared script once, then mount the template you picked. Only that template's code is downloaded.</p>
-      <pre id="snippet"></pre>
-      <p>React apps use <code>v1/react/DimauInfographic.jsx</code>. Each template's page lists its data shape and events.</p>
+      <div id="snippet"></div>
+      <p>Each chart's page lists its data shape and events, and lets you try your own numbers.</p>
     </div>
     <div class="panel stack">
-      <h2>Which apps use which</h2>
-      <p>Each template and the Dimau apps that already use it.</p>
-      <div class="table-wrap"><table class="uses"><thead><tr><th>Template</th><th>Status</th><th>Apps using it</th></tr></thead><tbody id="uses"></tbody></table></div>
+      <h2>Live in Dimau apps</h2>
+      <ul id="live-apps"></ul>
+      <details class="all-uses"><summary>All charts</summary>
+      <div class="table-wrap"><table class="uses"><thead><tr><th>Chart</th><th>Group</th><th>Live in</th></tr></thead><tbody id="uses"></tbody></table></div></details>
     </div>
   </section>
 </main>
@@ -792,6 +797,7 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
 <script src="/templates/recipescale/sample-data.js"></script>
 <script src="/templates/appliancecost/sample-data.js"></script>
 <script src="/v1/dimau-infographics.js"></script>
+<script src="/templates/demo.js"></script>
 <script>
 (function () {
   var D = window.DimauInfographics;
@@ -900,30 +906,39 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
     D.mount(c[0], { template: c[1], data: {}, options: { variant: 'card', animate: false }, theme: false });
   });
 
-  function snippet(id) {
-    return '<div id="explore" style="height:560px"></div>\n' +
-      '<script src="' + host + '/v1/dimau-infographics.js"><\/script>\n' +
-      '<script>\n  DimauInfographics.mount("#explore", {\n    template: "' + id + '",\n    data: myData,               // see the template page for the shape\n    on: { open: function (e) { console.log(e); } }\n  });\n<\/script>';
-  }
-  document.getElementById('snippet').textContent = snippet('tidepool');
+  const showCode = DIDemo.codeTabs(document.getElementById('snippet'), 'tidepool', 'change');
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var text = snippet(b.dataset.copy), note = b.nextElementSibling;
+      var text = showCode(b.dataset.copy, { tidepool: 'change', strata: 'drill' }[b.dataset.copy] || 'open'), note = b.nextElementSibling;
       var done = function (msg) { note.textContent = msg; note.hidden = false; setTimeout(function () { note.hidden = true; }, 2200); };
-      document.getElementById('snippet').textContent = text;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Shown below to copy'); });
       else done('Shown below to copy');
     });
   });
 
-  fetch('/catalog.json').then(function (r) { return r.json(); }).then(function (cat) {
-    document.getElementById('uses').innerHTML = cat.templates.map(function (t) {
-      var apps = t.usedBy && t.usedBy.length ? t.usedBy.map(function (a) { return a.app || a; }).join(', ') : 'None yet';
-      return '<tr><td><a href="' + t.demo + '">' + t.name + '</a></td><td>' + (t.status === 'ready' ? 'Ready' : t.status) + '</td><td>' + apps + '</td></tr>';
-    }).join('');
-  }).catch(function () {
-    document.getElementById('uses').innerHTML = '<tr><td colspan="3">Could not read the catalogue.</td></tr>';
-  });
+  // The names people know the apps by. An app that is not listed here shows its card name.
+  const APPS = { 'platform-fiji-museum': 'Fiji Museum', 'platform-viti-market': 'Viti Market', 'platform-qele': 'Vanua OS', 'platform-dimau-homes': 'Fiji Homes', 'platform-bulacars': 'Viti Auto', 'platform-myfiji': 'MyFiji' };
+  const appName = id => APPS[id] || id.replace(/^platform-/, '').replace(/-/g, ' ');
+  const chartLink = t => { const a = document.createElement('a'); a.href = t.demo; a.textContent = t.name; return a; };
+  fetch('/catalog.json').then(r => r.json()).then(cat => {
+    const byApp = new Map(), label = Object.fromEntries(cat.families.map(f => [f.id, f.label]));
+    cat.templates.forEach(t => t.usedBy.forEach(u => byApp.set(u.app, (byApp.get(u.app) || []).concat(t))));
+    document.getElementById('live-apps').replaceChildren(...[...byApp].map(([app, list]) => {
+      const li = document.createElement('li'), name = document.createElement('b');
+      name.textContent = appName(app);
+      li.append(name, ...list.map(chartLink));
+      return li;
+    }));
+    document.querySelector('.all-uses summary').textContent = 'All ' + cat.templates.length + ' charts';
+    document.getElementById('uses').replaceChildren(...cat.templates.map(t => {
+      const row = document.createElement('tr'), cells = [0, 1, 2].map(() => document.createElement('td'));
+      cells[0].append(chartLink(t));
+      cells[1].textContent = label[t.family || (t.shape === 'card' ? 'cards' : 'explore')];
+      cells[2].textContent = t.usedBy.length ? t.usedBy.map(u => appName(u.app)).join(', ') : 'Ready to use';
+      row.append(...cells);
+      return row;
+    }));
+  }).catch(() => { document.getElementById('live-apps').textContent = 'The list could not load.'; });
 })();
 </script>
 <script src="/dimau-pwa.js" data-vendor="cdn" data-sw="/sw.js" defer></script>

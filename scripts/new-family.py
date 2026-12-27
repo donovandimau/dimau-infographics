@@ -90,6 +90,9 @@ def main(spec_path):
     # 3. catalog
     c = json.load(open(P('public/catalog.json'), encoding='utf-8'))
     c['version'] = ver
+    if not any(x['id'] == fam for x in c['families']):  # the self-describing samples read this list
+        at = next((i for i, x in enumerate(c['families']) if x['id'] == 'cards'), len(c['families']))
+        c['families'].insert(at, {'id': fam, 'label': nav, 'since': '.'.join(ver.split('.')[:2])})
     for t in T:
         e = {'id': t['id'], 'name': t['name'], 'global': t['global'], 'file': file_, 'status': 'ready', 'shape': t['shape'], 'family': fam,
              'bestFor': t['best'], 'mechanics': t['mechanics'], 'dataShape': t['dataShape'], 'events': t['events'],
@@ -130,6 +133,8 @@ def main(spec_path):
 
     # 6. stylesheet copy
     subprocess.run(['node', P('scripts/build-css.cjs')], check=True)
+    # 7. the samples that describe this library
+    subprocess.run(['node', P('scripts/build-library-samples.mjs')], check=True)
     print('wired %d templates in %s; catalog now has %d. Still to do by hand: home section, Pathfinder group, README, smoke tests, TRACKER.' % (len(T), file_, len(c['templates'])))
 
 

@@ -123,7 +123,7 @@
     _card(f) {
       const on = f.share != null ? Math.round(clamp(+f.share, 0, 1) * 10) : 0;
       return '<button type="button" class="fw-card" data-id="' + esc(f.id) + '" aria-expanded="false" aria-label="' + esc(this._fmt(f, f.value) + ' ' + f.label) + '">' +
-        '<span class="fw-num" data-v>' + esc(this._fmt(f, this.o.countUp && !reduced() ? 0 : f.value)) + '</span>' +
+        '<span class="fw-num" data-v>' + esc(this._fmt(f, f.value)) + '</span>' +
         '<span class="fw-label">' + esc(f.label) + '</span>' +
         (f.share != null ? '<span class="fw-dots" aria-hidden="true">' + Array.from({ length: 10 }, (_, k) => '<span' + (k < on ? ' class="on"' : '') + '></span>').join('') + '</span>' : '') +
         (f.compare ? '<span class="fw-cmp">' + esc(f.compare.label + ': ' + this._fmt(f, +f.compare.value) + ' (' + signed(f.value - f.compare.value, { decimals: f.decimals }) + ')') + '</span>' : '') +

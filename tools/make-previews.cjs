@@ -8,8 +8,9 @@ try { ({ chromium } = require('playwright')); } catch (_) { ({ chromium } = requ
 const ROOT = path.resolve(__dirname, '../public'), OUT = path.join(ROOT, 'previews');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' };
 const only = process.argv.slice(2);
-// The charts listed on the home page. Those drawn live there (Lanternfield, Tidepool, Strata, the four cards) need no picture.
-const ids = [...new Set([...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/<li><a href="\/templates\/([\w-]+)\/"/g)].map(m => m[1]))].filter(id => !only.length || only.includes(id));
+// The charts listed on the home page. Tidepool and the four cards, drawn live there, are added for the search list.
+// Lanternfield and Strata need a wide stage: their pictures are taken from the front page by hand (27 Dec 2026).
+const ids = [...new Set([...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/<li><a href="\/templates\/([\w-]+)\/"/g)].map(m => m[1]).concat('tidepool', 'rbf-sandbox-settlement-flow', 'sota-kece-community-pulse', 'pacific-backhaul-node-map', 'debt-freedom-trajectory'))].filter(id => !only.length || only.includes(id));
 const W = 480, SCALE = 4 / 3;
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'previews-'));
