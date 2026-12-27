@@ -36,7 +36,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // The finder in the header (Search, Help me pick) comes with this file, so every chart page has it.
   if (!document.querySelector('link[href^="/find.css"]')) {
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/find.css?v=2'; document.head.appendChild(css);
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/find.css?v=3'; document.head.appendChild(css);
   }
   if (!window.DimauFind && !document.querySelector('script[src^="/find.js"]')) {
     var find = document.createElement('script'); find.src = '/find.js?v=2'; document.head.appendChild(find);
@@ -109,6 +109,83 @@
     el.prepend(box);
   }
 
+  // Bar chart and Line chart: the same figures as a picture with its own address (/api/v1/chart.png, drawn by cloudflare/worker.js)
+  var PICTURES = {
+    barchart: { type: 'bar', most: 12, series: 1, title: 'Chapters by subject in FijiLearn', unit: '', source: 'FijiLearn catalogue, 11 November 2026' },
+    linechart: { type: 'line', most: 60, series: 0, title: 'Hours of daylight in Suva, 2026', unit: 'h', source: 'worked out from the sun\u2019s position' }
+  };
+  // One "name, figure" on each line. The figure may hold commas (1,200) and so may the name (Suva, Fiji).
+  function readLines(text) {
+    var out = { labels: [], values: [], wrong: '' };
+    text.split('\n').forEach(function (raw, i) {
+      var line = raw.trim();
+      if (!line || out.wrong) return;
+      var m = /^(.+?)\s*[,;:\t]\s*([-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)$/.exec(line) || /^(.+?)\s+([-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)$/.exec(line);
+      if (!m || !/\d/.test(m[2])) out.wrong = 'Line ' + (i + 1) + ' needs a name, a comma and a plain number, such as Monday, 12. Put $, % or kg in the Unit box.';
+      else if (m[1].indexOf('|') >= 0) out.wrong = 'Line ' + (i + 1) + ' has a | in its name. Leave it out.';
+      else { out.labels.push(m[1]); out.values.push(m[2]); }
+    });
+    return out;
+  }
+  function picture(el, id) {
+    var set = PICTURES[id], data = first && first.data;
+    if (!set || !data || !data.series || !data.series[set.series]) return;
+    var names = data.categories || data.x || [], values = data.series[set.series].values;
+    var box = document.createElement('details'); box.className = 'own pic';
+    box.innerHTML = '<summary>Get it as a picture with its own address</summary>' +
+      '<p>For an email, a link preview or a page that cannot run a chart. Everything is written in the address, so anyone who has it can read the figures. Leave private ones out.</p>' +
+      '<form novalidate><label>Title<input name="title" maxlength="90" autocomplete="off"></label>' +
+      '<label>Names and figures, one on each line<textarea name="rows" spellcheck="false"></textarea></label>' +
+      '<div class="pic-pair"><label>Unit, if any<input name="unit" maxlength="10" autocomplete="off" placeholder="$, % or kg"></label>' +
+      '<label>Colours<select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label></div>' +
+      '<label>Where the figures come from, if you want to say<input name="source" maxlength="90" autocomplete="off"></label>' +
+      '<div class="row"><button type="submit" class="btn primary">Make the picture</button><button type="button" class="btn" data-reset>Back to the example</button></div></form>' +
+      '<p role="status"></p><div class="pic-out" hidden><img alt=""><pre tabindex="0" aria-label="Address of the picture"></pre><div class="row"><button type="button" class="btn primary" data-copy>Copy the address</button><a class="btn" target="_blank" rel="noopener">Open the picture</a></div></div>';
+    var form = box.querySelector('form'), f = form.elements, note = box.querySelector('[role="status"]'), out = box.querySelector('.pic-out'), img = out.querySelector('img'), pre = out.querySelector('pre'), turn = 0, shown = '';
+    function say(text, bad) { note.textContent = text; note.className = bad ? 'bad' : ''; }
+    function hide() { turn++; out.hidden = true; img.removeAttribute('src'); if (shown) URL.revokeObjectURL(shown); shown = ''; }
+    function example() {
+      f.title.value = set.title; f.unit.value = set.unit; f.source.value = set.source; f.theme.value = 'dark';
+      f.rows.value = names.map(function (n, i) { return n + ', ' + values[i]; }).join('\n');
+    }
+    function stale() { var was = !out.hidden || note.textContent; hide(); say(was ? 'Changed. Press Make the picture to see it.' : ''); }
+    function make(event) {
+      event.preventDefault(); hide();
+      var rows = readLines(f.rows.value), title = f.title.value.trim();
+      if (!title) { say('Give the picture a title, so people know what the figures are.', true); f.title.focus(); return; }
+      if (!rows.wrong && !rows.labels.length) rows.wrong = 'Write at least one name and figure, such as Monday, 12.';
+      if (!rows.wrong && rows.labels.length > set.most) rows.wrong = 'This picture takes up to ' + set.most + ' lines. There are ' + rows.labels.length + '.';
+      if (rows.wrong) { say(rows.wrong, true); f.rows.focus(); return; }
+      var parts = { type: set.type, title: title, labels: rows.labels.join('|'), values: rows.values.join('|'), unit: f.unit.value.trim(), source: f.source.value.trim(), theme: f.theme.value };
+      // A single name with a comma in it would be read as two.
+      if (rows.labels.length === 1 && /,/.test(parts.labels + parts.values)) { say('With one line only, leave commas out of the name and the figure.', true); f.rows.focus(); return; }
+      var address = location.origin + '/api/v1/chart.png?' + Object.keys(parts).filter(function (k) { return parts[k]; }).map(function (k) { return k + '=' + encodeURIComponent(parts[k]).replace(/%20/g, '+').replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29'); }).join('&');
+      var mine = turn, stop = typeof AbortController === 'function' ? new AbortController() : null;
+      var late = setTimeout(function () { if (stop) stop.abort(); }, 25000);
+      say('Making the picture\u2026');
+      fetch(address, stop ? { signal: stop.signal } : {}).then(function (r) {
+        if (r.ok && /^image\/png/.test(r.headers.get('Content-Type') || '')) return r.blob().then(function (b) { return { blob: b }; });
+        if (r.status === 400 || r.status === 414) return r.text().then(function (t) { return { why: t.trim() }; });
+        return { why: 'The picture could not be made just now. Try again in a minute.' };
+      }).then(function (a) {
+        if (mine !== turn) return;
+        if (a.why) { say(a.why, true); return; }
+        shown = URL.createObjectURL(a.blob); img.src = shown; img.alt = title + ': ' + (set.type === 'bar' ? 'bar' : 'line') + ' chart';
+        pre.textContent = address; out.querySelector('a').href = address; out.hidden = false; say('Ready. The address below always shows this picture.');
+      }).catch(function () { if (mine === turn) say('The picture maker did not answer. Check your connection and press again.', true); })
+        .then(function () { clearTimeout(late); });
+    }
+    form.addEventListener('submit', make);
+    form.addEventListener('input', function (e) {
+      // The example's source is not where the reader's own figures come from.
+      if (e.target === f.rows && f.source.value === set.source) f.source.value = '';
+      stale();
+    });
+    box.querySelector('[data-reset]').addEventListener('click', function () { example(); hide(); say(''); });
+    box.querySelector('[data-copy]').addEventListener('click', function (e) { copy(pre.textContent, e.currentTarget); });
+    example(); el.prepend(box);
+  }
+
   window.DIDemo = {
     codeTabs: codeTabs,
     listen: listen,
@@ -124,6 +201,7 @@
           '<h3>Events</h3><p>' + t.events.map(function (e) { return '<code>' + esc(e) + '</code>'; }).join(' · ') + '</p>' +
           '<p>Direct file: <code>' + esc(host + cat.base + t.file) + '</code> (global <code>' + esc(t.global) + '</code>). Colours come from the shared <code>--di-*</code> tokens.</p>';
         codeTabs(el.querySelector('.code'), id, t.events[0]);
+        picture(el, id);
         ownNumbers(el, t.name);
       });
     },

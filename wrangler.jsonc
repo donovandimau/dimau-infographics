@@ -1,7 +1,8 @@
 {
-  // Static copy of the public template library (public/), served by Cloudflare
+  // The public template library (public/), served by Cloudflare
   // so apps keep loading /v1/* after the Vercel account was switched off.
-  // The Next.js studio and render API (/api/*) are not on this Worker.
+  // Files are answered first. Only an address with no file reaches cloudflare/worker.js, which draws /api/v1/chart.png.
+  // The Next.js studio and the rest of the render API (/api/*) are not on this Worker.
   // Ops Room live check: write ./public/ops-build.json (scripts/ops-build-marker.mjs) on every deploy.
   "build": { "command": "node scripts/ops-build-marker.mjs ./public donovandimau/dimau-infographics" },
   "name": "dimau-infographics",
@@ -9,5 +10,6 @@
   "workers_dev": false,
   "preview_urls": false,
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public", "not_found_handling": "none" }
+  "main": "cloudflare/worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "none" }
 }

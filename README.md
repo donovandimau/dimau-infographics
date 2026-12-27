@@ -7,6 +7,8 @@ Two things live in this repo:
 
 ## Render API (v1)
 
+This API is not on the live site: it needs the Next.js server (`cloudflare/NOT-YET-PORTED.md`). The one below, `/api/v1/chart.png`, is.
+
 | Call | What it does |
 |---|---|
 | `GET /api/v1/templates` | Public template catalogue with variable definitions |
@@ -21,6 +23,27 @@ Variables left out fall back to their defaults. A wrong type returns 422 naming 
 import { getInfographicUrl } from '@/lib/infographics-fiji'; // synced into each app by .github/workflows/sync-sdk.yml
 const url = getInfographicUrl('debt-freedom-trajectory', { months_shaved: '24 Months Faster' }, { format: 'png' });
 ```
+
+## A chart as a picture (live)
+
+`https://infographics.dimau-fintech.com/api/v1/chart.png` draws a bar or line chart from what is written in the address and answers with a 1200 x 630 PNG. Use it in an `<img>`, an email or as a link preview. Drawn by `cloudflare/worker.js` with no packages and no key.
+
+```
+https://infographics.dimau-fintech.com/api/v1/chart.png?type=bar&title=Mangoes+sold&labels=Mon|Tue|Wed&values=12|18|9&unit=kg
+```
+
+| Part | What it is |
+|---|---|
+| `type` | `bar` (the default, up to 12 values, bars start at 0) or `line` (2 to 60 values, the scale fits the figures) |
+| `title` | Needed. Up to 90 letters |
+| `labels`, `values` | Needed, as many of one as of the other. Put `\|` between them, or a comma when none has a comma inside. Labels up to 32 letters. Values are plain numbers and are shown as written |
+| `unit` | Up to 10 letters. `$` and other money signs go in front, the rest behind |
+| `source` | Where the figures come from, up to 90 letters |
+| `theme` | `dark` (the default) or `light` |
+
+Write each part with `encodeURIComponent` (`URLSearchParams` does it for you). Up to 3,000 letters after the `?`. If something is wrong the answer is a 400 with one plain sentence saying what, never a chart with a guess in it. The figures are in the address, so leave private ones out. Emoji and alphabets that Inter does not have are refused.
+
+The bar chart and line chart pages have a form that makes the address: "Get it as a picture with its own address".
 
 ## Run it
 

@@ -1,3 +1,12 @@
+## 27 December 2026 - Claude (Creator Builder) - A bar or line chart as a picture from a web address
+
+- `/api/v1/chart.png?type=bar&title=...&labels=Mon|Tue&values=12|18` answers with a 1200 x 630 PNG for an email, a link preview or an `<img>`. Parts and limits are in the README. A wrong address gets a 400 with one plain sentence, never a guessed chart.
+- The live Worker had only files. It now has a small script, `cloudflare/worker.js`, reached only when no file has the address, so every page and `/v1/` file is served as before.
+- `cloudflare/chart-picture.js` draws it with no package: it reads the letters from `public/fonts/` and writes the PNG itself. The package first suggested (@cf-wasm/resvg) was not needed.
+- The bar chart and line chart pages have a form for it: "Get it as a picture with its own address" (`templates/demo.js`, `find.css?v=3`).
+- `sw.js` VERSION `2026-12-27-chart-picture`. No template, option or event in `/v1/` changed. To undo: revert the pull request.
+- Not tried: the live service, Safari, Firefox, a real phone, a real email or link preview.
+
 ## 27 December 2026 - Claude - No more freezing while scrolling the front page
 
 - In the owner's Chrome the front page froze for up to 30 seconds while scrolling. The shared `merchant-tools.js` and `dimau-consistency.js` (from the Volau repo) ask the browser over and over what sits under a point, and each answer meant searching the whole page. The page is long, so it was slow before this week's new look too.

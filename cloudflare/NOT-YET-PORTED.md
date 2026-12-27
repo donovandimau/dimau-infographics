@@ -2,7 +2,7 @@
 
 Moved from `vercel.json` on 22 Nov 2026, when that file was deleted (Vercel is retired).
 
-The Cloudflare Worker `dimau-infographics` (`wrangler.jsonc`) serves only the static template library in `public/`. Its response headers are in `public/_headers`, which already matched `vercel.json`.
+The Cloudflare Worker `dimau-infographics` (`wrangler.jsonc`) serves the static template library in `public/` and, since 27 Dec 2026, one drawn address of its own: `/api/v1/chart.png` (`cloudflare/worker.js`). Its response headers are in `public/_headers`, which already matched `vercel.json`.
 
 The Next.js part of this repo (the studio pages and the render API under `src/app/api/*`) ran only on Vercel and is not on Cloudflare yet. What `vercel.json` set for it:
 

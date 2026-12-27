@@ -38,6 +38,14 @@ dialog.fd::backdrop { background: rgba(3, 14, 26, .55); -webkit-backdrop-filter:
 .own [role="status"] { margin: 12px 0; min-height: 1.5em; }
 .own [role="status"].bad { color: #b3261e; font-weight: 700; }
 :root[data-theme="dark"] .own [role="status"].bad { color: #ffb4a9; }
+/* "Get it as a picture" on Bar chart and Line chart */
+.pic label { display: block; margin: 0 0 14px; font: 700 15px/1.4 var(--display); }
+.pic input, .pic select { display: block; box-sizing: border-box; width: 100%; min-height: 48px; margin-top: 6px; padding: 0 14px; font: 16px/1.4 var(--body, inherit); color: var(--ink); background: var(--panel-2); border: 1px solid var(--rule); border-radius: 12px; }
+.pic textarea { min-height: 200px; margin: 6px 0 0; }
+.pic-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0 14px; }
+.pic-out img { display: block; width: 100%; max-width: 720px; height: auto; aspect-ratio: 1200 / 630; border-radius: 12px; border: 1px solid var(--rule); }
+.pic-out pre { margin-top: 12px; max-height: 120px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pic-out .row { margin-top: 12px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .own [role="status"].bad { color: #ffb4a9; } }
 @media (max-width: 640px) {
   .fd-btns { order: 3; flex: 1 1 100%; }
