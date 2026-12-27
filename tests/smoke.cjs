@@ -43,9 +43,29 @@ for (const f of ['index.html', 'templates/lanternfield/index.html']) if (!/src="
 if (!/-library'\)\.then\([^\n]*'\/templates\/demo\.js\?v=\d+'/.test(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))) fail('sw.js: the labelled demo.js is not in the library offline list');
 
 // 2. pages
+// The front page draws a chart when the reader comes near it: at first only a few, and all 33 after going down the page.
+async function drawAll(p) {
+  await p.waitForTimeout(600);
+  const early = await p.evaluate(() => document.querySelectorAll('[data-di-template]').length);
+  if (early > 8) throw new Error(early + ' charts were drawn before the reader came near them');
+  const jump = await p.evaluate(async () => {
+    let worst = 0;
+    for (const box of document.querySelectorAll('#hero-stage, [id^="pv-"]')) {
+      const before = box.offsetHeight;
+      box.scrollIntoView({ block: 'center', behavior: 'instant' });
+      for (let i = 0; i < 100 && !(box.matches('[data-di-template]') || box.querySelector('[data-di-template]')); i++) await new Promise(r => setTimeout(r, 50));
+      await new Promise(r => setTimeout(r, 60));
+      worst = Math.max(worst, Math.abs(box.offsetHeight - before));
+    }
+    scrollTo({ top: 0, behavior: 'instant' });
+    return worst;
+  });
+  await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
+  if (jump > 90) throw new Error('the page jumps ' + jump + 'px when a chart is drawn: measure ROOM in index.html again');
+}
 const PAGES = [
   { url: '/', name: 'library', check: async p => {
-      await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
+      await drawAll(p);
       // Ops #2595: the page opens with a working chart and its label, the category filter sits right under it
       const order = await p.evaluate(() => Array.from(document.querySelectorAll('main.wrap > section')).slice(0, 3).map(s => s.id || s.className));
       if (order.join() !== 'study,browse,discover') throw new Error('opening order is ' + order.join());
@@ -90,7 +110,7 @@ const PAGES = [
       await near('energy');
       await p.goto(p.url().split('#')[0] + '#%');
       await p.reload();
-      await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
+      await drawAll(p);
       // 27 Dec 2026: search and Help me pick in the header; only the apps that use a chart are listed, the rest is folded
       for (const [word, want] of [['loan', 'Loanpath'], ['tide', 'Tidecurve'], ['budget', 'Budgetplan'], ['timeline', 'Swimlane'], ['pie', 'Donut'], ['map', 'Tilemap'], ['sankey', 'Flowbank'], ['treemap', 'Mosaic']]) {
         await p.keyboard.press('Control+k');
