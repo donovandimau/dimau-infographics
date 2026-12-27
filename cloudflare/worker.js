@@ -30,7 +30,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname !== '/api/v1/chart.png') return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') return say(405, 'Only GET works here.', { Allow: 'GET, HEAD' });
-    if (url.search.length > LIMITS.address) return say(414, `The address is too long. ${LIMITS.address} letters after the ? is the most.`);
+    if (url.search.length - 1 > LIMITS.address) return say(414, `The address is too long. ${LIMITS.address} signs after the ? is the most, and a space or a special letter counts as up to nine.`);
     const kept = globalThis.caches?.default, key = new Request(url.origin + url.pathname + url.search);
     try {
       const chart = readChart(url.searchParams);

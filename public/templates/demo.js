@@ -120,10 +120,12 @@
     text.split('\n').forEach(function (raw, i) {
       var line = raw.trim();
       if (!line || out.wrong) return;
-      var m = /^(.+?)\s*[,;:\t]\s*([-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)$/.exec(line) || /^(.+?)\s+([-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)$/.exec(line);
-      if (!m || !/\d/.test(m[2])) out.wrong = 'Line ' + (i + 1) + ' needs a name, a comma and a plain number, such as Monday, 12. Put $, % or kg in the Unit box.';
+      var m = /^(.+?)(\s*[,;:\t]\s*)([-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)$/.exec(line) || /^(.+?)(\s+)([-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)$/.exec(line);
+      if (!m || !/\d/.test(m[3])) out.wrong = 'Line ' + (i + 1) + ' needs a name, a comma and a plain number, such as Monday, 12. Put $, % or kg in the Unit box.';
+      // "Monday, 12,5" or "Monday 1 200": a figure cut in two must never be drawn as another figure.
+      else if (/\d$/.test(m[1]) && /[\s,;:]/.test(m[1]) && !/[,;:]\s|\t/.test(m[2])) out.wrong = 'Line ' + (i + 1) + ' can be read in two ways. Put a comma and a space before the figure, and a point for decimals, such as Monday, 12.5.';
       else if (m[1].indexOf('|') >= 0) out.wrong = 'Line ' + (i + 1) + ' has a | in its name. Leave it out.';
-      else { out.labels.push(m[1]); out.values.push(m[2]); }
+      else { out.labels.push(m[1]); out.values.push(m[3].replace(/,/g, '')); }
     });
     return out;
   }
@@ -158,7 +160,7 @@
       if (rows.wrong) { say(rows.wrong, true); f.rows.focus(); return; }
       var parts = { type: set.type, title: title, labels: rows.labels.join('|'), values: rows.values.join('|'), unit: f.unit.value.trim(), source: f.source.value.trim(), theme: f.theme.value };
       // A single name with a comma in it would be read as two.
-      if (rows.labels.length === 1 && /,/.test(parts.labels + parts.values)) { say('With one line only, leave commas out of the name and the figure.', true); f.rows.focus(); return; }
+      if (rows.labels.length === 1 && /,/.test(parts.labels)) { say('With one line only, leave commas out of the name.', true); f.rows.focus(); return; }
       var address = location.origin + '/api/v1/chart.png?' + Object.keys(parts).filter(function (k) { return parts[k]; }).map(function (k) { return k + '=' + encodeURIComponent(parts[k]).replace(/%20/g, '+').replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29'); }).join('&');
       var mine = turn, stop = typeof AbortController === 'function' ? new AbortController() : null;
       var late = setTimeout(function () { if (stop) stop.abort(); }, 25000);

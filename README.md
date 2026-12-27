@@ -41,7 +41,7 @@ https://infographics.dimau-fintech.com/api/v1/chart.png?type=bar&title=Mangoes+s
 | `source` | Where the figures come from, up to 90 letters |
 | `theme` | `dark` (the default) or `light` |
 
-Write each part with `encodeURIComponent` (`URLSearchParams` does it for you). Up to 3,000 letters after the `?`. If something is wrong the answer is a 400 with one plain sentence saying what, never a chart with a guess in it. The figures are in the address, so leave private ones out. Emoji and alphabets that Inter does not have are refused.
+Write each part with `encodeURIComponent` (`URLSearchParams` does it for you). Up to 3,000 signs after the `?`, as encoded. If something is wrong the answer is a 400 with one plain sentence saying what, never a chart with a guess in it. The figures are in the address, so leave private ones out. Emoji and alphabets that Inter does not have are refused.
 
 The bar chart and line chart pages have a form that makes the address: "Get it as a picture with its own address".
 

@@ -1124,10 +1124,19 @@ const PAGES = [
       if (await p.isVisible('.pic-out')) throw new Error('the old picture stayed after a change');
       await make();
       const made = new URL(await p.textContent('.pic pre')).searchParams;
-      if (made.get('labels') !== 'Suva, Fiji|Ba' || made.get('values') !== '1,200|7.50' || made.has('source')) throw new Error('wrong picture address: ' + made);
+      if (made.get('labels') !== 'Suva, Fiji|Ba' || made.get('values') !== '1200|7.50' || made.has('source')) throw new Error('wrong picture address: ' + made);
       await p.fill('.pic textarea', 'Suva, 7\nBa');
       await make();
       if (!/^Line 2/.test(await said()) || await p.isVisible('.pic-out')) throw new Error('a line without a figure was not explained');
+      for (const line of ['Monday, 12,5', 'Mon 12,5', 'Mon 1,200', 'Ba, 1 200', 'Mon, -3,5', 'Mon 10:30']) {
+        await p.fill('.pic textarea', line); await make();
+        if (!/two ways/.test(await said())) throw new Error(line + ' was cut into another figure: ' + await said());
+      }
+      for (const [line, label, value] of [['Total, 1,200', 'Total', '1200'], ['2024, 120', '2024', '120'], ['Term 1, 5', 'Term 1', '5'], ['15 Jan 13.2', '15 Jan', '13.2']]) {
+        await p.fill('.pic textarea', line); await make();
+        const q = new URL(await p.textContent('.pic pre')).searchParams;
+        if (!/^Ready/.test(await said()) || q.get('labels') !== label || q.get('values') !== value) throw new Error(line + ' was read as ' + q + ': ' + await said());
+      }
       await p.route('**/api/v1/chart.png*', r => r.abort());
       await p.click('.pic [data-reset]'); await make();
       if (!/connection/.test(await said())) throw new Error('no signal was not explained');

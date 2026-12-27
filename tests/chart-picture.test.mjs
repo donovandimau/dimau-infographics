@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { crc32, inflateSync } from 'node:zlib';
 import { ChartError, HEIGHT, WIDTH, drawChart, readChart, readFont, ticks } from '../cloudflare/chart-picture.js';
+import ts from 'typescript';
 import worker from '../cloudflare/worker.js';
 
 const file = p => fs.readFileSync(new URL('../public' + p, import.meta.url));
@@ -122,7 +123,9 @@ test('the Worker answers its one address and leaves the rest to the files', asyn
   decode(await r.arrayBuffer());
   const wrong = await go('/api/v1/chart.png?title=%3Cscript%3E&labels=a&values=x');
   assert.equal(wrong.status, 400); assert.match(wrong.headers.get('content-type'), /^text\/plain/); assert.equal(wrong.headers.get('cache-control'), 'no-store'); assert.equal(wrong.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal((await go(GOOD + '&source=' + 'a'.repeat(3000))).status, 414);
+  const long = n => '/api/v1/chart.png?' + 'a'.repeat(n);
+  assert.equal((await go(long(3000))).status, 400); // read, and refused for what it says
+  assert.equal((await go(long(3001))).status, 414);
   assert.equal((await go(GOOD, { method: 'POST', body: 'x' })).status, 405);
   const head = await go(GOOD, { method: 'HEAD' });
   assert.equal(head.status, 200); assert.equal((await head.arrayBuffer()).byteLength, 0);
@@ -132,7 +135,7 @@ test('the Worker answers its one address and leaves the rest to the files', asyn
 });
 
 test('files are answered before the Worker', () => {
-  const conf = JSON.parse(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  const { config: conf } = ts.parseConfigFileTextToJson('wrangler.jsonc', fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
   assert.equal(conf.main, 'cloudflare/worker.js');
   assert.deepEqual(conf.assets, { directory: './public', binding: 'ASSETS', not_found_handling: 'none' });
   assert.ok(!fs.existsSync(new URL('../public/api', import.meta.url)));
