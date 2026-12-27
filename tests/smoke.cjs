@@ -36,6 +36,12 @@ for (const t of catalog.templates) {
 for (const l of loaderIds) if (!catalog.templates.find(t => t.id === l.id)) fail(l.id + ' is in the loader but not in catalog.json');
 if (!failures.length) pass(catalog.templates.length + ' templates agree across catalog.json, loader and React wrapper');
 
+// 27 Dec 2026: these pages call newer parts of demo.js. Browsers keep the plain address for an hour or more, so they must ask for a labelled one.
+for (const f of ['index.html', 'templates/lanternfield/index.html']) if (!/src="\/templates\/demo\.js\?v=\d+"/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))) fail(f + ': demo.js needs a ?v= label');
+
+// The offline list must keep it in the "library" copy: that is where the service worker looks for everything under /templates/.
+if (!/-library'\)\.then\([^\n]*'\/templates\/demo\.js\?v=\d+'/.test(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))) fail('sw.js: the labelled demo.js is not in the library offline list');
+
 // 2. pages
 const PAGES = [
   { url: '/', name: 'library', check: async p => {

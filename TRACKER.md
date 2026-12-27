@@ -1,3 +1,8 @@
+## 27 December 2026 - Claude - Returning visitors get the new shared script
+
+- PR #128 merged and live 27 Dec. In a browser that still held the older `/templates/demo.js`, the front page's search, apps list and code tabs did not start, and Lanternfield could not open. Both pages now ask for `/templates/demo.js?v=2`.
+- **Raise the `?v=` label** in both pages and in `sw.js` whenever `demo.js` gains something they call. `sw.js` VERSION `2026-12-27-search-live-counts-2`.
+
 ## 27 December 2026 - Claude - Search, Help me pick, true counts, own numbers
 
 - Owner approved the change and the merge on 27 Dec 2026.
