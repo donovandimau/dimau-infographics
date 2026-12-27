@@ -1113,6 +1113,33 @@ const PAGES = [
       if (!/not complete JSON/.test(await p.textContent('.own [role="status"]'))) throw new Error('broken data was not explained');
       await p.click('.own [data-reset]');
       if (!/Maths/.test(await p.inputValue('.own textarea'))) throw new Error('the example did not come back');
+      // 27 Dec 2026: the same figures as a picture with its own address
+      const said = () => p.textContent('.pic [role="status"]');
+      const make = async () => { await p.click('.pic [type="submit"]'); await p.waitForFunction(() => !/^(Making|Changed|$)/.test(document.querySelector('.pic [role="status"]').textContent)); };
+      await p.click('.pic summary');
+      await make();
+      if (!/^Ready/.test(await said()) || await p.evaluate(() => document.querySelector('.pic img').decode().then(() => document.querySelector('.pic img').naturalWidth)) !== 1200) throw new Error('the example picture was not made: ' + await said());
+      await p.fill('.pic textarea', 'Suva, Fiji, 1,200\nBa 7.50');
+      if (await p.inputValue('.pic [name="source"]')) throw new Error("the example's source stayed on the reader's own figures");
+      if (await p.isVisible('.pic-out')) throw new Error('the old picture stayed after a change');
+      await make();
+      const made = new URL(await p.textContent('.pic pre')).searchParams;
+      if (made.get('labels') !== 'Suva, Fiji|Ba' || made.get('values') !== '1200|7.50' || made.has('source')) throw new Error('wrong picture address: ' + made);
+      await p.fill('.pic textarea', 'Suva, 7\nBa');
+      await make();
+      if (!/^Line 2/.test(await said()) || await p.isVisible('.pic-out')) throw new Error('a line without a figure was not explained');
+      for (const line of ['Monday, 12,5', 'Mon 12,5', 'Mon 1,200', 'Ba, 1 200', 'Mon, -3,5', 'Mon 10:30']) {
+        await p.fill('.pic textarea', line); await make();
+        if (!/two ways/.test(await said())) throw new Error(line + ' was cut into another figure: ' + await said());
+      }
+      for (const [line, label, value] of [['Total, 1,200', 'Total', '1200'], ['2024, 120', '2024', '120'], ['Term 1, 5', 'Term 1', '5'], ['15 Jan 13.2', '15 Jan', '13.2']]) {
+        await p.fill('.pic textarea', line); await make();
+        const q = new URL(await p.textContent('.pic pre')).searchParams;
+        if (!/^Ready/.test(await said()) || q.get('labels') !== label || q.get('values') !== value) throw new Error(line + ' was read as ' + q + ': ' + await said());
+      }
+      await p.route('**/api/v1/chart.png*', r => r.abort());
+      await p.click('.pic [data-reset]'); await make();
+      if (!/connection/.test(await said())) throw new Error('no signal was not explained');
       return 'totals in words, a bar in words, stacked, table view';
   } },
   { url: '/templates/linechart/', name: 'linechart', check: async p => {
@@ -1673,7 +1700,16 @@ const STRICT_JS = 'window.__picks = ' + JSON.stringify(STRICT.map(({ id, file, d
   "window.__done = Promise.all(window.__picks.map(function (p) { var d = document.createElement('section'); d.id = 'm-' + p.id; d.className = 'strict-box'; d.style.minHeight = '480px'; document.getElementById('root').appendChild(d);" +
   " return DimauInfographics.mount(d, { template: p.id, data: (p.data && window[p.data]) || {} }).then(function () { return null; }, function (e) { return p.id + ': ' + e.message; }); }));\n";
 
+// The one drawn address, answered by the real Worker code with the files of public/ behind it
+let worker;
+async function chartPicture(req, res) {
+  worker ||= (await import('../cloudflare/worker.js')).default;
+  const env = { ASSETS: { fetch: async u => new Response(fs.readFileSync(path.join(ROOT, new URL(u).pathname))) } };
+  const r = await worker.fetch(new Request('http://127.0.0.1' + req.url), env, { waitUntil() {} });
+  res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer()));
+}
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/api/v1/chart.png')) { chartPicture(req, res).catch(e => { res.writeHead(500); res.end(e.stack); }); return; }
   let u = decodeURIComponent(req.url.split('?')[0]);
   if (u === '/__strict/') { res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Content-Security-Policy': STRICT_CSP }); res.end(STRICT_HTML); return; }
   if (u === '/__strict/run.js') { res.writeHead(200, { 'Content-Type': TYPES['.js'] }); res.end(STRICT_JS); return; }
