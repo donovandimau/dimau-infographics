@@ -112,6 +112,8 @@ main.wrap>[hidden]{display:none!important}
 .discover{margin:16px 0 0}
 .discover .dd-dots{margin-bottom:4px}
 .family{scroll-margin-top:84px}
+/* 27 Dec 2026: the browser skips a subject while it is far off screen. Its height is kept (SUBJECT_ROOM in the script below). */
+main.wrap>.family{content-visibility:auto;contain-intrinsic-block-size:auto var(--room,1900px)}
 @media(max-width:720px){.discover{margin:8px -16px 0}.study-heading{display:contents}.study .hero-photo{order:1;margin:0;max-width:none}}
 </style>
 <script src="/dimau-deck.js?v=20261223-deck33" defer></script>
@@ -783,7 +785,26 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
   const back = document.getElementById('family-back');
   const groups = Array.from(document.querySelectorAll('main.wrap > section.family, #cards-top'));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(el) { el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+  const wide = innerWidth > 1080 ? 2 : innerWidth > 720 ? 1 : 0; // phone, tablet, computer: which measured height to keep
+  const SUBJECT_ROOM = {"timelines":[2080,4096,3052],"charts":[1304,2751,2060],"everyday":[1338,3084,2456],"compare":[1755,2822,2057],"insight":[1674,2637,1973],"learn":[1476,2709,2092],"plan":[1773,2963,2191],"track":[1996,3326,2664],"chartbook":[1631,2866,2169],"guides":[1864,2856,2116],"stories":[1328,3348,2496],"places":[1281,2670,1987],"stats":[1398,2729,2089],"structure":[1334,2907,2245],"analyse":[1451,2774,2091],"words":[1442,2816,2133],"tools":[1483,2790,2151],"metrics":[1576,2686,1862],"basics":[1547,2782,2144],"practice":[1204,2551,1912],"money":[1727,3107,2400],"weather":[1394,2755,2094],"sport":[1367,2684,2044],"food":[1461,2794,2155],"energy":[1688,3030,2368],"cards":[2573,3247,1622]};
+  groups.forEach(group => { if (SUBJECT_ROOM[group.id]) group.style.setProperty('--room', SUBJECT_ROOM[group.id][wide] + 'px'); });
+  // Subjects passed on the way can turn out a little taller or shorter than kept, so once the page is still, line up again.
+  function lineUp(el) {
+    let last = NaN, still = 0, moved = false;
+    const stop = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(kind => addEventListener(kind, stop, { once: true, passive: true }));
+    (function look(tries) {
+      if (moved || !tries) return;
+      const top = Math.round(el.getBoundingClientRect().top);
+      still = top === last ? still + 1 : 0; last = top;
+      if (still < 3) return void setTimeout(look, 80, tries - 1);
+      const want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      if (Math.abs(top - want) > 4 && !end) { el.scrollIntoView({ behavior: 'instant', block: 'start' }); last = NaN; still = 0; setTimeout(look, 80, tries - 1); }
+    })(80);
+  }
+  function go(el) { el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); lineUp(el); }
+  const asked = groups.find(group => '#' + group.id === location.hash);
+  if (asked) addEventListener('load', () => lineUp(asked), { once: true });
   // One tile per subject. Every chart is on show below; a tile jumps to its subject.
   groups.forEach((group, i) => {
     const top = group.id === 'cards-top';
@@ -857,7 +878,6 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
   // ROOM holds each chart's height on a phone, a tablet and a computer, so nothing jumps when it is drawn.
   const ROOM = {"tidepool":[420,443,460],"strata":[481,481,380],"riverline":[435,379,379],"swimlane":[1069,896,791],"rankrace":[311,319,334],"tilemap":[394,723,756],"pathfinder":[687,433,330],"factwall":[730,275,295],"flashdeck":[509,414,414],"loanpath":[806,579,490],"treeline":[1052,986,986],"streamgraph":[686,526,491],"weighscore":[871,516,438],"slidestory":[357,298,298],"daylight":[337,353,332],"boxplot":[431,366,366],"sunburst":[416,590,590],"pareto":[458,434,413],"wordtree":[498,476,454],"worldclock":[538,473,452],"kpitiles":[632,346,184],"barchart":[576,510,488],"estimator":[260,233,233],"cashcalendar":[787,722,722],"uvday":[498,437,416],"scoreworm":[471,411,411],"recipescale":[565,499,499],"appliancecost":[743,689,668],"c1":[170,387,300],"c2":[170,387,300],"c3":[170,387,300],"c4":[170,387,300]};
   const waiting = new Map(), files = {};
-  const wide = innerWidth > 1080 ? 2 : innerWidth > 720 ? 1 : 0;
   function numbers(template, name) {
     if (!name || window[name]) return Promise.resolve();
     const src = name === 'TIMELINE_FIJI' ? '/templates/timelines-fiji.js' : '/templates/' + template + '/sample-data.js';
