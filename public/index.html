@@ -797,7 +797,7 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
 <script src="/templates/recipescale/sample-data.js"></script>
 <script src="/templates/appliancecost/sample-data.js"></script>
 <script src="/v1/dimau-infographics.js"></script>
-<script src="/templates/demo.js"></script>
+<script src="/templates/demo.js?v=2"></script>
 <script>
 (function () {
   var D = window.DimauInfographics;
@@ -921,7 +921,7 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
   const appName = id => APPS[id] || id.replace(/^platform-/, '').replace(/-/g, ' ');
   const chartLink = t => { const a = document.createElement('a'); a.href = t.demo; a.textContent = t.name; return a; };
   fetch('/catalog.json').then(r => r.json()).then(cat => {
-    const byApp = new Map(), label = Object.fromEntries(cat.families.map(f => [f.id, f.label]));
+    const byApp = new Map(), label = Object.fromEntries((cat.families || []).map(f => [f.id, f.label]));
     cat.templates.forEach(t => t.usedBy.forEach(u => byApp.set(u.app, (byApp.get(u.app) || []).concat(t))));
     document.getElementById('live-apps').replaceChildren(...[...byApp].map(([app, list]) => {
       const li = document.createElement('li'), name = document.createElement('b');
