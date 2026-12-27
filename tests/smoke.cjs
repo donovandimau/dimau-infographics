@@ -108,6 +108,9 @@ const PAGES = [
       await near('browse');
       await p.selectOption('#family-pick', 'energy');
       await near('energy');
+      // Subjects far off screen are skipped by the browser; a jump must still land on the subject itself.
+      await p.waitForFunction(() => { const s = document.getElementById('energy'); return Math.abs(s.getBoundingClientRect().top - parseFloat(getComputedStyle(s).scrollMarginTop)) < 12; }, null, { timeout: 8000 });
+      if (await p.evaluate(() => getComputedStyle(document.getElementById('sport')).contentVisibility) !== 'auto') throw new Error('subjects off screen are not skipped');
       await p.goto(p.url().split('#')[0] + '#%');
       await p.reload();
       await drawAll(p);

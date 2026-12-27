@@ -1,3 +1,11 @@
+## 27 December 2026 - Claude - No more freezing while scrolling the front page
+
+- In the owner's Chrome the front page froze for up to 30 seconds while scrolling. The shared `merchant-tools.js` and `dimau-consistency.js` (from the Volau repo) ask the browser over and over what sits under a point, and each answer meant searching the whole page. The page is long, so it was slow before this week's new look too.
+- The browser now skips each chart subject while it is far off screen (`content-visibility` in `public/index.html`). Same scroll in the owner's Chrome: still stuck after 39 seconds before, 6 seconds after.
+- `SUBJECT_ROOM` keeps each subject's height (phone, tablet, computer); jumping to a subject lines up again once the page is still. `npm test` checks the landing place.
+- **Still to do in the Volau repo:** make those two shared scripts ask far less often. Every long page that loads them pays the same cost.
+- `sw.js` VERSION `2026-12-27-skip-offscreen`. To undo: revert the pull request.
+
 ## 27 December 2026 - Claude - Front page opens about three times faster
 
 - Owner approved the change and putting it live on 27 Dec 2026.
