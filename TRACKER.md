@@ -1,5 +1,13 @@
 ## 2026-12-27 - Claude - Only named places may run code on the page
 Owner approved on 27 Dec 2026, after the Dimau Bati check. The page rules in `public/_headers` now list where scripts may come from; the browser refuses any other. Who may frame the page is unchanged. Tried on the live site at 390 and 1440 wide before merging: nothing refused. **A script from a new address must be added to that list or it will not run.**
+## 27 December 2026 - Claude - Front page opens about three times faster
+
+- Owner approved the change and putting it live on 27 Dec 2026.
+- The front page drew all 33 live charts, and fetched all their sample files, as it opened. Each is now fetched and drawn when the reader comes near it. Same charts, same places, same look.
+- `ROOM` in `public/index.html` keeps each chart's space (phone, tablet, computer) so the page does not jump. **If a live chart on the front page changes height, measure it again**; `npm test` fails if the page jumps.
+- Same slowed-down local test before and after: load 2.9 to 3.7 seconds, now 0.9 to 1.1; time the page was frozen 0.6 to 1.0 seconds, now 0.1 to 0.2.
+- With no signal, a front-page chart shows only if it was seen on an earlier visit; its picture and words always show.
+- `sw.js` VERSION `2026-12-27-draw-on-scroll`. To undo: revert the pull request.
 
 ## 27 December 2026 - Claude - Premium look, and what every chart is used for
 
