@@ -1,4 +1,4 @@
-/* Real data: the published FijiLearn catalogue (exported 11 Nov 2026) and this library (v1.22). */
+/* Real data: the published FijiLearn catalogue (exported 11 Nov 2026) and this library (v1.28.4). */
 window.FACTWALL_DATA = {
  "facts": [
   {
@@ -10,7 +10,7 @@ window.FACTWALL_DATA = {
   },
   {
    "id": "chapters",
-   "value": 133,
+   "value": 109,
    "label": "chapters to work through",
    "detail": "Each course has between one and four chapters.",
    "source": "FijiLearn published catalogue, exported 11 Nov 2026"
@@ -40,10 +40,10 @@ window.FACTWALL_DATA = {
   },
   {
    "id": "templates",
-   "value": 133,
-   "label": "templates in Dimau Infographics with this release",
+   "value": 158,
+   "label": "templates in Dimau Infographics",
    "detail": "Every one is listed in catalog.json and has a demo page.",
-   "source": "This library, v1.22"
+   "source": "This library, v1.28.4"
   }
  ]
 };

@@ -1,7 +1,144 @@
 {
   "name": "Dimau Infographics",
-  "version": "1.28.3",
+  "version": "1.28.4",
   "base": "/v1/",
+  "families": [
+    {
+      "id": "explore",
+      "label": "Explore",
+      "since": "1.0"
+    },
+    {
+      "id": "timelines",
+      "label": "Timelines",
+      "since": "1.1"
+    },
+    {
+      "id": "charts",
+      "label": "Charts",
+      "since": "1.3"
+    },
+    {
+      "id": "everyday",
+      "label": "Everyday",
+      "since": "1.4"
+    },
+    {
+      "id": "compare",
+      "label": "Compare and decide",
+      "since": "1.5"
+    },
+    {
+      "id": "insight",
+      "label": "Insight",
+      "since": "1.6"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "since": "1.7"
+    },
+    {
+      "id": "plan",
+      "label": "Plan and ask",
+      "since": "1.8"
+    },
+    {
+      "id": "track",
+      "label": "Track",
+      "since": "1.9"
+    },
+    {
+      "id": "chartbook",
+      "label": "Chartbook",
+      "since": "1.10"
+    },
+    {
+      "id": "guides",
+      "label": "Guides",
+      "since": "1.11"
+    },
+    {
+      "id": "stories",
+      "label": "Stories",
+      "since": "1.12"
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "since": "1.13"
+    },
+    {
+      "id": "stats",
+      "label": "Stats",
+      "since": "1.14"
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "since": "1.15"
+    },
+    {
+      "id": "analyse",
+      "label": "Analyse",
+      "since": "1.16"
+    },
+    {
+      "id": "words",
+      "label": "Words",
+      "since": "1.17"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "since": "1.18"
+    },
+    {
+      "id": "metrics",
+      "label": "Metrics",
+      "since": "1.19"
+    },
+    {
+      "id": "basics",
+      "label": "Basics",
+      "since": "1.20"
+    },
+    {
+      "id": "practice",
+      "label": "Practice",
+      "since": "1.21"
+    },
+    {
+      "id": "money",
+      "label": "Money",
+      "since": "1.22"
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "since": "1.24"
+    },
+    {
+      "id": "sport",
+      "label": "Sport",
+      "since": "1.25"
+    },
+    {
+      "id": "food",
+      "label": "Food",
+      "since": "1.26"
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "since": "1.27"
+    },
+    {
+      "id": "cards",
+      "label": "Signal cards",
+      "since": "1.1"
+    }
+  ],
   "templates": [
     {
       "id": "lanternfield",
@@ -257,7 +394,8 @@
       ],
       "demo": "/templates/stagepath/",
       "sample": "The Vanua OS lease journey (real steps and usual days)",
-      "usedBy": []
+      "usedBy": [],
+      "since": "1.23"
     },
     {
       "id": "rankrace",
@@ -3843,7 +3981,8 @@
           "app": "platform-fiji-museum",
           "since": "2026-11-11"
         }
-      ]
+      ],
+      "since": "1.2"
     }
   ]
 }

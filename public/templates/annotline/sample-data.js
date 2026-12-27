@@ -1,4 +1,4 @@
-/* Real data: templates in this library at each release, from TRACKER.md. */
+/* Real data: templates in this library at each release, from catalog.json. */
 window.ANNOTLINE_DATA = {
  "unit": "templates",
  "points": [
@@ -93,6 +93,26 @@ window.ANNOTLINE_DATA = {
   {
    "label": "v1.22",
    "value": 133
+  },
+  {
+   "label": "v1.23",
+   "value": 134
+  },
+  {
+   "label": "v1.24",
+   "value": 140
+  },
+  {
+   "label": "v1.25",
+   "value": 146
+  },
+  {
+   "label": "v1.26",
+   "value": 152
+  },
+  {
+   "label": "v1.27",
+   "value": 158
   }
  ],
  "notes": [
@@ -175,6 +195,31 @@ window.ANNOTLINE_DATA = {
    "at": 22,
    "title": "Money",
    "text": "Pay, budgets, debts, sending money home, the month ahead and rising prices."
+  },
+  {
+   "at": 23,
+   "title": "Stagepath",
+   "text": "Steps as cards: who holds each one, and where the time goes."
+  },
+  {
+   "at": 24,
+   "title": "Weather",
+   "text": "Tides, warming, storm paths, sunburn risk, felt heat and the days ahead."
+  },
+  {
+   "at": 25,
+   "title": "Sport",
+   "text": "Match momentum, pitch maps, race pace, knockout draws, line-ups and medals."
+  },
+  {
+   "at": 26,
+   "title": "Food",
+   "text": "Recipes, seasons, plates, nutrition labels, sowing to harvest and serving on time."
+  },
+  {
+   "at": 27,
+   "title": "Energy",
+   "text": "Appliances, solar, batteries, stepped prices, meter readings and paying back."
   }
  ]
 };

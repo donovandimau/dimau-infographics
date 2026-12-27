@@ -46,11 +46,11 @@ window.ESTIMATOR_DATA = {
    "id": "templates",
    "q": "How many templates does this library have now?",
    "min": 0,
-   "max": 200,
+   "max": 250,
    "step": 1,
-   "answer": 133,
+   "answer": 158,
    "unit": "templates",
-   "source": "This library’s catalogue, v1.22.0."
+   "source": "This library’s catalogue, v1.28.4."
   }
  ]
 };

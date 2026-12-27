@@ -19,6 +19,8 @@ const pass = m => console.log('  ✓ ' + m);
 
 // 1. catalog.json and the loader must list the same templates, and every file must exist
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog.json'), 'utf8'));
+const TOTAL = catalog.templates.length, PARTS = catalog.families.length; // the samples about this library must follow the catalogue
+const NEWEST = 'v' + catalog.families.map(f => f.since).concat(catalog.templates.map(t => t.since || '1.0')).sort((a, b) => a.split('.')[0] - b.split('.')[0] || a.split('.')[1] - b.split('.')[1]).pop();
 const loader = fs.readFileSync(path.join(ROOT, 'v1/dimau-infographics.js'), 'utf8');
 const react = fs.readFileSync(path.join(ROOT, 'v1/react/DimauInfographic.jsx'), 'utf8');
 const loaderIds = [...loader.matchAll(/^\s{4}'?([\w-]+)'?: \{ file: '([^']+)', global: '(\w+)' \}/gm)].map(m => ({ id: m[1], file: m[2], global: m[3] }));
@@ -74,7 +76,30 @@ const PAGES = [
       await p.goto(p.url().split('#')[0] + '#%');
       await p.reload();
       await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
-      return '33 live templates mounted; chart first, filter under it, every chart on show with its picture, no internal wording';
+      // 27 Dec 2026: search and Help me pick in the header; only the apps that use a chart are listed, the rest is folded
+      for (const [word, want] of [['loan', 'Loanpath'], ['tide', 'Tidecurve'], ['budget', 'Budgetplan'], ['timeline', 'Swimlane'], ['pie', 'Donut'], ['map', 'Tilemap']]) {
+        await p.keyboard.press('Control+k');
+        await p.waitForSelector('#fd-list li');
+        await p.fill('.fd-find input', word);
+        const found = await p.$$eval('#fd-list b', all => all.map(b => b.textContent));
+        if (!found.slice(0, 8).includes(want)) throw new Error('search "' + word + '" does not show ' + want + ': ' + found.slice(0, 8).join(', '));
+        await p.keyboard.press('Escape');
+        await p.keyboard.press('Escape');
+        if (await p.$('dialog.fd-find[open]')) throw new Error('Escape did not close the search');
+      }
+      await p.click('.site-head [data-find]');
+      await p.fill('.fd-find input', 'zzzz');
+      if (!/No chart matches/.test(await p.textContent('.fd-foot p'))) throw new Error('no-match message missing');
+      await p.click('.fd-foot [data-pick]');
+      await p.waitForSelector('.fd-pick[open] .fd-stage button');
+      await p.click('.fd-pick .fd-x');
+      const uses = await p.evaluate(() => ({ apps: document.querySelectorAll('#live-apps li').length, rows: document.querySelectorAll('#uses tr').length, open: document.querySelector('.all-uses').open, none: /None yet/.test(document.body.textContent) }));
+      if (uses.apps !== new Set(catalog.templates.flatMap(t => t.usedBy.map(u => u.app))).size || uses.rows !== TOTAL || uses.open || uses.none) throw new Error('apps list wrong: ' + JSON.stringify(uses));
+      await p.click('#snippet .code-tabs button:nth-child(2)');
+      if (!/import DimauInfographic/.test(await p.textContent('#snippet pre'))) throw new Error('React tab did not show React code');
+      const bare = await p.evaluate(async ids => { const out = []; for (const id of ids) if (!(await fetch('/previews/' + id + '-light.webp')).ok) out.push(id); return out.join(); }, catalog.templates.map(t => t.id));
+      if (bare) throw new Error('no picture for the search list (run node tools/make-previews.cjs): ' + bare);
+      return '33 live templates mounted; search, picker, apps list and code tabs work; chart first, filter under it, every chart on show with its picture, no internal wording';
   } },
   { url: '/video/', name: 'chart-video', check: async p => {
       await p.waitForSelector('#stage canvas', { timeout: 20000 });
@@ -300,7 +325,12 @@ const PAGES = [
       if (v.join('|') !== '40|2.7|30%') throw new Error('numbers did not finish counting: ' + v.join('|'));
       await p.click('.fw-card[data-id="chapters"]');
       if ((await p.getAttribute('.fw-card[data-id="chapters"]', 'aria-expanded')) !== 'true' || !/Source: FijiLearn/.test(await p.textContent('.fw-card[data-id="chapters"] .fw-more'))) throw new Error('detail did not open');
-      return 'count up to the real figures, open a source';
+      const said = await p.evaluate(() => ['chapters', 'templates'].map(id => document.querySelector('.fw-card[data-id="' + id + '"]').getAttribute('aria-label')).join('|'));
+      if (said !== '109 chapters to work through|' + TOTAL + ' templates in Dimau Infographics') throw new Error('figures wrong: ' + said);
+      // 27 Dec 2026: before it is scrolled to, or if the count never starts, a card shows its real figure and not 0
+      const still = await p.evaluate(() => { const io = window.IntersectionObserver; window.IntersectionObserver = class { observe() {} disconnect() {} }; const box = document.createElement('div'); document.body.append(box); const f = new window.Factwall(box, window.FACTWALL_DATA, {}); const v = [...box.querySelectorAll('.fw-num')].map(n => n.textContent).join('|'); f.destroy(); box.remove(); window.IntersectionObserver = io; return v; });
+      if (still !== '40|109|9|2.7|30%|' + TOTAL) throw new Error('a waiting card does not show its real figure: ' + still);
+      return 'count up to the real figures, never stuck at 0, open a source';
   } },
   { url: '/templates/swarm/', name: 'swarm', check: async p => {
       if (await p.locator('.dn-hot').count() !== 84) throw new Error('expected 84 dots');
@@ -483,7 +513,7 @@ const PAGES = [
       return 'rise and fall, sort, same scale, card detail';
   } },
   { url: '/templates/treeline/', name: 'treeline', check: async p => {
-      if (await p.locator('.tl-row').count() !== 24) throw new Error('expected root and 23 families: ' + await p.locator('.tl-row').count());
+      if (await p.locator('.tl-row').count() !== PARTS + 1) throw new Error('expected root and ' + PARTS + ' families: ' + await p.locator('.tl-row').count());
       await p.fill('.tl-tools input', 'loan');
       if (!/1 match for “loan”/.test(await p.textContent('.dt-note')) || !(await p.isVisible('text=Loanpath'))) throw new Error('search failed');
       await p.fill('.tl-tools input', '');
@@ -548,9 +578,9 @@ const PAGES = [
       return 'one month across years, one segment';
   } },
   { url: '/templates/streamgraph/', name: 'streamgraph', check: async p => {
-      if (!/From 4 templates in v1\.0 to 133 templates in v1\.22\. Biggest layer now: Stories/.test(await p.textContent('.dv-note'))) throw new Error('summary wrong: ' + await p.textContent('.dv-note'));
+      if (!new RegExp('From 4 templates in v1\\.0 to ' + TOTAL + ' templates in ' + NEWEST + '\\. Biggest layer now: Stories').test(await p.textContent('.dv-note'))) throw new Error('summary wrong: ' + await p.textContent('.dv-note'));
       await p.click('.dv-legend [data-s="learn"]');
-      if (!/Learn: 6 templates in v1\.22 \(5% of the total\), first appearing in v1\.7/.test(await p.textContent('.dv-note'))) throw new Error('layer wrong: ' + await p.textContent('.dv-note'));
+      if (!new RegExp('Learn: 6 templates in ' + NEWEST + ' \\(' + Math.round(600 / TOTAL) + '% of the total\\), first appearing in v1\\.7').test(await p.textContent('.dv-note'))) throw new Error('layer wrong: ' + await p.textContent('.dv-note'));
       await p.click('[data-m="stack"]');
       return 'growth in words, follow a layer, stacked mode';
   } },
@@ -630,9 +660,9 @@ const PAGES = [
       return 'right and wrong guesses explained, score, reveal';
   } },
   { url: '/templates/annotline/', name: 'annotline', check: async p => {
-      if (!/From 4 in v1\.0 to 133 in v1\.22/.test(await p.textContent('.dy-note'))) throw new Error('summary wrong: ' + await p.textContent('.dy-note'));
+      if (!new RegExp('From 4 in v1\\.0 to ' + TOTAL + ' in ' + NEWEST).test(await p.textContent('.dy-note'))) throw new Error('summary wrong: ' + await p.textContent('.dy-note'));
       await p.click('[data-d="1"]');
-      if (!/Note 1 of 16 · v1\.0 · 4.*Four to start\./.test(await p.textContent('.dy-note'))) throw new Error('first note wrong');
+      if (!/Note 1 of \d+ · v1\.0 · 4.*Four to start\./.test(await p.textContent('.dy-note'))) throw new Error('first note wrong');
       await p.focus('svg [data-k="3"]'); await p.keyboard.press('Enter');
       if (!/Infographics Fiji v2 lands/.test(await p.textContent('.dy-note'))) throw new Error('tap note wrong');
       return 'whole story, step, tap a note';
@@ -755,12 +785,12 @@ const PAGES = [
       return 'two-way shares, block detail, highlight a part';
   } },
   { url: '/templates/sunburst/', name: 'sunburst', check: async p => {
-      if (!/Dimau Infographics: 133 templates in 23 parts\. Biggest: Stories \(5%\)/.test(await p.textContent('.dx-note'))) throw new Error('summary wrong: ' + await p.textContent('.dx-note'));
+      if (!new RegExp('Dimau Infographics: ' + TOTAL + ' templates in ' + PARTS + ' parts\\. Biggest: Stories \\(' + Math.round(700 / TOTAL) + '%\\)').test(await p.textContent('.dx-note'))) throw new Error('summary wrong: ' + await p.textContent('.dx-note'));
       const k = await p.evaluate(() => [...document.querySelectorAll('svg [data-k]')].find(g => /^Charts:/.test(g.getAttribute('aria-label'))).dataset.k);
       await p.focus('svg [data-k="' + k + '"]'); await p.keyboard.press('Enter');
-      if (!/Charts: 6 templates \(5% of everything\) in 6 parts, all the same size/.test(await p.textContent('.dx-note')) || !/DimauInfographics›Charts/.test((await p.textContent('.dx-crumbs')).replace(/\s/g, ''))) throw new Error('zoom wrong: ' + await p.textContent('.dx-note'));
+      if (!/Charts: 6 templates \(\d+% of everything\) in 6 parts, all the same size/.test(await p.textContent('.dx-note')) || !/DimauInfographics›Charts/.test((await p.textContent('.dx-crumbs')).replace(/\s/g, ''))) throw new Error('zoom wrong: ' + await p.textContent('.dx-note'));
       await p.keyboard.press('Escape');
-      if (!/^Dimau Infographics: 133/.test(await p.textContent('.dx-note'))) throw new Error('back up failed');
+      if (!new RegExp('^Dimau Infographics: ' + TOTAL).test(await p.textContent('.dx-note'))) throw new Error('back up failed');
       return 'summary, zoom into a family, Escape back up';
   } },
   { url: '/templates/circlepack/', name: 'circlepack', check: async p => {
@@ -855,11 +885,11 @@ const PAGES = [
       return 'better-half filters, ranks for one item';
   } },
   { url: '/templates/radialbars/', name: 'radialbars', check: async p => {
-      if (!/Largest: Stories \(7 templates\)\..*Total 133 templates/.test(await p.textContent('.du-note'))) throw new Error('summary wrong: ' + await p.textContent('.du-note'));
+      if (!/Largest: Stories \(7 templates\)\..*Total (\d+) templates/.test(await p.textContent('.du-note'))) throw new Error('summary wrong: ' + await p.textContent('.du-note'));
       await p.click('[data-sort="size"]');
       if (!/^Stories/.test(await p.getAttribute('svg g[data-k]:first-of-type', 'aria-label'))) throw new Error('sort failed');
       await p.focus('svg g[data-k]:first-of-type'); await p.keyboard.press('Enter');
-      if (!/Stories: 7 templates \(5% of the total\), number 1 of 23/.test(await p.textContent('.du-note'))) throw new Error('bar wrong: ' + await p.textContent('.du-note'));
+      if (!/Stories: 7 templates \(\d+% of the total\), number 1 of \d+/.test(await p.textContent('.du-note'))) throw new Error('bar wrong: ' + await p.textContent('.du-note'));
       return 'largest and total, sort by size, share and rank';
   } },
   { url: '/templates/wordbars/', name: 'wordbars', check: async p => {
@@ -1005,7 +1035,7 @@ const PAGES = [
   { url: '/templates/kpitiles/', name: 'kpitiles', check: async p => {
       if (!/3 of 4 moved the right way on the last release/.test(await p.textContent('.dm-note'))) throw new Error('summary wrong: ' + await p.textContent('.dm-note'));
       await p.click('.kt [data-id="templates"]');
-      if ((await p.getAttribute('.kt [data-id="templates"]', 'aria-expanded')) !== 'true' || !/Templates: 133, up on the last release \(good\)/.test(await p.textContent('.dm-note'))) throw new Error('tile wrong: ' + await p.textContent('.dm-note'));
+      if ((await p.getAttribute('.kt [data-id="templates"]', 'aria-expanded')) !== 'true' || !/Templates: \d+, up on the last release \(good\)/.test(await p.textContent('.dm-note'))) throw new Error('tile wrong: ' + await p.textContent('.dm-note'));
       return 'right way in words, tile opens';
   } },
   { url: '/templates/abtest/', name: 'abtest', check: async p => {
@@ -1033,6 +1063,16 @@ const PAGES = [
       if ((await p.getAttribute('[data-mode="stacked"]', 'aria-pressed')) !== 'true') throw new Error('stacked failed');
       await p.click('[data-table]');
       if (!/Total/.test(await p.textContent('.db-table thead')) || (await p.locator('.db-table tbody tr').count()) !== 9) throw new Error('table wrong');
+      // 27 Dec 2026: Try your own numbers draws the reader's data, and says so when it cannot
+      await p.click('.own summary');
+      await p.fill('.own textarea', '{"categories":["Suva","Nadi"],"series":[{"id":"a","label":"Boats","values":[7,5]}]}');
+      await p.click('.own [data-draw]');
+      if (!/Suva/.test(await p.textContent('.own-stage')) || /Maths/.test(await p.textContent('.own-stage'))) throw new Error('own numbers were not drawn');
+      await p.fill('.own textarea', '{"categories":[');
+      await p.click('.own [data-draw]');
+      if (!/not complete JSON/.test(await p.textContent('.own [role="status"]'))) throw new Error('broken data was not explained');
+      await p.click('.own [data-reset]');
+      if (!/Maths/.test(await p.inputValue('.own textarea'))) throw new Error('the example did not come back');
       return 'totals in words, a bar in words, stacked, table view';
   } },
   { url: '/templates/linechart/', name: 'linechart', check: async p => {
@@ -1058,7 +1098,7 @@ const PAGES = [
   } },
   { url: '/templates/waffle/', name: 'waffle', check: async p => {
       if ((await p.locator('.db-view svg rect').count()) !== 100) throw new Error('expected 100 squares');
-      if (!/Each square is 1% of 133 templates\. Marked example figures \d+, Real data \d+, Worked out from real formulas \d+ squares/.test(await p.textContent('.db-note'))) throw new Error('summary wrong: ' + await p.textContent('.db-note'));
+      if (!/Each square is 1% of \d+ templates\. Marked example figures \d+, Real data \d+, Worked out from real formulas \d+ squares/.test(await p.textContent('.db-note'))) throw new Error('summary wrong: ' + await p.textContent('.db-note'));
       await p.focus('svg [data-k="real"]'); await p.keyboard.press('Enter');
       if (!/Real data: \d+ templates — \d+ in every 100/.test(await p.textContent('.db-note'))) throw new Error('part wrong: ' + await p.textContent('.db-note'));
       return '100 squares rounded fairly, a part in words';

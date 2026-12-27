@@ -1,4 +1,4 @@
-/* Real data: the "best for" line of every template in this library (catalog.json, v1.22.0). */
+/* Real data: the "best for" line of every template in this library (catalog.json, v1.28.4). */
 window.KEYLINE_DATA = {
  "word": "time",
  "texts": [
@@ -33,6 +33,10 @@ window.KEYLINE_DATA = {
   {
    "label": "Waypath",
    "text": "Step-by-step processes, learning paths, onboarding and journeys, with or without dates."
+  },
+  {
+   "label": "Stagepath",
+   "text": "Processes where it matters who holds each step and how long it takes: leases, applications, approvals, onboarding, imports."
   },
   {
    "label": "Rankrace",
@@ -513,6 +517,102 @@ window.KEYLINE_DATA = {
   {
    "label": "Pricerise",
    "text": "Savings and pension talks, school economics, pay negotiations."
+  },
+  {
+   "label": "Tidecurve",
+   "text": "Fishing and reef walks, boat ramps and landings, village and school sea safety, coastal works."
+  },
+  {
+   "label": "Warmstripes",
+   "text": "Climate and rainfall pages, school science, reports and covers, any yearly measure against its usual level."
+  },
+  {
+   "label": "Stormtrack",
+   "text": "Cyclone season pages, school lessons, after-storm reports, emergency and insurance briefings."
+  },
+  {
+   "label": "Uvday",
+   "text": "Health and school pages, beach and sport events, outdoor work planning, tourism."
+  },
+  {
+   "label": "Feelslike",
+   "text": "Heat warnings, outdoor work and sport, schools, health and farm pages."
+  },
+  {
+   "label": "Forecastrow",
+   "text": "Town and village pages, event and market planning, farming, school trips."
+  },
+  {
+   "label": "Scoreworm",
+   "text": "Match reports, club and school sport pages, commentary, coaching reviews."
+  },
+  {
+   "label": "Pitchmap",
+   "text": "Match analysis, coaching sessions, club newsletters, school sport."
+  },
+  {
+   "label": "Splitpace",
+   "text": "Running clubs, school athletics, fun runs, training plans, swimming and cycling splits."
+  },
+  {
+   "label": "Bracket",
+   "text": "Tournaments, school and club competitions, quiz nights, prediction games."
+  },
+  {
+   "label": "Teamsheet",
+   "text": "Match-day posts, club and school team pages, programmes, coaching."
+  },
+  {
+   "label": "Medaltable",
+   "text": "Games and championships, school sports days, inter-house competitions."
+  },
+  {
+   "label": "Recipescale",
+   "text": "Recipe pages, school cooking, community kitchens, events and fundraisers."
+  },
+  {
+   "label": "Seasonwheel",
+   "text": "Market and farm pages, school gardens, menus, fishing and planting calendars."
+  },
+  {
+   "label": "Platesplit",
+   "text": "Health and school lessons, canteen menus, community nutrition talks."
+  },
+  {
+   "label": "Labelcard",
+   "text": "Shop and product pages, school lessons, canteens and food businesses."
+  },
+  {
+   "label": "Harvestplan",
+   "text": "School and community gardens, farm extension, market gardeners."
+  },
+  {
+   "label": "Servetime",
+   "text": "Cooking lessons, event catering, family meals, recipe pages."
+  },
+  {
+   "label": "Appliancecost",
+   "text": "Power bill explainers, energy-saving lessons, household budgeting, community talks."
+  },
+  {
+   "label": "Solarday",
+   "text": "Solar sales and lessons, community energy projects, choosing when to run appliances."
+  },
+  {
+   "label": "Backuptime",
+   "text": "Cyclone and outage preparedness, solar and battery sales, clinics and schools."
+  },
+  {
+   "label": "Tariffsteps",
+   "text": "Bill explainers, utility and council pages, energy lessons."
+  },
+  {
+   "label": "Meterreading",
+   "text": "Household and business energy tracking, water meters, landlords and tenants."
+  },
+  {
+   "label": "Payback",
+   "text": "Solar, efficient appliances and insulation; any spend-to-save decision."
   },
   {
    "label": "Settlement Flow",
