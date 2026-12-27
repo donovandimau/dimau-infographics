@@ -20,8 +20,8 @@ self.addEventListener('install', e => e.waitUntil(Promise.all([
   // Cache the optional layout separately. A missed download must leave the editor available.
   caches.open(APP + '-code').then(c => c.add(new Request('/stories/first-story.js?v=1', { cache: 'reload' }))).catch(() => {}),
   caches.open(APP + '-code').then(c => c.addAll(['site-entry.js?v=coast1','inside.js?v=3','practice.js?v=1','explore-model.js?v=1','studio.css?v=111a','profiles.js?v=inside2','look.js?v=105a','words.js?v=111e','studio.js?v=111b','workbook.js','atlas.js','questions.js?v=111a','scenarios.js?v=111a','review.js?v=104b','documents.js?v=117b','film.js?v=111c'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
-  caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js'].map(path => new Request(path, { cache: 'reload' })))),
-  caches.open(APP + '-code').then(c => Promise.all(['/site.css', '/find.css?v=1', '/find.js?v=1', '/templates/demo.js?v=2', '/old-phones.js?v=20261225a'].map(path => c.add(new Request(path, { cache: 'reload' })))))
+  caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js','/templates/demo.js?v=2','/catalog.json'].map(path => new Request(path, { cache: 'reload' })))),
+  caches.open(APP + '-code').then(c => Promise.all(['/site.css', '/find.css?v=1', '/find.js?v=1', '/old-phones.js?v=20261225a'].map(path => c.add(new Request(path, { cache: 'reload' })))))
 ]).catch(() => {})));
 
 workbox.routing.registerRoute(
