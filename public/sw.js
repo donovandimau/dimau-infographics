@@ -2,14 +2,15 @@
    Pages are network-first so a new release reaches returning visitors on the next open; everything
    else is served from cache while refreshing in the background. The /v1/ template files are NOT
    precached here: apps load them directly and must always get the current release. */
-importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
+// Our own copy of Workbox 7.4.1, never a public library site: the page rules in _headers refuse code from those.
+importScripts('/vendor/workbox-7.4.1/workbox-sw.js');
 
 const APP = 'dimau-infographics';
 const VERSION = '2026-12-27-chart-picture';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
 const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 
-workbox.setConfig({ debug: false });
+workbox.setConfig({ debug: false, modulePathPrefix: '/vendor/workbox-7.4.1/' });
 workbox.core.setCacheNameDetails({ prefix: APP, suffix: VERSION });
 workbox.precaching.precacheAndRoute(PRECACHE.map(url => ({ url, revision: VERSION })));
 workbox.precaching.cleanupOutdatedCaches();
@@ -42,7 +43,7 @@ workbox.routing.registerRoute(
   })
 );
 workbox.routing.registerRoute(
-  ({ url }) => /volau\.dimau-fintech\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.(googleapis|gstatic)\.com/.test(url.hostname),
+  ({ url }) => /volau\.dimau-fintech\.com|fonts\.(googleapis|gstatic)\.com/.test(url.hostname),
   new workbox.strategies.StaleWhileRevalidate({
     cacheName: APP + '-libs',
     plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 30 * 24 * 3600 }), new workbox.cacheableResponse.CacheableResponsePlugin({ statuses: [0, 200] })]
