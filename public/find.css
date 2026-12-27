@@ -18,6 +18,7 @@ dialog.fd::backdrop { background: rgba(3, 14, 26, .55); -webkit-backdrop-filter:
 #fd-list li[aria-selected="true"] a, #fd-list a:hover { background: rgba(116, 209, 255, .2); }
 #fd-list img { display: block; width: 88px; height: 66px; object-fit: cover; border-radius: 10px; background: #fff; }
 #fd-list b { display: block; font: 700 16px/1.25 var(--display); }
+#fd-list em { display: block; font: 600 14px/1.3 var(--body); font-style: normal; color: #74d1ff; }
 #fd-list small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #c0d4e3; }
 #fd-list i { font: 600 13px/1 var(--body); padding: 6px 10px; border-radius: 99px; color: #f4f9fd; background: rgba(116, 209, 255, .22); }
 .fd-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; border-top: 1px solid rgba(255, 255, 255, .16); }

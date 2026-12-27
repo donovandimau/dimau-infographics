@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (window.DimauFind) return;
-  var charts = null, shown = [], active = 0, finder, picker, input, list, count;
+  var charts = null, areas = [], area = '', shown = [], active = 0, finder, picker, input, list, count;
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -22,10 +22,12 @@
     return fetch('/catalog.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (cat) {
       var names = {};
       (cat.families || []).forEach(function (f) { names[f.id] = f.label; });
+      areas = cat.areas || [];
       charts = cat.templates.map(function (t) {
         var fam = t.family || (t.shape === 'card' ? 'cards' : 'explore');
-        return { id: t.id, name: t.name, url: t.demo, best: t.bestFor, family: names[fam] || fam, n: plain(t.name + ' ' + t.id), b: plain(t.bestFor),
-          rest: plain([names[fam], t.shape, t.sample, (t.tags || []).join(' '), (t.mechanics || []).join(' ')].join(' ')) };
+        var use = t.use || { known: '', usedFor: t.bestFor, areas: [], why: '' };
+        return { id: t.id, name: t.name, known: use.known, url: t.demo, best: use.usedFor, uses: use.areas, family: names[fam] || fam, n: plain(t.name + ' ' + t.id), k: plain(use.known), b: plain(t.bestFor),
+          rest: plain([names[fam], t.shape, t.sample, (t.tags || []).join(' '), (t.mechanics || []).join(' '), use.usedFor, use.areas.map(function (a) { return a.example; }).join(' ')].join(' ')) };
       });
     });
   }
@@ -35,6 +37,7 @@
   function one(c, word) {
     if (c.n.indexOf(word) === 0) return 9;
     if (c.n.indexOf(word) > 0) return 7;
+    if (has(c.k, word)) return 6; // its everyday name, such as Sankey diagram
     if (has(c.b, word)) return 5;
     if (has(plain(c.family), word)) return 4;
     return has(c.rest, word) ? 2 : 0;
@@ -61,7 +64,10 @@
   function search() {
     if (!charts) return;
     var words = plain(input.value).split(' ').filter(Boolean);
-    shown = input.value.trim()
+    var place = areas.filter(function (a) { return a.id === area; })[0];
+    // Opened from an area: only the charts used there, each with what it does in that area
+    function there(c) { return c.uses.filter(function (u) { return u.area === area; })[0]; }
+    shown = place ? charts.filter(there) : input.value.trim()
       ? charts.map(function (c) { return { c: c, s: score(c, words) }; }).filter(function (x) { return x.s; })
           .sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); }).map(function (x) { return x.c; })
       : charts.slice();
@@ -69,11 +75,11 @@
       var img = el('img', { src: '/previews/' + c.id + '-light.webp?v=2', alt: '', width: '88', height: '66', loading: 'lazy', decoding: 'async' });
       img.onerror = function () { img.style.visibility = 'hidden'; };
       var li = el('li', { role: 'option', id: 'fd-' + i, 'aria-selected': 'false' }, [
-        el('a', { href: c.url, tabindex: '-1' }, [img, el('span', {}, [el('b', { text: c.name }), el('small', { text: c.best })]), el('i', { text: c.family })])
+        el('a', { href: c.url, tabindex: '-1' }, [img, el('span', {}, [el('b', { text: c.name }), el('em', { text: c.known }), el('small', { text: place ? there(c).example.charAt(0).toUpperCase() + there(c).example.slice(1) : c.best })]), el('i', { text: c.family })])
       ]);
       return li;
     }));
-    count.textContent = shown.length ? shown.length + (shown.length === 1 ? ' chart' : ' charts') : 'No chart matches. Try another word, or Help me pick.';
+    count.textContent = shown.length ? shown.length + (shown.length === 1 ? ' chart' : ' charts') + (place ? ' for ' + place.label.toLowerCase() : '') : 'No chart matches. Try another word, or Help me pick.';
     list.scrollTop = 0;
     mark(0);
   }
@@ -89,7 +95,8 @@
     b.onclick = function () { d.close(); };
     return b;
   }
-  function openFind() {
+  function openFind(from) {
+    area = typeof from === 'string' ? from : '';
     if (!window.HTMLDialogElement) { location.href = '/#browse'; return; }
     if (!finder) {
       finder = box('Search charts', 'fd-find');
@@ -98,7 +105,7 @@
       count = el('p', { 'aria-live': 'polite', text: 'Loading the charts' });
       var pick = el('button', { type: 'button', 'data-pick': '', text: 'Help me pick' });
       finder.append(el('div', { 'class': 'fd-top' }, [input, closer(finder)]), list, el('div', { 'class': 'fd-foot' }, [count, pick]));
-      input.addEventListener('input', search);
+      input.addEventListener('input', function () { area = ''; search(); });
       input.addEventListener('keydown', function (e) {
         if (!shown.length) return;
         if (e.key === 'ArrowDown') { e.preventDefault(); mark((active + 1) % shown.length); }
@@ -109,7 +116,7 @@
     if (picker && picker.open) picker.close();
     if (!finder.open) finder.showModal();
     input.value = ''; input.focus();
-    load().then(search, function () { count.textContent = 'The list could not load. Check your connection and open Search again.'; });
+    load().then(function () { search(); if (area) input.placeholder = areas.filter(function (a) { return a.id === area; }).map(function (a) { return a.label; })[0] || ''; else input.placeholder = 'Try loan, tide, budget or timeline'; }, function () { count.textContent = 'The list could not load. Check your connection and open Search again.'; });
   }
   function script(src, ready) {
     if (ready()) return Promise.resolve();
@@ -140,7 +147,9 @@
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
-    if (e.target.closest('[data-find]')) { e.preventDefault(); openFind(); }
+    var spot = e.target.closest('[data-area]');
+    if (spot) { e.preventDefault(); openFind(spot.getAttribute('data-area')); }
+    else if (e.target.closest('[data-find]')) { e.preventDefault(); openFind(); }
     else if (e.target.closest('[data-pick]')) { e.preventDefault(); openPick(); }
   });
   document.addEventListener('keydown', function (e) {

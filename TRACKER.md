@@ -1,3 +1,14 @@
+## 27 December 2026 - Claude - Premium look, and what every chart is used for
+
+- Owner asked for both on 27 Dec 2026 and approved the merge once checks pass.
+- **Every one of the 158 charts now says what it is used for**: its everyday name (Flowbank is a Sankey diagram), the job it does, three areas with an example each, and why that chart suits. It shows on the front-page card and on the chart's own page.
+- The words live in `catalog.json` (`use` on each chart, and an `areas` list of 20). `node scripts/build-chart-uses.mjs` writes them into the pages; `npm test` fails if a page is out of date or a chart has none. Change the words in the catalogue, never in the pages.
+- "Where will you use it?" on the front page: tap an area to see only the charts used there. Search also finds everyday names such as "sankey" and "treemap".
+- New look in `public/premium.css`, loaded after `site.css` on the front page and all chart pages: navy, sky and coral glass, photo behind the opening words, a real chart behind each subject. No chart, option, event or name in `/v1/` changed.
+- The smoke check that kept the photo below the opening chart on phones now checks that the photo stays behind the opening words and the chart still starts on the first screen.
+- `sw.js` VERSION `2026-12-27-premium-chart-uses`. To undo: revert the pull request.
+- Not tried: a real phone, Safari, Firefox. Story studio and the video page keep their own look.
+
 ## 27 December 2026 - Claude - Returning visitors get the new shared script
 
 - PR #128 merged and live 27 Dec. In a browser that still held the older `/templates/demo.js`, the front page's search, apps list and code tabs did not start, and Lanternfield could not open. Both pages now ask for `/templates/demo.js?v=2`.

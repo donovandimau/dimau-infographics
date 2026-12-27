@@ -36,10 +36,10 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // The finder in the header (Search, Help me pick) comes with this file, so every chart page has it.
   if (!document.querySelector('link[href^="/find.css"]')) {
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/find.css?v=1'; document.head.appendChild(css);
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/find.css?v=2'; document.head.appendChild(css);
   }
   if (!window.DimauFind && !document.querySelector('script[src^="/find.js"]')) {
-    var find = document.createElement('script'); find.src = '/find.js?v=1'; document.head.appendChild(find);
+    var find = document.createElement('script'); find.src = '/find.js?v=2'; document.head.appendChild(find);
   }
 
   // Ready-to-paste code for one chart, for a plain page or a React app
@@ -119,7 +119,6 @@
         var host = location.origin;
         el.innerHTML =
           '<h2>Use it in an app</h2>' +
-          '<p><b>Best for:</b> ' + esc(t.bestFor) + '</p>' +
           '<div class="code"></div>' +
           '<h3>Data shape</h3><pre>' + esc(t.dataShape) + '</pre>' +
           '<h3>Events</h3><p>' + t.events.map(function (e) { return '<code>' + esc(e) + '</code>'; }).join(' · ') + '</p>' +

@@ -22,5 +22,6 @@ Adding a whole family? Follow `.claude/skills/add-template-family/SKILL.md`: `sc
 3. Add a demo page at `templates/<id>/index.html`. Copy an existing one; the "Use it in an app" panel fills itself from `catalog.json`.
 4. Add the template to `catalog.json`, the `TEMPLATES` map in `v1/dimau-infographics.js`, the `LOADERS` map in `v1/react/DimauInfographic.jsx`, the site navigation, and a card on `index.html`.
 5. Keep the CSS in one `const STYLE = `...`` string added once as `<style id="<prefix>-style">`, then run `node scripts/build-css.cjs` to write `v1/<file>.css` and add the file and its id to `STYLE_IDS` in the loader. This is what lets apps with a strict style policy use it (see README, "Strict style policies").
+   Then fill in `use` in `catalog.json` (everyday name, what it is used for, three areas with an example, why) and run `node scripts/build-chart-uses.mjs`, which writes it on the front page and the chart's own page.
 6. Add it to `PAGES` in `tests/smoke.cjs` with one interaction, then run `npm test`.
 7. Update `TRACKER.md` and open a pull request.
