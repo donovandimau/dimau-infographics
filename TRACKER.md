@@ -7,6 +7,8 @@
 - `sw.js` VERSION `2026-12-27-chart-picture`. No template, option or event in `/v1/` changed. To undo: revert the pull request.
 - Not tried: the live service, Safari, Firefox, a real phone, a real email or link preview.
 
+## 2026-12-27 - Claude - Only named places may run code on the page
+Owner approved on 27 Dec 2026, after the Dimau Bati check. The page rules in `public/_headers` now list where scripts may come from; the browser refuses any other. Who may frame the page is unchanged. Tried on the live site at 390 and 1440 wide before merging: nothing refused. **A script from a new address must be added to that list or it will not run.**
 ## 27 December 2026 - Claude - No more freezing while scrolling the front page
 
 - In the owner's Chrome the front page froze for up to 30 seconds while scrolling. The shared `merchant-tools.js` and `dimau-consistency.js` (from the Volau repo) ask the browser over and over what sits under a point, and each answer meant searching the whole page. The page is long, so it was slow before this week's new look too.
