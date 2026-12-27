@@ -90,6 +90,8 @@ const PAGES = [
       await p.click('.site-head [data-find]');
       await p.fill('.fd-find input', 'zzzz');
       if (!/No chart matches/.test(await p.textContent('.fd-foot p'))) throw new Error('no-match message missing');
+      await p.fill('.fd-find input', '漢字 ???');
+      if (!/No chart matches/.test(await p.textContent('.fd-foot p'))) throw new Error('unreadable search listed charts');
       await p.click('.fd-foot [data-pick]');
       await p.waitForSelector('.fd-pick[open] .fd-stage button');
       await p.click('.fd-pick .fd-x');

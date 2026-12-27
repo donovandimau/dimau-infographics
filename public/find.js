@@ -29,7 +29,8 @@
       });
     });
   }
-  // Name first, then what the chart is for, then the rest. A word counts from its start: "tide" finds "tides", not "bestides".
+  // Name first, then what the chart is for, then the rest. Names are joined words (Tilemap, Loanpath), so a word may sit
+  // anywhere in a name. Everywhere else it counts from its start: "tide" finds "tides", not "bestides".
   function has(text, word) { return (' ' + text).indexOf(' ' + word) >= 0; }
   function one(c, word) {
     if (c.n.indexOf(word) === 0) return 9;
@@ -39,7 +40,7 @@
     return has(c.rest, word) ? 2 : 0;
   }
   function score(c, words) {
-    var total = 0;
+    var total = 0; // nothing readable was typed: no match
     for (var i = 0; i < words.length; i++) {
       var w = words[i], s = one(c, w);
       if (!s && w.length > 3 && /s$/.test(w)) s = one(c, w.slice(0, -1));
@@ -60,7 +61,7 @@
   function search() {
     if (!charts) return;
     var words = plain(input.value).split(' ').filter(Boolean);
-    shown = words.length
+    shown = input.value.trim()
       ? charts.map(function (c) { return { c: c, s: score(c, words) }; }).filter(function (x) { return x.s; })
           .sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); }).map(function (x) { return x.c; })
       : charts.slice();
