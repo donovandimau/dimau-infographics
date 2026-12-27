@@ -140,3 +140,45 @@ test('files are answered before the Worker', () => {
   assert.deepEqual(conf.assets, { directory: './public', binding: 'ASSETS', not_found_handling: 'none' });
   assert.ok(!fs.existsSync(new URL('../public/api', import.meta.url)));
 });
+
+// Red Team, 27 Dec 2026: parts that were right but that no test would have missed.
+test('bars that are all above 0 still start at 0', async () => {
+  const pic = decode(await drawChart(read({ title: 'T', labels: 'a|b', values: '100|50' }), fonts)), runs = [];
+  for (let y = 60; y < HEIGHT; y++) { let n = 0; for (let x = 0; x < WIDTH; x++) if (pic.at(x, y) === '38bdf8') n++; runs.push(n); }
+  const long = Math.max(...runs), half = Math.max(...runs.filter(n => n < long * 0.8));
+  assert.ok(Math.abs(half / long - 0.5) < 0.01, half + ' of ' + long);
+});
+
+test('a line stands at the height of its figures, evenly spaced', async () => {
+  const pic = decode(await drawChart(read({ type: 'line', title: 'T', labels: 'a|b|c', values: '0|20|10' }), fonts));
+  const dots = []; // every dot in the colour of the line, below the band at the top
+  for (let y = 12; y < HEIGHT; y++) for (let x = 0; x < WIDTH; x++) if (pic.at(x, y) === '38bdf8') dots.push([x, y]);
+  const xs = dots.map(d => d[0]), left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...dots.map(d => d[1]));
+  const height = side => { const ys = dots.filter(d => d[0] === side).map(d => d[1]); return ys.reduce((a, b) => a + b, 0) / ys.length; };
+  const peak = dots.filter(d => d[1] === top).map(d => d[0]), first = height(left), last = height(right), high = top + 7; // a mark is 7 dots round its middle
+  assert.ok(first - high > 250, 'the figures use the height of the picture: ' + (first - high));
+  assert.ok(Math.abs((first - last) / (first - high) - 0.5) < 0.02, `10 is half way from 0 to 20: ${first} ${last} ${high}`);
+  assert.ok(Math.abs((peak[0] + peak.at(-1)) / 2 - (left + right) / 2) < 2, 'the middle point is in the middle');
+});
+
+test('a long line ends with its last figure and names points along the way', async () => {
+  const long = first => read({ type: 'line', title: 'T', labels: Array.from({ length: 13 }, (_, i) => 'P' + i).join('|'), values: first + '|0|9|3|3|3|3|3|3|3|3|3|5' });
+  const one = decode(await drawChart(long(1), fonts)), two = decode(await drawChart(long(8), fonts));
+  let ink = 0;
+  for (let y = 100; y < HEIGHT; y++) for (let x = 1118; x < WIDTH; x++) { assert.equal(one.at(x, y), two.at(x, y), 'the figure at the end follows the first value'); if (one.at(x, y) === 'f2f9ff') ink++; }
+  assert.ok(ink > 40, 'the last figure is written');
+  let names = 0;
+  for (let y = 566; y < 590; y++) for (let x = 400; x < 800; x++) if (one.at(x, y) === 'a9c3d8') names++;
+  assert.ok(names > 100, 'names between the first and the last');
+});
+
+test('a kept picture is given only for its own address, and a refusal is not kept', async t => {
+  const kept = new Map(), before = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+  Object.defineProperty(globalThis, 'caches', { configurable: true, value: { default: { match: async k => kept.get(k.url)?.clone(), put: async (k, r) => { kept.set(k.url, r); } } } });
+  t.after(() => { if (before) Object.defineProperty(globalThis, 'caches', before); else delete globalThis.caches; });
+  const bytes = async path => Buffer.from(await (await go(path)).arrayBuffer()).toString('base64'), other = GOOD.replace('18', '19');
+  const a = await bytes(GOOD), b = await bytes(other);
+  assert.notEqual(a, b); assert.equal(kept.size, 2);
+  assert.equal(await bytes(GOOD), a); assert.equal(await bytes(other), b); assert.equal(kept.size, 2);
+  assert.equal((await go(GOOD + '&theme=pink')).status, 400); assert.equal(kept.size, 2);
+});
