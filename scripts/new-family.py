@@ -27,6 +27,7 @@ spec.json:
     "eyebrow": "Energy · paying back",          // small heading on the demo page
     "lede": "When an up-front cost is paid back ...",
     "best": "Solar, efficient appliances ...",  // catalog bestFor, one sentence
+    "use": {"known": "Payback chart", "usedFor": "...", "areas": [{"area": "energy", "example": "..."}, {}, {}], "why": "..."},  // everyday name, job, three areas (ids in catalog.json "areas"), reason
     "data": "PAYBACK_DATA",                     // window.<data> set by sample-data.js
     "flag": {"kind": "example", "text": "A $2,400 solar water heater ..."},
              // or {"kind": "real", "label": "Real data, worked out", "text": "Source and date ..."}
@@ -96,7 +97,7 @@ def main(spec_path):
     for t in T:
         e = {'id': t['id'], 'name': t['name'], 'global': t['global'], 'file': file_, 'status': 'ready', 'shape': t['shape'], 'family': fam,
              'bestFor': t['best'], 'mechanics': t['mechanics'], 'dataShape': t['dataShape'], 'events': t['events'],
-             'demo': '/templates/%s/' % t['id'], 'sample': t['sample'], 'usedBy': []}
+             'demo': '/templates/%s/' % t['id'], 'sample': t['sample'], 'usedBy': [], 'use': t['use']}
         old = next((x for x in c['templates'] if x['id'] == t['id']), None)
         if old: e['usedBy'] = old.get('usedBy', [])
         c['templates'] = [x for x in c['templates'] if x['id'] != t['id']]

@@ -52,8 +52,17 @@ const PAGES = [
       const rows = await p.locator('#subject-counts li').count();
       if (rows < 2) throw new Error('opening chart has ' + rows + ' rows');
       const chartTop = await p.evaluate(() => document.getElementById('subject-counts').getBoundingClientRect().top);
-      const photoTop = await p.evaluate(() => document.querySelector('.study .hero-photo').getBoundingClientRect().top);
-      if (chartTop > photoTop && p.viewportSize().width < 720) throw new Error('photo sits above the opening chart on a phone');
+      // 27 Dec 2026: the photo sits behind the opening words, so it takes no room of its own; on a phone the chart still starts on the first screen
+      const opening = await p.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(), f = box('.study .hero-photo'), h = box('.study-heading'); return { inside: f.top >= h.top - 1 && f.bottom <= h.bottom + 1, chart: box('.study .chart-frame').top + scrollY }; });
+      if (!opening.inside) throw new Error('the photo is outside the opening words');
+      if (chartTop > opening.chart && opening.chart > 780) throw new Error('the opening chart starts below the first screen: ' + opening.chart);
+      // Every chart says what it is used for, where and why; an area lists only the charts used there
+      const facts = await p.evaluate(() => Array.from(document.querySelectorAll('.cu')).filter(c => c.querySelectorAll('li button').length === 3 && c.querySelectorAll(':scope > p').length === 2).length);
+      if (facts < TOTAL) throw new Error('only ' + facts + ' cards say what the chart is used for');
+      await p.click('#area-pills [data-area="health"]');
+      const health = catalog.templates.filter(t => t.use.areas.some(a => a.area === 'health')).length;
+      await p.waitForFunction(n => document.querySelectorAll('#fd-list li').length === n, health, { timeout: 8000 });
+      await p.click('.fd-find .fd-x');
       await p.$eval('[data-metric="chapters"]', b => b.click());
       if (await p.getAttribute('[data-metric="chapters"]', 'aria-pressed') !== 'true') throw new Error('Chapters button did not switch the chart');
       const text = await p.evaluate(() => document.body.innerText);
@@ -83,7 +92,7 @@ const PAGES = [
       await p.reload();
       await p.waitForFunction(() => document.querySelectorAll('[data-di-template]').length === 33, null, { timeout: 8000 });
       // 27 Dec 2026: search and Help me pick in the header; only the apps that use a chart are listed, the rest is folded
-      for (const [word, want] of [['loan', 'Loanpath'], ['tide', 'Tidecurve'], ['budget', 'Budgetplan'], ['timeline', 'Swimlane'], ['pie', 'Donut'], ['map', 'Tilemap']]) {
+      for (const [word, want] of [['loan', 'Loanpath'], ['tide', 'Tidecurve'], ['budget', 'Budgetplan'], ['timeline', 'Swimlane'], ['pie', 'Donut'], ['map', 'Tilemap'], ['sankey', 'Flowbank'], ['treemap', 'Mosaic']]) {
         await p.keyboard.press('Control+k');
         await p.waitForSelector('#fd-list li');
         await p.fill('.fd-find input', word);

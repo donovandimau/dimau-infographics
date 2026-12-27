@@ -139,6 +139,88 @@
       "since": "1.1"
     }
   ],
+  "areas": [
+    {
+      "id": "money",
+      "label": "Money"
+    },
+    {
+      "id": "business",
+      "label": "Business"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "government",
+      "label": "Government"
+    },
+    {
+      "id": "community",
+      "label": "Community"
+    },
+    {
+      "id": "home",
+      "label": "Home and family"
+    },
+    {
+      "id": "work",
+      "label": "Work and teams"
+    },
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "technology",
+      "label": "Technology"
+    },
+    {
+      "id": "media",
+      "label": "Media and research"
+    },
+    {
+      "id": "history",
+      "label": "History and culture"
+    },
+    {
+      "id": "land",
+      "label": "Land and property"
+    },
+    {
+      "id": "travel",
+      "label": "Travel and transport"
+    },
+    {
+      "id": "weather",
+      "label": "Weather and emergencies"
+    },
+    {
+      "id": "energy",
+      "label": "Energy and water"
+    },
+    {
+      "id": "farming",
+      "label": "Farming"
+    },
+    {
+      "id": "sea",
+      "label": "Fishing and sea"
+    },
+    {
+      "id": "food",
+      "label": "Food"
+    },
+    {
+      "id": "sport",
+      "label": "Sport"
+    }
+  ],
   "templates": [
     {
       "id": "lanternfield",
@@ -170,7 +252,26 @@
       ],
       "demo": "/templates/lanternfield/",
       "sample": "How a city works: 56 systems and 94 links (illustrative)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Network map",
+        "usedFor": "Show how dozens of topics, teams or systems connect, and let people explore the links.",
+        "areas": [
+          {
+            "area": "technology",
+            "example": "which systems depend on each other"
+          },
+          {
+            "area": "government",
+            "example": "which ministry handles what"
+          },
+          {
+            "area": "education",
+            "example": "how topics in a course link up"
+          }
+        ],
+        "why": "A list hides connections. The lantern keeps a crowded network readable by enlarging only the part you are looking at."
+      }
     },
     {
       "id": "tidepool",
@@ -193,7 +294,26 @@
       ],
       "demo": "/templates/tidepool/",
       "sample": "A fortnight's pay in FJD (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Budget balancer",
+        "usedFor": "Move money or time between a fixed set of pots and see what each choice costs the others.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "splitting a fortnight's pay"
+          },
+          {
+            "area": "government",
+            "example": "sharing out a department budget"
+          },
+          {
+            "area": "projects",
+            "example": "moving staff hours between jobs"
+          }
+        ],
+        "why": "The total stays put, so raising one pot visibly drains the rest. People feel the trade-off without doing the sums."
+      }
     },
     {
       "id": "strata",
@@ -216,7 +336,26 @@
       ],
       "demo": "/templates/strata/",
       "sample": "FijiLearn catalogue: 9 subjects, 40 courses, 109 chapters (real data, 11 Nov 2026)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Drill-down layers",
+        "usedFor": "Open up a big total level by level: subject, then course, then chapter.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "a course catalogue"
+          },
+          {
+            "area": "money",
+            "example": "spending by category, then by shop"
+          },
+          {
+            "area": "work",
+            "example": "a workforce by division and team"
+          }
+        ],
+        "why": "It shows size and structure together, and the depth gauge stops people getting lost on the way down."
+      }
     },
     {
       "id": "riverline",
@@ -239,7 +378,26 @@
       ],
       "demo": "/templates/riverline/",
       "sample": "Fiji through time: 23 dated events from c. 1000 BCE to 2022",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Timeline river",
+        "usedFor": "Show when events bunched together and when things went quiet.",
+        "areas": [
+          {
+            "area": "history",
+            "example": "a country or village history"
+          },
+          {
+            "area": "projects",
+            "example": "a project log"
+          },
+          {
+            "area": "media",
+            "example": "how a news story unfolded"
+          }
+        ],
+        "why": "On a plain timeline busy years become a pile of labels. Here the river widens for them and spreads them apart."
+      }
     },
     {
       "id": "switchback",
@@ -278,7 +436,26 @@
           "app": "platform-fiji-museum",
           "since": "2026-11-12"
         }
-      ]
+      ],
+      "use": {
+        "known": "Vertical timeline",
+        "usedFor": "Tell a history or case in order, one event after another.",
+        "areas": [
+          {
+            "area": "history",
+            "example": "a museum story"
+          },
+          {
+            "area": "business",
+            "example": "a company's milestones"
+          },
+          {
+            "area": "education",
+            "example": "a lesson read from top to bottom"
+          }
+        ],
+        "why": "It reads like a page and suits a phone, so long stories stay easy to follow."
+      }
     },
     {
       "id": "swimlane",
@@ -305,7 +482,26 @@
       ],
       "demo": "/templates/swimlane/",
       "sample": "Fiji through time: dated events plus spans",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Swimlane timeline",
+        "usedFor": "Compare several threads that ran at the same time.",
+        "areas": [
+          {
+            "area": "history",
+            "example": "politics, trade and faith side by side"
+          },
+          {
+            "area": "projects",
+            "example": "work by department"
+          },
+          {
+            "area": "home",
+            "example": "branches of a family"
+          }
+        ],
+        "why": "Each thread keeps its own lane, so overlaps and gaps show at a glance."
+      }
     },
     {
       "id": "roadmap",
@@ -331,7 +527,26 @@
       ],
       "demo": "/templates/roadmap/",
       "sample": "Adding a template to an app (example plan)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Gantt chart",
+        "usedFor": "Plan tasks with start dates, end dates and things that must finish first.",
+        "areas": [
+          {
+            "area": "projects",
+            "example": "a building job"
+          },
+          {
+            "area": "business",
+            "example": "a product launch"
+          },
+          {
+            "area": "government",
+            "example": "a public works programme"
+          }
+        ],
+        "why": "Drag one task and everything waiting on it moves, so you see the real cost of a delay before it happens."
+      }
     },
     {
       "id": "waypath",
@@ -365,7 +580,26 @@
           "app": "platform-qele",
           "since": "2026-11-12"
         }
-      ]
+      ],
+      "use": {
+        "known": "Journey map",
+        "usedFor": "Walk someone through the stages of a process from start to finish.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "a learning path"
+          },
+          {
+            "area": "work",
+            "example": "a new starter's first month"
+          },
+          {
+            "area": "government",
+            "example": "steps in an application"
+          }
+        ],
+        "why": "A road with stops feels finishable. People see where they are and what comes next."
+      }
     },
     {
       "id": "stagepath",
@@ -395,7 +629,26 @@
       "demo": "/templates/stagepath/",
       "sample": "The Vanua OS lease journey (real steps and usual days)",
       "usedBy": [],
-      "since": "1.23"
+      "since": "1.23",
+      "use": {
+        "known": "Process stages with owners",
+        "usedFor": "Show who holds each step of a process and how long it usually takes.",
+        "areas": [
+          {
+            "area": "land",
+            "example": "a land lease application"
+          },
+          {
+            "area": "government",
+            "example": "a permit or licence"
+          },
+          {
+            "area": "travel",
+            "example": "clearing goods through customs"
+          }
+        ],
+        "why": "It answers the two questions people always ask: who has it now, and how long will it take?"
+      }
     },
     {
       "id": "rankrace",
@@ -418,7 +671,26 @@
       ],
       "demo": "/templates/rankrace/",
       "sample": "Market stall sales by product (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Bar chart race",
+        "usedFor": "Show how a ranking changed over the months or years.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "best-selling products"
+          },
+          {
+            "area": "travel",
+            "example": "busiest routes"
+          },
+          {
+            "area": "sport",
+            "example": "a season's points table"
+          }
+        ],
+        "why": "Movement makes overtaking obvious. A still table only shows who is ahead today."
+      }
     },
     {
       "id": "peoplegrid",
@@ -442,7 +714,26 @@
       ],
       "demo": "/templates/peoplegrid/",
       "sample": "FijiLearn chapters by subject (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Unit chart",
+        "usedFor": "Turn a percentage into countable squares or people.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "how many in 100 have a condition"
+          },
+          {
+            "area": "community",
+            "example": "households with clean water"
+          },
+          {
+            "area": "education",
+            "example": "pupils who passed"
+          }
+        ],
+        "why": "Most people picture 7 out of 100 more easily than 7%. Counting makes a share real."
+      }
     },
     {
       "id": "guessline",
@@ -465,7 +756,26 @@
       ],
       "demo": "/templates/guessline/",
       "sample": "Savings growth over 10 years (calculated)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Draw-your-guess line",
+        "usedFor": "Ask people to draw what they think happened, then reveal the real line.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "a maths or economics lesson"
+          },
+          {
+            "area": "money",
+            "example": "how savings grow"
+          },
+          {
+            "area": "media",
+            "example": "testing beliefs about prices"
+          }
+        ],
+        "why": "Guessing first makes people care about the answer, so the surprise is remembered."
+      }
     },
     {
       "id": "flowbank",
@@ -488,7 +798,26 @@
       ],
       "demo": "/templates/flowbank/",
       "sample": "Where a fortnight’s pay goes (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Sankey diagram",
+        "usedFor": "Follow an amount from where it comes from to where it ends up.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "income into bills and savings"
+          },
+          {
+            "area": "energy",
+            "example": "fuel into power and waste"
+          },
+          {
+            "area": "government",
+            "example": "where a budget is spent"
+          }
+        ],
+        "why": "Line width equals amount, so the biggest flows and the leaks stand out straight away."
+      }
     },
     {
       "id": "ledger",
@@ -513,7 +842,26 @@
       ],
       "demo": "/templates/ledger/",
       "sample": "Every FijiLearn course (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Interactive table",
+        "usedFor": "Look up, sort and compare exact figures.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "a price list"
+          },
+          {
+            "area": "community",
+            "example": "a directory of services"
+          },
+          {
+            "area": "education",
+            "example": "every course on offer"
+          }
+        ],
+        "why": "When people need the precise number, a table beats a chart. Bars in the cells still show size at a glance."
+      }
     },
     {
       "id": "storyscroll",
@@ -536,7 +884,26 @@
       ],
       "demo": "/templates/storyscroll/",
       "sample": "The FijiLearn catalogue in five steps (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Scroll story",
+        "usedFor": "Explain one finding step by step as the reader scrolls.",
+        "areas": [
+          {
+            "area": "media",
+            "example": "a news explainer"
+          },
+          {
+            "area": "business",
+            "example": "an annual review"
+          },
+          {
+            "area": "health",
+            "example": "a public health report"
+          }
+        ],
+        "why": "The chart stays still while the words move on, so nobody has to jump between text and picture."
+      }
     },
     {
       "id": "tilemap",
@@ -558,7 +925,26 @@
       ],
       "demo": "/templates/tilemap/",
       "sample": "Provinces of Fiji by division (real)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Tile grid map",
+        "usedFor": "Compare results by province, district or island.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "results for each province"
+          },
+          {
+            "area": "health",
+            "example": "clinic coverage by district"
+          },
+          {
+            "area": "education",
+            "example": "pass rates by region"
+          }
+        ],
+        "why": "Every place gets the same space. On a true map a small island would be too tiny to see or tap."
+      }
     },
     {
       "id": "mosaic",
@@ -582,7 +968,26 @@
       ],
       "demo": "/templates/mosaic/",
       "sample": "FijiLearn subjects and courses (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Treemap",
+        "usedFor": "Show what a total is made of, and what each part is made of.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "investments by type and company"
+          },
+          {
+            "area": "business",
+            "example": "stock by department"
+          },
+          {
+            "area": "technology",
+            "example": "what is filling a disk"
+          }
+        ],
+        "why": "It fits many parts into one small space, and the largest blocks catch the eye first."
+      }
     },
     {
       "id": "duel",
@@ -606,7 +1011,26 @@
       ],
       "demo": "/templates/duel/",
       "sample": "FijiLearn subjects compared (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Head-to-head comparison",
+        "usedFor": "Put two options side by side on the same measures.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "one plan against another"
+          },
+          {
+            "area": "sport",
+            "example": "two players or teams"
+          },
+          {
+            "area": "land",
+            "example": "two homes on a shortlist"
+          }
+        ],
+        "why": "It names a winner on every row, so people can see where each option is stronger."
+      }
     },
     {
       "id": "almanac",
@@ -629,7 +1053,26 @@
       ],
       "demo": "/templates/almanac/",
       "sample": "Daily study minutes (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Calendar heatmap",
+        "usedFor": "Show which days something happened, across a whole year.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "attendance or study days"
+          },
+          {
+            "area": "health",
+            "example": "exercise or medicine taken"
+          },
+          {
+            "area": "business",
+            "example": "daily sales"
+          }
+        ],
+        "why": "Habits, streaks and missed weeks jump out. A monthly total hides all three."
+      }
     },
     {
       "id": "goalmeter",
@@ -651,7 +1094,26 @@
       ],
       "demo": "/templates/goalmeter/",
       "sample": "Village water tank fund (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Fundraising thermometer",
+        "usedFor": "Show progress to a target and when it should be reached.",
+        "areas": [
+          {
+            "area": "community",
+            "example": "a village water tank appeal"
+          },
+          {
+            "area": "money",
+            "example": "a savings goal"
+          },
+          {
+            "area": "sport",
+            "example": "a club raising money for kit"
+          }
+        ],
+        "why": "A visible gap encourages people to help close it, and the projected date keeps the plan honest."
+      }
     },
     {
       "id": "dayclock",
@@ -675,7 +1137,26 @@
       ],
       "demo": "/templates/dayclock/",
       "sample": "A school day, a market day and a Sunday (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "24-hour clock chart",
+        "usedFor": "Show how a day is spent, hour by hour.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "shift patterns"
+          },
+          {
+            "area": "home",
+            "example": "a family routine"
+          },
+          {
+            "area": "business",
+            "example": "when a shop is busiest"
+          }
+        ],
+        "why": "Days go round, so a clock face shows night and early morning joined up instead of cut in two."
+      }
     },
     {
       "id": "dropoff",
@@ -698,7 +1179,26 @@
       ],
       "demo": "/templates/dropoff/",
       "sample": "Sign-ups to an app (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Funnel chart",
+        "usedFor": "Find the step where most people give up.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "visitors who become buyers"
+          },
+          {
+            "area": "government",
+            "example": "applications started and finished"
+          },
+          {
+            "area": "technology",
+            "example": "app sign-ups"
+          }
+        ],
+        "why": "It points to the one step worth fixing first instead of guessing."
+      }
     },
     {
       "id": "quadrant",
@@ -722,7 +1222,26 @@
       ],
       "demo": "/templates/quadrant/",
       "sample": "Village project ideas (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "2 by 2 matrix",
+        "usedFor": "Sort ideas by two things, such as effort and impact.",
+        "areas": [
+          {
+            "area": "projects",
+            "example": "which jobs to do first"
+          },
+          {
+            "area": "community",
+            "example": "choosing village projects"
+          },
+          {
+            "area": "business",
+            "example": "planning new products"
+          }
+        ],
+        "why": "Placing an idea in a box forces a decision, and the quick wins become clear to the whole group."
+      }
     },
     {
       "id": "slope",
@@ -746,7 +1265,26 @@
       ],
       "demo": "/templates/slope/",
       "sample": "Market prices, January and June (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Slope chart",
+        "usedFor": "Compare two points in time for many items.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "prices in January and June"
+          },
+          {
+            "area": "education",
+            "example": "results this year and last"
+          },
+          {
+            "area": "health",
+            "example": "rates before and after a campaign"
+          }
+        ],
+        "why": "The angle does the talking: steep lines changed most, and lines that cross swapped places."
+      }
     },
     {
       "id": "pathfinder",
@@ -781,7 +1319,26 @@
           "app": "platform-qele",
           "since": "2026-11-12"
         }
-      ]
+      ],
+      "use": {
+        "known": "Decision tree",
+        "usedFor": "Ask a few questions and lead people to the right answer.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "am I eligible?"
+          },
+          {
+            "area": "technology",
+            "example": "fault finding"
+          },
+          {
+            "area": "land",
+            "example": "which kind of lease applies to me"
+          }
+        ],
+        "why": "People only read what applies to them, which is far quicker than a long page of rules."
+      }
     },
     {
       "id": "radar",
@@ -805,7 +1362,26 @@
       ],
       "demo": "/templates/radar/",
       "sample": "FijiLearn subjects (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Radar or spider chart",
+        "usedFor": "Compare the overall shape of things across five to eight measures.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "a player's strengths"
+          },
+          {
+            "area": "work",
+            "example": "a skills profile"
+          },
+          {
+            "area": "education",
+            "example": "strengths by subject"
+          }
+        ],
+        "why": "Shape is quick to recognise: a round one is balanced and a spiky one is lopsided. Use bars when exact values matter."
+      }
     },
     {
       "id": "pyramid",
@@ -829,7 +1405,26 @@
       ],
       "demo": "/templates/pyramid/",
       "sample": "People by age group (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Population pyramid",
+        "usedFor": "Compare two groups across the same rows, such as age bands.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "population by age and sex"
+          },
+          {
+            "area": "work",
+            "example": "men and women by grade"
+          },
+          {
+            "area": "health",
+            "example": "cases by age"
+          }
+        ],
+        "why": "Back to back, any imbalance shows as one side sticking out further than the other."
+      }
     },
     {
       "id": "factwall",
@@ -857,7 +1452,26 @@
           "app": "platform-qele",
           "since": "2026-11-12"
         }
-      ]
+      ],
+      "use": {
+        "known": "Big number panel",
+        "usedFor": "Put the few figures that matter most at the top.",
+        "areas": [
+          {
+            "area": "community",
+            "example": "a charity impact report"
+          },
+          {
+            "area": "business",
+            "example": "a year at a glance"
+          },
+          {
+            "area": "government",
+            "example": "headline statistics"
+          }
+        ],
+        "why": "Busy readers may look at nothing else, so the main facts need to land in seconds."
+      }
     },
     {
       "id": "swarm",
@@ -881,7 +1495,26 @@
       ],
       "demo": "/templates/swarm/",
       "sample": "Test scores of three classes (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Beeswarm plot",
+        "usedFor": "Show every single result and how the results spread out.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "test scores by class"
+          },
+          {
+            "area": "business",
+            "example": "what people paid"
+          },
+          {
+            "area": "health",
+            "example": "waiting times by patient"
+          }
+        ],
+        "why": "An average hides the extremes. With one dot each, you see clusters and outliers for yourself."
+      }
     },
     {
       "id": "scatter",
@@ -905,7 +1538,26 @@
       ],
       "demo": "/templates/scatter/",
       "sample": "Villages by distance and income (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Scatter plot",
+        "usedFor": "Check whether two things rise and fall together.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "study hours and results"
+          },
+          {
+            "area": "land",
+            "example": "size and sale price"
+          },
+          {
+            "area": "health",
+            "example": "age and blood pressure"
+          }
+        ],
+        "why": "It is the standard way to spot a link between two measures. It shows a pattern, not a cause."
+      }
     },
     {
       "id": "heatgrid",
@@ -930,7 +1582,26 @@
       ],
       "demo": "/templates/heatgrid/",
       "sample": "App use by day and hour (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Heatmap",
+        "usedFor": "Find the hot spots in a table of numbers.",
+        "areas": [
+          {
+            "area": "technology",
+            "example": "app use by day and hour"
+          },
+          {
+            "area": "work",
+            "example": "when calls come in"
+          },
+          {
+            "area": "business",
+            "example": "sales by product and month"
+          }
+        ],
+        "why": "Colour finds the busiest cells in a second, where rows of numbers take minutes to read."
+      }
     },
     {
       "id": "bridge",
@@ -954,7 +1625,26 @@
       ],
       "demo": "/templates/bridge/",
       "sample": "A household’s month (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Waterfall chart",
+        "usedFor": "Explain how you got from a starting figure to a final one.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "pay in, bills out, what is left"
+          },
+          {
+            "area": "business",
+            "example": "revenue down to profit"
+          },
+          {
+            "area": "government",
+            "example": "why a budget changed"
+          }
+        ],
+        "why": "Each step shows what added and what took away, so the final figure is no longer a mystery."
+      }
     },
     {
       "id": "overlap",
@@ -977,7 +1667,26 @@
       ],
       "demo": "/templates/overlap/",
       "sample": "How adults handle money (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Venn diagram",
+        "usedFor": "Show who or what belongs to more than one group.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "customers who use several services"
+          },
+          {
+            "area": "health",
+            "example": "patients with two conditions"
+          },
+          {
+            "area": "media",
+            "example": "survey answers that overlap"
+          }
+        ],
+        "why": "Counting groups separately counts people twice. The overlap shows who is shared."
+      }
     },
     {
       "id": "flashdeck",
@@ -1003,7 +1712,26 @@
       ],
       "demo": "/templates/flashdeck/",
       "sample": "Everyday Fijian words (real vocabulary)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Flashcards",
+        "usedFor": "Learn words and facts by testing yourself.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "vocabulary and formulas"
+          },
+          {
+            "area": "history",
+            "example": "Fijian words and meanings"
+          },
+          {
+            "area": "travel",
+            "example": "road signs"
+          }
+        ],
+        "why": "Pulling an answer from memory makes it stick better than reading it again."
+      }
     },
     {
       "id": "quizline",
@@ -1027,7 +1755,26 @@
       ],
       "demo": "/templates/quizline/",
       "sample": "Reading charts (example quiz)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Explained quiz",
+        "usedFor": "Check what someone understood and explain each answer.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "the end of a lesson"
+          },
+          {
+            "area": "work",
+            "example": "safety training"
+          },
+          {
+            "area": "health",
+            "example": "first aid refreshers"
+          }
+        ],
+        "why": "Explaining the answer straight away corrects a mistake before it settles in."
+      }
     },
     {
       "id": "hotspot",
@@ -1050,7 +1797,26 @@
       ],
       "demo": "/templates/hotspot/",
       "sample": "Collecting rainwater (example diagram)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Labelled diagram",
+        "usedFor": "Let people tap the parts of a picture to learn what each one does.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "parts of a plant or the body"
+          },
+          {
+            "area": "technology",
+            "example": "how a machine works"
+          },
+          {
+            "area": "energy",
+            "example": "a rainwater system"
+          }
+        ],
+        "why": "The label sits on the part it describes, so nobody matches numbers to a key."
+      }
     },
     {
       "id": "checklist",
@@ -1080,7 +1846,26 @@
           "app": "platform-bulacars",
           "since": "2026-11-12"
         }
-      ]
+      ],
+      "use": {
+        "known": "Checklist",
+        "usedFor": "Make sure every step of a task is done.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "opening up or closing down"
+          },
+          {
+            "area": "weather",
+            "example": "cyclone season preparation"
+          },
+          {
+            "area": "government",
+            "example": "papers needed for an application"
+          }
+        ],
+        "why": "Pilots and surgeons use checklists because memory fails under pressure. Ticking also shows what is left."
+      }
     },
     {
       "id": "scaleup",
@@ -1103,7 +1888,26 @@
       ],
       "demo": "/templates/scaleup/",
       "sample": "FijiLearn chapters per subject (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Proportional circles",
+        "usedFor": "Make very different sizes easy to picture.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "one budget against another"
+          },
+          {
+            "area": "land",
+            "example": "the area of two islands"
+          },
+          {
+            "area": "education",
+            "example": "planets, animals or numbers"
+          }
+        ],
+        "why": "Two circles side by side give a feel for \"ten times bigger\" that digits do not."
+      }
     },
     {
       "id": "sorter",
@@ -1127,7 +1931,26 @@
       ],
       "demo": "/templates/sorter/",
       "sample": "Fijian words by group (real vocabulary)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Sorting exercise",
+        "usedFor": "Practise putting things into the right group.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "words by type"
+          },
+          {
+            "area": "community",
+            "example": "which waste goes in which bin"
+          },
+          {
+            "area": "food",
+            "example": "foods by food group"
+          }
+        ],
+        "why": "Deciding where something belongs teaches the rule, not just the answer."
+      }
     },
     {
       "id": "loanpath",
@@ -1150,7 +1973,26 @@
       ],
       "demo": "/templates/loanpath/",
       "sample": "A personal loan (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Loan repayment chart",
+        "usedFor": "See what a loan really costs and what paying extra would save.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "a personal or car loan"
+          },
+          {
+            "area": "land",
+            "example": "a home loan"
+          },
+          {
+            "area": "education",
+            "example": "fees paid on credit"
+          }
+        ],
+        "why": "A monthly figure hides the interest. This shows the total, and how early payments shrink it."
+      }
     },
     {
       "id": "savegrow",
@@ -1173,7 +2015,26 @@
       ],
       "demo": "/templates/savegrow/",
       "sample": "Saving for a goal (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Savings growth chart",
+        "usedFor": "See how regular saving adds up year by year.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "a retirement or emergency fund"
+          },
+          {
+            "area": "community",
+            "example": "a savings club"
+          },
+          {
+            "area": "home",
+            "example": "a wedding or school fund"
+          }
+        ],
+        "why": "It separates what you put in from what growth added, so starting early makes visible sense."
+      }
     },
     {
       "id": "countdown",
@@ -1196,7 +2057,26 @@
       ],
       "demo": "/templates/countdown/",
       "sample": "Until the end of the year (real dates)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Countdown timer",
+        "usedFor": "Show how long is left and what must happen before then.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "exam dates"
+          },
+          {
+            "area": "projects",
+            "example": "launch day"
+          },
+          {
+            "area": "community",
+            "example": "a big event"
+          }
+        ],
+        "why": "A date feels far off. Days left, with milestones, gets people moving."
+      }
     },
     {
       "id": "pollbar",
@@ -1219,7 +2099,26 @@
       ],
       "demo": "/templates/pollbar/",
       "sample": "Which lesson next? (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Poll results",
+        "usedFor": "Ask a question and show the answers as they come in.",
+        "areas": [
+          {
+            "area": "community",
+            "example": "what a village should fund next"
+          },
+          {
+            "area": "education",
+            "example": "a class vote"
+          },
+          {
+            "area": "media",
+            "example": "reader opinion"
+          }
+        ],
+        "why": "People see their vote counted, which brings more of them into the decision."
+      }
     },
     {
       "id": "rankit",
@@ -1243,7 +2142,26 @@
       ],
       "demo": "/templates/rankit/",
       "sample": "What matters in a data plan (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Ranking exercise",
+        "usedFor": "Ask people to put choices in order and compare with everyone else.",
+        "areas": [
+          {
+            "area": "projects",
+            "example": "setting priorities"
+          },
+          {
+            "area": "community",
+            "example": "community needs"
+          },
+          {
+            "area": "business",
+            "example": "what customers value most"
+          }
+        ],
+        "why": "When everything is marked important, nothing is. Ordering makes people choose."
+      }
     },
     {
       "id": "opinion",
@@ -1267,7 +2185,26 @@
       ],
       "demo": "/templates/opinion/",
       "sample": "Learner survey (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Agree-disagree survey bars",
+        "usedFor": "Show how strongly people agree or disagree with several statements.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "a staff survey"
+          },
+          {
+            "area": "education",
+            "example": "course feedback"
+          },
+          {
+            "area": "government",
+            "example": "a public consultation"
+          }
+        ],
+        "why": "Agreement goes one way and disagreement the other, so the balance of opinion is plain without averages."
+      }
     },
     {
       "id": "dial",
@@ -1291,7 +2228,26 @@
       ],
       "demo": "/templates/dial/",
       "sample": "Water tank level (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Gauge",
+        "usedFor": "Show whether one reading is low, normal or too high.",
+        "areas": [
+          {
+            "area": "energy",
+            "example": "water left in a tank"
+          },
+          {
+            "area": "health",
+            "example": "a blood pressure reading"
+          },
+          {
+            "area": "technology",
+            "example": "storage used"
+          }
+        ],
+        "why": "Coloured zones say if action is needed, even to someone who does not know the normal range."
+      }
     },
     {
       "id": "statusboard",
@@ -1315,7 +2271,26 @@
       ],
       "demo": "/templates/statusboard/",
       "sample": "A learning service, 30 days (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Status page",
+        "usedFor": "Show what is working now and how reliable it has been.",
+        "areas": [
+          {
+            "area": "technology",
+            "example": "apps and websites"
+          },
+          {
+            "area": "energy",
+            "example": "power and water supply"
+          },
+          {
+            "area": "travel",
+            "example": "ferry or bus services"
+          }
+        ],
+        "why": "It answers \"is it just me?\" and saves a flood of calls when something breaks."
+      }
     },
     {
       "id": "sparkgrid",
@@ -1339,7 +2314,26 @@
       ],
       "demo": "/templates/sparkgrid/",
       "sample": "Market stall sales (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Small multiples",
+        "usedFor": "Scan many small trends at once.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "sales for every product"
+          },
+          {
+            "area": "education",
+            "example": "attendance by class"
+          },
+          {
+            "area": "money",
+            "example": "prices of many items"
+          }
+        ],
+        "why": "Thirty lines on one chart is a tangle. Thirty tiny charts let you find the odd one out."
+      }
     },
     {
       "id": "treeline",
@@ -1373,7 +2367,26 @@
           "app": "platform-qele",
           "since": "2026-11-12"
         }
-      ]
+      ],
+      "use": {
+        "known": "Tree outline",
+        "usedFor": "Open and close a long list with sections inside sections.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "laws and policy documents"
+          },
+          {
+            "area": "technology",
+            "example": "a site map or folders"
+          },
+          {
+            "area": "education",
+            "example": "a course outline"
+          }
+        ],
+        "why": "People see the whole shape first and open only the branch they need."
+      }
     },
     {
       "id": "monthview",
@@ -1398,7 +2411,26 @@
       ],
       "demo": "/templates/monthview/",
       "sample": "Community events (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Month calendar",
+        "usedFor": "Show what is happening on which day.",
+        "areas": [
+          {
+            "area": "community",
+            "example": "village and church events"
+          },
+          {
+            "area": "education",
+            "example": "term dates"
+          },
+          {
+            "area": "business",
+            "example": "market days and bookings"
+          }
+        ],
+        "why": "Everyone already knows how to read a calendar, and empty days are as clear as busy ones."
+      }
     },
     {
       "id": "slotgrid",
@@ -1422,7 +2454,26 @@
       ],
       "demo": "/templates/slotgrid/",
       "sample": "Clinic appointments (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Booking grid",
+        "usedFor": "Let people pick a free time.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "clinic appointments"
+          },
+          {
+            "area": "travel",
+            "example": "seats on a ferry"
+          },
+          {
+            "area": "education",
+            "example": "tutoring sessions"
+          }
+        ],
+        "why": "Free and taken times sit side by side, so there is no back and forth to find a slot."
+      }
     },
     {
       "id": "stackbar",
@@ -1447,7 +2498,26 @@
       ],
       "demo": "/templates/stackbar/",
       "sample": "FijiLearn courses by length (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "100% stacked bar",
+        "usedFor": "Compare what different groups are made of.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "product mix by shop"
+          },
+          {
+            "area": "media",
+            "example": "survey answers by age"
+          },
+          {
+            "area": "money",
+            "example": "how households split spending"
+          }
+        ],
+        "why": "Every bar is the same length, so you compare the mix fairly even when the groups differ in size."
+      }
     },
     {
       "id": "featuregrid",
@@ -1472,7 +2542,26 @@
       ],
       "demo": "/templates/featuregrid/",
       "sample": "Ways to use this library (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Comparison table",
+        "usedFor": "Check which option has which features.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "plans and prices"
+          },
+          {
+            "area": "technology",
+            "example": "phones or software"
+          },
+          {
+            "area": "community",
+            "example": "services on offer"
+          }
+        ],
+        "why": "Hiding the rows that match leaves only the differences, which is what people decide on."
+      }
     },
     {
       "id": "ringflow",
@@ -1495,7 +2584,26 @@
       ],
       "demo": "/templates/ringflow/",
       "sample": "Moves between places (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Chord diagram",
+        "usedFor": "Show movement in both directions between groups.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "people moving between regions"
+          },
+          {
+            "area": "business",
+            "example": "trade between countries"
+          },
+          {
+            "area": "money",
+            "example": "transfers between accounts"
+          }
+        ],
+        "why": "One ring holds every pair, so two-way traffic and one-sided links stand out."
+      }
     },
     {
       "id": "bumpline",
@@ -1518,7 +2626,26 @@
       ],
       "demo": "/templates/bumpline/",
       "sample": "Market stall bestsellers (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Bump chart",
+        "usedFor": "Follow who moved up and down a ranking.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "league positions by week"
+          },
+          {
+            "area": "business",
+            "example": "top products by month"
+          },
+          {
+            "area": "education",
+            "example": "most popular subjects"
+          }
+        ],
+        "why": "It drops the amounts and keeps the positions, so overtaking is the story."
+      }
     },
     {
       "id": "spiral",
@@ -1542,7 +2669,26 @@
       ],
       "demo": "/templates/spiral/",
       "sample": "Monthly rainfall (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Spiral chart",
+        "usedFor": "Check whether something repeats at the same time every year.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "rainfall by month"
+          },
+          {
+            "area": "health",
+            "example": "flu or dengue seasons"
+          },
+          {
+            "area": "travel",
+            "example": "visitor numbers"
+          }
+        ],
+        "why": "Each turn is one year, so the same months line up and a season shows as a band."
+      }
     },
     {
       "id": "streamgraph",
@@ -1566,7 +2712,26 @@
       ],
       "demo": "/templates/streamgraph/",
       "sample": "This library, release by release (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Streamgraph",
+        "usedFor": "Show the rise and fall of many categories over a long time.",
+        "areas": [
+          {
+            "area": "media",
+            "example": "topics in the news"
+          },
+          {
+            "area": "business",
+            "example": "sales by product line"
+          },
+          {
+            "area": "history",
+            "example": "styles or trades over the years"
+          }
+        ],
+        "why": "It gives a feel for which parts swelled and shrank. Use an area chart when exact totals matter."
+      }
     },
     {
       "id": "weighscore",
@@ -1590,7 +2755,26 @@
       ],
       "demo": "/templates/weighscore/",
       "sample": "Choosing a data plan (example figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Weighted decision matrix",
+        "usedFor": "Choose between options when several things matter in different amounts.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "picking a supplier"
+          },
+          {
+            "area": "education",
+            "example": "choosing a school"
+          },
+          {
+            "area": "government",
+            "example": "scoring tenders"
+          }
+        ],
+        "why": "It puts your priorities on the table. Change one and watch whether the winner still wins."
+      }
     },
     {
       "id": "routeline",
@@ -1613,7 +2797,26 @@
       ],
       "demo": "/templates/routeline/",
       "sample": "A morning bus run (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Route line",
+        "usedFor": "Show stops in order, times, and where the vehicle is now.",
+        "areas": [
+          {
+            "area": "travel",
+            "example": "bus and ferry runs"
+          },
+          {
+            "area": "business",
+            "example": "a delivery round"
+          },
+          {
+            "area": "education",
+            "example": "school pick-ups"
+          }
+        ],
+        "why": "Passengers care about stops and times, not street shapes, so a straight line is quicker to read than a map."
+      }
     },
     {
       "id": "levelup",
@@ -1638,7 +2841,26 @@
       ],
       "demo": "/templates/levelup/",
       "sample": "Learner levels (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Progress levels",
+        "usedFor": "Show how far someone has come and what the next level unlocks.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "learning apps"
+          },
+          {
+            "area": "business",
+            "example": "loyalty schemes"
+          },
+          {
+            "area": "work",
+            "example": "training grades"
+          }
+        ],
+        "why": "A next step within reach keeps people going better than one distant goal."
+      }
     },
     {
       "id": "orgchart",
@@ -1662,7 +2884,26 @@
       ],
       "demo": "/templates/orgchart/",
       "sample": "A school committee (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Organisation chart",
+        "usedFor": "Show who reports to whom.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "teams and managers"
+          },
+          {
+            "area": "government",
+            "example": "departments and offices"
+          },
+          {
+            "area": "community",
+            "example": "a committee or club"
+          }
+        ],
+        "why": "New people find the right person without asking around, and gaps in cover show up."
+      }
     },
     {
       "id": "numberline",
@@ -1686,7 +2927,26 @@
       ],
       "demo": "/templates/numberline/",
       "sample": "From a cup of tea to a school (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Log scale number line",
+        "usedFor": "Place tiny and huge amounts on one line.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "a cup of tea up to a new school"
+          },
+          {
+            "area": "education",
+            "example": "atoms up to planets"
+          },
+          {
+            "area": "land",
+            "example": "a section up to an island"
+          }
+        ],
+        "why": "An ordinary scale squashes small amounts to nothing. This one gives every size its own room."
+      }
     },
     {
       "id": "glossary",
@@ -1710,7 +2970,26 @@
       ],
       "demo": "/templates/glossary/",
       "sample": "Chart and number terms (real reference)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Glossary",
+        "usedFor": "Look up a word in plain language.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "medical terms"
+          },
+          {
+            "area": "government",
+            "example": "legal and policy words"
+          },
+          {
+            "area": "money",
+            "example": "banking terms"
+          }
+        ],
+        "why": "One hard word can stop a reader. A quick meaning lets them carry on."
+      }
     },
     {
       "id": "beforeafter",
@@ -1733,7 +3012,26 @@
       ],
       "demo": "/templates/beforeafter/",
       "sample": "Light and dark themes (real screenshots)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Before and after slider",
+        "usedFor": "Compare two pictures of the same thing.",
+        "areas": [
+          {
+            "area": "land",
+            "example": "a site before and after building"
+          },
+          {
+            "area": "weather",
+            "example": "storm damage"
+          },
+          {
+            "area": "history",
+            "example": "an old photo and today"
+          }
+        ],
+        "why": "Sliding over the same spot shows exactly what changed, which two separate pictures cannot."
+      }
     },
     {
       "id": "slidestory",
@@ -1756,7 +3054,26 @@
       ],
       "demo": "/templates/slidestory/",
       "sample": "How a template is made (real process)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Story cards",
+        "usedFor": "Tell a story one card at a time.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "a short lesson"
+          },
+          {
+            "area": "technology",
+            "example": "first steps in a new app"
+          },
+          {
+            "area": "media",
+            "example": "the key points of a report"
+          }
+        ],
+        "why": "One idea per card suits small screens and short attention."
+      }
     },
     {
       "id": "verdict",
@@ -1780,7 +3097,26 @@
       ],
       "demo": "/templates/verdict/",
       "sample": "Claims about charts (real reference)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "True or false check",
+        "usedFor": "Test a claim, then show what is true and why.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "health myths"
+          },
+          {
+            "area": "media",
+            "example": "checking a rumour"
+          },
+          {
+            "area": "money",
+            "example": "scam awareness"
+          }
+        ],
+        "why": "People remember the correction better once they have committed to a guess."
+      }
     },
     {
       "id": "annotline",
@@ -1803,7 +3139,26 @@
       ],
       "demo": "/templates/annotline/",
       "sample": "This library, release by release (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Annotated line chart",
+        "usedFor": "Show a trend along with the events that moved it.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "sales and what caused the jumps"
+          },
+          {
+            "area": "weather",
+            "example": "river levels and storms"
+          },
+          {
+            "area": "media",
+            "example": "prices and policy changes"
+          }
+        ],
+        "why": "A line shows that something changed. The notes explain why."
+      }
     },
     {
       "id": "liveticker",
@@ -1826,7 +3181,26 @@
       ],
       "demo": "/templates/liveticker/",
       "sample": "Heartbeats to the speed of light (real rates)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Live counter",
+        "usedFor": "Show how fast something is happening right now.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "heartbeats or births"
+          },
+          {
+            "area": "energy",
+            "example": "power or water used"
+          },
+          {
+            "area": "media",
+            "example": "data sent each second"
+          }
+        ],
+        "why": "\"40 million a year\" is hard to feel. Watching it climb is not."
+      }
     },
     {
       "id": "flowchart",
@@ -1850,7 +3224,26 @@
       ],
       "demo": "/templates/flowchart/",
       "sample": "How a change reaches this library (real process)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Flowchart",
+        "usedFor": "Show the steps and yes-or-no decisions in a process.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "how to handle a complaint"
+          },
+          {
+            "area": "weather",
+            "example": "what to do in an emergency"
+          },
+          {
+            "area": "technology",
+            "example": "how a change is approved"
+          }
+        ],
+        "why": "Everyone follows the same route, and missing or circular steps are easy to spot."
+      }
     },
     {
       "id": "daylight",
@@ -1873,7 +3266,26 @@
       ],
       "demo": "/templates/daylight/",
       "sample": "Suva, 2026 (real, worked out)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Sunrise and sunset chart",
+        "usedFor": "See when the sun rises and sets through the year.",
+        "areas": [
+          {
+            "area": "farming",
+            "example": "planning field work"
+          },
+          {
+            "area": "sea",
+            "example": "safe hours at sea"
+          },
+          {
+            "area": "community",
+            "example": "timing an outdoor event"
+          }
+        ],
+        "why": "A whole year fits in one picture, so the longest and shortest days need no lookup."
+      }
     },
     {
       "id": "moonmonth",
@@ -1897,7 +3309,26 @@
       ],
       "demo": "/templates/moonmonth/",
       "sample": "November 2026 in Fiji (real, worked out)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Moon phase calendar",
+        "usedFor": "See the moon on any night of the month.",
+        "areas": [
+          {
+            "area": "sea",
+            "example": "planning fishing around the moon"
+          },
+          {
+            "area": "farming",
+            "example": "traditional planting calendars"
+          },
+          {
+            "area": "history",
+            "example": "festivals set by the moon"
+          }
+        ],
+        "why": "Moon phases drive spring and neap tides, so coastal people plan by them."
+      }
     },
     {
       "id": "windrose",
@@ -1920,7 +3351,26 @@
       ],
       "demo": "/templates/windrose/",
       "sample": "A coastal weather station (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Wind rose",
+        "usedFor": "Show where the wind usually comes from and how strong it is.",
+        "areas": [
+          {
+            "area": "travel",
+            "example": "lining up an airstrip"
+          },
+          {
+            "area": "sea",
+            "example": "sheltered anchorages"
+          },
+          {
+            "area": "land",
+            "example": "placing a house or windbreak"
+          }
+        ],
+        "why": "Wind has direction as well as speed, and a compass shape shows both together."
+      }
     },
     {
       "id": "reachrings",
@@ -1944,7 +3394,26 @@
       ],
       "demo": "/templates/reachrings/",
       "sample": "Services around a village (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Distance rings",
+        "usedFor": "Show which services are near and which are far.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "the nearest clinic"
+          },
+          {
+            "area": "weather",
+            "example": "evacuation centres"
+          },
+          {
+            "area": "business",
+            "example": "delivery zones"
+          }
+        ],
+        "why": "Rings centre on the user, so \"how far?\" is answered before \"where?\"."
+      }
     },
     {
       "id": "profileline",
@@ -1967,7 +3436,26 @@
       ],
       "demo": "/templates/profileline/",
       "sample": "Coast to ridge walk (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Elevation profile",
+        "usedFor": "Show the climbs and drops along a route.",
+        "areas": [
+          {
+            "area": "travel",
+            "example": "a hiking or cycling track"
+          },
+          {
+            "area": "energy",
+            "example": "where a water pipe needs a pump"
+          },
+          {
+            "area": "sport",
+            "example": "a hill race"
+          }
+        ],
+        "why": "A flat map hides steepness. The side view shows how hard the route really is."
+      }
     },
     {
       "id": "floorplan",
@@ -1991,7 +3479,26 @@
       ],
       "demo": "/templates/floorplan/",
       "sample": "A small health centre (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Floor plan finder",
+        "usedFor": "Find a room or stall inside a building.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "a hospital or health centre"
+          },
+          {
+            "area": "education",
+            "example": "a school campus"
+          },
+          {
+            "area": "community",
+            "example": "a market or event venue"
+          }
+        ],
+        "why": "Visitors search for a name and see the spot lit up, so staff give fewer directions."
+      }
     },
     {
       "id": "histobins",
@@ -2015,7 +3522,26 @@
       ],
       "demo": "/templates/histobins/",
       "sample": "FijiLearn description lengths (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Histogram",
+        "usedFor": "See which values are common and which are rare.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "the spread of exam marks"
+          },
+          {
+            "area": "health",
+            "example": "patients by age"
+          },
+          {
+            "area": "business",
+            "example": "order sizes"
+          }
+        ],
+        "why": "It shows the shape behind an average: one peak, two groups, or a long tail."
+      }
     },
     {
       "id": "boxplot",
@@ -2039,7 +3565,26 @@
       ],
       "demo": "/templates/boxplot/",
       "sample": "FijiLearn description lengths by subject (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Box plot",
+        "usedFor": "Compare the typical value and the spread across several groups.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "scores by school"
+          },
+          {
+            "area": "health",
+            "example": "recovery times by treatment"
+          },
+          {
+            "area": "land",
+            "example": "prices by town"
+          }
+        ],
+        "why": "It gets fairly past the extremes: the box holds the middle half and the line marks the typical one."
+      }
     },
     {
       "id": "dumbbell",
@@ -2063,7 +3608,26 @@
       ],
       "demo": "/templates/dumbbell/",
       "sample": "Reading scores, start and end of year (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Dumbbell or gap chart",
+        "usedFor": "Show the gap between two values for each row.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "pay for women and men"
+          },
+          {
+            "area": "education",
+            "example": "scores at the start and end"
+          },
+          {
+            "area": "projects",
+            "example": "planned and actual cost"
+          }
+        ],
+        "why": "The bar between the dots is the gap itself, so nobody has to subtract."
+      }
     },
     {
       "id": "bulletbar",
@@ -2087,7 +3651,26 @@
       ],
       "demo": "/templates/bulletbar/",
       "sample": "A month against targets (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Bullet chart",
+        "usedFor": "Check results against a target.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "monthly team targets"
+          },
+          {
+            "area": "health",
+            "example": "service standards"
+          },
+          {
+            "area": "money",
+            "example": "spending against budget"
+          }
+        ],
+        "why": "It fits the result, the target and poor-to-good bands in one slim bar, saving the space of a dial."
+      }
     },
     {
       "id": "ridgeline",
@@ -2111,7 +3694,26 @@
       ],
       "demo": "/templates/ridgeline/",
       "sample": "Clinic waiting times by day (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Ridgeline plot",
+        "usedFor": "Compare the shape of many groups at once.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "waiting times by day"
+          },
+          {
+            "area": "weather",
+            "example": "temperatures by month"
+          },
+          {
+            "area": "education",
+            "example": "scores by class"
+          }
+        ],
+        "why": "Stacked hills show peaks sliding over time, which is hard to see in separate charts."
+      }
     },
     {
       "id": "marimekko",
@@ -2134,7 +3736,26 @@
       ],
       "demo": "/templates/marimekko/",
       "sample": "Travel to work by district (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Marimekko chart",
+        "usedFor": "Show shares inside groups that are different sizes.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "market share by region"
+          },
+          {
+            "area": "travel",
+            "example": "how people travel by district"
+          },
+          {
+            "area": "government",
+            "example": "spending by area and type"
+          }
+        ],
+        "why": "Width shows how big the group is and height shows the split, so a big share of a small market is not oversold."
+      }
     },
     {
       "id": "sunburst",
@@ -2158,7 +3779,26 @@
       ],
       "demo": "/templates/sunburst/",
       "sample": "This library, family by family (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Sunburst chart",
+        "usedFor": "Explore a total made of parts within parts.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "a budget by area and item"
+          },
+          {
+            "area": "technology",
+            "example": "folders and files"
+          },
+          {
+            "area": "business",
+            "example": "sales by region, shop and product"
+          }
+        ],
+        "why": "Rings show the levels from the centre outwards, and a tap zooms into any slice."
+      }
     },
     {
       "id": "circlepack",
@@ -2182,7 +3822,26 @@
       ],
       "demo": "/templates/circlepack/",
       "sample": "This library’s files by size (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Circle packing",
+        "usedFor": "Show groups and the sizes of things inside them.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "stock by category"
+          },
+          {
+            "area": "technology",
+            "example": "file sizes in a project"
+          },
+          {
+            "area": "government",
+            "example": "population by region and town"
+          }
+        ],
+        "why": "Groups are clear and friendly to look at. Choose a treemap if exact sizes matter more."
+      }
     },
     {
       "id": "icicle",
@@ -2206,7 +3865,26 @@
       ],
       "demo": "/templates/icicle/",
       "sample": "FijiLearn subjects, courses and chapters (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Icicle chart",
+        "usedFor": "Read a deep structure from left to right.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "subjects, courses and chapters"
+          },
+          {
+            "area": "work",
+            "example": "headcount by division"
+          },
+          {
+            "area": "technology",
+            "example": "sections of a website"
+          }
+        ],
+        "why": "Straight blocks leave room for labels, so deep levels stay readable where rings get cramped."
+      }
     },
     {
       "id": "arcflow",
@@ -2230,7 +3908,26 @@
       ],
       "demo": "/templates/arcflow/",
       "sample": "Ferry trips between islands (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Arc diagram",
+        "usedFor": "Show links between things that sit in a natural order.",
+        "areas": [
+          {
+            "area": "travel",
+            "example": "ferry links between islands"
+          },
+          {
+            "area": "history",
+            "example": "letters between people"
+          },
+          {
+            "area": "media",
+            "example": "references between documents"
+          }
+        ],
+        "why": "Keeping the order along a line shows whether links are mostly local or long distance."
+      }
     },
     {
       "id": "linkmatrix",
@@ -2254,7 +3951,26 @@
       ],
       "demo": "/templates/linkmatrix/",
       "sample": "Messages between teams (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Adjacency matrix",
+        "usedFor": "See who deals with whom in a busy network.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "messages between teams"
+          },
+          {
+            "area": "health",
+            "example": "referrals between clinics"
+          },
+          {
+            "area": "business",
+            "example": "trade between towns"
+          }
+        ],
+        "why": "With many links a web becomes a knot. A grid gives every pair its own square."
+      }
     },
     {
       "id": "lifespans",
@@ -2279,7 +3995,26 @@
       ],
       "demo": "/templates/lifespans/",
       "sample": "Scientists, 1564–1958 (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Lifespan chart",
+        "usedFor": "See who was alive, in office or active at the same time.",
+        "areas": [
+          {
+            "area": "history",
+            "example": "leaders and thinkers"
+          },
+          {
+            "area": "home",
+            "example": "a family across generations"
+          },
+          {
+            "area": "business",
+            "example": "contracts and their end dates"
+          }
+        ],
+        "why": "Overlapping bars show who could have met, which a list of dates does not."
+      }
     },
     {
       "id": "bubbletrail",
@@ -2303,7 +4038,26 @@
       ],
       "demo": "/templates/bubbletrail/",
       "sample": "Districts, 2016–2026 (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Motion bubble chart",
+        "usedFor": "Watch several places or products change over time on three measures.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "life expectancy and income"
+          },
+          {
+            "area": "business",
+            "example": "sales, margin and size"
+          },
+          {
+            "area": "government",
+            "example": "how districts are developing"
+          }
+        ],
+        "why": "Position, size and movement tell one story. Trails show who raced ahead and who stalled."
+      }
     },
     {
       "id": "fanchart",
@@ -2326,7 +4080,26 @@
       ],
       "demo": "/templates/fanchart/",
       "sample": "A savings club’s fund (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Fan chart",
+        "usedFor": "Show a forecast and how unsure it is.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "inflation or savings forecasts"
+          },
+          {
+            "area": "weather",
+            "example": "expected rainfall"
+          },
+          {
+            "area": "business",
+            "example": "future demand"
+          }
+        ],
+        "why": "A single line looks certain. The widening fan reminds people to plan for more than one outcome."
+      }
     },
     {
       "id": "rangebars",
@@ -2349,7 +4122,26 @@
       ],
       "demo": "/templates/rangebars/",
       "sample": "Daylight at Suva by month (real, worked out)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Range bars",
+        "usedFor": "Show the lowest and highest value in each period.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "daily temperatures"
+          },
+          {
+            "area": "money",
+            "example": "share prices through the day"
+          },
+          {
+            "area": "health",
+            "example": "blood sugar highs and lows"
+          }
+        ],
+        "why": "Two days with the same average can feel very different. The range shows it."
+      }
     },
     {
       "id": "pareto",
@@ -2373,7 +4165,26 @@
       ],
       "demo": "/templates/pareto/",
       "sample": "FijiLearn chapters by subject (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Pareto chart",
+        "usedFor": "Find the few causes behind most of a problem.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "reasons for complaints"
+          },
+          {
+            "area": "technology",
+            "example": "which faults cause most breakdowns"
+          },
+          {
+            "area": "business",
+            "example": "products that bring in most sales"
+          }
+        ],
+        "why": "Quality teams use it to fix the biggest causes first instead of spreading effort thinly."
+      }
     },
     {
       "id": "parallelaxes",
@@ -2397,7 +4208,26 @@
       ],
       "demo": "/templates/parallelaxes/",
       "sample": "Phone plans on five measures (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Parallel coordinates",
+        "usedFor": "Narrow down many options on several measures at once.",
+        "areas": [
+          {
+            "area": "land",
+            "example": "homes by price, size and distance"
+          },
+          {
+            "area": "technology",
+            "example": "phone or data plans"
+          },
+          {
+            "area": "business",
+            "example": "suppliers on cost and quality"
+          }
+        ],
+        "why": "Tap a measure to keep only the better half. The weaker options drop away and leave a shortlist."
+      }
     },
     {
       "id": "radialbars",
@@ -2421,7 +4251,26 @@
       ],
       "demo": "/templates/radialbars/",
       "sample": "This library’s families (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Radial bar chart",
+        "usedFor": "Show categories that go round in a cycle.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "rainfall by month"
+          },
+          {
+            "area": "business",
+            "example": "sales by hour of the day"
+          },
+          {
+            "area": "media",
+            "example": "an eye-catching report cover"
+          }
+        ],
+        "why": "December sits next to January, as it should. Use straight bars when small differences matter."
+      }
     },
     {
       "id": "wordbars",
@@ -2445,7 +4294,26 @@
       ],
       "demo": "/templates/wordbars/",
       "sample": "What this library’s templates are for (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Word frequency chart",
+        "usedFor": "Find the words people use most.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "customer comments"
+          },
+          {
+            "area": "media",
+            "example": "speeches and reports"
+          },
+          {
+            "area": "education",
+            "example": "essays and set texts"
+          }
+        ],
+        "why": "It turns hundreds of comments into countable themes, with real examples behind each word."
+      }
     },
     {
       "id": "tagcloud",
@@ -2468,7 +4336,26 @@
       ],
       "demo": "/templates/tagcloud/",
       "sample": "FijiLearn chapter titles (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Word cloud",
+        "usedFor": "Give a quick picture of what people talked about.",
+        "areas": [
+          {
+            "area": "community",
+            "example": "feedback after an event"
+          },
+          {
+            "area": "education",
+            "example": "topics in a course"
+          },
+          {
+            "area": "media",
+            "example": "themes in open answers"
+          }
+        ],
+        "why": "It is fast and friendly for a slide or poster. Use word bars when you need to compare counts."
+      }
     },
     {
       "id": "wordtree",
@@ -2491,7 +4378,26 @@
       ],
       "demo": "/templates/wordtree/",
       "sample": "FijiLearn course descriptions (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Word tree",
+        "usedFor": "See what people say after a certain word.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "how customers finish \"I wish...\""
+          },
+          {
+            "area": "media",
+            "example": "interview transcripts"
+          },
+          {
+            "area": "government",
+            "example": "consultation answers"
+          }
+        ],
+        "why": "Single words lose their meaning. Branches keep the sentence, so you learn what was meant."
+      }
     },
     {
       "id": "textdiff",
@@ -2514,7 +4420,26 @@
       ],
       "demo": "/templates/textdiff/",
       "sample": "Two drafts of a notice (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Text comparison",
+        "usedFor": "See exactly what changed between two versions.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "amended laws and policies"
+          },
+          {
+            "area": "land",
+            "example": "lease and contract drafts"
+          },
+          {
+            "area": "technology",
+            "example": "updated terms or code"
+          }
+        ],
+        "why": "Nobody has to read both versions word by word, and nothing slips through unnoticed."
+      }
     },
     {
       "id": "readscore",
@@ -2537,7 +4462,26 @@
       ],
       "demo": "/templates/readscore/",
       "sample": "This library’s own text (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Readability check",
+        "usedFor": "Check whether most people could understand a piece of writing.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "patient leaflets"
+          },
+          {
+            "area": "government",
+            "example": "public notices"
+          },
+          {
+            "area": "education",
+            "example": "lesson material by age"
+          }
+        ],
+        "why": "Long sentences and long words lose readers. The score changes as you type, so you can fix them."
+      }
     },
     {
       "id": "keyline",
@@ -2561,7 +4505,26 @@
       ],
       "demo": "/templates/keyline/",
       "sample": "What this library’s templates are for (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Keyword in context",
+        "usedFor": "Line up every use of a word to see how it is used.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "language study"
+          },
+          {
+            "area": "media",
+            "example": "checking quotes in interviews"
+          },
+          {
+            "area": "government",
+            "example": "how a term is used across a policy"
+          }
+        ],
+        "why": "Seeing the words on both sides exposes a term used in two different ways."
+      }
     },
     {
       "id": "worldclock",
@@ -2585,7 +4548,26 @@
       ],
       "demo": "/templates/worldclock/",
       "sample": "Suva and six cities (real, live)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "World clock",
+        "usedFor": "Find the time in other places and the hours you share.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "calling family overseas"
+          },
+          {
+            "area": "work",
+            "example": "meetings between countries"
+          },
+          {
+            "area": "sport",
+            "example": "kick-off times abroad"
+          }
+        ],
+        "why": "It shows the overlap in waking or working hours, so nobody gets a call at 3 am."
+      }
     },
     {
       "id": "lifegrid",
@@ -2608,7 +4590,26 @@
       ],
       "demo": "/templates/lifegrid/",
       "sample": "Someone born in 1990 (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Life calendar",
+        "usedFor": "See a whole life as a grid of months.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "planning for retirement"
+          },
+          {
+            "area": "education",
+            "example": "talking about time and goals"
+          },
+          {
+            "area": "health",
+            "example": "planning care by age"
+          }
+        ],
+        "why": "Years feel endless as a number. As squares, the time used and the time left are easy to grasp."
+      }
     },
     {
       "id": "settleup",
@@ -2632,7 +4633,26 @@
       ],
       "demo": "/templates/settleup/",
       "sample": "A day trip for four (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Bill splitter",
+        "usedFor": "Work out who owes whom after sharing costs.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "a shared house or family event"
+          },
+          {
+            "area": "travel",
+            "example": "a group trip"
+          },
+          {
+            "area": "community",
+            "example": "a club or committee"
+          }
+        ],
+        "why": "It cuts a tangle of small debts to the fewest payments, with no arguments over the sums."
+      }
     },
     {
       "id": "unitprice",
@@ -2656,7 +4676,26 @@
       ],
       "demo": "/templates/unitprice/",
       "sample": "Five bags of rice (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Unit price comparison",
+        "usedFor": "Find which pack size is the best value.",
+        "areas": [
+          {
+            "area": "food",
+            "example": "rice, flour or milk"
+          },
+          {
+            "area": "business",
+            "example": "buying stock in bulk"
+          },
+          {
+            "area": "education",
+            "example": "maths lessons on value"
+          }
+        ],
+        "why": "Different pack sizes hide the real price. Cost per kilo or litre makes them comparable."
+      }
     },
     {
       "id": "seatarc",
@@ -2679,7 +4718,26 @@
       ],
       "demo": "/templates/seatarc/",
       "sample": "A council of 31 seats (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Parliament chart",
+        "usedFor": "Show seats in a chamber and which groups make a majority.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "a parliament or council"
+          },
+          {
+            "area": "media",
+            "example": "election night results"
+          },
+          {
+            "area": "community",
+            "example": "votes on a board"
+          }
+        ],
+        "why": "The half circle looks like the room itself, and the majority line shows who can win a vote."
+      }
     },
     {
       "id": "leaderboard",
@@ -2703,7 +4761,26 @@
       ],
       "demo": "/templates/leaderboard/",
       "sample": "A six-round quiz (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Leaderboard",
+        "usedFor": "Show standings after every round.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "tournaments and golf"
+          },
+          {
+            "area": "education",
+            "example": "quizzes and house points"
+          },
+          {
+            "area": "community",
+            "example": "fundraising drives"
+          }
+        ],
+        "why": "People look for their own name first. Round by round, they also see who is catching up."
+      }
     },
     {
       "id": "cohortgrid",
@@ -2726,7 +4803,26 @@
       ],
       "demo": "/templates/cohortgrid/",
       "sample": "Learners by month joined (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Cohort retention grid",
+        "usedFor": "See how many people stay, month after month.",
+        "areas": [
+          {
+            "area": "technology",
+            "example": "app users who come back"
+          },
+          {
+            "area": "business",
+            "example": "repeat customers"
+          },
+          {
+            "area": "community",
+            "example": "volunteers who keep helping"
+          }
+        ],
+        "why": "A growing total can hide people leaving. Each row tracks one starting group, so leaks show."
+      }
     },
     {
       "id": "burndown",
@@ -2749,7 +4845,26 @@
       ],
       "demo": "/templates/burndown/",
       "sample": "A three-week project (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Burndown chart",
+        "usedFor": "Check whether the work left will be finished on time.",
+        "areas": [
+          {
+            "area": "projects",
+            "example": "building or software work"
+          },
+          {
+            "area": "education",
+            "example": "revision before an exam"
+          },
+          {
+            "area": "community",
+            "example": "raising money by a date"
+          }
+        ],
+        "why": "The gap between plan and actual warns you early, while there is still time to act."
+      }
     },
     {
       "id": "controlchart",
@@ -2772,7 +4887,26 @@
       ],
       "demo": "/templates/controlchart/",
       "sample": "Clinic waiting times (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Control chart",
+        "usedFor": "Tell a real problem from normal ups and downs.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "waiting times or infections"
+          },
+          {
+            "area": "work",
+            "example": "faults on a production line"
+          },
+          {
+            "area": "business",
+            "example": "daily sales"
+          }
+        ],
+        "why": "Factories and hospitals use it so they act on real changes and stop chasing random wobble."
+      }
     },
     {
       "id": "cumflow",
@@ -2795,7 +4929,26 @@
       ],
       "demo": "/templates/cumflow/",
       "sample": "Requests through a team (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Cumulative flow diagram",
+        "usedFor": "See where work is piling up.",
+        "areas": [
+          {
+            "area": "government",
+            "example": "applications waiting for approval"
+          },
+          {
+            "area": "technology",
+            "example": "support requests"
+          },
+          {
+            "area": "work",
+            "example": "orders and repairs"
+          }
+        ],
+        "why": "When one band gets thicker, that stage is the bottleneck. That is where to add help."
+      }
     },
     {
       "id": "kpitiles",
@@ -2818,7 +4971,26 @@
       ],
       "demo": "/templates/kpitiles/",
       "sample": "This library, release on release (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "KPI dashboard tiles",
+        "usedFor": "Check the key figures and which way they are moving.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "a morning sales check"
+          },
+          {
+            "area": "government",
+            "example": "a board paper"
+          },
+          {
+            "area": "technology",
+            "example": "the home screen of an app"
+          }
+        ],
+        "why": "A number alone means little. Each tile adds the change and the trend, so you know if it is good."
+      }
     },
     {
       "id": "abtest",
@@ -2841,7 +5013,26 @@
       ],
       "demo": "/templates/abtest/",
       "sample": "Two sign-up pages (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "A/B test result",
+        "usedFor": "Find out which of two versions works better.",
+        "areas": [
+          {
+            "area": "technology",
+            "example": "two sign-up pages"
+          },
+          {
+            "area": "community",
+            "example": "two appeal letters"
+          },
+          {
+            "area": "health",
+            "example": "two reminder messages"
+          }
+        ],
+        "why": "It shows whether the difference is likely to be real or just luck, before you switch."
+      }
     },
     {
       "id": "donut",
@@ -2866,7 +5057,26 @@
       ],
       "demo": "/templates/donut/",
       "sample": "FijiLearn courses by subject (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Donut or pie chart",
+        "usedFor": "Show how a whole splits into a few parts.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "where a budget goes"
+          },
+          {
+            "area": "business",
+            "example": "sources of income"
+          },
+          {
+            "area": "media",
+            "example": "one survey question"
+          }
+        ],
+        "why": "Everyone reads it as shares of 100%. Keep it to about six slices, and use bars for more."
+      }
     },
     {
       "id": "barchart",
@@ -2893,7 +5103,26 @@
       ],
       "demo": "/templates/barchart/",
       "sample": "FijiLearn subjects (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Bar chart",
+        "usedFor": "Compare amounts between things.",
+        "areas": [
+          {
+            "area": "business",
+            "example": "sales by product"
+          },
+          {
+            "area": "government",
+            "example": "population by province"
+          },
+          {
+            "area": "education",
+            "example": "pupils by subject"
+          }
+        ],
+        "why": "The eye judges length very accurately, so bars are the safest first choice for comparing."
+      }
     },
     {
       "id": "linechart",
@@ -2918,7 +5147,26 @@
       ],
       "demo": "/templates/linechart/",
       "sample": "Daylight in three cities (real, worked out)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Line chart",
+        "usedFor": "Show how something changes over time.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "temperature through a year"
+          },
+          {
+            "area": "money",
+            "example": "prices or exchange rates"
+          },
+          {
+            "area": "health",
+            "example": "a patient's weight"
+          }
+        ],
+        "why": "A joined line shows direction, speed and turning points at a glance."
+      }
     },
     {
       "id": "areachart",
@@ -2944,7 +5192,26 @@
       ],
       "demo": "/templates/areachart/",
       "sample": "A household’s spending (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Stacked area chart",
+        "usedFor": "Show a total over time and what made it up.",
+        "areas": [
+          {
+            "area": "energy",
+            "example": "power by source"
+          },
+          {
+            "area": "money",
+            "example": "household spending by category"
+          },
+          {
+            "area": "travel",
+            "example": "visitors by country"
+          }
+        ],
+        "why": "You see the total grow and which layer caused it, on one chart."
+      }
     },
     {
       "id": "combochart",
@@ -2969,7 +5236,26 @@
       ],
       "demo": "/templates/combochart/",
       "sample": "Rain and temperature (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Combo chart",
+        "usedFor": "Compare an amount and a rate over the same months.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "rainfall bars with a temperature line"
+          },
+          {
+            "area": "business",
+            "example": "sales with profit margin"
+          },
+          {
+            "area": "travel",
+            "example": "visitors with spend per person"
+          }
+        ],
+        "why": "Two measures with different units share one time line, so you see if they move together."
+      }
     },
     {
       "id": "waffle",
@@ -2994,7 +5280,26 @@
       ],
       "demo": "/templates/waffle/",
       "sample": "This library’s sample data (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Waffle chart",
+        "usedFor": "Show a percentage as 100 squares.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "vaccination cover"
+          },
+          {
+            "area": "education",
+            "example": "pass rates"
+          },
+          {
+            "area": "community",
+            "example": "homes with power"
+          }
+        ],
+        "why": "One square is one percent, so even small shares can be counted instead of guessed from a slice."
+      }
     },
     {
       "id": "matchup",
@@ -3018,7 +5323,26 @@
       ],
       "demo": "/templates/matchup/",
       "sample": "Pacific capitals (real reference)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Matching pairs",
+        "usedFor": "Practise linking things that belong together.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "words and meanings"
+          },
+          {
+            "area": "history",
+            "example": "places and their stories"
+          },
+          {
+            "area": "work",
+            "example": "hazard signs and what they mean"
+          }
+        ],
+        "why": "Matching checks recognition quickly and suits learners who find writing hard."
+      }
     },
     {
       "id": "sequence",
@@ -3042,7 +5366,26 @@
       ],
       "demo": "/templates/sequence/",
       "sample": "Events in Fiji’s history (real data)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Ordering exercise",
+        "usedFor": "Practise putting steps or events in the right order.",
+        "areas": [
+          {
+            "area": "history",
+            "example": "events in Fiji's history"
+          },
+          {
+            "area": "work",
+            "example": "steps in a safety drill"
+          },
+          {
+            "area": "food",
+            "example": "stages of a recipe"
+          }
+        ],
+        "why": "Knowing the steps is not enough when the order matters. This tests the order itself."
+      }
     },
     {
       "id": "fillgap",
@@ -3066,7 +5409,26 @@
       ],
       "demo": "/templates/fillgap/",
       "sample": "A money lesson (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Fill in the blanks",
+        "usedFor": "Check understanding of words inside a sentence.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "reading and grammar"
+          },
+          {
+            "area": "money",
+            "example": "money lessons"
+          },
+          {
+            "area": "work",
+            "example": "safety rules"
+          }
+        ],
+        "why": "The learner has to use the meaning around the gap, not just spot a familiar word."
+      }
     },
     {
       "id": "estimator",
@@ -3090,7 +5452,26 @@
       ],
       "demo": "/templates/estimator/",
       "sample": "Five Fiji questions (real figures)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Estimation game",
+        "usedFor": "Guess a number and see how far out you were.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "geography and maths"
+          },
+          {
+            "area": "media",
+            "example": "facts people get wrong"
+          },
+          {
+            "area": "home",
+            "example": "what things really cost"
+          }
+        ],
+        "why": "A wrong guess makes the true figure memorable, and it shows which beliefs are out of date."
+      }
     },
     {
       "id": "masterygrid",
@@ -3114,7 +5495,26 @@
       ],
       "demo": "/templates/masterygrid/",
       "sample": "A class of eight (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Skills matrix",
+        "usedFor": "See which learners need help with which skill.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "planning small groups"
+          },
+          {
+            "area": "work",
+            "example": "who is trained for which job"
+          },
+          {
+            "area": "sport",
+            "example": "coaching a squad"
+          }
+        ],
+        "why": "Read across for a person or down for a skill, so help goes where the gaps are."
+      }
     },
     {
       "id": "leitner",
@@ -3138,7 +5538,26 @@
       ],
       "demo": "/templates/leitner/",
       "sample": "Pacific capitals (real reference)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Spaced repetition cards",
+        "usedFor": "Remember facts for the long term.",
+        "areas": [
+          {
+            "area": "education",
+            "example": "language and exam revision"
+          },
+          {
+            "area": "health",
+            "example": "medical students' facts"
+          },
+          {
+            "area": "history",
+            "example": "Fijian vocabulary"
+          }
+        ],
+        "why": "Cards you miss come back often and cards you know wait longer, so time goes on the weak spots."
+      }
     },
     {
       "id": "paysplit",
@@ -3161,7 +5580,26 @@
       ],
       "demo": "/templates/paysplit/",
       "sample": "A monthly pay (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Payslip breakdown",
+        "usedFor": "See where gross pay goes before it reaches you.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "explaining a payslip"
+          },
+          {
+            "area": "money",
+            "example": "planning around take-home pay"
+          },
+          {
+            "area": "education",
+            "example": "a school lesson on tax"
+          }
+        ],
+        "why": "Tax, retirement savings and other deductions become visible, so take-home pay makes sense."
+      }
     },
     {
       "id": "budgetplan",
@@ -3184,7 +5622,26 @@
       ],
       "demo": "/templates/budgetplan/",
       "sample": "A household budget (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Budget tracker",
+        "usedFor": "Compare what you planned to spend with what you spent.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "a family budget"
+          },
+          {
+            "area": "money",
+            "example": "money advice sessions"
+          },
+          {
+            "area": "community",
+            "example": "a club's yearly plan"
+          }
+        ],
+        "why": "Needs, wants and savings are separated, so you see which one went over."
+      }
     },
     {
       "id": "debtplan",
@@ -3207,7 +5664,26 @@
       ],
       "demo": "/templates/debtplan/",
       "sample": "Three debts (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Debt payoff planner",
+        "usedFor": "Compare ways to clear several debts.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "cards and loans together"
+          },
+          {
+            "area": "community",
+            "example": "a debt advice service"
+          },
+          {
+            "area": "home",
+            "example": "a couple planning together"
+          }
+        ],
+        "why": "It puts the smallest-first and highest-interest-first plans side by side, with the time and interest for each."
+      }
     },
     {
       "id": "sendmoney",
@@ -3230,7 +5706,26 @@
       ],
       "demo": "/templates/sendmoney/",
       "sample": "Sending NZD to Fiji (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Remittance comparison",
+        "usedFor": "See how much arrives after fees and the exchange rate.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "choosing a transfer service"
+          },
+          {
+            "area": "home",
+            "example": "sending money to family in Fiji"
+          },
+          {
+            "area": "community",
+            "example": "advice for people working abroad"
+          }
+        ],
+        "why": "A \"no fee\" offer can hide a poor rate. The amount that arrives is the only fair comparison."
+      }
     },
     {
       "id": "cashcalendar",
@@ -3254,7 +5749,26 @@
       ],
       "demo": "/templates/cashcalendar/",
       "sample": "A December budget (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Cash flow calendar",
+        "usedFor": "See the days when money will run short.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "bills between paydays"
+          },
+          {
+            "area": "business",
+            "example": "a small shop's month"
+          },
+          {
+            "area": "farming",
+            "example": "income that comes at harvest"
+          }
+        ],
+        "why": "A month can balance overall and still go below zero on the 20th. This shows the day."
+      }
     },
     {
       "id": "pricerise",
@@ -3277,7 +5791,26 @@
       ],
       "demo": "/templates/pricerise/",
       "sample": "$100 over ten years (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Inflation chart",
+        "usedFor": "Show what rising prices do to the value of money.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "savings and pensions"
+          },
+          {
+            "area": "work",
+            "example": "pay talks"
+          },
+          {
+            "area": "education",
+            "example": "economics lessons"
+          }
+        ],
+        "why": "The number of dollars stays the same but buys less. The chart makes that hidden loss visible."
+      }
     },
     {
       "id": "tidecurve",
@@ -3300,7 +5833,26 @@
       ],
       "demo": "/templates/tidecurve/",
       "sample": "Three days of tides (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Tide chart",
+        "usedFor": "Know when the water will be high or low.",
+        "areas": [
+          {
+            "area": "sea",
+            "example": "reef walks and netting"
+          },
+          {
+            "area": "travel",
+            "example": "landing a boat"
+          },
+          {
+            "area": "land",
+            "example": "working on a jetty or sea wall"
+          }
+        ],
+        "why": "The curve shows how fast the water is moving, not just the time of high tide."
+      }
     },
     {
       "id": "warmstripes",
@@ -3323,7 +5875,26 @@
       ],
       "demo": "/templates/warmstripes/",
       "sample": "125 years for one island (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Warming stripes",
+        "usedFor": "Show a long change in climate with colour alone.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "a hundred years of temperature"
+          },
+          {
+            "area": "education",
+            "example": "a climate lesson"
+          },
+          {
+            "area": "media",
+            "example": "a report cover or poster"
+          }
+        ],
+        "why": "It needs no axis or numbers, so anyone can see the shift from cool to warm."
+      }
     },
     {
       "id": "stormtrack",
@@ -3346,7 +5917,26 @@
       ],
       "demo": "/templates/stormtrack/",
       "sample": "A cyclone near three islands (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Cyclone track map",
+        "usedFor": "Follow a storm's path, strength and distance from home.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "cyclone warnings"
+          },
+          {
+            "area": "education",
+            "example": "lessons on past storms"
+          },
+          {
+            "area": "money",
+            "example": "insurance claims after a storm"
+          }
+        ],
+        "why": "People need to know when it comes closest, so each point ties a place to a time."
+      }
     },
     {
       "id": "uvday",
@@ -3369,7 +5959,26 @@
       ],
       "demo": "/templates/uvday/",
       "sample": "Suva, 21 December (worked out)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "UV index chart",
+        "usedFor": "See the hours when the sun burns most.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "skin and eye protection"
+          },
+          {
+            "area": "sport",
+            "example": "planning school sports"
+          },
+          {
+            "area": "travel",
+            "example": "advice for visitors"
+          }
+        ],
+        "why": "UV can be high on a cool, cloudy day. The curve shows when to cover up."
+      }
     },
     {
       "id": "feelslike",
@@ -3392,7 +6001,26 @@
       ],
       "demo": "/templates/feelslike/",
       "sample": "A hot, humid day (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Heat index chart",
+        "usedFor": "Show how hot it feels once humidity is added.",
+        "areas": [
+          {
+            "area": "work",
+            "example": "outdoor work and rest breaks"
+          },
+          {
+            "area": "sport",
+            "example": "training in hot weather"
+          },
+          {
+            "area": "health",
+            "example": "care for babies and older people"
+          }
+        ],
+        "why": "Sweat dries slowly in humid air, so 32 degrees can be dangerous. Temperature alone misses that."
+      }
     },
     {
       "id": "forecastrow",
@@ -3415,7 +6043,26 @@
       ],
       "demo": "/templates/forecastrow/",
       "sample": "A week ahead (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Weather forecast strip",
+        "usedFor": "Plan the days ahead.",
+        "areas": [
+          {
+            "area": "farming",
+            "example": "when to spray or harvest"
+          },
+          {
+            "area": "community",
+            "example": "setting a market or wedding day"
+          },
+          {
+            "area": "travel",
+            "example": "travel between islands"
+          }
+        ],
+        "why": "Days sit side by side, so the best one is easy to pick."
+      }
     },
     {
       "id": "scoreworm",
@@ -3438,7 +6085,26 @@
       ],
       "demo": "/templates/scoreworm/",
       "sample": "A rugby match (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Match momentum chart",
+        "usedFor": "Show how the lead changed during a match.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "rugby, netball and cricket reports"
+          },
+          {
+            "area": "media",
+            "example": "live commentary"
+          },
+          {
+            "area": "education",
+            "example": "maths with real scores"
+          }
+        ],
+        "why": "A final score hides the comeback. The line shows who led, for how long and when it turned."
+      }
     },
     {
       "id": "pitchmap",
@@ -3461,7 +6127,26 @@
       ],
       "demo": "/templates/pitchmap/",
       "sample": "Scores and line breaks (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Pitch map",
+        "usedFor": "Show where on the field things happened.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "where tries and tackles were made"
+          },
+          {
+            "area": "media",
+            "example": "match analysis"
+          },
+          {
+            "area": "education",
+            "example": "a school coaching session"
+          }
+        ],
+        "why": "Coaches spot patterns by place, such as attacks always coming down one side."
+      }
     },
     {
       "id": "splitpace",
@@ -3484,7 +6169,26 @@
       ],
       "demo": "/templates/splitpace/",
       "sample": "A 10 km run (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Race splits chart",
+        "usedFor": "See where a runner sped up or slowed down.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "10 km and marathon training"
+          },
+          {
+            "area": "education",
+            "example": "school athletics"
+          },
+          {
+            "area": "health",
+            "example": "building fitness safely"
+          }
+        ],
+        "why": "A finish time does not show a fast start and a tired end. Splits do."
+      }
     },
     {
       "id": "bracket",
@@ -3508,7 +6212,26 @@
       ],
       "demo": "/templates/bracket/",
       "sample": "An eight-team knockout (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Knockout bracket",
+        "usedFor": "Show who plays whom, all the way to the final.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "rugby sevens finals"
+          },
+          {
+            "area": "education",
+            "example": "inter-school contests"
+          },
+          {
+            "area": "community",
+            "example": "quiz and card nights"
+          }
+        ],
+        "why": "Every team can trace its own path to the final without an explanation."
+      }
     },
     {
       "id": "teamsheet",
@@ -3531,7 +6254,26 @@
       ],
       "demo": "/templates/teamsheet/",
       "sample": "A rugby fifteen (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Team line-up",
+        "usedFor": "Show who is playing and in which position.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "match-day team news"
+          },
+          {
+            "area": "media",
+            "example": "programmes and previews"
+          },
+          {
+            "area": "education",
+            "example": "school team notices"
+          }
+        ],
+        "why": "Players shown in place on the field are easier to take in than a list of numbers."
+      }
     },
     {
       "id": "medaltable",
@@ -3555,7 +6297,26 @@
       ],
       "demo": "/templates/medaltable/",
       "sample": "An imaginary games (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Medal table",
+        "usedFor": "Rank teams by gold, silver and bronze.",
+        "areas": [
+          {
+            "area": "sport",
+            "example": "the Pacific Games or Olympics"
+          },
+          {
+            "area": "education",
+            "example": "school sports day houses"
+          },
+          {
+            "area": "media",
+            "example": "games coverage"
+          }
+        ],
+        "why": "Gold first or total medals can change who leads. Switching the order shows both sides."
+      }
     },
     {
       "id": "recipescale",
@@ -3578,7 +6339,26 @@
       ],
       "demo": "/templates/recipescale/",
       "sample": "A rice and lentil pot (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Recipe scaler",
+        "usedFor": "Change a recipe for any number of people.",
+        "areas": [
+          {
+            "area": "food",
+            "example": "catering for a function"
+          },
+          {
+            "area": "home",
+            "example": "family cooking"
+          },
+          {
+            "area": "education",
+            "example": "ratio lessons in maths"
+          }
+        ],
+        "why": "It does the multiplying for every ingredient, so nothing is short and less is wasted."
+      }
     },
     {
       "id": "seasonwheel",
@@ -3601,7 +6381,26 @@
       ],
       "demo": "/templates/seasonwheel/",
       "sample": "Six crops (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Seasonal produce wheel",
+        "usedFor": "See what is in season in each month.",
+        "areas": [
+          {
+            "area": "food",
+            "example": "planning a menu"
+          },
+          {
+            "area": "farming",
+            "example": "what to grow and sell when"
+          },
+          {
+            "area": "sea",
+            "example": "open and closed fishing seasons"
+          }
+        ],
+        "why": "Seasons run across the new year, and a wheel shows that without a break."
+      }
     },
     {
       "id": "platesplit",
@@ -3624,7 +6423,26 @@
       ],
       "demo": "/templates/platesplit/",
       "sample": "Three meals (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Healthy plate chart",
+        "usedFor": "Compare a meal with a balanced plate.",
+        "areas": [
+          {
+            "area": "health",
+            "example": "diet and diabetes talks"
+          },
+          {
+            "area": "education",
+            "example": "school canteens"
+          },
+          {
+            "area": "food",
+            "example": "community cooking classes"
+          }
+        ],
+        "why": "People do not weigh food, but they can picture half a plate of vegetables."
+      }
     },
     {
       "id": "labelcard",
@@ -3647,7 +6465,26 @@
       ],
       "demo": "/templates/labelcard/",
       "sample": "A breakfast cereal (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Nutrition label",
+        "usedFor": "Show whether a food is high or low in sugar, salt and fat.",
+        "areas": [
+          {
+            "area": "food",
+            "example": "packaging and menus"
+          },
+          {
+            "area": "health",
+            "example": "choosing healthier food"
+          },
+          {
+            "area": "business",
+            "example": "labelling a product for sale"
+          }
+        ],
+        "why": "Plain high, medium or low ratings mean shoppers do not have to know the daily limits."
+      }
     },
     {
       "id": "harvestplan",
@@ -3671,7 +6508,26 @@
       ],
       "demo": "/templates/harvestplan/",
       "sample": "Six crops (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Planting calendar",
+        "usedFor": "Plan when to sow, tend and harvest each crop.",
+        "areas": [
+          {
+            "area": "farming",
+            "example": "a market garden"
+          },
+          {
+            "area": "education",
+            "example": "a school garden"
+          },
+          {
+            "area": "community",
+            "example": "a village food plan"
+          }
+        ],
+        "why": "Laid side by side, crops can be staggered so there is something to eat or sell every month."
+      }
     },
     {
       "id": "servetime",
@@ -3694,7 +6550,26 @@
       ],
       "demo": "/templates/servetime/",
       "sample": "A family dinner (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Cooking timeline",
+        "usedFor": "Work out when to start each dish so all are ready together.",
+        "areas": [
+          {
+            "area": "food",
+            "example": "catering an event"
+          },
+          {
+            "area": "home",
+            "example": "a Sunday lunch"
+          },
+          {
+            "area": "education",
+            "example": "cookery lessons"
+          }
+        ],
+        "why": "It counts back from the time you eat, which is the part people get wrong."
+      }
     },
     {
       "id": "appliancecost",
@@ -3717,7 +6592,26 @@
       ],
       "demo": "/templates/appliancecost/",
       "sample": "A household (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Appliance running costs",
+        "usedFor": "Find out which appliances push up the power bill.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "cutting a household bill"
+          },
+          {
+            "area": "energy",
+            "example": "energy-saving advice"
+          },
+          {
+            "area": "education",
+            "example": "science lessons on power"
+          }
+        ],
+        "why": "A small gadget left on all day can cost more than a big one used briefly. The ranking shows it."
+      }
     },
     {
       "id": "solarday",
@@ -3740,7 +6634,26 @@
       ],
       "demo": "/templates/solarday/",
       "sample": "Suva, 21 December (sun worked out)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Solar output chart",
+        "usedFor": "Compare solar power made with power used, hour by hour.",
+        "areas": [
+          {
+            "area": "energy",
+            "example": "sizing a solar system"
+          },
+          {
+            "area": "home",
+            "example": "when to run the washing machine"
+          },
+          {
+            "area": "community",
+            "example": "a village solar project"
+          }
+        ],
+        "why": "Most solar comes at midday and most use at night. Seeing the gap shows if a battery is needed."
+      }
     },
     {
       "id": "backuptime",
@@ -3763,7 +6676,26 @@
       ],
       "demo": "/templates/backuptime/",
       "sample": "A home battery (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Battery runtime chart",
+        "usedFor": "See how long a battery will last with different things plugged in.",
+        "areas": [
+          {
+            "area": "weather",
+            "example": "getting ready for a cyclone"
+          },
+          {
+            "area": "health",
+            "example": "keeping clinic fridges cold"
+          },
+          {
+            "area": "energy",
+            "example": "choosing a battery"
+          }
+        ],
+        "why": "Switch an item off and the hours go up, so people know what to keep running."
+      }
     },
     {
       "id": "tariffsteps",
@@ -3786,7 +6718,26 @@
       ],
       "demo": "/templates/tariffsteps/",
       "sample": "A three-block price (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Block tariff chart",
+        "usedFor": "Show how the price changes as you use more.",
+        "areas": [
+          {
+            "area": "energy",
+            "example": "explaining a power or water bill"
+          },
+          {
+            "area": "government",
+            "example": "setting fair prices"
+          },
+          {
+            "area": "home",
+            "example": "staying in the cheaper block"
+          }
+        ],
+        "why": "People often think all their use is charged at the top rate. The steps show it is only the last part."
+      }
     },
     {
       "id": "meterreading",
@@ -3809,7 +6760,26 @@
       ],
       "demo": "/templates/meterreading/",
       "sample": "Three months of readings (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Meter reading chart",
+        "usedFor": "Turn meter readings into use per day.",
+        "areas": [
+          {
+            "area": "home",
+            "example": "checking a bill"
+          },
+          {
+            "area": "energy",
+            "example": "finding a water leak"
+          },
+          {
+            "area": "land",
+            "example": "splitting costs with tenants"
+          }
+        ],
+        "why": "Readings are taken on uneven dates. Use per day makes them fair to compare and shows a sudden jump."
+      }
     },
     {
       "id": "payback",
@@ -3832,7 +6802,26 @@
       ],
       "demo": "/templates/payback/",
       "sample": "A solar water heater (example)",
-      "usedBy": []
+      "usedBy": [],
+      "use": {
+        "known": "Payback chart",
+        "usedFor": "See when savings will have covered the cost.",
+        "areas": [
+          {
+            "area": "energy",
+            "example": "solar panels or a water heater"
+          },
+          {
+            "area": "business",
+            "example": "buying a new machine"
+          },
+          {
+            "area": "home",
+            "example": "swapping an old fridge"
+          }
+        ],
+        "why": "The point where savings reach the cost answers the real question: when does it pay for itself?"
+      }
     },
     {
       "id": "rbf-sandbox-settlement-flow",
@@ -3861,7 +6850,26 @@
       "bestFor": "Sandbox clearance slides and live capital-flow reports: a five-stage settlement path with the headline numbers.",
       "sample": "Example values from the Infographics Fiji spec",
       "dataShape": "{ <variable>: string, … } — every variable optional; see the template page for the list and defaults",
-      "demo": "/templates/rbf-sandbox-settlement-flow/"
+      "demo": "/templates/rbf-sandbox-settlement-flow/",
+      "use": {
+        "known": "Payment flow card",
+        "usedFor": "Show the stages a payment passes through, with the headline figures.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "explaining a money transfer"
+          },
+          {
+            "area": "government",
+            "example": "a report to a regulator"
+          },
+          {
+            "area": "business",
+            "example": "a slide for partners"
+          }
+        ],
+        "why": "Speed, checks and cost sit on one card, so a busy reader follows the money without a long document."
+      }
     },
     {
       "id": "sota-kece-community-pulse",
@@ -3890,7 +6898,26 @@
       "bestFor": "A province or community hub at a glance: creators, mood, top tag and tips around one centre.",
       "sample": "Example values from the Infographics Fiji spec",
       "dataShape": "{ <variable>: string, … } — every variable optional; see the template page for the list and defaults",
-      "demo": "/templates/sota-kece-community-pulse/"
+      "demo": "/templates/sota-kece-community-pulse/",
+      "use": {
+        "known": "Community snapshot card",
+        "usedFor": "Show how active a community is right now.",
+        "areas": [
+          {
+            "area": "community",
+            "example": "a province or town group"
+          },
+          {
+            "area": "media",
+            "example": "a weekly social update"
+          },
+          {
+            "area": "business",
+            "example": "a report for sponsors"
+          }
+        ],
+        "why": "Everything circles one place, so it reads as a picture of people instead of a spreadsheet."
+      }
     },
     {
       "id": "pacific-backhaul-node-map",
@@ -3919,7 +6946,26 @@
       "bestFor": "Network status across islands: the uplink, every node as a status dot, and latency, eSIM and power figures.",
       "sample": "Example values from the Infographics Fiji spec",
       "dataShape": "{ <variable>: string, … } — every variable optional; see the template page for the list and defaults",
-      "demo": "/templates/pacific-backhaul-node-map/"
+      "demo": "/templates/pacific-backhaul-node-map/",
+      "use": {
+        "known": "Network status card",
+        "usedFor": "Show which sites on a network are up and how well they run.",
+        "areas": [
+          {
+            "area": "technology",
+            "example": "internet links between islands"
+          },
+          {
+            "area": "energy",
+            "example": "remote solar sites"
+          },
+          {
+            "area": "weather",
+            "example": "communications after a storm"
+          }
+        ],
+        "why": "One dot per site means a failure is seen in a second, even from across a control room."
+      }
     },
     {
       "id": "debt-freedom-trajectory",
@@ -3948,7 +6994,26 @@
       "bestFor": "The result of a repayment plan: minimum payments versus the plan, months saved and interest saved.",
       "sample": "Example values from the Infographics Fiji spec",
       "dataShape": "{ <variable>: string, … } — every variable optional; see the template page for the list and defaults",
-      "demo": "/templates/debt-freedom-trajectory/"
+      "demo": "/templates/debt-freedom-trajectory/",
+      "use": {
+        "known": "Debt-free date card",
+        "usedFor": "Show what a repayment plan saves compared with minimum payments.",
+        "areas": [
+          {
+            "area": "money",
+            "example": "the result of a debt plan"
+          },
+          {
+            "area": "community",
+            "example": "a debt advice session"
+          },
+          {
+            "area": "home",
+            "example": "a goal to keep on the fridge"
+          }
+        ],
+        "why": "The date and the interest saved turn a hard slog into something worth finishing."
+      }
     },
     {
       "id": "archive-desk",
@@ -3982,7 +7047,26 @@
           "since": "2026-11-11"
         }
       ],
-      "since": "1.2"
+      "since": "1.2",
+      "use": {
+        "known": "Story and picture reader",
+        "usedFor": "Read a history with its photos and documents beside it.",
+        "areas": [
+          {
+            "area": "history",
+            "example": "museum and family archives"
+          },
+          {
+            "area": "education",
+            "example": "a source-based history lesson"
+          },
+          {
+            "area": "media",
+            "example": "a long read with evidence"
+          }
+        ],
+        "why": "The picture stays next to the words that explain it, so readers can check one against the other."
+      }
     }
   ]
 }

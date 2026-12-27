@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/v1/dimau-infographics.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/premium.css?v=1">
 <style>
 /* Layout: toolbar, then the field beside a reading panel; stacks on phones. */
 .lf-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -170,12 +171,13 @@
     </aside>
   </div>
 
+  <!--use:lanternfield--><section class="panel chart-use" aria-labelledby="cu-h"><h2 id="cu-h">What it is used for</h2><p class="cu-known">Also known as: <b>Network map</b></p><div class="cu-grid"><div><h3>The job it does</h3><p>Show how dozens of topics, teams or systems connect, and let people explore the links.</p></div><div><h3>Where it is used</h3><ul><li><button type="button" data-area="technology"><b>Technology</b> <span>Which systems depend on each other</span></button></li><li><button type="button" data-area="government"><b>Government</b> <span>Which ministry handles what</span></button></li><li><button type="button" data-area="education"><b>Education</b> <span>How topics in a course link up</span></button></li></ul></div><div><h3>Why this chart</h3><p>A list hides connections. The lantern keeps a crowded network readable by enlarging only the part you are looking at.</p></div></div></section><!--/use-->
   <section class="panel use stack" id="use"></section>
 </main>
 
 <script src="/templates/lanternfield/sample-data.js"></script>
 <script src="/v1/lanternfield.js"></script>
-<script src="/templates/demo.js?v=2"></script>
+<script src="/templates/demo.js?v=3"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
