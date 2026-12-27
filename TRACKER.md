@@ -1,3 +1,6 @@
+## 2026-12-27 - Claude - Only named places may run code on the page
+Owner approved on 27 Dec 2026, after the Dimau Bati check. The page rules in `public/_headers` now list where scripts may come from; the browser refuses any other. Who may frame the page is unchanged. Tried on the live site at 390 and 1440 wide before merging: nothing refused. **A script from a new address must be added to that list or it will not run.**
+
 ## 27 December 2026 - Claude - Premium look, and what every chart is used for
 
 - Owner asked for both on 27 Dec 2026 and approved the merge once checks pass.
