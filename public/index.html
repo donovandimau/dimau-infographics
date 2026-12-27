@@ -771,35 +771,7 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
   </section>
 </main>
 
-<script src="/templates/lanternfield/sample-data.js"></script>
-<script src="/templates/tidepool/sample-data.js"></script>
-<script src="/templates/strata/sample-data.js"></script>
-<script src="/templates/riverline/sample-data.js"></script>
-<script src="/templates/timelines-fiji.js"></script>
-<script src="/templates/rankrace/sample-data.js"></script>
-<script src="/templates/tilemap/sample-data.js"></script>
-<script src="/templates/pathfinder/sample-data.js"></script>
-<script src="/templates/factwall/sample-data.js"></script>
-<script src="/templates/flashdeck/sample-data.js"></script>
-<script src="/templates/loanpath/sample-data.js"></script>
-<script src="/templates/treeline/sample-data.js"></script>
-<script src="/templates/streamgraph/sample-data.js"></script>
-<script src="/templates/weighscore/sample-data.js"></script>
-<script src="/templates/slidestory/sample-data.js"></script>
-<script src="/templates/daylight/sample-data.js"></script>
-<script src="/templates/boxplot/sample-data.js"></script>
-<script src="/templates/sunburst/sample-data.js"></script>
-<script src="/templates/pareto/sample-data.js"></script>
-<script src="/templates/wordtree/sample-data.js"></script>
-<script src="/templates/worldclock/sample-data.js"></script>
-<script src="/templates/kpitiles/sample-data.js"></script>
 <script src="/templates/barchart/sample-data.js"></script>
-<script src="/templates/estimator/sample-data.js"></script>
-<script src="/templates/cashcalendar/sample-data.js"></script>
-<script src="/templates/uvday/sample-data.js"></script>
-<script src="/templates/scoreworm/sample-data.js"></script>
-<script src="/templates/recipescale/sample-data.js"></script>
-<script src="/templates/appliancecost/sample-data.js"></script>
 <script src="/v1/dimau-infographics.js"></script>
 <script src="/templates/demo.js?v=3"></script>
 <script>
@@ -881,37 +853,72 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
     document.querySelector('.measure').hidden = true;
     document.getElementById('subject-counts').textContent = 'The comparison could not load. Try the full chart below.';
   }
-  D.mount('#hero-stage', { template: 'lanternfield', data: window.CITY_DATA, options: { lensRadius: 100, startAt: 'grid', minimap: false } });
-  D.mount('#pv-tidepool', { template: 'tidepool', data: window.TIDEPOOL_DATA });
-  D.mount('#pv-strata', { template: 'strata', data: window.STRATA_DATA, options: { info: false, height: 350 } });
-  D.mount('#pv-riverline', { template: 'riverline', data: window.RIVERLINE_DATA, options: { height: 230 } });
-  D.mount('#pv-tilemap', { template: 'tilemap', data: window.TILEMAP_DATA });
-  D.mount('#pv-pathfinder', { template: 'pathfinder', data: window.PATHFINDER_DATA, options: { map: false } });
-  D.mount('#pv-factwall', { template: 'factwall', data: window.FACTWALL_DATA });
-  D.mount('#pv-flashdeck', { template: 'flashdeck', data: window.FLASHDECK_DATA });
-  D.mount('#pv-loanpath', { template: 'loanpath', data: window.LOANPATH_DATA });
-  D.mount('#pv-treeline', { template: 'treeline', data: window.TREELINE_DATA });
-  D.mount('#pv-streamgraph', { template: 'streamgraph', data: window.STREAMGRAPH_DATA });
-  D.mount('#pv-weighscore', { template: 'weighscore', data: window.WEIGHSCORE_DATA });
-  D.mount('#pv-slidestory', { template: 'slidestory', data: window.SLIDESTORY_DATA });
-  D.mount('#pv-daylight', { template: 'daylight', data: window.DAYLIGHT_DATA });
-  D.mount('#pv-boxplot', { template: 'boxplot', data: window.BOXPLOT_DATA });
-  D.mount('#pv-sunburst', { template: 'sunburst', data: window.SUNBURST_DATA });
-  D.mount('#pv-pareto', { template: 'pareto', data: window.PARETO_DATA });
-  D.mount('#pv-wordtree', { template: 'wordtree', data: window.WORDTREE_DATA });
-  D.mount('#pv-worldclock', { template: 'worldclock', data: window.WORLDCLOCK_DATA });
-  D.mount('#pv-kpitiles', { template: 'kpitiles', data: window.KPITILES_DATA });
-  D.mount('#pv-barchart', { template: 'barchart', data: window.BARCHART_DATA });
-  D.mount('#pv-estimator', { template: 'estimator', data: window.ESTIMATOR_DATA });
-  D.mount('#pv-cashcalendar', { template: 'cashcalendar', data: window.CASHCALENDAR_DATA });
-  D.mount('#pv-uvday', { template: 'uvday', data: window.UVDAY_DATA });
-  D.mount('#pv-scoreworm', { template: 'scoreworm', data: window.SCOREWORM_DATA });
-  D.mount('#pv-recipescale', { template: 'recipescale', data: window.RECIPESCALE_DATA });
-  D.mount('#pv-appliancecost', { template: 'appliancecost', data: window.APPLIANCECOST_DATA });
-  D.mount('#pv-rankrace', { template: 'rankrace', data: window.RANKRACE_DATA, options: { top: 6, rowH: 32 } });
-  D.mount('#pv-swimlane', { template: 'swimlane', data: window.TIMELINE_FIJI, options: { view: [1780, 2030] } });
+  // 27 Dec 2026: a live chart is fetched and drawn when the reader comes near it, not all 33 as the page opens.
+  // ROOM holds each chart's height on a phone, a tablet and a computer, so nothing jumps when it is drawn.
+  const ROOM = {"tidepool":[420,443,460],"strata":[481,481,380],"riverline":[435,379,379],"swimlane":[1069,896,791],"rankrace":[311,319,334],"tilemap":[394,723,756],"pathfinder":[687,433,330],"factwall":[730,275,295],"flashdeck":[509,414,414],"loanpath":[806,579,490],"treeline":[1052,986,986],"streamgraph":[686,526,491],"weighscore":[871,516,438],"slidestory":[357,298,298],"daylight":[337,353,332],"boxplot":[431,366,366],"sunburst":[416,590,590],"pareto":[458,434,413],"wordtree":[498,476,454],"worldclock":[538,473,452],"kpitiles":[632,346,184],"barchart":[576,510,488],"estimator":[260,233,233],"cashcalendar":[787,722,722],"uvday":[498,437,416],"scoreworm":[471,411,411],"recipescale":[565,499,499],"appliancecost":[743,689,668],"c1":[170,387,300],"c2":[170,387,300],"c3":[170,387,300],"c4":[170,387,300]};
+  const waiting = new Map(), files = {};
+  const wide = innerWidth > 1080 ? 2 : innerWidth > 720 ? 1 : 0;
+  function numbers(template, name) {
+    if (!name || window[name]) return Promise.resolve();
+    const src = name === 'TIMELINE_FIJI' ? '/templates/timelines-fiji.js' : '/templates/' + template + '/sample-data.js';
+    return files[src] || (files[src] = new Promise((ok, no) => {
+      const tag = document.createElement('script');
+      tag.src = src; tag.onload = ok;
+      tag.onerror = () => { delete files[src]; tag.remove(); no(new Error(src)); }; // tried again when the reader comes back to it
+      document.head.append(tag);
+    }));
+  }
+  function draw(box) {
+    const job = waiting.get(box);
+    if (!job) return;
+    waiting.delete(box);
+    numbers(job.template, job.name)
+      .then(() => D.mount(box, Object.assign({ template: job.template, data: job.name ? window[job.name] : {}, options: job.options }, job.name ? {} : { theme: false })))
+      .then(() => { box.style.minHeight = ''; if (near) near.unobserve(box); }, () => waiting.set(box, job));
+  }
+  // A quick jump past a chart does not draw it: it must stay close for a moment.
+  const near = 'IntersectionObserver' in window && new IntersectionObserver(list => list.forEach(entry => {
+    clearTimeout(entry.target.drawSoon);
+    if (entry.isIntersecting) entry.target.drawSoon = setTimeout(draw, 120, entry.target);
+  }), { rootMargin: '700px 0px' });
+  function later(where, template, name, options) {
+    const box = document.querySelector(where), room = ROOM[box.id.replace('pv-', '')];
+    if (room) box.style.minHeight = room[wide] + 'px';
+    waiting.set(box, { template, name, options });
+    if (near) near.observe(box); else draw(box);
+  }
+  addEventListener('beforeprint', () => waiting.forEach((job, box) => draw(box)));
+  later('#hero-stage', 'lanternfield', 'CITY_DATA', { lensRadius: 100, startAt: 'grid', minimap: false });
+  later('#pv-tidepool', 'tidepool', 'TIDEPOOL_DATA');
+  later('#pv-strata', 'strata', 'STRATA_DATA', { info: false, height: 350 });
+  later('#pv-riverline', 'riverline', 'RIVERLINE_DATA', { height: 230 });
+  later('#pv-tilemap', 'tilemap', 'TILEMAP_DATA');
+  later('#pv-pathfinder', 'pathfinder', 'PATHFINDER_DATA', { map: false });
+  later('#pv-factwall', 'factwall', 'FACTWALL_DATA');
+  later('#pv-flashdeck', 'flashdeck', 'FLASHDECK_DATA');
+  later('#pv-loanpath', 'loanpath', 'LOANPATH_DATA');
+  later('#pv-treeline', 'treeline', 'TREELINE_DATA');
+  later('#pv-streamgraph', 'streamgraph', 'STREAMGRAPH_DATA');
+  later('#pv-weighscore', 'weighscore', 'WEIGHSCORE_DATA');
+  later('#pv-slidestory', 'slidestory', 'SLIDESTORY_DATA');
+  later('#pv-daylight', 'daylight', 'DAYLIGHT_DATA');
+  later('#pv-boxplot', 'boxplot', 'BOXPLOT_DATA');
+  later('#pv-sunburst', 'sunburst', 'SUNBURST_DATA');
+  later('#pv-pareto', 'pareto', 'PARETO_DATA');
+  later('#pv-wordtree', 'wordtree', 'WORDTREE_DATA');
+  later('#pv-worldclock', 'worldclock', 'WORLDCLOCK_DATA');
+  later('#pv-kpitiles', 'kpitiles', 'KPITILES_DATA');
+  later('#pv-barchart', 'barchart', 'BARCHART_DATA');
+  later('#pv-estimator', 'estimator', 'ESTIMATOR_DATA');
+  later('#pv-cashcalendar', 'cashcalendar', 'CASHCALENDAR_DATA');
+  later('#pv-uvday', 'uvday', 'UVDAY_DATA');
+  later('#pv-scoreworm', 'scoreworm', 'SCOREWORM_DATA');
+  later('#pv-recipescale', 'recipescale', 'RECIPESCALE_DATA');
+  later('#pv-appliancecost', 'appliancecost', 'APPLIANCECOST_DATA');
+  later('#pv-rankrace', 'rankrace', 'RANKRACE_DATA', { top: 6, rowH: 32 });
+  later('#pv-swimlane', 'swimlane', 'TIMELINE_FIJI', { view: [1780, 2030] });
   [['#pv-c1', 'rbf-sandbox-settlement-flow'], ['#pv-c2', 'sota-kece-community-pulse'], ['#pv-c3', 'pacific-backhaul-node-map'], ['#pv-c4', 'debt-freedom-trajectory']].forEach(function (c) {
-    D.mount(c[0], { template: c[1], data: {}, options: { variant: 'card', animate: false }, theme: false });
+    later(c[0], c[1], '', { variant: 'card', animate: false });
   });
 
   const showCode = DIDemo.codeTabs(document.getElementById('snippet'), 'tidepool', 'change');
