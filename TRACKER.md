@@ -1,3 +1,8 @@
+## 2026-12-28 - Claude - One Dimau Group logo at the bottom of every page
+
+- Owner: only the Dimau Group logo, centred at the bottom, the same size on every app, phone and desktop. Branch `claude/one-group-logo`. Risk: low.
+- 28px logo and "Dimau Group", nothing else. Pages that missed it now load `dimau-group-footer.js` (this site's own copy, the same file in every Dimau app). Old "Part of Dimau" badges and one-off logos removed; links and notices kept.
+
 ## 28 December 2026 - Claude - Buildup, a map or drawing that puts itself together, and a better before and after slider (approved by Donovan 28 December, live with #138)
 
 - **New chart, Buildup** (`v1/stories.js`, loader 1.29.0): parts arrive one at a time, by itself or step by step. A part can bring a picture, drawn lines and shapes, names, or any mix. It is one drawing, so names stay on their spot at every size, and `narrow` picks the part a phone shows. It keeps still for people who ask for less motion.
