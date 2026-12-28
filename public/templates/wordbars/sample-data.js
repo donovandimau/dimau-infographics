@@ -1,4 +1,4 @@
-/* Real data: the "best for" line of every template in this library (catalog.json, v1.29.0). */
+/* Real data: the "best for" line of every template in this library (catalog.json, v1.30.0). */
 window.WORDBARS_DATA = {
  "texts": [
   {
@@ -304,6 +304,10 @@ window.WORDBARS_DATA = {
   {
    "label": "Floorplan",
    "text": "Clinics, schools, offices, markets, event venues, evacuation plans."
+  },
+  {
+   "label": "Pullapart",
+   "text": "What a place is made of: a town, a farm, a building site, a reef or a building, layer by layer."
   },
   {
    "label": "Histobins",

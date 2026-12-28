@@ -6,7 +6,7 @@
 importScripts('/vendor/workbox-7.4.1/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-28-buildup';              // bump on every release
+const VERSION = '2026-12-28-pullapart';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
 const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 

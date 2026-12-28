@@ -1,3 +1,11 @@
+## 28 December 2026 - Claude - Pullapart, a place taken to pieces in 3D (approved by Donovan 28 December, live with #139)
+
+- **New chart, Pullapart** (`v1/pullapart.js`, class prefix `pa-`, loader 1.30.0): the layers of a place float one above the other. Slide them apart or together, turn them, tap a layer (its button or the drawing) to see it alone. Real 3D from the browser's own WebGL, no library.
+- It draws only when something changes. Where there is no WebGL the same layers are drawn flat from above and every layer button still works. A lost drawing comes back by itself.
+- Its example is real: Levuka in five layers (sea, land, steep land, roads, buildings) from Copernicus GLO-30 and OpenStreetMap (17 December 2026), written by `tools/levuka/pullapart-data.py`. The slope is worked out on a 25 metre grid. The shore is approximate, building heights are estimates, trees are only for looks, and the colours of the sea show distance from the shore, not depth.
+- `docs/decisions/2026-12-28-pull-apart-map.md`. `sw.js` VERSION `2026-12-28-pullapart`. No other chart changed. To undo: revert the pull request.
+- Not tried: a real phone, Safari, Firefox.
+
 ## 28 December 2026 - Claude - Buildup, a map or drawing that puts itself together, and a better before and after slider (approved by Donovan 28 December, live with #138)
 
 - **New chart, Buildup** (`v1/stories.js`, loader 1.29.0): parts arrive one at a time, by itself or step by step. A part can bring a picture, drawn lines and shapes, names, or any mix. It is one drawing, so names stay on their spot at every size, and `narrow` picks the part a phone shows. It keeps still for people who ask for less motion.
@@ -307,7 +315,7 @@ Public root sitemap prepared on the review branch; no release or Search Console 
 ## Rules for this library
 - New families join one of Pathfinder's 7 first-question groups; never add an 8th+ answer to the first question.
 - After editing a family's STYLE string, run `node scripts/build-css.cjs`; the test fails if `v1/<file>.css` no longer matches.
-- Each template file uses its own CSS class prefix (`ds-`, `dk-`, `dn-`, `dl-`, `dq-`, `dt-`, `dv-`, `dg-`, `dy-`, `dz-`, `dw-`, `dx-`, `du-`, `dr-`, `dj-`, `dm-`, `db-`, `de-`, `df-`, `sp-`, `dh-`, `da-`, `fo-`, `ek-` …; `dc-` is taken by charts.js). Never use `dp-`: the shared `dimau-pwa.js` already uses it, and the clash broke Opinion's buttons during v1.8.
+- Each template file uses its own CSS class prefix (`ds-`, `dk-`, `dn-`, `dl-`, `dq-`, `dt-`, `dv-`, `dg-`, `dy-`, `dz-`, `dw-`, `dx-`, `du-`, `dr-`, `dj-`, `dm-`, `db-`, `de-`, `df-`, `sp-`, `dh-`, `da-`, `fo-`, `ek-`, `pa-` …; `dc-` is taken by charts.js). Never use `dp-`: the shared `dimau-pwa.js` already uses it, and the clash broke Opinion's buttons during v1.8.
 - `catalog.json` is the one list of templates. The loader (`v1/dimau-infographics.js`) and `tests/smoke.cjs` must agree with it; the test fails if they do not.
 - Inside `/v1/` nothing breaks: no renamed templates, removed options or changed event payloads. Breaking changes start `/v2/`.
 - When an app adopts a template, add it to that template's `usedBy` in `catalog.json` (`{ "app": "platform-…", "since": "YYYY-MM-DD" }`) so changes can be checked against the apps that use them.

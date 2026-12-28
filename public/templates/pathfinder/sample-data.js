@@ -1,4 +1,4 @@
-/* Real data: the Dimau Infographics library itself (v1.29, 159 templates). Answer the questions to find the template that fits your information. */
+/* Real data: the Dimau Infographics library itself (v1.30, 160 templates). Answer the questions to find the template that fits your information. */
 window.PATHFINDER_DATA = {
  "title": "Which template fits?",
  "start": "start",
@@ -1015,6 +1015,10 @@ window.PATHFINDER_DATA = {
    "q": "What about the places?",
    "options": [
     {
+     "label": "What a place is made of, layer by layer",
+     "to": "r_pullapart"
+    },
+    {
      "label": "Comparing regions on a map",
      "to": "r_tilemap"
     },
@@ -1066,6 +1070,12 @@ window.PATHFINDER_DATA = {
    "text": "Where the wind comes from, and how strong.",
    "link": "/templates/windrose/",
    "linkLabel": "Open Windrose"
+  },
+  "r_pullapart": {
+   "result": "Pullapart",
+   "text": "Lift the layers of a place apart in 3D.",
+   "link": "/templates/pullapart/",
+   "linkLabel": "Open Pullapart"
   },
   "r_reachrings": {
    "result": "Reachrings",

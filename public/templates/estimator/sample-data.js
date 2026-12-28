@@ -48,9 +48,9 @@ window.ESTIMATOR_DATA = {
    "min": 0,
    "max": 250,
    "step": 1,
-   "answer": 159,
+   "answer": 160,
    "unit": "templates",
-   "source": "This library’s catalogue, v1.29.0."
+   "source": "This library’s catalogue, v1.30.0."
   }
  ]
 };

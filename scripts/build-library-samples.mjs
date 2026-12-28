@@ -46,7 +46,7 @@ const kind = t => {
 const kinds = k => templates.filter(t => kind(t) === k).length;
 
 // Smoke test checks at each release that added templates, from the TRACKER entries. Add a line with each new family.
-const CHECKS = { 1.18: 221, 1.19: 233, '1.20': 245, 1.21: 257, 1.22: 269, 1.23: 271, 1.24: 283, 1.25: 295, 1.26: 307, 1.27: 319, 1.29: 325 };
+const CHECKS = { 1.18: 221, 1.19: 233, '1.20': 245, 1.21: 257, 1.22: 269, 1.23: 271, 1.24: 283, 1.25: 295, 1.26: 307, 1.27: 319, 1.29: 325, '1.30': 327 };
 const last10 = releases.slice(-10);
 for (const r of last10) if (!CHECKS[r]) throw new Error('add the smoke test count for v' + r + ' to CHECKS in scripts/build-library-samples.mjs');
 const tile = (id, label, history, note, extra) => ({ id, label, value: history[9], prev: history[8], ...extra, history, note });
@@ -71,7 +71,7 @@ out.streamgraph = ['STREAMGRAPH_DATA', 'Real data: how this library grew, releas
 out.kpitiles = ['KPITILES_DATA', `Real data: this library at v${newest}, the last release that added charts, compared with v${releases[releases.length - 2]}. From catalog.json and the smoke test.`, {
   period: 'the last release',
   tiles: [
-    tile('templates', 'Templates', growth.slice(-10), `${growth[growth.length - 1] - growth[growth.length - 2]} were added in v${newest}.`),
+    tile('templates', 'Templates', growth.slice(-10), (n => `${n} ${n === 1 ? 'was' : 'were'} added in v${newest}.`)(growth[growth.length - 1] - growth[growth.length - 2])),
     tile('families', 'Families', last10.map(r => groups.filter(g => upTo(g.items, r)).length), 'Counting Explore and Signal cards.'),
     tile('checks', 'Smoke test checks', last10.map(r => CHECKS[r]), 'Every page at desktop and phone width, plus a check for each template.'),
     tile('pertpl', 'Checks per template', last10.map((r, i) => +(CHECKS[r] / growth.slice(-10)[i]).toFixed(2)), 'Higher means each template is tested more.', { decimals: 2 })
@@ -95,7 +95,8 @@ const NOTES = {
   1.25: ['Sport', 'Match momentum, pitch maps, race pace, knockout draws, line-ups and medals.'],
   1.26: ['Food', 'Recipes, seasons, plates, nutrition labels, sowing to harvest and serving on time.'],
   1.27: ['Energy', 'Appliances, solar, batteries, stepped prices, meter readings and paying back.'],
-  1.29: ['Buildup', 'Maps and drawings that put themselves together, one part at a time.']
+  1.29: ['Buildup', 'Maps and drawings that put themselves together, one part at a time.'],
+  '1.30': ['Pullapart', 'A place in 3D, taken to pieces layer by layer.']
 };
 line.points = releases.map((r, i) => ({ label: 'v' + r, value: growth[i] }));
 line.notes = line.notes.filter(n => !(releases[n.at] in NOTES)).concat(releases.flatMap((r, at) => NOTES[r] ? [{ at, title: NOTES[r][0], text: NOTES[r][1] }] : []));
