@@ -149,7 +149,7 @@
       this.$r = el.firstChild; this.$f = el.querySelector('.pa-frame'); this.$c = el.querySelector('canvas'); this.$tags = [...el.querySelectorAll('.pa-tag')]; this.$places = [...el.querySelectorAll('.pa-place')]; this.$slide = el.querySelector('.pa-slide'); this.$pull = el.querySelector('[data-pull]'); this.$note = el.querySelector('.pa-note');
       this.$tags.forEach((t, i) => { t.firstChild.style.background = L[i].color; }); el.querySelectorAll('.pa-layers button').forEach(b => { b.firstChild.style.background = L[+b.dataset.i].color; b.onclick = () => this.select(this.sel === +b.dataset.i ? null : +b.dataset.i); });
       this.$pull.onclick = () => this._go({ spread: this.goal > 0 ? 0 : 100 }); el.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => this._go({ turn: Math.round(this._turnGoal == null ? this.turn : this._turnGoal) + 45 * +b.dataset.turn }));
-      this.$slide.oninput = () => { this._stop(); this.spread = this.goal = +this.$slide.value; this._changed(); }; this.$slide.onchange = () => this._tell();
+      this.$slide.oninput = () => { this._hold(true, false); this.spread = this.goal = +this.$slide.value; this._changed(); }; this.$slide.onchange = () => this._tell();
       this._hand();
       const base = L.find(l => l.heights); this.ground = base ? { grid: base.heights, at: heightsOf(base.heights, this.size[0], this.size[1]) } : null; this.top = base ? Math.max(0, ...base.heights.values) : 0;
       this.gap = (this.data.gap || 0.2) * this.size[0]; this.deep = Math.max(0, ...L.map(l => l.soil ? l.soil.depth : 0));
@@ -170,7 +170,7 @@
     _hand() {
       const c = this.$c; let from = null;
       c.addEventListener('pointerdown', e => { if (e.isPrimary) from = { x: e.clientX, y: e.clientY, turn: this.turn, moved: false }; });
-      c.addEventListener('pointermove', e => { if (!from || this.mode !== '3d') return; const dx = e.clientX - from.x; if (!from.moved && Math.abs(dx) < 6) return; if (!from.moved) { from.moved = true; from.x = e.clientX; this._stop(); try { c.setPointerCapture(e.pointerId); } catch (_) { /* the finger has gone */ } return; } this.turn = from.turn - (e.clientX - from.x) * 0.4; this._changed(); });
+      c.addEventListener('pointermove', e => { if (!from || this.mode !== '3d') return; const dx = e.clientX - from.x; if (!from.moved && Math.abs(dx) < 6) return; if (!from.moved) { from.moved = true; from.x = e.clientX; from.turn = this.turn; this._hold(false, true); try { c.setPointerCapture(e.pointerId); } catch (_) { /* the finger has gone */ } return; } this.turn = from.turn - (e.clientX - from.x) * 0.4; this._changed(true); });
       c.addEventListener('pointerup', e => { const f = from; from = null; if (!f) return; if (f.moved) return this._tell(); if (Math.hypot(e.clientX - f.x, e.clientY - f.y) > 8) return; const r = c.getBoundingClientRect(), i = this.layerAt(e.clientX - r.left, e.clientY - r.top); if (i != null) this.select(i === this.sel ? null : i); });
       c.addEventListener('pointercancel', () => { from = null; });
       c.addEventListener('keydown', e => { if (this.mode !== '3d') return; const k = { ArrowLeft: { turn: this.turn - 15 }, ArrowRight: { turn: this.turn + 15 }, ArrowUp: { spread: clamp(this.goal + 10, 0, 100) }, ArrowDown: { spread: clamp(this.goal - 10, 0, 100) } }[e.key]; if (k) { e.preventDefault(); this._go(k, 200); } });
@@ -178,16 +178,18 @@
     select(i) { this.sel = i != null && this.layers[i] ? i : null; this._words(); this._draw(); this._emit('select', { id: this.sel == null ? null : this.layers[this.sel].id }); if (!this._dead) this._emit('statechange', this.getState()); }
     getState() { return { v: 1, spread: Math.round(this.goal), turn: ((Math.round(this._turnGoal == null ? this.turn : this._turnGoal) % 360) + 360) % 360, layer: this.sel == null ? null : this.layers[this.sel].id }; }
     setState(s) {
-      if (!s) return; const num = v => typeof v === 'number' && isFinite(v); this._stop();
+      if (!s) return; const num = v => typeof v === 'number' && isFinite(v); this._hold(num(s.spread), num(s.turn));
       if (num(s.spread)) { this._used = true; this.spread = this.goal = clamp(s.spread, 0, 100); } if (num(s.turn)) this.turn = s.turn;
       if ('layer' in s) { const i = this.layers.findIndex(l => l.id === s.layer); this.sel = i < 0 ? null : i; } this._words(); this._changed(true);
     }
     _stop() { if (this._anim) { cancelAnimationFrame(this._anim); this._anim = 0; this.spread = this.goal; } if (this._turnGoal != null) { this.turn = this._turnGoal; this._turnGoal = null; } }
+    /** Takes the spread, the turn or both out of a movement under way; what is left goes on. */
+    _hold(spread, turn) { if (spread) this._sliding = false; if (turn) this._turnGoal = null; if (this._anim && !this._sliding && this._turnGoal == null) { cancelAnimationFrame(this._anim); this._anim = 0; } }
     /** Moves there smoothly, or at once for people who ask for less motion. */
     _go(to, ms, quiet) {
       if (!quiet) this._used = true; const s0 = this.spread, t0 = this.turn, aim = this._turnGoal == null ? t0 : this._turnGoal; this._stop();
-      const s1 = to.spread == null ? this.goal : to.spread, t1 = to.turn == null ? aim : to.turn, at = performance.now(); this.goal = s1; this._turnGoal = t1;
-      const long = reduced() || document.hidden ? 0 : ms || 650, step = now => { if (this._dead) return; const k = long ? clamp((now - at) / long, 0, 1) : 1, q = k < 1 ? 1 - Math.pow(1 - k, 3) : 1; this.spread = s0 + (s1 - s0) * q; this.turn = t0 + (t1 - t0) * q; if (k < 1) this._anim = requestAnimationFrame(step); else { this._anim = 0; this._turnGoal = null; } this._changed(k < 1); if (k >= 1 && !quiet) this._tell(); };
+      const s1 = to.spread == null ? this.goal : to.spread, t1 = to.turn == null ? aim : to.turn, at = performance.now(); this.goal = s1; this._turnGoal = to.turn == null && aim === t0 ? null : t1; this._sliding = true;
+      const long = reduced() || document.hidden ? 0 : ms || 650, step = now => { if (this._dead) return; const k = long ? clamp((now - at) / long, 0, 1) : 1, q = k < 1 ? 1 - Math.pow(1 - k, 3) : 1; if (this._sliding) this.spread = s0 + (s1 - s0) * q; if (this._turnGoal != null) this.turn = t0 + (t1 - t0) * q; if (k < 1) this._anim = requestAnimationFrame(step); else { this._anim = 0; this._turnGoal = null; this._sliding = false; } this._changed(k < 1); if (k >= 1 && !quiet) this._tell(); };
       step(at); if (!this._dead) this._buttons();
     }
     _changed(moving) { this._used = this._used || !moving; this._buttons(); this._draw(); }
