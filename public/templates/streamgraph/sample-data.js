@@ -29,13 +29,15 @@ window.STREAMGRAPH_DATA = {
   "v1.24",
   "v1.25",
   "v1.26",
-  "v1.27"
+  "v1.27",
+  "v1.29"
  ],
  "series": [
   {
    "id": "explore",
    "label": "Explore",
    "values": [
+    4,
     4,
     4,
     4,
@@ -97,6 +99,7 @@ window.STREAMGRAPH_DATA = {
     5,
     5,
     5,
+    5,
     5
    ]
   },
@@ -105,6 +108,7 @@ window.STREAMGRAPH_DATA = {
    "label": "Signal cards",
    "values": [
     0,
+    4,
     4,
     4,
     4,
@@ -165,7 +169,8 @@ window.STREAMGRAPH_DATA = {
     7,
     7,
     7,
-    7
+    7,
+    8
    ]
   },
   {
@@ -175,6 +180,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -233,6 +239,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -245,6 +252,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -301,6 +309,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -315,6 +324,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -369,6 +379,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -385,6 +396,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -437,6 +449,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -455,6 +468,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -505,6 +519,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -526,6 +541,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -573,6 +589,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -596,6 +613,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -641,6 +659,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -666,6 +685,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -709,6 +729,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -736,6 +757,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -777,6 +799,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -806,6 +829,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6,
@@ -845,6 +869,7 @@ window.STREAMGRAPH_DATA = {
     6,
     6,
     6,
+    6,
     6
    ]
   },
@@ -877,6 +902,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6,
     6,
     6
@@ -913,6 +939,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     6,
+    6,
     6
    ]
   },
@@ -947,6 +974,7 @@ window.STREAMGRAPH_DATA = {
     0,
     0,
     0,
+    6,
     6
    ]
   }

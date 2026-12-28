@@ -4,3 +4,6 @@ Mistakes already made in this project, one line each, so they are not made twice
 
 **Adding one:** when a bug, a regression or a screen fault is found, add a line in the same update that fixes it: what to do, then (what happened, date). Never remove a line without saying why in the update. If a text pattern can catch it in every app, add a standing check in Dimau Ops as well (`docs/STANDING_CHECKS.md` there).
 
+- Hide the name of a picture when the picture is covered (Beforeafter kept both names showing, so one sat on the wrong picture, 2026-12-28).
+- Place points by the picture, not by its frame: a phone may show less of the picture (points on Beforeafter slid off their spot, found before release, 2026-12-28).
+- Look for the chart in `catalog.json` before building one (a before and after slider was asked for and was already here, 2026-12-28).

@@ -91,6 +91,7 @@ const LOADERS = {
   annotline: () => import('../stories.js').then(m => ({ default: (m.default || m).Annotline })),
   liveticker: () => import('../stories.js').then(m => ({ default: (m.default || m).Liveticker })),
   flowchart: () => import('../stories.js').then(m => ({ default: (m.default || m).Flowchart })),
+  buildup: () => import('../stories.js').then(m => ({ default: (m.default || m).Buildup })),
   // the six place formats share one file
   daylight: () => import('../places.js').then(m => ({ default: (m.default || m).Daylight })),
   moonmonth: () => import('../places.js').then(m => ({ default: (m.default || m).Moonmonth })),

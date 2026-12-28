@@ -1,11 +1,12 @@
-/*! Stories 1.0 · Dimau Infographics
- *  Six formats for telling a story with information:
+/*! Stories 1.1 · Dimau Infographics
+ *  Seven formats for telling a story with information:
  *    Beforeafter  two pictures on top of each other with a handle to drag (or arrow keys) between before and after.
  *    Slidestory   a story told one card at a time: swipe, tap or use the arrow keys; play it through.
  *    Verdict      claims to judge true, false or partly true: guess first, then see the answer and why.
  *    Annotline    a line chart with numbered notes; step through them and the chart highlights each moment.
  *    Liveticker   counters running from the moment the page opened, from real rates.
  *    Flowchart    a process with steps and decisions; tap a box to see its ways in and out, or walk the main path.
+ *    Buildup      a map or drawing that puts itself together, one part at a time.
  *
  *  new Beforeafter(el, data, opts) · .on(event, fn) · .destroy()
  *  Theme: --di-bg --di-fg --di-muted --di-surface --di-line --di-accent --di-font --di-mono
@@ -13,7 +14,7 @@
 (function (root, factory) {
   var m = factory();
   if (typeof module === 'object' && module.exports) module.exports = m;
-  else { ['Beforeafter', 'Slidestory', 'Verdict', 'Annotline', 'Liveticker', 'Flowchart'].forEach(function (k) { root[k] = m[k]; }); root.DimauStories = m; }
+  else { ['Beforeafter', 'Slidestory', 'Verdict', 'Annotline', 'Liveticker', 'Flowchart', 'Buildup'].forEach(function (k) { root[k] = m[k]; }); root.DimauStories = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
@@ -48,8 +49,44 @@
 .ba-top{position:absolute;inset:0}
 .ba-top img{height:100%;width:100%;object-fit:cover;object-position:left top}
 .ba-line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--di-surface,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.ba-handle{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--di-surface,#fff);border:2px solid var(--di-fg,#13263a);display:grid;place-items:center;font-weight:800;cursor:ew-resize;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ba-frame.fit img{height:100%;object-fit:cover}
+.ba-handle{position:absolute;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--di-surface,#fff);border:2px solid var(--di-fg,#13263a);display:grid;place-items:center;font-weight:800;cursor:ew-resize;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .ba-tag{position:absolute;top:10px;padding:4px 10px;border-radius:99px;background:rgba(19,38,58,.82);color:#fff;font-size:12.5px;font-weight:700}
+.ba-tag{max-width:calc(50% - 40px);box-sizing:border-box;border-radius:14px;line-height:1.25;pointer-events:none}
+.ba-tag.off{visibility:hidden}
+.ba-mark{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.ba-mark[hidden]{display:none}
+.ba-mark span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--di-accent,#0b6fa4);color:#fff;border:2px solid #fff;font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.ba-mark[aria-pressed="true"] span{background:#13263a}
+.ba-bar .dy-btn,.bu-bar .dy-btn{min-height:48px}
+.bu-frame{position:relative;overflow:hidden;border-radius:14px;background:var(--di-bg,#eef7fb);border:1px solid var(--di-line,#c9dce8);touch-action:pan-y}
+.bu-layer{opacity:0}
+.bu-layer.on{opacity:1}
+.bu-layer.past{opacity:0}
+.bu-shape{stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+.bu-layer.on .bu-shape{stroke-dashoffset:0;fill-opacity:1}
+.bu-label{opacity:0}
+.bu-layer.on .bu-label{opacity:1}
+.bu-label text{fill:#fff;stroke:#0b1e2f;paint-order:stroke;stroke-linejoin:round;font-weight:800}
+.bu-label line{stroke:#fff}
+.bu-label circle{fill:#fff;stroke:#0b1e2f}
+.bu-frame.plain .bu-label text{fill:var(--di-fg,#13263a);stroke:var(--di-bg,#eef7fb)}
+.bu-frame.plain .bu-label line{stroke:var(--di-fg,#13263a)}
+.bu-title{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;pointer-events:none;color:#fff;font-weight:800;font-size:26px;line-height:1.15;background:linear-gradient(transparent,rgba(5,20,34,.72));text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.bu-title small{display:block;font-size:14px;font-weight:700;opacity:.9;margin-bottom:3px}
+.bu-frame.plain .bu-title{color:var(--di-fg,#13263a);background:none;text-shadow:none}
+.bu-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bu-steps li{flex:1 1 130px;display:flex}
+.bu-steps button{flex:1;min-height:48px;padding:8px 12px;text-align:left;font-size:16px;font-weight:700;cursor:pointer;border:1px solid var(--di-line,#c9dce8);border-radius:10px;background:var(--di-surface,#fff)}
+.bu-steps button.done{border-color:var(--di-accent,#0b6fa4)}
+.bu-steps button[aria-current="step"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.bu-wide{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 20px;align-items:start}
+.bu-wide .bu-steps{flex-direction:column;margin-top:0}
+.bu-wide .bu-steps li{flex:none}
+.bu-wide .bu-bar .dy-btn{flex:1 1 40%}
+.bu-wide .bu-bar .primary{flex-basis:100%}
+@media (max-width:560px){.bu-steps li{flex-basis:40%}.bu-title{font-size:21px;padding:36px 14px 10px}}
+@media (prefers-reduced-motion:no-preference){.bu-layer{transition:opacity .9s ease}.bu-shape{transition:stroke-dashoffset 1.8s ease-in-out,fill-opacity .6s 1s}.bu-label{transition:opacity .45s ease}}
 .ss-card{position:relative;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:16px;padding:22px;min-height:230px;display:grid;align-content:start;gap:10px;overflow:hidden;touch-action:pan-y}
 .ss-num{font:800 13px/1 var(--di-mono,ui-monospace,monospace);color:var(--di-accent,#0b6fa4);letter-spacing:.08em}
 .ss-big{font-size:46px;font-weight:800;line-height:1;color:var(--di-accent,#0b6fa4)}
@@ -96,32 +133,43 @@
 
   /* ======================================================================================
    * Beforeafter: drag (or arrow keys) between two pictures
-   * data = { before:{src,label,alt}, after:{src,label,alt}, caption? }  options: { start: 50 }
+   * data = { before:{src,label,alt}, after:{src,label,alt}, caption?, ratio?:'3 / 2', ratioNarrow?:'4 / 5', focus?:'50% 50%',
+   *          marks?:[{id,x,y,label,text}] }  x and y in % of the whole picture, so a point stays on its spot when a phone shows less of it; options: { start: 50 }
    * ====================================================================================== */
   class Beforeafter extends Base {
     constructor(el, data, opts) {
       super(el, data, opts, { start: 50 });
-      const b = data.before, a = data.after; this.pos = clamp(+this.o.start, 0, 100);
+      const b = data.before, a = data.after; this.pos = clamp(+this.o.start, 0, 100); this.marks = data.marks || []; this.mark = null;
       el.innerHTML = '<div class="ba-frame"><img src="' + esc(a.src) + '" alt="' + esc(a.alt || a.label) + '"><div class="ba-top"><img src="' + esc(b.src) + '" alt="' + esc(b.alt || b.label) + '"></div>' +
         '<span class="ba-tag" style="left:10px">' + esc(b.label) + '</span><span class="ba-tag" style="right:10px">' + esc(a.label) + '</span><div class="ba-line"></div>' +
-        '<div class="ba-handle" role="slider" tabindex="0" aria-label="' + esc('Drag to compare ' + b.label + ' and ' + a.label) + '" aria-valuemin="0" aria-valuemax="100">↔</div></div>' +
-        '<div class="dy-bar"><button type="button" class="dy-btn" data-go="100">Show ' + esc(b.label) + '</button><button type="button" class="dy-btn" data-go="50">Half and half</button><button type="button" class="dy-btn" data-go="0">Show ' + esc(a.label) + '</button></div><p class="dy-note" aria-live="polite"></p>';
-      this.$f = el.querySelector('.ba-frame'); this.$top = el.querySelector('.ba-top'); this.$line = el.querySelector('.ba-line'); this.$h = el.querySelector('.ba-handle'); this.$note = el.querySelector('.dy-note');
+        '<div class="ba-handle" role="slider" tabindex="0" aria-label="' + esc('Drag to compare ' + b.label + ' and ' + a.label) + '" aria-valuemin="0" aria-valuemax="100">↔</div>' + this.marks.map((m, i) => '<button type="button" class="ba-mark" data-i="' + i + '" aria-pressed="false" aria-label="' + esc('What changed, ' + (i + 1) + ': ' + m.label) + '"><span>' + (i + 1) + '</span></button>').join('') + '</div>' +
+        '<div class="dy-bar ba-bar"><button type="button" class="dy-btn" data-go="100">Show ' + esc(b.label) + '</button><button type="button" class="dy-btn" data-go="50">Half and half</button><button type="button" class="dy-btn" data-go="0">Show ' + esc(a.label) + '</button></div><p class="dy-note" aria-live="polite"></p>';
+      this.$f = el.querySelector('.ba-frame'); this.$top = el.querySelector('.ba-top'); this.$line = el.querySelector('.ba-line'); this.$h = el.querySelector('.ba-handle'); this.$tags = el.querySelectorAll('.ba-tag'); this.$note = el.querySelector('.dy-note');
       el.querySelectorAll('[data-go]').forEach(btn => btn.onclick = () => this.set(+btn.dataset.go));
+      el.querySelectorAll('.ba-mark').forEach(btn => { const m = this.marks[+btn.dataset.i]; btn.onclick = () => { this.mark = this.mark === m ? null : m; this.render(); if (this.mark) this._emit('mark', { id: m.id }); }; });
+      if (data.ratio) { this.$f.classList.add('fit'); el.querySelectorAll('.ba-frame img').forEach(im => { im.style.objectPosition = data.focus || '50% 50%'; }); }
+      this.$pic = el.querySelector('.ba-frame>img'); this.$pic.addEventListener('load', () => this.el.contains(this.$pic) && this.render());
       this.$h.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key]; if (d == null) return; e.preventDefault(); this.set(this.pos + d); });
       let drag = false; const at = e => { const r = this.$f.getBoundingClientRect(); this.set(((e.clientX - r.left) / r.width) * 100, true); };
-      this.$f.addEventListener('pointerdown', e => { drag = true; this.$f.setPointerCapture(e.pointerId); at(e); });
+      this.$f.addEventListener('pointerdown', e => { if (e.target.closest('.ba-mark')) return; drag = true; this.$f.setPointerCapture(e.pointerId); at(e); });
       this.$f.addEventListener('pointermove', e => { if (drag) at(e); });
       const end = () => { if (drag) { drag = false; this._emit('change', { position: Math.round(this.pos) }); } };
       this.$f.addEventListener('pointerup', end); this.$f.addEventListener('pointercancel', end);
       this.render();
     }
-    set(p, quiet) { this.pos = clamp(p, 0, 100); this.render(); if (!quiet) this._emit('change', { position: Math.round(this.pos) }); }
+    set(p, quiet) { this.pos = clamp(p, 0, 100); this.mark = null; this.render(); if (!quiet) this._emit('change', { position: Math.round(this.pos) }); }
     render() {
-      const p = this.pos, d = this.data;
-      this.$top.style.clipPath = 'inset(0 ' + f1(100 - p) + '% 0 0)'; this.$line.style.left = p + '%'; this.$h.style.left = p + '%';
+      const p = this.pos, d = this.data, w = this.$f.clientWidth, edge = w ? Math.min(50, 2600 / w) : 0;
+      if (d.ratio) this.$f.style.aspectRatio = this.el.clientWidth && this.el.clientWidth < 560 && d.ratioNarrow || d.ratio;
+      const room = [w * p / 100, w * (1 - p / 100)]; this.$tags.forEach((t, i) => t.classList.toggle('off', w ? room[i] < Math.min(t.offsetWidth + 12, w / 2 - 28) : false)); // a name goes when its picture is too narrow for it
+      const fh = this.$f.clientHeight, nw = this.$pic.naturalWidth, nh = this.$pic.naturalHeight, k = d.ratio && w && nw && nh ? Math.max(w / nw, fh / nh) : 0, at = String(d.focus || '50% 50%').split(/\s+/).map(parseFloat);
+      const spot = (v, side, size, f) => k ? ((side - size * k) * f / 100 + size * k * v / 100) / side * 100 : v; // where that part of the picture is once it is cut to fit
+      this.el.querySelectorAll('.ba-mark').forEach(b => { const m = this.marks[+b.dataset.i], x = spot(+m.x, w, nw, at[0]), y = spot(+m.y, fh, nh, at[1]); b.style.left = f1(x) + '%'; b.style.top = f1(y) + '%'; b.hidden = x < 0 || x > 100 || y < 0 || y > 100; });
+      this.el.querySelectorAll('.ba-mark').forEach(b => b.setAttribute('aria-pressed', String(this.marks[+b.dataset.i] === this.mark)));
+      this.$top.style.clipPath = 'inset(0 ' + f1(100 - p) + '% 0 0)'; this.$line.style.left = p + '%'; this.$h.style.left = clamp(p, edge, 100 - edge) + '%';
       this.$h.setAttribute('aria-valuenow', String(Math.round(p))); this.$h.setAttribute('aria-valuetext', Math.round(p) + '% ' + d.before.label + ', ' + Math.round(100 - p) + '% ' + d.after.label);
-      this.$note.innerHTML = (p >= 99 ? 'Showing all of <b>' + esc(d.before.label) + '</b>.' : p <= 1 ? 'Showing all of <b>' + esc(d.after.label) + '</b>.' : '<b>' + esc(d.before.label) + '</b> on the left, <b>' + esc(d.after.label) + '</b> on the right.') + (d.caption ? ' ' + esc(d.caption) : '') + ' Drag the handle, or use the arrow keys.';
+      if (this.mark) { this.$note.innerHTML = '<b>' + (this.marks.indexOf(this.mark) + 1) + '. ' + esc(this.mark.label) + '.</b> ' + esc(this.mark.text || ''); return; }
+      this.$note.innerHTML = (p >= 99 ? 'Showing all of <b>' + esc(d.before.label) + '</b>.' : p <= 1 ? 'Showing all of <b>' + esc(d.after.label) + '</b>.' : '<b>' + esc(d.before.label) + '</b> on the left, <b>' + esc(d.after.label) + '</b> on the right.') + (d.caption ? ' ' + esc(d.caption) : '') + (this.marks.length ? ' Drag the handle, or tap a number to see what changed.' : ' Drag the handle, or use the arrow keys.');
     }
   }
 
@@ -306,5 +354,97 @@
     }
   }
 
-  return { Beforeafter, Slidestory, Verdict, Annotline, Liveticker, Flowchart };
+  /* ======================================================================================
+   * Buildup: a map or drawing that puts itself together, one part at a time
+   * data = { title, viewBox:'0 0 1600 1000', narrow?:'x y w h' (the part shown on a phone), credit?,
+   *          stages:[{ id, title, text?, src?, shapes?:[{type,...svg attributes, tone?, fillTone?}], labels?:[{x,y,up?,text,wide?}], once? }] }
+   *   src: a picture filling the viewBox. shapes: drawn as lines first. labels: names on their spot, `up` screen pixels above it (34); wide = left out on a phone.
+   *   once: this part goes again at the next step (a line that shows the way, say).
+   * options: { interval: 3200, play: false }   play: starts by itself when first seen, unless the reader asked for less motion
+   * events: step {index,id}, complete {total}
+   * ====================================================================================== */
+  const BU_TAGS = ['path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse'];
+  const BU_ATTRS = ['d', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'points', 'transform', 'opacity', 'stroke-width'];
+  class Buildup extends Base {
+    constructor(el, data, opts) {
+      super(el, data, opts, { interval: 3200, play: false });
+      this.stages = data.stages || []; this.i = 0; this.playing = false; this._pic = {};
+      const box = String(data.viewBox || '0 0 1600 1000');
+      el.innerHTML = '<div class="bu-root"><div class="bu-frame"><svg role="img" preserveAspectRatio="xMidYMid slice"></svg><div class="bu-title" aria-hidden="true"></div></div><div class="bu-side">' +
+        '<ol class="bu-steps" aria-label="Parts">' + this.stages.map((s, i) => '<li><button type="button" data-i="' + i + '">' + (i + 1) + '. ' + esc(s.title) + '</button></li>').join('') + '</ol>' +
+        '<div class="dy-bar bu-bar"><button type="button" class="dy-btn primary" data-play aria-pressed="false">Play</button><button type="button" class="dy-btn" data-d="-1">← Back</button><button type="button" class="dy-btn" data-d="1">Next →</button></div>' +
+        '<p class="dy-note" aria-live="polite"></p>' + (data.credit ? '<p class="dy-small" style="margin:6px 0 0">' + esc(data.credit) + '</p>' : '') + '</div></div>';
+      this.$f = el.querySelector('.bu-frame'); this.$svg = el.querySelector('svg'); this.$title = el.querySelector('.bu-title'); this.$note = el.querySelector('.dy-note'); this.$play = el.querySelector('[data-play]');
+      const [bx, by, bw, bh] = box.split(/[\s,]+/).map(Number); this.box = [bx, by, bw, bh];
+      this.$f.classList.toggle('plain', !this.stages.some(s => s.src));
+      this.$svg.innerHTML = this.stages.map((s, i) => '<g class="bu-layer" data-i="' + i + '">' + (s.src ? '<image x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" preserveAspectRatio="xMidYMid slice"/>' : '') + '<g data-shapes></g><g data-labels></g></g>').join('');
+      this.$g = [...this.$svg.querySelectorAll('.bu-layer')];
+      this.stages.forEach((s, i) => { if (s.src) this.$g[i].querySelector('image').setAttribute('href', s.src); });
+      el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => this.go(this.i + +b.dataset.d));
+      el.querySelector('.bu-steps').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) this.go(+b.dataset.i); });
+      this.$play.onclick = () => this.play(!this.playing);
+      this._key = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.target.closest('input,textarea,select')) return; e.preventDefault(); const on = e.target.closest('.bu-steps'); this.go(this.i + d); if (on) el.querySelector('.bu-steps [data-i="' + this.i + '"]').focus({ preventScroll: true }); };
+      el.addEventListener('keydown', this._key);
+      if (this.o.play && !reduced() && typeof IntersectionObserver === 'function') { this._io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { this._io.disconnect(); if (!this._used) this.play(true); } }, { threshold: 0.5 }); this._io.observe(this.$f); }
+      this._teardown = () => { this._dead = true; this.playing = false; clearTimeout(this._t); this._io && this._io.disconnect(); el.removeEventListener('keydown', this._key); };
+      this.render();
+    }
+    /** Resolves true once the picture of a part is here, or false when it cannot be had. Asked for once. */
+    _picture(i) {
+      const s = this.stages[i]; if (!s || !s.src) return Promise.resolve(true);
+      return this._pic[i] = this._pic[i] || new Promise(done => { const im = new Image(); im.onload = () => done(true); im.onerror = () => { s._failed = true; done(false); if (!this._dead && this.i === i) this._words(); }; im.src = s.src; });
+    }
+    go(i, auto) {
+      if (!auto) { this._used = true; if (this.playing) this.play(false); }
+      const n = this.stages.length; if (i < 0 || i >= n || i === this.i) return;
+      this.i = i; this._show(); this._emit('step', { index: i, id: this.stages[i].id }); if (i === n - 1) this._emit('complete', { total: n });
+    }
+    play(on) {
+      clearTimeout(this._t); this.playing = !!on && this.stages.length > 1;
+      if (this.playing) {
+        if (this.i === this.stages.length - 1) { this.i = 0; this._show(); this._emit('step', { index: 0, id: this.stages[0].id }); }
+        const wait = () => { this._t = setTimeout(() => { const next = this.i + 1; this._picture(next).then(() => { if (!this.playing || this._dead || this.i !== next - 1) return; if (next === this.stages.length - 1) this.playing = false; this.go(next, true); if (this.playing) wait(); else this._show(); }); }, this.o.interval); };
+        wait();
+      }
+      this._show();
+    }
+    getState() { return { v: 1, step: this.i }; }
+    setState(s) { const i = s && +s.step; if (i >= 0 && i < this.stages.length && i % 1 === 0) { this._used = true; this.i = i; this._show(); } }
+    /** Which parts are on, the words and the buttons. The drawing itself stays, so nothing starts again. */
+    _show() {
+      const n = this.stages.length, at = this.i;
+      this.$g.forEach((g, i) => { const past = i < at && this.stages[i].once; g.classList.toggle('on', i <= at && !past); g.classList.toggle('past', !!past); });
+      this.el.querySelectorAll('.bu-steps button').forEach((b, i) => { b.classList.toggle('done', i < at); if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      this.el.querySelector('[data-d="-1"]').disabled = at === 0; this.el.querySelector('[data-d="1"]').disabled = at >= n - 1;
+      this.$play.setAttribute('aria-pressed', String(this.playing)); this.$play.textContent = this.playing ? 'Pause' : at === n - 1 ? 'Play again' : 'Play';
+      this._picture(at); this._picture(at + 1); this._words();
+    }
+    _words() {
+      const s = this.stages[this.i], n = this.stages.length; if (!s) return;
+      this.$title.innerHTML = '<small>' + (this.i + 1) + ' of ' + n + '</small>' + esc(s.title);
+      this.$note.innerHTML = 'Step ' + (this.i + 1) + ' of ' + n + ': <b>' + esc(s.title) + '.</b> ' + esc(s.text || '') + (s._failed ? ' This picture could not be loaded.' : '');
+      this.$svg.setAttribute('aria-label', (this.data.title ? this.data.title + '. ' : '') + 'Showing: ' + this.stages.slice(0, this.i + 1).filter((x, i) => !x.once || i === this.i).map(x => x.title).join(', ') + '.');
+    }
+    render() {
+      if (!this.$svg) return; // the first size reading can come before the drawing is there
+      this.el.firstChild.classList.toggle('bu-wide', this.el.clientWidth >= 860);
+      const w = this.$f.clientWidth || 600, narrow = w < 560, v = narrow && this.data.narrow ? String(this.data.narrow).split(/[\s,]+/).map(Number) : this.box, u = v[2] / w, T = themeOf(this.el);
+      const tone = k => ({ surface: T.surface, line: T.line, muted: T.muted, accent: T.accent, fg: T.fg, bg: T.bg })[k] || k;
+      this.$svg.setAttribute('viewBox', v.join(' ')); this.$svg.style.aspectRatio = v[2] + ' / ' + v[3];
+      this.stages.forEach((s, i) => {
+        const g = this.$g[i];
+        g.querySelector('[data-shapes]').innerHTML = (s.shapes || []).map(h => { const t = BU_TAGS.includes(h.type) ? h.type : 'path'; return '<' + t + ' class="bu-shape" pathLength="1" ' + BU_ATTRS.filter(a => h[a] != null).map(a => a + '="' + esc(h[a]) + '"').join(' ') + ' fill="' + esc(h.fillTone && t !== 'line' ? tone(h.fillTone) : 'none') + '" stroke="' + esc(tone(h.tone || 'muted')) + '"' + (h['stroke-width'] == null ? ' stroke-width="' + f1(3 * u) + '"' : '') + '/>'; }).join('');
+        const size = (narrow ? 14 : 16) * u;
+        g.querySelector('[data-labels]').innerHTML = (s.labels || []).filter(l => !(narrow && l.wide) && l.x >= v[0] && l.x <= v[0] + v[2] && l.y >= v[1] && l.y <= v[1] + v[3]).map(l => {
+          const up = (l.up == null ? 34 : +l.up) * u, half = String(l.text).length * size * 0.3, x = clamp(l.x, v[0] + half + 6 * u, v[0] + v[2] - half - 6 * u);
+          return '<g class="bu-label"><line x1="' + l.x + '" y1="' + l.y + '" x2="' + l.x + '" y2="' + f1(l.y - up) + '" stroke-width="' + f1(2 * u) + '"/><circle cx="' + l.x + '" cy="' + l.y + '" r="' + f1(4 * u) + '" stroke-width="' + f1(1.5 * u) + '"/><text x="' + f1(x) + '" y="' + f1(l.y - up - 5 * u) + '" text-anchor="middle" font-size="' + f1(size) + '" stroke-width="' + f1(4 * u) + '">' + esc(l.text) + '</text></g>';
+        }).join('');
+        g.querySelectorAll('.bu-label').forEach((n, k) => { n.style.transitionDelay = reduced() ? '' : k * 0.16 + 's'; });
+        g.querySelectorAll('.bu-shape').forEach((n, k) => { n.style.transitionDelay = reduced() ? '' : Math.min(k * 0.05, 1.2) + 's'; });
+      });
+      this._show();
+    }
+  }
+
+  return { Beforeafter, Slidestory, Verdict, Annotline, Liveticker, Flowchart, Buildup };
 });

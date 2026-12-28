@@ -1,7 +1,7 @@
-/* Real data: this library (catalog.json, v1.28.4), every family and template. */
+/* Real data: this library (catalog.json, v1.29.0), every family and template. */
 window.TREELINE_DATA = {
  "root": {
-  "label": "Dimau Infographics 1.28.4",
+  "label": "Dimau Infographics 1.29.0",
   "children": [
    {
     "label": "Explore: the first four",
@@ -405,6 +405,11 @@ window.TREELINE_DATA = {
       "label": "Flowchart",
       "sub": "How to apply, how a complaint is handled, how a change is approved, safety procedures.",
       "link": "/templates/flowchart/"
+     },
+     {
+      "label": "Buildup",
+      "sub": "Maps and drawings that are easier to follow one part at a time: a town, a building site, how something is put together.",
+      "link": "/templates/buildup/"
      },
      {
       "label": "Archive Desk",

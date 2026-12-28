@@ -128,7 +128,8 @@ The central library of interactive infographic templates for every Dimau app. Ea
 | **Orgchart** | Teams | Committees, organisations, clubs | Boxes and connectors, open and close teams, outline when space is short |
 | **Numberline** | Magnitudes | Prices, budgets, populations | Even steps per ×10 or true to scale, how many times bigger |
 | **Glossary** | Terms | Course glossaries, policy and app help | Search with highlights, A–Z jump, see-also links |
-| **Beforeafter** | Before and after | Then-and-now photos, old and new designs | Drag, tap or arrow keys between two pictures; a real slider for screen readers |
+| **Beforeafter** | Before and after | Then-and-now photos, old and new designs | Drag, tap or arrow keys between two pictures; a real slider for screen readers; numbered points that say what changed |
+| **Buildup** | One part at a time | Town plans, building sites, how something is made | A map or drawing puts itself together: pictures fade in, lines draw, names land on their spot; play or step |
 | **Slidestory** | A story in steps | Onboarding, how it works, key points | One card at a time, swipe or arrow keys, play and pause |
 | **Verdict** | True or false | Myth-busting, training | Guess true, false or partly, then the answer and why, with a score |
 | **Annotline** | A chart with notes | Reports, project histories | Numbered notes on a line chart; step through or tap |
@@ -311,7 +312,7 @@ v1/plan.js                   Loanpath, Savegrow, Countdown, Pollbar, Rankit, Opi
 v1/track.js                  Dial, Statusboard, Sparkgrid, Treeline, Monthview, Slotgrid (track)
 v1/chartbook.js              Stackbar, Featuregrid, Ringflow, Bumpline, Spiral, Streamgraph (chartbook)
 v1/guides.js                 Weighscore, Routeline, Levelup, Orgchart, Numberline, Glossary (guides)
-v1/stories.js                Beforeafter, Slidestory, Verdict, Annotline, Liveticker, Flowchart (stories, with Archive Desk)
+v1/stories.js                Beforeafter, Slidestory, Verdict, Annotline, Liveticker, Flowchart, Buildup (stories, with Archive Desk)
 v1/places.js                 Daylight, Moonmonth, Windrose, Reachrings, Profileline, Floorplan (places)
 v1/stats.js                  Histobins, Boxplot, Dumbbell, Bulletbar, Ridgeline, Marimekko (stats)
 v1/structure.js              Sunburst, Circlepack, Icicle, Arcflow, Linkmatrix, Lifespans (structure)

@@ -1,4 +1,4 @@
-/* Real data: the published FijiLearn catalogue (exported 11 Nov 2026) and this library (v1.28.4). */
+/* Real data: the published FijiLearn catalogue (exported 11 Nov 2026) and this library (v1.29.0). */
 window.FACTWALL_DATA = {
  "facts": [
   {
@@ -40,10 +40,10 @@ window.FACTWALL_DATA = {
   },
   {
    "id": "templates",
-   "value": 158,
+   "value": 159,
    "label": "templates in Dimau Infographics",
    "detail": "Every one is listed in catalog.json and has a demo page.",
-   "source": "This library, v1.28.4"
+   "source": "This library, v1.29.0"
   }
  ]
 };

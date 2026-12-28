@@ -23,6 +23,10 @@
 .stagewrap { margin-top: 16px; }
 .use { margin-top: 14px; }
 .out { margin: 12px 0 0; font-size: 14px; color: var(--muted); min-height: 1.5em; }
+.own-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.own-pick label { min-height: 48px; display: inline-flex; align-items: center; cursor: pointer; }
+.own-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.own-pick input:focus-visible + label, .own-pick label:has(+ input:focus-visible) { outline: 2px solid var(--accent, #0b6fa4); outline-offset: 2px; }
 .out b { color: var(--ink); }
 </style>
 </head>
@@ -68,9 +72,14 @@
 </header>
 <main class="wrap">
   <section class="panel">
-    <div class="demo-head"><div><p class="eyebrow">Stories · before and after</p><h1>Beforeafter</h1><p class="lede">Two pictures on top of each other with a handle to drag between them. Arrow keys move it too, and buttons jump to either side.</p></div></div>
+    <div class="demo-head"><div><p class="eyebrow">Stories · before and after</p><h1>Beforeafter</h1><p class="lede">Two pictures on top of each other with a handle to drag between them. Tap a number to see what changed.</p></div></div>
     <div class="stagewrap"><div class="di-theme" id="stage"></div></div>
-    <p class="row" style="margin:10px 0 0;gap:10px"><span class="chip">Real pictures</span><span style="font-size:13px;color:var(--muted)">Screenshots of this library’s Heatgrid in the light and dark themes.</span></p>
+    <p class="row" style="margin:10px 0 0;gap:10px"><span class="example-flag">Example pictures</span><span style="font-size:13px;color:var(--muted)">The same hillside, bare and planted. Not a real place.</span></p>
+  </section>
+  <section class="panel" id="own"><h2>Try it with your own two pictures</h2>
+    <p>They stay on this device. Nothing is sent.</p>
+    <div class="own-pick"><label class="btn" for="own-before">Choose the before picture</label><input type="file" id="own-before" accept="image/*"><label class="btn" for="own-after">Choose the after picture</label><input type="file" id="own-after" accept="image/*"></div>
+    <p class="out" id="own-say" aria-live="polite"></p>
   </section>
   <!--use:beforeafter--><section class="panel chart-use" aria-labelledby="cu-h"><h2 id="cu-h">What it is used for</h2><p class="cu-known">Also known as: <b>Before and after slider</b></p><div class="cu-grid"><div><h3>The job it does</h3><p>Compare two pictures of the same thing.</p></div><div><h3>Where it is used</h3><ul><li><button type="button" data-area="land"><b>Land and property</b> <span>A site before and after building</span></button></li><li><button type="button" data-area="weather"><b>Weather and emergencies</b> <span>Storm damage</span></button></li><li><button type="button" data-area="history"><b>History and culture</b> <span>An old photo and today</span></button></li></ul></div><div><h3>Why this chart</h3><p>Sliding over the same spot shows exactly what changed, which two separate pictures cannot.</p></div></div></section><!--/use-->
   <section class="panel use stack" id="use"></section>
@@ -83,7 +92,23 @@
   DIDemo.usePanel(document.getElementById('use'), 'beforeafter');
   var tl = new Beforeafter(document.getElementById('stage'), window.BEFOREAFTER_DATA, {});
   window.timeline = tl;
-  
+  // two pictures of the reader's own: read here, never sent
+  var own = {}, say = document.getElementById('own-say');
+  ['before', 'after'].forEach(function (k) {
+    document.getElementById('own-' + k).addEventListener('change', function () {
+      var f = this.files[0]; if (!f) return;
+      var url = URL.createObjectURL(f), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(url); say.textContent = 'That file could not be opened as a picture. Try a photo.'; };
+      im.onload = function () {
+        if (own[k]) URL.revokeObjectURL(own[k].src);
+        own[k] = { src: url, label: k === 'before' ? 'Before' : 'After', alt: 'Your ' + k + ' picture', w: im.naturalWidth, h: im.naturalHeight };
+        if (!own.before || !own.after) { say.textContent = 'Now choose the ' + (own.before ? 'after' : 'before') + ' picture.'; return; }
+        tl.destroy(); window.timeline = tl = new Beforeafter(document.getElementById('stage'), { before: own.before, after: own.after, ratio: own.before.w + ' / ' + own.before.h }, {});
+        say.textContent = 'Your pictures are in the slider above.'; document.getElementById('stage').scrollIntoView({ block: 'center' });
+      };
+      im.src = url;
+    });
+  });
 })();
 </script>
 <script src="/dimau-pwa.js" data-vendor="/vendor/" data-sw="/sw.js" defer></script>

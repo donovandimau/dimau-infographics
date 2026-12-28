@@ -1,3 +1,13 @@
+## 28 December 2026 - Claude - Buildup, a map or drawing that puts itself together, and a better before and after slider (for Donovan to see, not live)
+
+- **New chart, Buildup** (`v1/stories.js`, loader 1.29.0): parts arrive one at a time, by itself or step by step. A part can bring a picture, drawn lines and shapes, names, or any mix. It is one drawing, so names stay on their spot at every size, and `narrow` picks the part a phone shows. It keeps still for people who ask for less motion.
+- Its example is real: Levuka from Copernicus GLO-30 heights and OpenStreetMap roads, buildings and names (17 December 2026), drawn in Blender by `tools/levuka/levuka.py`. The shore is approximate, building heights are estimates, trees and roof colours are only for looks.
+- **Beforeafter was already here, so it was improved, not built again:** numbered points that say what changed (`marks`, event `mark`), a shape for computers and one for phones (`ratio`, `ratioNarrow`, `focus`), and on its page a way to try two pictures of your own, which are never sent. All of it is optional; old data draws as before and `change` has the same payload.
+- Mended in Beforeafter: a picture's name stayed on top of the other picture when it was covered, and the handle was cut off at both ends.
+- The slider's example is now a hillside, bare and planted (`tools/levuka/slope.py`). It is not a real place.
+- `docs/decisions/2026-12-28-buildup-and-slider.md`. `sw.js` VERSION `2026-12-28-buildup`. To undo: revert the pull request.
+- Not tried: a real phone, Safari, Firefox.
+
 ## 27 December 2026 - Claude (Creator Builder) - A bar or line chart as a picture from a web address
 
 - `/api/v1/chart.png?type=bar&title=...&labels=Mon|Tue&values=12|18` answers with a 1200 x 630 PNG for an email, a link preview or an `<img>`. Parts and limits are in the README. A wrong address gets a 400 with one plain sentence, never a guessed chart.

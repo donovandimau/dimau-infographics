@@ -113,6 +113,10 @@ window.ANNOTLINE_DATA = {
   {
    "label": "v1.27",
    "value": 158
+  },
+  {
+   "label": "v1.29",
+   "value": 159
   }
  ],
  "notes": [
@@ -220,6 +224,11 @@ window.ANNOTLINE_DATA = {
    "at": 27,
    "title": "Energy",
    "text": "Appliances, solar, batteries, stepped prices, meter readings and paying back."
+  },
+  {
+   "at": 28,
+   "title": "Buildup",
+   "text": "Maps and drawings that put themselves together, one part at a time."
   }
  ]
 };

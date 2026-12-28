@@ -1,4 +1,4 @@
-/* Real data: the Dimau Infographics library itself (v1.27, 158 templates). Answer the questions to find the template that fits your information. */
+/* Real data: the Dimau Infographics library itself (v1.29, 159 templates). Answer the questions to find the template that fits your information. */
 window.PATHFINDER_DATA = {
  "title": "Which template fits?",
  "start": "start",
@@ -948,6 +948,10 @@ window.PATHFINDER_DATA = {
      "to": "r_beforeafter"
     },
     {
+     "label": "A map or drawing, one part at a time",
+     "to": "r_buildup"
+    },
+    {
      "label": "A chart with notes on it",
      "to": "r_annotline"
     },
@@ -970,6 +974,12 @@ window.PATHFINDER_DATA = {
    "text": "Drag between two pictures.",
    "link": "/templates/beforeafter/",
    "linkLabel": "Open Beforeafter"
+  },
+  "r_buildup": {
+   "result": "Buildup",
+   "text": "A map or drawing puts itself together, part by part.",
+   "link": "/templates/buildup/",
+   "linkLabel": "Open Buildup"
   },
   "r_slidestory": {
    "result": "Slidestory",
