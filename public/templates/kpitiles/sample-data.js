@@ -1,14 +1,13 @@
-/* Real data: this library at v1.29, the last release that added charts, compared with v1.27. From catalog.json and the smoke test. */
+/* Real data: this library at v1.30, the last release that added charts, compared with v1.29. From catalog.json and the smoke test. */
 window.KPITILES_DATA = {
  "period": "the last release",
  "tiles": [
   {
    "id": "templates",
    "label": "Templates",
-   "value": 159,
-   "prev": 158,
+   "value": 160,
+   "prev": 159,
    "history": [
-    115,
     121,
     127,
     133,
@@ -17,9 +16,10 @@ window.KPITILES_DATA = {
     146,
     152,
     158,
-    159
+    159,
+    160
    ],
-   "note": "1 were added in v1.29."
+   "note": "1 were added in v1.30."
   },
   {
    "id": "families",
@@ -27,7 +27,6 @@ window.KPITILES_DATA = {
    "value": 27,
    "prev": 27,
    "history": [
-    20,
     21,
     22,
     23,
@@ -36,6 +35,7 @@ window.KPITILES_DATA = {
     25,
     26,
     27,
+    27,
     27
    ],
    "note": "Counting Explore and Signal cards."
@@ -43,10 +43,9 @@ window.KPITILES_DATA = {
   {
    "id": "checks",
    "label": "Smoke test checks",
-   "value": 325,
-   "prev": 319,
+   "value": 327,
+   "prev": 325,
    "history": [
-    233,
     245,
     257,
     269,
@@ -55,7 +54,8 @@ window.KPITILES_DATA = {
     295,
     307,
     319,
-    325
+    325,
+    327
    ],
    "note": "Every page at desktop and phone width, plus a check for each template."
   },
@@ -63,10 +63,9 @@ window.KPITILES_DATA = {
    "id": "pertpl",
    "label": "Checks per template",
    "value": 2.04,
-   "prev": 2.02,
+   "prev": 2.04,
    "decimals": 2,
    "history": [
-    2.03,
     2.02,
     2.02,
     2.02,
@@ -75,6 +74,7 @@ window.KPITILES_DATA = {
     2.02,
     2.02,
     2.02,
+    2.04,
     2.04
    ],
    "note": "Higher means each template is tested more."

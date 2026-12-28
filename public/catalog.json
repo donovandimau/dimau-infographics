@@ -1,6 +1,6 @@
 {
   "name": "Dimau Infographics",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "base": "/v1/",
   "families": [
     {
@@ -3545,6 +3545,51 @@
         ],
         "why": "Visitors search for a name and see the spot lit up, so staff give fewer directions."
       }
+    },
+    {
+      "id": "pullapart",
+      "name": "Pullapart",
+      "global": "Pullapart",
+      "file": "pullapart.js",
+      "status": "ready",
+      "shape": "layers",
+      "family": "places",
+      "bestFor": "What a place is made of: a town, a farm, a building site, a reef or a building, layer by layer.",
+      "mechanics": [
+        "Real 3D, no library",
+        "Slide the layers apart or together",
+        "Tap a layer or the drawing",
+        "Flat view where there is no 3D"
+      ],
+      "dataShape": "{ title, size:[w,h], credit?, gap?, layers:[{ id, label, text, color, heights?:{cols,rows,values}, src?, flat?, sheet?, aside?, soil?:{depth,color}, lines?:[{w,p:[x,y,…]}], blocks?:[{h,p:[x,y,…]}], places?:[{x,y,text}] }] }",
+      "events": [
+        "select",
+        "change",
+        "statechange"
+      ],
+      "demo": "/templates/pullapart/",
+      "sample": "Levuka in five layers (real data)",
+      "usedBy": [],
+      "use": {
+        "known": "Exploded layer map",
+        "usedFor": "Show what a place is made of by lifting its layers apart.",
+        "areas": [
+          {
+            "area": "land",
+            "example": "a site with its slope, roads and buildings"
+          },
+          {
+            "area": "education",
+            "example": "how a town or an island fits together"
+          },
+          {
+            "area": "government",
+            "example": "planning a road or a drain"
+          }
+        ],
+        "why": "Layers printed on top of each other hide one another. Lifted apart, each can be seen and still lines up with the rest."
+      },
+      "since": "1.30"
     },
     {
       "id": "histobins",

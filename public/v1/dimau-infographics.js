@@ -166,6 +166,7 @@
     tariffsteps: { file: 'energy.js', global: 'Tariffsteps' },
     meterreading: { file: 'energy.js', global: 'Meterreading' },
     payback: { file: 'energy.js', global: 'Payback' },
+    pullapart: { file: 'pullapart.js', global: 'Pullapart' },
     'rbf-sandbox-settlement-flow': { file: 'signal-cards.js', global: 'SettlementFlow' },
     'sota-kece-community-pulse': { file: 'signal-cards.js', global: 'CommunityPulse' },
     'pacific-backhaul-node-map': { file: 'signal-cards.js', global: 'BackhaulMap' },
@@ -189,6 +190,7 @@
     'metrics.js': 'dm-style',
     'money.js': 'df-style',
     'places.js': 'dz-style',
+    'pullapart.js': 'pa-style',
     'plan.js': 'dq-style',
     'practice.js': 'de-style',
     'riverline.js': 'rl-style',
@@ -207,7 +209,7 @@
     'weather.js': 'dh-style',
     'words.js': 'dr-style'
   };
-  var VERSION = '1.29.0';
+  var VERSION = '1.30.0';
   var me = document.currentScript && document.currentScript.src;
   var base = me ? me.replace(/[^/]*(\?.*)?$/, '') : '/v1/';
   var loading = {};

@@ -1,4 +1,4 @@
-# The example pictures for Buildup and Beforeafter
+# The example pictures for Buildup, Beforeafter and Pullapart
 
 Made with Blender's Python package (`bpy` 5.3.1). Both use the plants and scenes in `donovandimau/vanua-grow` (`src/planting/plants.py`, `src/land-cards/scenes.py`): put them beside these files.
 
@@ -8,3 +8,4 @@ Made with Blender's Python package (`bpy` 5.3.1). Both use the plants and scenes
   - `b.json` `[{n,h,k,c}]`: name, height, kind and outline from the Fiji 3D Maps building snapshot of 17 December 2026 (OpenStreetMap)
   - `places.json`: the answer of `places_in_view` (OpenStreetMap)
 - `slope.py OUT [draft]` writes the hillside, bare and planted. An example, not a real place.
+- `levuka.py OUT top` writes the land and the sea from straight above and `top.npz` (heights, land and used places). `pullapart-data.py OUT` then writes the sample data and the three pictures of Pullapart (needs numpy and Pillow).

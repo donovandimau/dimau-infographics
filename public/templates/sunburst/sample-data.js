@@ -1,4 +1,4 @@
-/* Real data: this library (catalog.json, v1.29.0), each family and its templates, one slice per template. */
+/* Real data: this library (catalog.json, v1.30.0), each family and its templates, one slice per template. */
 window.SUNBURST_DATA = {
  "unit": "templates",
  "root": {
@@ -451,6 +451,11 @@ window.SUNBURST_DATA = {
       "label": "Floorplan",
       "value": 1,
       "note": "Clinics, schools, offices, markets, event venues, evacuation plans."
+     },
+     {
+      "label": "Pullapart",
+      "value": 1,
+      "note": "What a place is made of: a town, a farm, a building site, a reef or a building, layer by layer."
      }
     ]
    },

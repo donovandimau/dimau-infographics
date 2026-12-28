@@ -139,6 +139,7 @@ The central library of interactive infographic templates for every Dimau app. Ea
 | **Moonmonth** | Moon phases | Fishing and planting calendars, night events | Month calendar with a drawn moon each day (north or south of the equator), new and full moon times, % lit |
 | **Windrose** | Wind directions | Weather pages, sailing, farm and building plans | Petals by direction split by speed, tap for the breakdown |
 | **Reachrings** | What is near | Services near a village, delivery areas | Distance rings and compass, within-reach slider, counts by group, labels that never overlap |
+| **Pullapart** | Layers of a place | Towns, farms, building sites | Real 3D with no library: slide the layers apart, turn them, tap one to see it alone; flat view where there is no 3D |
 | **Profileline** | A route's ups and downs | Walks, cycle routes, road plans | Drag or arrow keys along the route for height, climb so far and distance left |
 | **Floorplan** | Finding a room | Clinics, schools, venues | Search or tap, colour by room type, which way from "you are here" |
 | **Histobins** | How values spread | Ages, prices, scores, waiting times | Slider for the ranges, tap a bar for what is in it, median and average marked |
@@ -313,6 +314,7 @@ v1/track.js                  Dial, Statusboard, Sparkgrid, Treeline, Monthview, 
 v1/chartbook.js              Stackbar, Featuregrid, Ringflow, Bumpline, Spiral, Streamgraph (chartbook)
 v1/guides.js                 Weighscore, Routeline, Levelup, Orgchart, Numberline, Glossary (guides)
 v1/stories.js                Beforeafter, Slidestory, Verdict, Annotline, Liveticker, Flowchart, Buildup (stories, with Archive Desk)
+v1/pullapart.js              Pullapart (layers of a place in 3D)
 v1/places.js                 Daylight, Moonmonth, Windrose, Reachrings, Profileline, Floorplan (places)
 v1/stats.js                  Histobins, Boxplot, Dumbbell, Bulletbar, Ridgeline, Marimekko (stats)
 v1/structure.js              Sunburst, Circlepack, Icicle, Arcflow, Linkmatrix, Lifespans (structure)

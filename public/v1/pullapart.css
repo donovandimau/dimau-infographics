@@ -1,0 +1,36 @@
+/* pullapart styles (Dimau Infographics). Generated from STYLE in v1/pullapart.js by scripts/build-css.cjs — do not edit by hand.
+ * Apps with a strict style policy link this file with id="pa-style"; the loader does it for them. */
+.pa{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a)}
+.pa-frame{position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(120% 90% at 50% 20%,#1f5f86,#0b2a44 62%,#071c30);aspect-ratio:4/3}
+.pa canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+.pa canvas:active{cursor:grabbing}
+.pa canvas:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.pa :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.pa-tag,.pa-place{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(3,16,28,.9),0 0 2px rgba(3,16,28,.9)}
+.pa-tag{display:flex;align-items:center;gap:7px;font-size:15px}
+.pa-tag i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:#08192a;border:2px solid #fff;text-shadow:none;box-sizing:border-box}
+.pa-tag.dim{opacity:.45}
+.pa-place{font-size:14px;padding-bottom:16px}
+.pa-place::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:15px;margin-left:-1px;background:#fff}
+.pa-tag[hidden],.pa-place[hidden]{display:none}
+.pa-layers{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pa button{font:inherit;color:inherit}
+.pa-layers button,.pa-bar button{width:100%;min-height:48px;padding:8px 12px;font-size:16px;font-weight:700;cursor:pointer;border:1px solid var(--di-line,#c9dce8);border-radius:10px;background:var(--di-surface,#fff)}
+.pa-layers button{display:flex;align-items:center;gap:9px;text-align:left}
+.pa-layers button i{flex:none;width:16px;height:16px;border-radius:5px;border:1px solid rgba(8,25,42,.35)}
+.pa-layers button[aria-pressed="true"],.pa-bar .primary{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.pa-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pa-bar .primary{grid-column:1/-1}
+.pa-pull{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:700}
+.pa-slide{flex:1;min-width:0;height:48px;margin:0;accent-color:var(--di-accent,#0b6fa4);cursor:pointer}
+.pa-note{font-size:15px;line-height:1.55;margin:10px 0 0;min-height:4.6em}
+.pa-small{font-size:12.5px;line-height:1.5;color:var(--di-muted,#4f6578);margin:6px 0 0}
+.pa-flat .pa-bar,.pa-flat .pa-pull{display:none}
+.pa-flat canvas{cursor:pointer}
+.pa-wide{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:0 20px;align-items:start}
+.pa-wide .pa-frame{aspect-ratio:8/5}
+.pa-wide .pa-layers{margin-top:0;grid-template-columns:1fr}
+.pa-narrow .pa-frame{aspect-ratio:1/1}
+.pa-narrow .pa-tag b{display:none}
+.pa-narrow .pa-place{font-size:13px}
+.pa-narrow .pa-note{min-height:0}
