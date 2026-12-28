@@ -130,7 +130,7 @@
       this.items.forEach((it, i) => {
         const v = document.createElement('div');
         v.className = 'tp-v';
-        const col = it.color || 'var(--di-c-' + it.id + ', ' + PALETTE[i % PALETTE.length] + ')';
+        const col = it.color || 'var(--di-c-' + it.id + ', var(--di-s' + (i + 1) + ', ' + PALETTE[i % PALETTE.length] + '))';
         v.style.setProperty('--c', col);
         v.innerHTML =
           (it.note ? '<div class="tp-note" role="tooltip" id="tpn-' + esc(it.id) + '">' + esc(it.note) + '</div>' : '') +

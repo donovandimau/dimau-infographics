@@ -31,7 +31,9 @@
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
-  const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || PALETTE[i % PALETTE.length];
+  /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
+  const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
+  const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || kitColour(el, i) || PALETTE[i % PALETTE.length];
   const fitText = (t, w, size) => { const max = Math.max(3, Math.floor(w / (size * 0.56))); t = String(t); return t.length > max ? t.slice(0, max - 1) + '…' : t; };
 
   const STYLE = `
@@ -149,7 +151,7 @@
       const arc = (v0, v1, r0, r1) => { const [x0, y0] = P(v0, r1), [x1, y1] = P(v1, r1), [x2, y2] = P(v1, r0), [x3, y3] = P(v0, r0), lg = (a(v1) - a(v0)) > Math.PI ? 1 : 0; return 'M' + f1(x0) + ' ' + f1(y0) + ' A' + r1 + ' ' + r1 + ' 0 ' + lg + ' 1 ' + f1(x1) + ' ' + f1(y1) + ' L' + f1(x2) + ' ' + f1(y2) + ' A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + f1(x3) + ' ' + f1(y3) + 'Z'; };
       let s = '', lo = min; const cur = this.zoneOf(this.value);
       d.zones.forEach((z, i) => {
-        const hi = i === d.zones.length - 1 ? max : +z.to, on = this.sel === i || (this.sel == null && cur.i === i), col = TONE[z.tone] || PALETTE[i % PALETTE.length];
+        const hi = i === d.zones.length - 1 ? max : +z.to, on = this.sel === i || (this.sel == null && cur.i === i), col = TONE[z.tone] || kitColour(this.el, i) || PALETTE[i % PALETTE.length];
         const [lx, ly] = P((lo + hi) / 2, R + 16);
         s += '<g data-k="' + i + '" tabindex="0" role="button" style="cursor:pointer" aria-pressed="' + (this.sel === i) + '" aria-label="' + esc(z.label + ': ' + fmtNum(lo, d) + ' to ' + fmtNum(hi, d)) + '"><path d="' + arc(lo, hi, R * 0.72, R) + '" fill="' + col + '" opacity="' + (on ? 1 : 0.45) + '" stroke="' + T.surface + '" stroke-width="2"/>' +
           '<text x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + col + '">' + esc(fitText(z.label, 90, 11.5)) + '</text></g>';

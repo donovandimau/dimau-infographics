@@ -64,6 +64,42 @@ async function drawAll(p) {
   if (jump > 90) throw new Error('the page jumps ' + jump + 'px when a chart is drawn: measure ROOM in index.html again');
 }
 const PAGES = [
+  // the Brand page: pick, make your own, use it on the library's charts, go back
+  { url: '/brand/', name: 'brand', check: async p => {
+      const read = f => p.evaluate(f), first = () => read(() => getComputedStyle(document.querySelector('#c-barchart rect[fill^="#"], #c-barchart rect[fill^="rgb"]') || document.body).fill);
+      await p.waitForFunction(() => document.querySelectorAll('.bk-charts .di-brand img').length === 4, null, { timeout: 20000 });
+      const hidden = await p.isHidden('#off'); if (!hidden) throw new Error('"go back" shown before anything was saved');
+      if ((await read(() => document.querySelector('#save').getBoundingClientRect().bottom)) > (await read(() => innerHeight))) throw new Error('the main button is below the first screen');
+      const was = await first(); await p.click('[data-kit="fiji-navigate"]'); await p.waitForTimeout(300); const now = await first();
+      if (was === now || now !== 'rgb(0, 109, 119)') throw new Error('the chart did not change colour: ' + was + ' ' + now);
+      if (!/data-brand="fiji-navigate"/.test(await p.textContent('#code'))) throw new Error('code for a listed app wrong');
+      await p.click('[data-mode="dark"]'); await p.waitForTimeout(300); if ((await read(() => getComputedStyle(document.querySelector('#c-barchart')).getPropertyValue('--di-surface').trim())) !== '#10202f' || (await first()) === now) throw new Error('dark page not shown');
+      await p.click('[data-mode="light"]');
+      await p.fill('#f-name', 'My <b>shop</b>'); await p.evaluate(() => { const i = document.querySelector('#f-main'); i.value = '#7a1f5c'; i.dispatchEvent(new Event('input')); }); await p.waitForTimeout(300);
+      const mine = await read(() => [document.querySelector('#c-donut .di-brand').textContent, document.querySelectorAll('[data-kit][aria-pressed="true"]').length, /"main": "#7a1f5c"/.test(document.querySelector('#code').textContent)].join()); if (mine !== 'My <b>shop</b>,0,true' || (await first()) !== 'rgb(122, 31, 92)') throw new Error('own brand wrong: ' + mine + ' ' + await first());
+      await p.setInputFiles('#f-logo', { name: 'x.png', mimeType: 'image/png', buffer: Buffer.from('nothing') }); await p.waitForTimeout(300); if (!/not a picture/.test(await p.textContent('#note'))) throw new Error('a broken picture was not explained');
+      await p.setInputFiles('#f-logo', path.join(ROOT, 'icons/icon-192.png')); await p.waitForFunction(() => /^data:image\/png/.test(document.querySelector('#c-donut .di-brand img').src), null, { timeout: 5000 });
+      await p.click('#save'); if (!/Done/.test(await p.textContent('#note'))) throw new Error('not saved');
+      const small = await p.$$eval('.bk-set button, .bk-form input[type=text], .bk-form select, .bk-form .btn, .bk-mode button', a => a.filter(b => b.offsetParent && b.getBoundingClientRect().height < 47.5).length); if (small) throw new Error(small + ' controls under 48px');
+      await p.goto(p.url().replace('/brand/', '/templates/barchart/')); await p.waitForSelector('.stagewrap .di-brand img', { timeout: 15000 });
+      if (!/My <b>shop<\/b>/.test(await p.textContent('#plot-tools a')) || !(await read(() => [...document.querySelectorAll('.stagewrap rect')].some(r => getComputedStyle(r).fill === 'rgb(122, 31, 92)')))) throw new Error('the saved brand is not on the chart pages');
+      await p.goBack(); await p.waitForSelector('#off:not([hidden])'); await p.click('#off'); if (await read(() => localStorage.getItem('di-brand'))) throw new Error('not taken off'); return 'pick an app, make your own, light and dark, saved for every chart page, taken off'; } },
+  // the brand on charts in an app: before, after, one of its own, none, dark page, app's own values, chart taken away
+  { url: '/templates/barchart/', name: 'brand-in-apps', check: async p => {
+      const r = await p.evaluate(async () => {
+        const wait = ms => new Promise(f => setTimeout(f, ms)), get = (e, n) => getComputedStyle(e).getPropertyValue(n).trim(), say = [], box = () => { const d = document.createElement('div'); d.style.width = '600px'; document.body.append(d); return d; };
+        await new Promise(f => { const s = document.createElement('script'); s.src = '/v1/dimau-infographics.js'; s.onload = f; document.head.append(s); });
+        const D = DimauInfographics, a = box(), b = box(), c = box(), d = box(), mk = (e, o) => D.mount(e, Object.assign({ template: 'barchart', data: BARCHART_DATA }, o)), bar = e => { const x = [...e.querySelectorAll('rect')].map(q => getComputedStyle(q).fill); return x.includes('rgb(0, 109, 119)') ? 'teal' : x.includes('rgb(18, 74, 73)') ? 'soli' : x.includes('rgb(47, 127, 209)') ? 'blue' : x.slice(0, 3).join(); };
+        const A = await mk(a); const plain = a.innerHTML; say.push(bar(a), !!window.DimauBrand);
+        await D.brand('fiji-navigate'); await wait(100); say.push(bar(a), a.lastElementChild.textContent);
+        await mk(b); await mk(c, { brand: 'soli-fiji' }); await mk(d, { brand: false }); say.push(bar(b), bar(c), bar(d), !!d.querySelector('.di-brand'));
+        await D.brand('fijian-bible'); await wait(100); say.push(bar(c), bar(d));
+        a.style.setProperty('--di-accent', '#aa0000'); await D.brand('fiji-tap'); say.push(get(a, '--di-accent')); a.style.removeProperty('--di-accent');
+        const light = get(b, '--di-accent'); document.documentElement.setAttribute('data-theme', 'dark'); await wait(150); const dark = get(b, '--di-accent'); document.documentElement.removeAttribute('data-theme'); await wait(150); say.push(light !== dark, get(b, '--di-accent') === light);
+        let no = ''; await D.brand('nobody').catch(e => { no = e.message.slice(0, 40); }); say.push(no); await D.brand(null); await wait(100); say.push(bar(a), a.querySelectorAll('.di-brand').length, a.innerHTML === plain, a.style.length);
+        await D.brand('fiji-tap'); A.destroy(); await wait(100); say.push(a.childElementCount); const quick = [D.brand('soli-fiji'), D.brand('fiji-navigate')]; await Promise.all(quick); await wait(100); say.push(bar(b)); return say.join('|'); });
+      const want = 'blue|false|teal|Fiji Navigate|teal|soli|blue|false|soli|blue|#aa0000|true|true|Dimau Infographics: no brand called "nob|blue|0|true|1|0|teal';
+      if (r !== want) throw new Error('\n got ' + r + '\nwant ' + want); return 'set before or after, one chart its own, none, dark page, the app\'s own values, put back exactly, chart taken away'; } },
   { url: '/', name: 'library', check: async p => {
       await drawAll(p);
       // Ops #2595: the page opens with a working chart and its label, the category filter sits right under it
@@ -1812,7 +1848,7 @@ const STRICT_CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img
 const STRICT_HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Strict style policy</title></head><body>' +
   '<main id="root"></main><script src="/v1/dimau-infographics.js"></script>' + [...new Set(STRICT.map(x => x.src).filter(Boolean))].map(s => '<script src="' + s + '"></script>').join('') + '<script src="/__strict/run.js"></script></body></html>';
 const STRICT_JS = 'window.__picks = ' + JSON.stringify(STRICT.map(({ id, file, data }) => ({ id, file, data }))) + ';\n' +
-  "window.__done = Promise.all(window.__picks.map(function (p) { var d = document.createElement('section'); d.id = 'm-' + p.id; d.className = 'strict-box'; d.style.minHeight = '480px'; document.getElementById('root').appendChild(d);" +
+  "DimauInfographics.brand('fiji-navigate'); window.__done = Promise.all(window.__picks.map(function (p) { var d = document.createElement('section'); d.id = 'm-' + p.id; d.className = 'strict-box'; d.style.minHeight = '480px'; document.getElementById('root').appendChild(d);" +
   " return DimauInfographics.mount(d, { template: p.id, data: (p.data && window[p.data]) || {} }).then(function () { return null; }, function (e) { return p.id + ': ' + e.message; }); }));\n";
 
 // The one drawn address, answered by the real Worker code with the files of public/ behind it
@@ -1888,6 +1924,7 @@ const server = http.createServer((req, res) => {
       if (!r.strict) throw new Error('the loader did not notice the strict policy');
       if (r.styleEls) throw new Error(r.styleEls + ' <style> element(s) were added; under a strict policy the CSS must come from linked files');
       if (r.links !== STRICT.length) throw new Error('expected ' + STRICT.length + ' linked family stylesheets, found ' + r.links);
+      const worn = await p.evaluate(() => [...document.querySelectorAll('.strict-box')].filter(b => { const m = b.querySelector('.di-brand'); return !m || getComputedStyle(m).display !== 'flex' || !b.style.getPropertyValue('--di-s1'); }).map(b => b.id)); if (worn.length) throw new Error('no brand on: ' + worn.join(', '));
       if (r.empty.length) throw new Error('stylesheet did not load: ' + r.empty.join(', '));
       if (r.small.length) throw new Error('did not draw: ' + r.small.join(', '));
       if (r.unapplied.length) throw new Error(r.unapplied.length + ' inline style(s) not applied, e.g. ' + r.unapplied.slice(0, 3).join('; '));

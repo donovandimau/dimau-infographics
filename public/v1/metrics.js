@@ -31,7 +31,9 @@
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
-  const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || PALETTE[i % PALETTE.length];
+  /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
+  const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
+  const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || kitColour(el, i) || PALETTE[i % PALETTE.length];
   const fitText = (t, w, size) => { const max = Math.floor(w / (size * 0.56)); t = String(t); return max < 2 ? '' : t.length > max ? t.slice(0, max - 1) + '…' : t; };
   function niceStep(span, n) { const raw = span / (n || 5), p = Math.pow(10, Math.floor(Math.log10(raw || 1))), k = raw / p; return (k < 1.5 ? 1 : k < 3 ? 2 : k < 7 ? 5 : 10) * p; }
   function ticks(lo, hi, n) { const st = niceStep(hi - lo, n), out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + st * 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
@@ -317,7 +319,7 @@
     render() {
       const T = themeOf(this.el), g = this.data.goal || 'conversions', W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, H = 150, pl = narrow ? 70 : 100, pr = 16;
       if (!(this.a.visitors > 0 && this.b.visitors > 0)) { this.$svg.innerHTML = ''; this.$v.textContent = 'Enter visitors for both versions.'; this.$note.textContent = ''; return; }
-      const r = this._r = abStats(this.a, this.b), lo = Math.max(0, Math.min(r.ra[0], r.rb[0]) * 0.9), hi = Math.min(1, Math.max(r.ra[1], r.rb[1]) * 1.1), sx = p => pl + ((p - lo) / (hi - lo || 1)) * (W - pl - pr), cA = PALETTE[0], cB = PALETTE[1];
+      const r = this._r = abStats(this.a, this.b), lo = Math.max(0, Math.min(r.ra[0], r.rb[0]) * 0.9), hi = Math.min(1, Math.max(r.ra[1], r.rb[1]) * 1.1), sx = p => pl + ((p - lo) / (hi - lo || 1)) * (W - pl - pr), cA = (kitColour(this.el, 0) || PALETTE[0]), cB = (kitColour(this.el, 1) || PALETTE[1]);
       let s = ticks(lo * 100, hi * 100, narrow ? 4 : 6).map(v => '<line x1="' + f1(sx(v / 100)) + '" y1="14" x2="' + f1(sx(v / 100)) + '" y2="' + (H - 24) + '" stroke="' + T.line + '"/><text x="' + f1(sx(v / 100)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + v + '%</text>').join('');
       [[this.a, r.pa, r.ra, cA, 40], [this.b, r.pb, r.rb, cB, 86]].forEach(([v, p, rg, c, y]) => { s += '<text x="' + (pl - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="' + T.fg + '">' + esc(fitText(v.label, pl - 14, 12.5)) + '</text><rect x="' + f1(sx(rg[0])) + '" y="' + (y - 9) + '" width="' + f1(Math.max(2, sx(rg[1]) - sx(rg[0]))) + '" height="18" rx="9" fill="' + c + '" opacity=".25"/><line x1="' + f1(sx(p)) + '" y1="' + (y - 13) + '" x2="' + f1(sx(p)) + '" y2="' + (y + 13) + '" stroke="' + c + '" stroke-width="3.5"/><text x="' + f1(sx(p)) + '" y="' + (y - 17) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + c + '">' + pct(p, 1) + '</text>'; });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';

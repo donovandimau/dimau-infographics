@@ -255,6 +255,28 @@ import DimauInfographic from './vendor/dimau-infographics/v1/react/DimauInfograp
 
 The wrapper code-splits each template and forwards events as `on<Event>` props. `persistKey` saves the reader's progress in their browser for templates that support `getState`/`setState`.
 
+## An app's own logo, colours and fonts
+
+Set it once and every chart on the page wears it, before or after the charts are drawn:
+
+```html
+<script src="https://infographics.dimau-fintech.com/v1/dimau-infographics.js" data-brand="fijian-bible"></script>
+```
+
+```js
+await DimauInfographics.brand('fijian-bible');   // fiji-tap, soli-fiji, bula-score, fijian-bible, fijilearn, fiji-history, fiji-3d-maps, fiji-navigate
+await DimauInfographics.brand({ name: 'My app', main: '#0a4d6b', second: '#2e8b5e', third: '#c25b43', heading: 'Manrope, sans-serif', body: 'Lexend, sans-serif', logo: '/logo.png' });
+await DimauInfographics.brand(null);             // back to the shared look
+DimauInfographics.mount(el, { template: 'donut', data, brand: 'bula-score', logo: false });   // one chart only; logo: false leaves the logo line off
+```
+
+- Try it and copy the code at `/brand/`.
+- A colour too faint to read on the chart is made darker, or lighter on a dark page. Nothing else about it changes.
+- Colours a chart's own data gives, colours that mean something (up, down, late) and any `--di-*` value the app sets on the chart itself are left alone.
+- Fonts must be ones the app already loads. The kit loads none.
+- `v1/brand.js` is fetched only when a brand is used. If it cannot be fetched the charts still draw, in the shared look.
+- The four signal cards and Lanternfield keep their own colours.
+
 ## Strict style policies
 
 Some apps send a Content-Security-Policy whose `style-src` does not allow `'unsafe-inline'`. Under such a policy the browser ignores `<style>` elements and `style="…"` attributes added by scripts, so templates would draw without their styling. From loader 1.28.0 this is handled for you:
@@ -301,6 +323,7 @@ Any app can use the same maker:
 catalog.json                 the one list of templates (loader and tests check against it)
 v1/dimau-infographics.js     loader: DimauInfographics.mount / load
 v1/dimau-infographics.css    shared --di-* theme tokens (light sky-blue brand + dark)
+v1/brand.js                  an app's logo, colours and fonts on every chart (logos in v1/brands/)
 v1/<template>.js             the templates; each file is self-contained, no dependencies
 v1/timelines.js              Switchback, Swimlane, Roadmap, Waypath (one shared timeline data shape)
 v1/signal-cards.js           the four signal cards

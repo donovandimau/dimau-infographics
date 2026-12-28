@@ -1,4 +1,4 @@
-/* Real data: the "best for" line of every template in this library (catalog.json, v1.30.0). */
+/* Real data: the "best for" line of every template in this library (catalog.json, v1.31.0). */
 window.WORDBARS_DATA = {
  "texts": [
   {

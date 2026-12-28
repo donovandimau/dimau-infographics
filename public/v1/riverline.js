@@ -92,7 +92,7 @@
       this.el.innerHTML =
         '<div class="rl-stage" style="--rl-h:' + this.o.height + 'px"><canvas tabindex="0" role="application" aria-label="Timeline. Left and right arrows step through events, Enter opens one, plus and minus zoom."></canvas>' +
         '<div class="rl-tools"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="all" aria-label="Show everything">↔</button></div></div>' +
-        '<ul class="rl-legend">' + this.lanes.map((l, i) => '<li><i style="background:var(--di-c-' + esc(l.id) + ',' + (l.color || PALETTE[i % PALETTE.length]) + ')"></i>' + esc(l.label) + '</li>').join('') + '</ul>' +
+        '<ul class="rl-legend">' + this.lanes.map(l => '<li><i style="background:' + this._ink(l) + '"></i>' + esc(l.label) + '</li>').join('') + '</ul>' +
         '<div class="rl-strip" aria-live="polite"></div>';
       this.cv = this.el.querySelector('canvas');
       this.ctx = this.cv.getContext('2d');
@@ -158,11 +158,13 @@
       this._retheme = retheme;
     }
 
+    /** A lane's colour as a style value, so it changes with the page. */
+    _ink(l) { const i = this.lanes.indexOf(l); return 'var(--di-c-' + esc(l.id) + ',' + esc(l.color || 'var(--di-s' + (i + 1) + ',' + PALETTE[i % PALETTE.length] + ')') + ')'; }
     _theme() {
       const cs = getComputedStyle(this.el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
       this.T = { fg: v('--di-fg', '#18202b'), muted: v('--di-muted', '#5a6574'), surface: v('--di-surface', '#ffffff'), line: v('--di-line', '#cfd6de'),
         accent: v('--di-accent', '#2f7fd1'), water: v('--di-water', v('--di-accent', '#2f7fd1')), font: v('--di-font', 'system-ui, sans-serif'), mono: v('--di-mono', 'ui-monospace, monospace') };
-      this.lanes.forEach((l, i) => { l.col = v('--di-c-' + l.id, l.color || PALETTE[i % PALETTE.length]); });
+      this.lanes.forEach((l, i) => { l.col = v('--di-c-' + l.id, l.color || v('--di-s' + (i + 1), PALETTE[i % PALETTE.length])); });
     }
 
     _pos(e) { const r = this.cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -358,7 +360,7 @@
       if (!list.length) { this.$strip.innerHTML = '<p class="rl-empty">Nothing recorded between ' + esc(yearLabel(a)) + ' and ' + esc(yearLabel(b)) + '. Move the current along the river.</p>'; return; }
       this.$strip.innerHTML = list.map(e =>
         '<button type="button" class="rl-card' + (e === this.selected ? ' on' : '') + '" data-id="' + esc(e.id) + '" aria-expanded="' + (e === this.selected) + '">' +
-        '<span class="w"><i style="background:' + esc(e.lane.col) + '"></i>' + esc(e.when || yearLabel(e.t)) + ' · ' + esc(e.lane.label) + '</span>' +
+        '<span class="w"><i style="background:' + this._ink(e.lane) + '"></i>' + esc(e.when || yearLabel(e.t)) + ' · ' + esc(e.lane.label) + '</span>' +
         '<b>' + esc(e.title) + '</b>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</button>').join('');
       this.$strip.querySelectorAll('.rl-card').forEach(b => b.onclick = () => this.open(b.dataset.id));
       const on = this.$strip.querySelector('.rl-card.on');

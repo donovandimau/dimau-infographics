@@ -22,6 +22,8 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
   const pct = n => Math.round(n * 100) + '%';
+  /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
+  const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
@@ -215,7 +217,7 @@
         for (let t = 0; t < 1400; t += 1) { const a = t * 0.35, r = t * (narrow ? 0.55 : 0.75), cx = W / 2 + Math.cos(a) * r * 1.3, cy = H / 2 + Math.sin(a) * r * 0.8, b = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; if (!hit(b)) { boxes.push(b); placed.push({ x, k, cx: cx - box.x - box.width / 2, cy: cy - box.y - box.height / 2, size }); break; } }
       });
       let s = '';
-      placed.forEach(p => { const on = this.sel === p.x.w, dim = this.sel && !on; s += '<g data-k="' + esc(p.x.w) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.x.w + ': ' + p.x.n) + '" opacity="' + (dim ? 0.3 : 1) + '"><text x="' + f1(p.cx) + '" y="' + f1(p.cy) + '" text-anchor="middle" font-size="' + f1(p.size) + '" font-weight="' + (p.k < 5 ? 800 : 600) + '" fill="' + PALETTE[p.k % PALETTE.length] + '"' + (on ? ' stroke="' + T.fg + '" stroke-width="0.8"' : '') + '>' + esc(p.x.w) + '</text></g>'; });
+      placed.forEach(p => { const on = this.sel === p.x.w, dim = this.sel && !on; s += '<g data-k="' + esc(p.x.w) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.x.w + ': ' + p.x.n) + '" opacity="' + (dim ? 0.3 : 1) + '"><text x="' + f1(p.cx) + '" y="' + f1(p.cy) + '" text-anchor="middle" font-size="' + f1(p.size) + '" font-weight="' + (p.k < 5 ? 800 : 600) + '" fill="' + (kitColour(this.el, p.k) || PALETTE[p.k % PALETTE.length]) + '"' + (on ? ' stroke="' + T.fg + '" stroke-width="0.8"' : '') + '>' + esc(p.x.w) + '</text></g>'; });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Word cloud of ' + placed.length + ' words; bigger means used more');
       this._keep(this.$svg, s);

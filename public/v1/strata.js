@@ -97,7 +97,7 @@
       };
       this.root = walk(data.root, null, 0, null);
       this.root.kids.forEach((k, i) => {
-        const col = 'var(--di-c-' + k.id + ', ' + (k.color || PALETTE[i % PALETTE.length]) + ')';
+        const col = 'var(--di-c-' + k.id + ', ' + (k.color || 'var(--di-s' + (i + 1) + ', ' + PALETTE[i % PALETTE.length] + ')') + ')';
         const paint = n => { n.colour = n.color ? n.color : col; n.kids.forEach(paint); };
         paint(k);
       });
