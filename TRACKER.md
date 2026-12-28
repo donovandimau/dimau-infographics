@@ -1,4 +1,4 @@
-## 28 December 2026 - Claude - Pullapart, a place taken to pieces in 3D (for Donovan to see, not live)
+## 28 December 2026 - Claude - Pullapart, a place taken to pieces in 3D (approved by Donovan 28 December, live with #139)
 
 - **New chart, Pullapart** (`v1/pullapart.js`, class prefix `pa-`, loader 1.30.0): the layers of a place float one above the other. Slide them apart or together, turn them, tap a layer (its button or the drawing) to see it alone. Real 3D from the browser's own WebGL, no library.
 - It draws only when something changes. Where there is no WebGL the same layers are drawn flat from above and every layer button still works. A lost drawing comes back by itself.
