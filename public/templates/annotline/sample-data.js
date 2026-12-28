@@ -117,6 +117,10 @@ window.ANNOTLINE_DATA = {
   {
    "label": "v1.29",
    "value": 159
+  },
+  {
+   "label": "v1.30",
+   "value": 160
   }
  ],
  "notes": [
@@ -229,6 +233,11 @@ window.ANNOTLINE_DATA = {
    "at": 28,
    "title": "Buildup",
    "text": "Maps and drawings that put themselves together, one part at a time."
+  },
+  {
+   "at": 29,
+   "title": "Pullapart",
+   "text": "A place in 3D, taken to pieces layer by layer."
   }
  ]
 };

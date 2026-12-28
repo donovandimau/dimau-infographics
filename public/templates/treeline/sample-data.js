@@ -1,7 +1,7 @@
-/* Real data: this library (catalog.json, v1.29.0), every family and template. */
+/* Real data: this library (catalog.json, v1.30.0), every family and template. */
 window.TREELINE_DATA = {
  "root": {
-  "label": "Dimau Infographics 1.29.0",
+  "label": "Dimau Infographics 1.30.0",
   "children": [
    {
     "label": "Explore: the first four",
@@ -450,6 +450,11 @@ window.TREELINE_DATA = {
       "label": "Floorplan",
       "sub": "Clinics, schools, offices, markets, event venues, evacuation plans.",
       "link": "/templates/floorplan/"
+     },
+     {
+      "label": "Pullapart",
+      "sub": "What a place is made of: a town, a farm, a building site, a reef or a building, layer by layer.",
+      "link": "/templates/pullapart/"
      }
     ]
    },

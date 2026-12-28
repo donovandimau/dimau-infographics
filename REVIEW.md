@@ -9,3 +9,6 @@ Mistakes already made in this project, one line each, so they are not made twice
 - Look for the chart in `catalog.json` before building one (a before and after slider was asked for and was already here, 2026-12-28).
 - After waiting for a picture, check that the same run is still the one going (pause and play during a slow picture started two runs in Buildup, found before release, 2026-12-28).
 - After telling an app about a step, check that it did not stop, restart or remove the chart before going on (Buildup kept saying Pause after an app moved it, found before release, 2026-12-28).
+- When a movement is cut short by another, start from where the drawing is, not from where it was going (two quick turns made Pullapart jump, found before release, 2026-12-28).
+- Fit the whole picture in a fallback view: the smaller of the two scales, never the larger (Pullapart's flat view lost its sides on a phone, found before release, 2026-12-28).
+- When one thing is changed part way through a movement, leave the rest of the movement running (turning Pullapart while it opened made the layers jump, found before release, 2026-12-28).

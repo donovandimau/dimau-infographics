@@ -814,6 +814,54 @@ const PAGES = [
       if (!/From the east: 9% of the time \(Light/.test(await p.textContent('.dz-note'))) throw new Error('petal wrong: ' + await p.textContent('.dz-note'));
       return 'most common direction, petal breakdown';
   } },
+  { url: '/templates/pullapart/', name: 'pullapart', check: async p => {
+      const note = () => p.textContent('#stage .pa-note'), ink = () => p.evaluate(() => timeline.sample()); // share of the picture that is drawn on, and its different colours
+      await p.waitForFunction(() => window.timeline && timeline.ready, null, { timeout: 20000 });
+      if ((await p.getAttribute('#stage .pa', 'data-mode')) !== '3d') throw new Error('not drawn in 3D');
+      await p.waitForFunction(() => timeline.spread === 100 && !timeline._raf, null, { timeout: 8000 });
+      const full = await ink(); if (full.share < 0.12 || full.colours < 40) throw new Error('looks blank: ' + JSON.stringify(full));
+      if (!/5 layers/.test(await note())) throw new Error('summary wrong: ' + await note());
+      // the numbers sit inside the picture, clear of each other and in order from the bottom
+      const tags = await p.evaluate(() => { const f = document.querySelector('.pa-frame').getBoundingClientRect(), r = [...document.querySelectorAll('.pa-tag')].filter(t => !t.hidden).map(t => t.getBoundingClientRect()); return [r.length, r.every(a => a.left >= f.left && a.right <= f.right && a.top >= f.top && a.bottom <= f.bottom), r.every((a, i) => !i || a.bottom <= r[i - 1].top + 1)].join(); });
+      if (tags !== '5,true,true') throw new Error('layer names wrong: ' + tags);
+      await p.evaluate(() => { window.__e = []; timeline.on('select', e => __e.push(e.id)).on('change', e => __e.push(e.spread)); });
+      await p.click('.pa-layers [data-i="3"]');
+      if (!/^4\. Roads/.test(await note()) || (await p.getAttribute('.pa-layers [data-i="3"]', 'aria-pressed')) !== 'true') throw new Error('layer failed: ' + await note());
+      await p.click('.pa-layers [data-i="3"]'); if (!/5 layers/.test(await note())) throw new Error('second tap should show all');
+      // tapping a layer in the drawing picks it
+      await p.locator('.pa canvas').scrollIntoViewIfNeeded(); await p.evaluate(() => document.querySelector('.pa-frame').scrollIntoView({ block: 'center' }));
+      const spot = await p.evaluate(() => { const c = document.querySelector('.pa canvas').getBoundingClientRect(); for (let y = c.height - 20; y > 0; y -= 6) for (let x = 20; x < c.width; x += 14) if (c.y + y > 130 && c.y + y < innerHeight - 5 && timeline.layerAt(x, y) === 0) return [c.x + x, c.y + y]; });
+      if (!spot) throw new Error('the bottom layer cannot be found in the drawing'); await p.mouse.click(...spot); if (!/^1\. Sea/.test(await note())) throw new Error('tap on the drawing failed: ' + await note()); await p.click('.pa-layers [data-i="0"]');
+      await p.click('[data-pull]'); await p.waitForFunction(() => timeline.spread === 0 && !timeline._raf, null, { timeout: 5000 });
+      if ((await p.textContent('[data-pull]')) !== 'Pull apart' || await p.$$eval('.pa-tag', a => a.some(t => !t.hidden))) throw new Error('did not go together');
+      const names = await p.evaluate(() => { const r = [...document.querySelectorAll('.pa-place')].filter(t => !t.hidden).map(t => t.getBoundingClientRect()), f = document.querySelector('.pa-frame').getBoundingClientRect(); return [r.length > (innerWidth < 600 ? 0 : 1), r.every(a => a.left >= f.left && a.right <= f.right), r.every((a, i) => r.slice(i + 1).every(b => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top))].join(); });
+      if (names !== 'true,true,true') throw new Error('place names wrong: ' + names);
+      const turn = await p.evaluate(() => timeline.getState().turn); await p.click('[data-turn="1"]'); await p.waitForTimeout(600); if ((await p.evaluate(() => timeline.getState().turn)) === turn) throw new Error('turn failed');
+      await p.fill('.pa-slide', '50'); if ((await p.evaluate(() => timeline.getState().spread)) !== 50) throw new Error('slider failed');
+      const ev = await p.evaluate(() => __e.join()); if (!/^roads,,sea,,0/.test(ev)) throw new Error('events wrong: ' + ev);
+      const small = await p.$$eval('#stage button, #stage input', a => a.filter(b => b.offsetParent && b.getBoundingClientRect().height < 47.5).length); if (small) throw new Error(small + ' controls under 48px');
+      // saved state, nonsense states, the drawing taken away and given back, removal
+      const odd = await p.evaluate(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)); timeline.setState(null); timeline.setState({ spread: 'x', layer: 'none', turn: null }); const same = timeline.getState().spread === 50; timeline.setState({ v: 1, spread: 100, turn: 40, layer: 'land' }); const s = JSON.stringify(timeline.getState());
+        const x = timeline.gl.getExtension('WEBGL_lose_context'); x.loseContext(); await wait(150); x.restoreContext(); await wait(500); const back = timeline.sample().share > 0.05; return [same, s, back].join(' '); });
+      if (odd !== 'true {"v":1,"spread":100,"turn":40,"layer":"land"} true') throw new Error('state or recovery wrong: ' + odd);
+      // turning, dragging or picking a layer while it opens leaves the opening alone; moving the slider leaves a turn alone
+      const mid = await p.evaluate(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = [], c = document.querySelector('.pa canvas'), r = c.getBoundingClientRect();
+        const drag = () => { const at = (t, x) => c.dispatchEvent(new PointerEvent(t, { isPrimary: true, bubbles: true, clientX: r.x + x, clientY: r.y + 40 })); at('pointerdown', 60); at('pointermove', 70); at('pointermove', 110); at('pointerup', 110); };
+        for (const [name, act] of [['turn', () => timeline.setState({ turn: 40 })], ['layer', () => timeline.setState({ layer: 'land' })], ['drag', drag]]) { timeline.setState({ spread: 0, turn: 0, layer: null }); timeline._go({ spread: 100 }, 900); await wait(150); const was = timeline.spread; act(); const now = timeline.spread, turned = timeline.turn; await wait(1100); out.push([name, was > 1 && was < 95 && Math.abs(now - was) < 1, timeline.spread, name === 'layer' || Math.abs(turned) > 5 && timeline.turn === turned].join('/')); }
+        timeline.setState({ spread: 100, turn: 0, layer: null }); timeline._go({ turn: 90 }, 900); await wait(150); const was = timeline.turn; timeline.setState({ spread: 50 }); const now = timeline.turn; await wait(1100); out.push(['slide', was > 1 && was < 89 && Math.abs(now - was) < 1, timeline.spread, timeline.turn].join('/')); return out.join(' '); });
+      if (mid !== 'turn/true/100/true layer/true/100/true drag/true/100/true slide/true/50/90') throw new Error('a change part way through made it jump: ' + mid);
+      // two quick turns go on from where the map is, and a layer picked before it has opened does not keep it shut
+      const quick = await p.evaluate(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)); timeline.setState({ spread: 100, turn: 0, layer: null }); timeline._go({ turn: 90 }); await wait(150); const was = timeline.turn; timeline._go({ turn: 180 }); const now = timeline.turn; await wait(900); const end = timeline.turn;
+        const d = document.createElement('div'); d.style.cssText = 'width:600px;margin-top:3000px'; document.body.append(d); const b = new Pullapart(d, PULLAPART_DATA); for (let i = 0; i < 80 && !b.ready; i++) await wait(50); b.setState({ layer: 'roads' }); const shut = b.spread; d.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(2600); const open = b.spread, kept = b.getState().layer; b.destroy(); d.remove(); document.querySelector('.pa-frame').scrollIntoView({ block: 'center', behavior: 'instant' }); return [Math.abs(now - was) < 1 && was > 5 && was < 89, end, shut, open, kept].join(); });
+      if (quick !== 'true,180,0,100,roads') throw new Error('quick turns or early choice wrong: ' + quick);
+      // without 3D: flat, all of it, not blank, and the layers still work
+      const flat = await p.evaluate(async () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, o) { return /webgl/.test(t) ? null : g.call(this, t, o); }; const d = document.createElement('div'); d.style.width = '340px'; document.body.append(d); const b = new Pullapart(d, PULLAPART_DATA); for (let i = 0; i < 60 && !b.ready; i++) await new Promise(r => setTimeout(r, 50)); const all = b.sample(), r = [d.querySelector('.pa').dataset.mode, Math.abs(all.share - 0.85) < 0.03, all.colours > 40, !!d.querySelector('[data-pull]').offsetParent]; d.querySelector('[data-i="4"]').click(); r.push(/^5\. Buildings/.test(d.querySelector('.pa-note').textContent), b.sample().colours !== all.colours); b.destroy(); r.push(d.innerHTML === ''); d.remove(); HTMLCanvasElement.prototype.getContext = g; return r.join(); });
+      if (flat !== 'flat,true,true,false,true,true,true') throw new Error('flat view wrong: ' + flat);
+      // it does nothing while it is still
+      const idle = await p.evaluate(async () => { timeline.setState({ spread: 100, turn: 40 }); await new Promise(r => setTimeout(r, 700)); const n = timeline.draws; await new Promise(r => setTimeout(r, 600)); return timeline.draws - n; }); if (idle) throw new Error('keeps drawing while still: ' + idle);
+      await p.emulateMedia({ reducedMotion: 'reduce' }); await p.reload(); await p.waitForFunction(() => window.timeline && timeline.ready, null, { timeout: 20000 }); if ((await p.evaluate(() => timeline.getState().spread)) !== 100) throw new Error('should start apart for less motion');
+      return '3D, layer names, tap a layer or the drawing, pull and turn, saved state, recovery, flat view, still when still';
+  } },
   { url: '/templates/reachrings/', name: 'reachrings', check: async p => {
       if (!/13 of 13 places within 20 km of Village\. Nearest: Village store \(0\.3 km\)/.test(await p.textContent('.dz-note'))) throw new Error('summary wrong');
       await p.$eval('.dz-range input', i => { i.value = 5; i.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -1139,7 +1187,8 @@ const PAGES = [
       return 'done and in progress, any day in words';
   } },
   { url: '/templates/kpitiles/', name: 'kpitiles', check: async p => {
-      if (!/3 of 4 moved the right way on the last release/.test(await p.textContent('.dm-note'))) throw new Error('summary wrong: ' + await p.textContent('.dm-note'));
+      const up = await p.evaluate(() => KPITILES_DATA.tiles.filter(t => t.value > t.prev).length); if (up < 1) throw new Error('nothing went up at the last release');
+      if (!new RegExp(up + ' of 4 moved the right way on the last release').test(await p.textContent('.dm-note'))) throw new Error('summary wrong: ' + await p.textContent('.dm-note'));
       await p.click('.kt [data-id="templates"]');
       if ((await p.getAttribute('.kt [data-id="templates"]', 'aria-expanded')) !== 'true' || !/Templates: \d+, up on the last release \(good\)/.test(await p.textContent('.dm-note'))) throw new Error('tile wrong: ' + await p.textContent('.dm-note'));
       return 'right way in words, tile opens';

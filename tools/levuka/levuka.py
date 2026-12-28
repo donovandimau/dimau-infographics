@@ -6,7 +6,8 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 import plants as P
-OUT=sys.argv[1]; DRAFT='draft' in sys.argv; R=random.Random(5); NP=np.random.default_rng(5); D='/tmp/lev/'
+OUT=sys.argv[1]; DRAFT='draft' in sys.argv; TOP='top' in sys.argv; BOX=(-1250,750,-900,800); # west, east, south, north in metres from the middle of the town: the piece of land for Pullapart
+R=random.Random(5); NP=np.random.default_rng(5); D='/tmp/lev/'
 LON,LAT=178.8335,-17.6812; KX=111320*math.cos(math.radians(LAT)); KY=110574
 xy=lambda c:((c[0]-LON)*KX,(c[1]-LAT)*KY)
 d=json.load(open(D+'heights.json')); H=np.array([0 if v is None else v for v in d['h']],float).reshape(d['ny'],d['nx'])
@@ -42,7 +43,9 @@ land=blur(np.maximum((Z>1.4)*1.,(use>.5)*1.),14/STEP*1.0); Z=np.where(land>.5,np
 wild=np.clip(1-use*1.3,0,1)*np.clip((Z-3)/6,0,1); n1=NP.normal(size=Z.shape); bump=blur(n1,1.0); bump/=bump.std(); big=blur(NP.normal(size=Z.shape),60/STEP); big/=big.std()
 ZG=Z.copy(); Z=Z+wild*(6+3.4*bump+1.2*big)
 s,cam=P.reset(); s.render.film_transparent=False; cam.data.type='PERSP'; cam.data.lens=40; cam.data.clip_end=30000; cam.location=(1650,-560,700); cam.rotation_euler=(Vector((-215,20,18))-cam.location).to_track_quat('-Z','Y').to_euler()
-s.render.resolution_x,s.render.resolution_y=(800,500) if DRAFT else (1600,1000); s.cycles.samples=20 if DRAFT else 40; s.cycles.max_bounces=4; s.view_settings.exposure=.05
+s.render.resolution_x,s.render.resolution_y=((1000,850) if TOP else (800,500)) if DRAFT else (1600,1360) if TOP else (1600,1000);
+if TOP: cam.data.type='ORTHO'; cam.data.ortho_scale=BOX[1]-BOX[0]; cam.location=((BOX[0]+BOX[1])/2,(BOX[2]+BOX[3])/2,1500); cam.rotation_euler=(0,0,0)
+s.cycles.samples=20 if DRAFT else 40; s.cycles.max_bounces=4; s.view_settings.exposure=.05
 l=bpy.data.objects['sun']; l.rotation_euler=(math.radians(50),0,math.radians(28)); l.data.energy=4.4; l.data.angle=.01
 n=s.world.node_tree.nodes; k=s.world.node_tree.links; co=n.new('ShaderNodeTexCoord'); sp=n.new('ShaderNodeSeparateXYZ'); k.new(co.outputs['Generated'],sp.inputs[0]); r=n.new('ShaderNodeValToRGB'); e=r.color_ramp; e.elements[0].position=0; e.elements[0].color=(.62,.76,.86,1); e.elements[1].position=.35; e.elements[1].color=(.13,.36,.68,1); k.new(sp.outputs[2],r.inputs[0]); k.new(r.outputs[0],n['Background'].inputs[0]); n['Background'].inputs[1].default_value=.75
 def vmat(name,rough,haze=True):
@@ -129,6 +132,16 @@ names={}
 for n,h,c in blds:
     if n: x,y=sum(p[0] for p in c)/len(c),sum(p[1] for p in c)/len(c); names[n]=shot(x,y,ground(x,y)+(h or 4)+2)
 for p in json.load(open(D+'places.json')): x,y=xy((p['lon'],p['lat'])); names['*'+p['name']]=shot(x,y,ground(x,y)+8)
+if TOP: # straight down: the land with its trees, the sea alone, and which part is land
+    from PIL import Image
+    n=200; hx=np.linspace(BOX[0],BOX[1],n); hy=np.linspace(BOX[3],BOX[2],int(n*.85)); q=lambda a:a[np.clip(((hy-Y0)/STEP).round().astype(int),0,ny-1)][:,np.clip(((hx-X0)/STEP).round().astype(int),0,nx-1)]
+    np.savez(OUT+'/top.npz',z=q(ZG),land=q(land),use=q(use)); RO.hide_render=BO.hide_render=True
+    for k in ('land','sea'):
+        if k=='sea':
+            for o in s.collection.objects:
+                if o.name!='sea' and o.type=='MESH': o.hide_render=True
+        s.render.filepath=f'{OUT}/top-{k}.png'; bpy.ops.render.render(write_still=True); print('done top',k,flush=True)
+    sys.exit()
 json.dump(dict(lines=lines,names=names),open(OUT+'/levuka.json','w'))
 for k,a,b in (('land',0,0),('roads',1,0),('town',1,1)):
     if DRAFT and k!='town': continue

@@ -1,4 +1,4 @@
-/* Real data: templates in each family of this library (catalog.json, v1.29.0). */
+/* Real data: templates in each family of this library (catalog.json, v1.30.0). */
 window.RADIALBARS_DATA = {
  "unit": "templates",
  "items": [
@@ -65,7 +65,7 @@ window.RADIALBARS_DATA = {
   {
    "id": "f12",
    "label": "Places",
-   "value": 6
+   "value": 7
   },
   {
    "id": "f13",
