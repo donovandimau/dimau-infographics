@@ -156,7 +156,7 @@
       this.shapes = null; this._start3d();
       this._ro = new ResizeObserver(() => { const w = el.clientWidth; if (w !== this._w) { this._w = w; this._fit(); } }); this._ro.observe(el);
       const pics = L.map(l => l.src ? new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = l.src; }) : null);
-      if (this.o.intro && !reduced() && this.mode === '3d' && this.spread > 0 && typeof IntersectionObserver === 'function') { this._want = this.spread; this.spread = this.goal = 0; }
+      if (this.o.intro && !reduced() && this.mode === '3d' && this.spread > 0 && typeof IntersectionObserver === 'function') { this._want = this.spread; this.spread = 0; }
       Promise.all(pics).then(got => { if (this._dead) return; this.pics = got; if (this.gl) this._pictures(); this.ready = true; this._fit(); if (this._want != null) { this._io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this._io.disconnect(); if (!this._used) this._go({ spread: this._want }, 1500, true); } }, { threshold: 0.35 }); this._io.observe(this.$f); } });
       this._words(); this._fit();
     }
@@ -175,18 +175,18 @@
       c.addEventListener('pointercancel', () => { from = null; });
       c.addEventListener('keydown', e => { if (this.mode !== '3d') return; const k = { ArrowLeft: { turn: this.turn - 15 }, ArrowRight: { turn: this.turn + 15 }, ArrowUp: { spread: clamp(this.goal + 10, 0, 100) }, ArrowDown: { spread: clamp(this.goal - 10, 0, 100) } }[e.key]; if (k) { e.preventDefault(); this._go(k, 200); } });
     }
-    select(i) { this._used = true; this.sel = i != null && this.layers[i] ? i : null; this._words(); this._draw(); this._emit('select', { id: this.sel == null ? null : this.layers[this.sel].id }); if (!this._dead) this._emit('statechange', this.getState()); }
+    select(i) { this.sel = i != null && this.layers[i] ? i : null; this._words(); this._draw(); this._emit('select', { id: this.sel == null ? null : this.layers[this.sel].id }); if (!this._dead) this._emit('statechange', this.getState()); }
     getState() { return { v: 1, spread: Math.round(this.goal), turn: ((Math.round(this._turnGoal == null ? this.turn : this._turnGoal) % 360) + 360) % 360, layer: this.sel == null ? null : this.layers[this.sel].id }; }
     setState(s) {
-      if (!s) return; const num = v => typeof v === 'number' && isFinite(v); this._used = true; this._stop();
-      if (num(s.spread)) this.spread = this.goal = clamp(s.spread, 0, 100); if (num(s.turn)) this.turn = s.turn;
-      if ('layer' in s) { const i = this.layers.findIndex(l => l.id === s.layer); this.sel = i < 0 ? null : i; } this._words(); this._changed();
+      if (!s) return; const num = v => typeof v === 'number' && isFinite(v); this._stop();
+      if (num(s.spread)) { this._used = true; this.spread = this.goal = clamp(s.spread, 0, 100); } if (num(s.turn)) this.turn = s.turn;
+      if ('layer' in s) { const i = this.layers.findIndex(l => l.id === s.layer); this.sel = i < 0 ? null : i; } this._words(); this._changed(true);
     }
-    _stop() { cancelAnimationFrame(this._anim); this._anim = 0; if (this._turnGoal != null) { this.turn = this._turnGoal; this._turnGoal = null; } }
+    _stop() { if (this._anim) { cancelAnimationFrame(this._anim); this._anim = 0; this.spread = this.goal; } if (this._turnGoal != null) { this.turn = this._turnGoal; this._turnGoal = null; } }
     /** Moves there smoothly, or at once for people who ask for less motion. */
     _go(to, ms, quiet) {
-      if (!quiet) this._used = true; const goal = this.goal; this._stop(); this.goal = goal;
-      const s0 = this.spread, t0 = this.turn, s1 = to.spread == null ? this.goal : to.spread, t1 = to.turn == null ? t0 : to.turn, at = performance.now(); this.goal = s1; this._turnGoal = t1;
+      if (!quiet) this._used = true; const s0 = this.spread, t0 = this.turn, aim = this._turnGoal == null ? t0 : this._turnGoal; this._stop();
+      const s1 = to.spread == null ? this.goal : to.spread, t1 = to.turn == null ? aim : to.turn, at = performance.now(); this.goal = s1; this._turnGoal = t1;
       const long = reduced() || document.hidden ? 0 : ms || 650, step = now => { if (this._dead) return; const k = long ? clamp((now - at) / long, 0, 1) : 1, q = k < 1 ? 1 - Math.pow(1 - k, 3) : 1; this.spread = s0 + (s1 - s0) * q; this.turn = t0 + (t1 - t0) * q; if (k < 1) this._anim = requestAnimationFrame(step); else { this._anim = 0; this._turnGoal = null; } this._changed(k < 1); if (k >= 1 && !quiet) this._tell(); };
       step(at); if (!this._dead) this._buttons();
     }
@@ -265,7 +265,7 @@
     }
     /** The same layers from straight above, for a browser without 3D. */
     _flat() {
-      const c = this.$c.getContext('2d'), [w, d] = this.size, k = Math.max(this.$c.width / w, this.$c.height / d), ox = (this.$c.width - w * k) / 2, oy = (this.$c.height - d * k) / 2; if (!c) return;
+      const c = this.$c.getContext('2d'), [w, d] = this.size, k = Math.min(this.$c.width / w, this.$c.height / d), ox = (this.$c.width - w * k) / 2, oy = (this.$c.height - d * k) / 2; if (!c) return;
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.$c.width, this.$c.height); c.setTransform(k, 0, 0, k, ox, oy);
       this.layers.forEach((l, i) => {
         c.globalAlpha = this.sel === i ? 1 : l.aside ? 0 : this.sel == null ? 1 : 0.22; const im = this.pics && this.pics[i]; if (im) c.drawImage(im, 0, 0, w, d); c.strokeStyle = c.fillStyle = l.color; c.lineCap = c.lineJoin = 'round';

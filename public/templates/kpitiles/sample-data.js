@@ -19,7 +19,7 @@ window.KPITILES_DATA = {
     159,
     160
    ],
-   "note": "1 were added in v1.30."
+   "note": "1 was added in v1.30."
   },
   {
    "id": "families",

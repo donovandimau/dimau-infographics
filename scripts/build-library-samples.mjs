@@ -71,7 +71,7 @@ out.streamgraph = ['STREAMGRAPH_DATA', 'Real data: how this library grew, releas
 out.kpitiles = ['KPITILES_DATA', `Real data: this library at v${newest}, the last release that added charts, compared with v${releases[releases.length - 2]}. From catalog.json and the smoke test.`, {
   period: 'the last release',
   tiles: [
-    tile('templates', 'Templates', growth.slice(-10), `${growth[growth.length - 1] - growth[growth.length - 2]} were added in v${newest}.`),
+    tile('templates', 'Templates', growth.slice(-10), (n => `${n} ${n === 1 ? 'was' : 'were'} added in v${newest}.`)(growth[growth.length - 1] - growth[growth.length - 2])),
     tile('families', 'Families', last10.map(r => groups.filter(g => upTo(g.items, r)).length), 'Counting Explore and Signal cards.'),
     tile('checks', 'Smoke test checks', last10.map(r => CHECKS[r]), 'Every page at desktop and phone width, plus a check for each template.'),
     tile('pertpl', 'Checks per template', last10.map((r, i) => +(CHECKS[r] / growth.slice(-10)[i]).toFixed(2)), 'Higher means each template is tested more.', { decimals: 2 })
