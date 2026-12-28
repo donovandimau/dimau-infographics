@@ -3264,6 +3264,7 @@
       "dataShape": "{ title, viewBox, narrow?, credit?, stages:[{ id, title, text?, src?, shapes?:[{type,...svg attributes, tone?, fillTone?}], labels?:[{x,y,up?,text,wide?}], once? }] }",
       "events": [
         "step",
+        "statechange",
         "complete"
       ],
       "demo": "/templates/buildup/",

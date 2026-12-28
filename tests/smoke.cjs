@@ -697,6 +697,9 @@ const PAGES = [
       await p.setInputFiles('#own-before', { name: 'a.png', mimeType: 'image/png', buffer: png(dot) }); await p.setInputFiles('#own-after', { name: 'b.png', mimeType: 'image/png', buffer: png(dot) });
       await p.waitForFunction(() => [...document.querySelectorAll('#stage .ba-frame img')].every(i => i.src.startsWith('blob:') && i.naturalWidth === 1));
       if (!/Before on the left, After on the right/.test(await note()) || sent.length) throw new Error('own pictures failed');
+      // two files picked for one side, the first slow to open: the last one stays
+      const last = await p.evaluate(async () => { const I = window.Image, made = []; window.Image = function () { const o = { set src(v) { this.u = v; } }; made.push(o); return o; }; const inp = document.getElementById('own-before'), pick = () => { const t = new DataTransfer(); t.items.add(new File(['x'], 'x.png', { type: 'image/png' })); inp.files = t.files; inp.dispatchEvent(new Event('change')); }; pick(); pick(); window.Image = I; made.forEach(m => { m.naturalWidth = m.naturalHeight = 1; }); made[1].onload(); made[0].onload(); return document.querySelector('#stage .ba-top img').src === made[1].u; });
+      if (!last) throw new Error('an earlier choice replaced the later picture');
       return 'pictures load, names go when covered, keyboard slider, change points, old data, own pictures';
   } },
   { url: '/templates/buildup/', name: 'buildup', check: async p => {
@@ -720,6 +723,15 @@ const PAGES = [
       // plays to the end by itself, and waits for a picture that is late
       const seen = await p.evaluate(async () => { const d = document.createElement('div'); document.body.append(d); const b = new Buildup(d, { viewBox: '0 0 10 10', stages: [{ id: 'a', title: 'A', shapes: [{ type: 'path', d: 'M0 0L9 9' }] }, { id: 'b', title: 'B', src: '/templates/buildup/no-such-picture.webp' }, { id: 'c', title: '<i>C</i>' }] }, { interval: 60 }); const s = []; b.on('step', e => s.push(e.id)); const end = new Promise(r => b.on('complete', r)); b.play(true); await Promise.race([end, new Promise(r => setTimeout(r, 5000))]); s.push(b.playing, d.querySelectorAll('i').length, /could not be loaded/.test((b.go(1), d.querySelector('.dy-note').textContent)), JSON.stringify(b.getState())); b.destroy(); s.push(d.innerHTML === ''); d.remove(); return s.join(); });
       if (seen !== 'b,c,b,false,0,true,{"v":1,"step":1},true') throw new Error('playing failed: ' + seen);
+      // pause and play while a picture is on its way: one run, not two. A saved step comes back; nothing saved changes nothing
+      const runs = await p.evaluate(async () => {
+        const d = document.createElement('div'), s = [], saved = [], wait = ms => new Promise(r => setTimeout(r, ms)), here = []; document.body.append(d);
+        const b = new Buildup(d, { stages: 'abcdefgh'.split('').map(id => ({ id, title: id })) }, { interval: 200 }), real = b._picture.bind(b); let late = true; b.on('step', e => s.push(e.id)).on('statechange', e => saved.push(e.step));
+        b._picture = i => i === 1 && late ? new Promise(r => here.push(r)) : real(i);
+        b.play(true); await wait(260); b.play(false); b.play(true); late = false; here.forEach(r => r(true)); await wait(60); const early = s.length; await wait(500); b.play(false);
+        const at = b.i; b.setState(null); b.setState({}); b.setState({ step: null }); const same = b.i === at && b.i > 0; b.setState({ v: 1, step: 4 }); const back = b.i; b.destroy(); d.remove(); return [early, saved.length === s.length, same, back].join();
+      });
+      if (runs !== '0,true,true,4') throw new Error('play, pause or saved step wrong: ' + runs);
       // less motion: it does not start by itself and nothing slides
       await p.emulateMedia({ reducedMotion: 'reduce' }); await p.reload(); await p.waitForTimeout(500);
       const still = await p.evaluate(() => [timeline.playing, getComputedStyle(document.querySelector('.bu-layer')).transitionDuration].join()); if (still !== 'false,0s') throw new Error('moves when asked not to: ' + still);

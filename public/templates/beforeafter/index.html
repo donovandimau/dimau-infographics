@@ -96,10 +96,11 @@
   var own = {}, say = document.getElementById('own-say');
   ['before', 'after'].forEach(function (k) {
     document.getElementById('own-' + k).addEventListener('change', function () {
-      var f = this.files[0]; if (!f) return;
-      var url = URL.createObjectURL(f), im = new Image();
-      im.onerror = function () { URL.revokeObjectURL(url); say.textContent = 'That file could not be opened as a picture. Try a photo.'; };
+      var input = this, f = input.files[0]; if (!f) return;
+      var url = URL.createObjectURL(f), im = new Image(), late = function () { if (input.newest === url) return false; URL.revokeObjectURL(url); return true; }; input.newest = url; // only the picture chosen last counts
+      im.onerror = function () { if (late()) return; URL.revokeObjectURL(url); say.textContent = 'That file could not be opened as a picture. Try a photo.'; };
       im.onload = function () {
+        if (late()) return;
         if (own[k]) URL.revokeObjectURL(own[k].src);
         own[k] = { src: url, label: k === 'before' ? 'Before' : 'After', alt: 'Your ' + k + ' picture', w: im.naturalWidth, h: im.naturalHeight };
         if (!own.before || !own.after) { say.textContent = 'Now choose the ' + (own.before ? 'after' : 'before') + ' picture.'; return; }

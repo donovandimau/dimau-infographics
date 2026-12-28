@@ -361,7 +361,7 @@
    *   src: a picture filling the viewBox. shapes: drawn as lines first. labels: names on their spot, `up` screen pixels above it (34); wide = left out on a phone.
    *   once: this part goes again at the next step (a line that shows the way, say).
    * options: { interval: 3200, play: false }   play: starts by itself when first seen, unless the reader asked for less motion
-   * events: step {index,id}, complete {total}
+   * events: step {index,id}, statechange (getState), complete {total}
    * ====================================================================================== */
   const BU_TAGS = ['path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse'];
   const BU_ATTRS = ['d', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'points', 'transform', 'opacity', 'stroke-width'];
@@ -397,19 +397,19 @@
     go(i, auto) {
       if (!auto) { this._used = true; if (this.playing) this.play(false); }
       const n = this.stages.length; if (i < 0 || i >= n || i === this.i) return;
-      this.i = i; this._show(); this._emit('step', { index: i, id: this.stages[i].id }); if (i === n - 1) this._emit('complete', { total: n });
+      this.i = i; this._show(); this._emit('step', { index: i, id: this.stages[i].id }); this._emit('statechange', this.getState()); if (i === n - 1) this._emit('complete', { total: n });
     }
     play(on) {
-      clearTimeout(this._t); this.playing = !!on && this.stages.length > 1;
+      clearTimeout(this._t); this.playing = !!on && this.stages.length > 1; const run = this._run = (this._run || 0) + 1; // an earlier run still waiting for a picture must not go on beside this one
       if (this.playing) {
         if (this.i === this.stages.length - 1) { this.i = 0; this._show(); this._emit('step', { index: 0, id: this.stages[0].id }); }
-        const wait = () => { this._t = setTimeout(() => { const next = this.i + 1; this._picture(next).then(() => { if (!this.playing || this._dead || this.i !== next - 1) return; if (next === this.stages.length - 1) this.playing = false; this.go(next, true); if (this.playing) wait(); else this._show(); }); }, this.o.interval); };
+        const wait = () => { this._t = setTimeout(() => { const next = this.i + 1; this._picture(next).then(() => { if (run !== this._run || !this.playing || this._dead || this.i !== next - 1) return; if (next === this.stages.length - 1) this.playing = false; this.go(next, true); if (this.playing) wait(); else this._show(); }); }, this.o.interval); };
         wait();
       }
       this._show();
     }
     getState() { return { v: 1, step: this.i }; }
-    setState(s) { const i = s && +s.step; if (i >= 0 && i < this.stages.length && i % 1 === 0) { this._used = true; this.i = i; this._show(); } }
+    setState(s) { const i = s && s.step != null ? +s.step : NaN; if (i >= 0 && i < this.stages.length && i % 1 === 0) { this._used = true; this.i = i; this._show(); } }
     /** Which parts are on, the words and the buttons. The drawing itself stays, so nothing starts again. */
     _show() {
       const n = this.stages.length, at = this.i;

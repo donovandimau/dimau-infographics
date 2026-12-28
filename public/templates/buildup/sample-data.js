@@ -239,7 +239,8 @@ window.BUILDUP_DATA = {
      "x": 257,
      "y": 820,
      "text": "PAFCO",
-     "up": 40
+     "up": 40,
+     "wide": true
     }
    ]
   }
