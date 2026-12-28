@@ -82,7 +82,7 @@ const PAGES = [
       await p.click('#save'); if (!/Done/.test(await p.textContent('#note'))) throw new Error('not saved');
       const small = await p.$$eval('.bk-set button, .bk-form input[type=text], .bk-form select, .bk-form .btn, .bk-mode button', a => a.filter(b => b.offsetParent && b.getBoundingClientRect().height < 47.5).length); if (small) throw new Error(small + ' controls under 48px');
       await p.goto(p.url().replace('/brand/', '/templates/barchart/')); await p.waitForSelector('.stagewrap .di-brand img', { timeout: 15000 });
-      if (!/My <b>shop<\/b>/.test(await p.textContent('#plot-tools a')) || !(await read(() => [...document.querySelectorAll('.stagewrap rect')].some(r => getComputedStyle(r).fill === 'rgb(122, 31, 92)')))) throw new Error('the saved brand is not on the chart pages');
+      if (!/My <b>shop<\/b>/.test(await p.getAttribute('#plot-tools a', 'aria-label')) || !(await read(() => [...document.querySelectorAll('.stagewrap rect')].some(r => getComputedStyle(r).fill === 'rgb(122, 31, 92)')))) throw new Error('the saved brand is not on the chart pages');
       await p.goBack(); await p.waitForSelector('#off:not([hidden])'); await p.click('#off'); if (await read(() => localStorage.getItem('di-brand'))) throw new Error('not taken off'); return 'pick an app, make your own, light and dark, saved for every chart page, taken off'; } },
   // the brand on charts in an app: before, after, one of its own, none, dark page, app's own values, chart taken away
   { url: '/templates/barchart/', name: 'brand-in-apps', check: async p => {

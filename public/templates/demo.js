@@ -27,7 +27,7 @@
       return b;
     });
     var kit = document.createElement('a');
-    kit.href = '/brand/'; kit.innerHTML = '<i>Your brand</i><b>Brand</b>';
+    kit.href = '/brand/'; nameBrand(kit, '');
     tools.appendChild(kit);
     plot.before(tools);
   }
@@ -37,6 +37,12 @@
   var nav = document.querySelector('.site-nav'), cur = nav && nav.querySelector('[aria-current="page"]');
   if (nav && cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // The link to the Brand page: one short word on a phone, so the row stays one line.
+  function nameBrand(link, name) {
+    var full = name ? 'Brand: ' + name : 'Your brand', phone = window.matchMedia('(max-width: 480px)');
+    link.setAttribute('aria-label', full);
+    link.textContent = phone.matches ? 'Brand' : full;
+  }
   // A brand saved on the Brand page dresses every chart here too.
   function wearBrand() {
     var saved = null; try { saved = localStorage.getItem('di-brand'); } catch (_) { /* no storage */ }
@@ -46,7 +52,7 @@
       if (window.DimauInfographics && DimauInfographics.brand) DimauInfographics.brand(kit);
       document.querySelectorAll('.stagewrap .di-theme').forEach(function (el) { B.apply(el, kit); });
       B.redraw();
-      var link = document.querySelector('#plot-tools a'); if (link && kit.name) { link.firstChild.textContent = 'Brand: ' + kit.name; link.setAttribute('aria-label', 'Brand: ' + kit.name); }
+      var link = document.querySelector('#plot-tools a'); if (link && kit.name) nameBrand(link, kit.name);
     };
     if (window.DimauBrand) return put();
     var s = document.createElement('script'); s.src = '/v1/brand.js'; s.onload = put; document.head.appendChild(s);
