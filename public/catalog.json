@@ -1,6 +1,6 @@
 {
   "name": "Dimau Infographics",
-  "version": "1.28.4",
+  "version": "1.29.0",
   "base": "/v1/",
   "families": [
     {
@@ -3002,16 +3002,17 @@
       "bestFor": "Before and after works, then and now photos, old and new designs, light and dark themes.",
       "mechanics": [
         "Drag, tap or arrow keys",
-        "Jump to either side",
-        "A real slider for screen readers",
-        "Labels on both pictures"
+        "Numbered points say what changed",
+        "Its own shape on a phone",
+        "A real slider for screen readers"
       ],
-      "dataShape": "{ before:{src,label,alt}, after:{src,label,alt}, caption? }",
+      "dataShape": "{ before:{src,label,alt}, after:{src,label,alt}, caption?, ratio?, ratioNarrow?, focus?, marks?:[{id,x,y,label,text}] }",
       "events": [
-        "change"
+        "change",
+        "mark"
       ],
       "demo": "/templates/beforeafter/",
-      "sample": "Light and dark themes (real screenshots)",
+      "sample": "A hillside, bare and planted (example pictures)",
       "usedBy": [],
       "use": {
         "known": "Before and after slider",
@@ -3244,6 +3245,51 @@
         ],
         "why": "Everyone follows the same route, and missing or circular steps are easy to spot."
       }
+    },
+    {
+      "id": "buildup",
+      "name": "Buildup",
+      "global": "Buildup",
+      "file": "stories.js",
+      "status": "ready",
+      "shape": "diagram",
+      "family": "stories",
+      "bestFor": "Maps and drawings that are easier to follow one part at a time: a town, a building site, how something is put together.",
+      "mechanics": [
+        "Plays itself, or step through it",
+        "Lines draw, pictures fade in",
+        "Names stay on their spot at any size",
+        "Keeps still for people who ask for less motion"
+      ],
+      "dataShape": "{ title, viewBox, narrow?, credit?, stages:[{ id, title, text?, src?, shapes?:[{type,...svg attributes, tone?, fillTone?}], labels?:[{x,y,up?,text,wide?}], once? }] }",
+      "events": [
+        "step",
+        "statechange",
+        "complete"
+      ],
+      "demo": "/templates/buildup/",
+      "sample": "Levuka: land, roads, buildings and names (real data)",
+      "usedBy": [],
+      "use": {
+        "known": "Step-by-step build",
+        "usedFor": "Show how a place or thing is put together, one part at a time.",
+        "areas": [
+          {
+            "area": "land",
+            "example": "a town plan or a building site"
+          },
+          {
+            "area": "education",
+            "example": "how a house or a boat is made"
+          },
+          {
+            "area": "history",
+            "example": "how a town grew"
+          }
+        ],
+        "why": "People see one part before the next arrives, so a busy map never lands on them all at once."
+      },
+      "since": "1.29"
     },
     {
       "id": "daylight",

@@ -19,7 +19,7 @@ const pass = m => console.log('  ✓ ' + m);
 
 // 1. catalog.json and the loader must list the same templates, and every file must exist
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog.json'), 'utf8'));
-const TOTAL = catalog.templates.length, PARTS = catalog.families.length; // the samples about this library must follow the catalogue
+const TOTAL = catalog.templates.length, PARTS = catalog.families.length, STORIES = catalog.templates.filter(t => t.family === 'stories').length; // the samples about this library must follow the catalogue
 const NEWEST = 'v' + catalog.families.map(f => f.since).concat(catalog.templates.map(t => t.since || '1.0')).sort((a, b) => a.split('.')[0] - b.split('.')[0] || a.split('.')[1] - b.split('.')[1]).pop();
 const loader = fs.readFileSync(path.join(ROOT, 'v1/dimau-infographics.js'), 'utf8');
 const react = fs.readFileSync(path.join(ROOT, 'v1/react/DimauInfographic.jsx'), 'utf8');
@@ -672,13 +672,79 @@ const PAGES = [
       return 'search, see-also jump';
   } },
   { url: '/templates/beforeafter/', name: 'beforeafter', check: async p => {
-      if (!/Light theme on the left, Dark theme on the right/.test(await p.textContent('.dy-note'))) throw new Error('summary wrong');
+      const note = () => p.textContent('#stage .dy-note'), tags = () => p.$$eval('#stage .ba-tag', a => a.map(t => getComputedStyle(t).visibility).join());
+      if (!/Bare slope on the left, Planted along the slope on the right/.test(await note())) throw new Error('summary wrong');
       await p.waitForFunction(() => [...document.querySelectorAll('.ba-frame img')].every(i => i.complete && i.naturalWidth > 0));
+      if (await tags() !== 'visible,visible') throw new Error('both names should show');
       await p.focus('.ba-handle'); await p.keyboard.press('End');
-      if (!/Showing all of Light theme/.test(await p.textContent('.dy-note')) || (await p.getAttribute('.ba-handle', 'aria-valuenow')) !== '100') throw new Error('keyboard failed');
+      if (!/Showing all of Bare slope/.test(await note()) || (await p.getAttribute('.ba-handle', 'aria-valuenow')) !== '100') throw new Error('keyboard failed');
+      if (await tags() !== 'visible,hidden') throw new Error('the name of a covered picture still shows');
+      const inside = await p.evaluate(() => { const h = document.querySelector('.ba-handle').getBoundingClientRect(), f = document.querySelector('.ba-frame').getBoundingClientRect(); return h.right <= f.right + 1 && h.width >= 48; });
+      if (!inside) throw new Error('the handle is cut off at the end');
       await p.click('[data-go="0"]');
-      if (!/Showing all of Dark theme/.test(await p.textContent('.dy-note'))) throw new Error('jump failed');
-      return 'pictures load, keyboard slider, jump to a side';
+      if (!/Showing all of Planted along the slope/.test(await note())) throw new Error('jump failed');
+      await p.evaluate(() => { window.__m = []; timeline.on('mark', e => __m.push(e.id)).on('change', e => __m.push(e.position)); });
+      await p.click('.ba-mark[data-i="0"]');
+      if (!/^1\. Grass strips/.test(await note()) || (await p.evaluate(() => __m.join())) !== 'strips') throw new Error('change point failed: ' + await note());
+      // the points stay on the same spot of the picture however much of it shows
+      const spots = await p.evaluate(async () => { const out = []; for (const w of [300, 900]) { const d = document.createElement('div'); d.style.width = w + 'px'; document.body.append(d); const b = new Beforeafter(d, BEFOREAFTER_DATA); await new Promise(r => setTimeout(r, 400)); const f = d.querySelector('.ba-frame').getBoundingClientRect(), i = d.querySelector('.ba-frame>img'), k = Math.max(f.width / i.naturalWidth, f.height / i.naturalHeight), [fx, fy] = BEFOREAFTER_DATA.focus.split(' ').map(parseFloat); d.querySelectorAll('.ba-mark:not([hidden])').forEach((m, n) => { const r = m.getBoundingClientRect(), x = r.x + r.width / 2 - f.x - (f.width - i.naturalWidth * k) * fx / 100, y = r.y + r.height / 2 - f.y - (f.height - i.naturalHeight * k) * fy / 100, q = BEFOREAFTER_DATA.marks[+m.dataset.i]; out.push(Math.abs(x / (i.naturalWidth * k) * 100 - q.x) < 1.5 && Math.abs(y / (i.naturalHeight * k) * 100 - q.y) < 1.5); }); b.destroy(); d.remove(); } return out.join(); });
+      if (spots !== 'true,true,true,true') throw new Error('points moved off their spot: ' + spots);
+      // old data, without the newer parts, still draws at the picture's own shape
+      const old = await p.evaluate(() => { const d = document.createElement('div'); d.style.width = '300px'; document.body.append(d); const b = new Beforeafter(d, { before: { src: BEFOREAFTER_DATA.before.src, label: 'A' }, after: { src: BEFOREAFTER_DATA.after.src, label: 'B' } }); const f = d.querySelector('.ba-frame'), r = [d.querySelectorAll('.ba-mark').length, f.style.aspectRatio]; b.destroy(); d.remove(); return r.join('|'); });
+      if (old !== '0|') throw new Error('plain data changed: ' + old);
+      // two pictures of the reader's own
+      const png = c => Buffer.from(c, 'base64'), dot = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', sent = []; p.on('request', r => { if (r.method() !== 'GET') sent.push(r.url()); });
+      await p.setInputFiles('#own-before', { name: 'a.png', mimeType: 'image/png', buffer: png(dot) }); await p.setInputFiles('#own-after', { name: 'b.png', mimeType: 'image/png', buffer: png(dot) });
+      await p.waitForFunction(() => [...document.querySelectorAll('#stage .ba-frame img')].every(i => i.src.startsWith('blob:') && i.naturalWidth === 1));
+      if (!/Before on the left, After on the right/.test(await note()) || sent.length) throw new Error('own pictures failed');
+      // two files picked for one side, the first slow to open: the last one stays
+      const last = await p.evaluate(async () => { const I = window.Image, made = []; window.Image = function () { const o = { set src(v) { this.u = v; } }; made.push(o); return o; }; const inp = document.getElementById('own-before'), pick = () => { const t = new DataTransfer(); t.items.add(new File(['x'], 'x.png', { type: 'image/png' })); inp.files = t.files; inp.dispatchEvent(new Event('change')); }; pick(); pick(); window.Image = I; made.forEach(m => { m.naturalWidth = m.naturalHeight = 1; }); made[1].onload(); made[0].onload(); return document.querySelector('#stage .ba-top img').src === made[1].u; });
+      if (!last) throw new Error('an earlier choice replaced the later picture');
+      return 'pictures load, names go when covered, keyboard slider, change points, old data, own pictures';
+  } },
+  { url: '/templates/buildup/', name: 'buildup', check: async p => {
+      const note = () => p.textContent('.dy-note'), shown = () => p.$$eval('.bu-layer.on', a => a.map(x => x.dataset.i).join());
+      await p.click('.bu-steps [data-i="0"]');
+      if (!/^Step 1 of 4: Land/.test(await note()) || await shown() !== '0') throw new Error('first step wrong: ' + await note() + ' / ' + await shown());
+      if ((await p.getAttribute('[data-play]', 'aria-pressed')) !== 'false') throw new Error('a tap should stop it playing');
+      await p.evaluate(() => { window.__s = []; timeline.on('step', e => __s.push(e.index + e.id)).on('complete', e => __s.push('all' + e.total)); });
+      await p.click('[data-d="1"]');
+      if (!/^Step 2 of 4: Roads/.test(await note()) || await shown() !== '0,1') throw new Error('next failed');
+      await p.focus('.bu-steps [data-i="1"]'); await p.keyboard.press('ArrowRight');
+      if (!/^Step 3 of 4: Buildings/.test(await note())) throw new Error('arrow key failed: ' + await note());
+      await p.click('.bu-steps [data-i="3"]');
+      if (!/^Step 4 of 4: Names/.test(await note()) || !(await p.isDisabled('[data-d="1"]'))) throw new Error('last step wrong');
+      if ((await p.evaluate(() => __s.join())) !== '1roads,2town,3names,all4') throw new Error('events wrong: ' + await p.evaluate(() => __s.join()));
+      if ((await p.textContent('[data-play]')) !== 'Play again') throw new Error('play again missing');
+      // every name inside the picture, none on another, and readable
+      const bad = await p.evaluate(() => { const f = document.querySelector('.bu-frame').getBoundingClientRect(), r = [...document.querySelectorAll('.bu-label text')].map(t => [t.textContent, t.getBoundingClientRect()]), out = []; if (r.length < 4) out.push('only ' + r.length + ' names'); r.forEach(([n, a], i) => { if (a.left < f.left || a.right > f.right || a.top < f.top || a.bottom > f.bottom) out.push(n + ' is cut'); if (a.height < 13) out.push(n + ' is too small'); r.slice(i + 1).forEach(([m, b]) => { if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) out.push(n + ' is on ' + m); }); }); return out; });
+      if (bad.length) throw new Error(bad.join('; '));
+      const small = await p.$$eval('#stage button', a => a.filter(b => b.getBoundingClientRect().height < 47.5).length); if (small) throw new Error(small + ' buttons under 48px');
+      // plays to the end by itself, and waits for a picture that is late
+      const seen = await p.evaluate(async () => { const d = document.createElement('div'); document.body.append(d); const b = new Buildup(d, { viewBox: '0 0 10 10', stages: [{ id: 'a', title: 'A', shapes: [{ type: 'path', d: 'M0 0L9 9' }] }, { id: 'b', title: 'B', src: '/templates/buildup/no-such-picture.webp' }, { id: 'c', title: '<i>C</i>' }] }, { interval: 60 }); const s = []; b.on('step', e => s.push(e.id)); const end = new Promise(r => b.on('complete', r)); b.play(true); await Promise.race([end, new Promise(r => setTimeout(r, 5000))]); s.push(b.playing, d.querySelectorAll('i').length, /could not be loaded/.test((b.go(1), d.querySelector('.dy-note').textContent)), JSON.stringify(b.getState())); b.destroy(); s.push(d.innerHTML === ''); d.remove(); return s.join(); });
+      if (seen !== 'b,c,b,false,0,true,{"v":1,"step":1},true') throw new Error('playing failed: ' + seen);
+      // pause and play while a picture is on its way: one run, not two. A saved step comes back; nothing saved changes nothing
+      const runs = await p.evaluate(async () => {
+        const d = document.createElement('div'), s = [], saved = [], wait = ms => new Promise(r => setTimeout(r, ms)), here = []; document.body.append(d);
+        const b = new Buildup(d, { stages: 'abcdefgh'.split('').map(id => ({ id, title: id })) }, { interval: 200 }), real = b._picture.bind(b); let late = true; b.on('step', e => s.push(e.id)).on('statechange', e => saved.push(e.step));
+        b._picture = i => i === 1 && late ? new Promise(r => here.push(r)) : real(i);
+        b.play(true); await wait(260); b.play(false); b.play(true); late = false; here.forEach(r => r(true)); await wait(60); const early = s.length; await wait(500); b.play(false);
+        const at = b.i; b.setState(null); b.setState({}); b.setState({ step: null }); const same = b.i === at && b.i > 0; b.setState({ v: 1, step: 4 }); const back = b.i; b.destroy(); d.remove(); return [early, saved.length === s.length, same, back].join();
+      });
+      if (runs !== '0,true,true,4') throw new Error('play, pause or saved step wrong: ' + runs);
+      // an app steps in while it plays: moving it stops it, starting again tells the app, and an app may restart or remove it from an event
+      const app = await p.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms)), make = o => { const d = document.createElement('div'); document.body.append(d); return new Buildup(d, { stages: 'abcd'.split('').map(id => ({ id, title: id })) }, Object.assign({ interval: 80 }, o)); }, out = [], errs = []; addEventListener('unhandledrejection', e => errs.push(String(e.reason)));
+        let b = make(); b.play(true); b.setState({ step: 2 }); const said = b.el.querySelector('[data-play]').textContent; await wait(200); out.push(b.i, b.playing, said);
+        const saved = []; b.go(3); b.on('statechange', e => saved.push(e.step)); b.play(true); out.push(saved.join('')); b.destroy();
+        b = make({ interval: 200 }); let n = 0; b.on('step', () => { n++; if (n === 1) { b.play(false); b.play(true); } }); b.play(true); await wait(520); out.push(n); b.destroy();
+        b = make(); b.on('step', () => b.destroy()); b.play(true); await wait(200); b = make(); b.go(3); b.on('step', () => b.destroy()); b.play(true); await wait(50); out.push(errs.length); return out.join();
+      });
+      if (app !== '2,false,Play,0,2,0') throw new Error('an app stepping in went wrong: ' + app);
+      // less motion: it does not start by itself and nothing slides
+      await p.emulateMedia({ reducedMotion: 'reduce' }); await p.reload(); await p.waitForTimeout(500);
+      const still = await p.evaluate(() => [timeline.playing, getComputedStyle(document.querySelector('.bu-layer')).transitionDuration].join()); if (still !== 'false,0s') throw new Error('moves when asked not to: ' + still);
+      return 'steps, arrow keys, events, names clear of each other, plays through, late picture, less motion';
   } },
   { url: '/templates/slidestory/', name: 'slidestory', check: async p => {
       if (!/1 \/ 7/.test(await p.textContent('.ss-card'))) throw new Error('first slide wrong');
@@ -825,7 +891,7 @@ const PAGES = [
       return 'two-way shares, block detail, highlight a part';
   } },
   { url: '/templates/sunburst/', name: 'sunburst', check: async p => {
-      if (!new RegExp('Dimau Infographics: ' + TOTAL + ' templates in ' + PARTS + ' parts\\. Biggest: Stories \\(' + Math.round(700 / TOTAL) + '%\\)').test(await p.textContent('.dx-note'))) throw new Error('summary wrong: ' + await p.textContent('.dx-note'));
+      if (!new RegExp('Dimau Infographics: ' + TOTAL + ' templates in ' + PARTS + ' parts\\. Biggest: Stories \\(' + Math.round(100 * STORIES / TOTAL) + '%\\)').test(await p.textContent('.dx-note'))) throw new Error('summary wrong: ' + await p.textContent('.dx-note'));
       const k = await p.evaluate(() => [...document.querySelectorAll('svg [data-k]')].find(g => /^Charts:/.test(g.getAttribute('aria-label'))).dataset.k);
       await p.focus('svg [data-k="' + k + '"]'); await p.keyboard.press('Enter');
       if (!/Charts: 6 templates \(\d+% of everything\) in 6 parts, all the same size/.test(await p.textContent('.dx-note')) || !/DimauInfographics›Charts/.test((await p.textContent('.dx-crumbs')).replace(/\s/g, ''))) throw new Error('zoom wrong: ' + await p.textContent('.dx-note'));
@@ -925,11 +991,11 @@ const PAGES = [
       return 'better-half filters, ranks for one item';
   } },
   { url: '/templates/radialbars/', name: 'radialbars', check: async p => {
-      if (!/Largest: Stories \(7 templates\)\..*Total (\d+) templates/.test(await p.textContent('.du-note'))) throw new Error('summary wrong: ' + await p.textContent('.du-note'));
+      if (!new RegExp('Largest: Stories \\(' + STORIES + ' templates\\)\\..*Total ' + TOTAL + ' templates').test(await p.textContent('.du-note'))) throw new Error('summary wrong: ' + await p.textContent('.du-note'));
       await p.click('[data-sort="size"]');
       if (!/^Stories/.test(await p.getAttribute('svg g[data-k]:first-of-type', 'aria-label'))) throw new Error('sort failed');
       await p.focus('svg g[data-k]:first-of-type'); await p.keyboard.press('Enter');
-      if (!/Stories: 7 templates \(\d+% of the total\), number 1 of \d+/.test(await p.textContent('.du-note'))) throw new Error('bar wrong: ' + await p.textContent('.du-note'));
+      if (!new RegExp('Stories: ' + STORIES + ' templates \\(\\d+% of the total\\), number 1 of ' + PARTS).test(await p.textContent('.du-note'))) throw new Error('bar wrong: ' + await p.textContent('.du-note'));
       return 'largest and total, sort by size, share and rank';
   } },
   { url: '/templates/wordbars/', name: 'wordbars', check: async p => {

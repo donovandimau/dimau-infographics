@@ -81,6 +81,7 @@
     annotline: { file: 'stories.js', global: 'Annotline' },
     liveticker: { file: 'stories.js', global: 'Liveticker' },
     flowchart: { file: 'stories.js', global: 'Flowchart' },
+    buildup: { file: 'stories.js', global: 'Buildup' },
     daylight: { file: 'places.js', global: 'Daylight' },
     moonmonth: { file: 'places.js', global: 'Moonmonth' },
     windrose: { file: 'places.js', global: 'Windrose' },
@@ -206,7 +207,7 @@
     'weather.js': 'dh-style',
     'words.js': 'dr-style'
   };
-  var VERSION = '1.28.4';
+  var VERSION = '1.29.0';
   var me = document.currentScript && document.currentScript.src;
   var base = me ? me.replace(/[^/]*(\?.*)?$/, '') : '/v1/';
   var loading = {};

@@ -1,4 +1,4 @@
-/* Real data: the "best for" line of every template in this library (catalog.json, v1.28.4). */
+/* Real data: the "best for" line of every template in this library (catalog.json, v1.29.0). */
 window.KEYLINE_DATA = {
  "word": "time",
  "texts": [
@@ -277,6 +277,10 @@ window.KEYLINE_DATA = {
   {
    "label": "Flowchart",
    "text": "How to apply, how a complaint is handled, how a change is approved, safety procedures."
+  },
+  {
+   "label": "Buildup",
+   "text": "Maps and drawings that are easier to follow one part at a time: a town, a building site, how something is put together."
   },
   {
    "label": "Daylight",

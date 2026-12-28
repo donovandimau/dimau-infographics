@@ -1,4 +1,4 @@
-/* Real data: this library (catalog.json, v1.28.4), each family and its templates, one slice per template. */
+/* Real data: this library (catalog.json, v1.29.0), each family and its templates, one slice per template. */
 window.SUNBURST_DATA = {
  "unit": "templates",
  "root": {
@@ -406,6 +406,11 @@ window.SUNBURST_DATA = {
       "label": "Flowchart",
       "value": 1,
       "note": "How to apply, how a complaint is handled, how a change is approved, safety procedures."
+     },
+     {
+      "label": "Buildup",
+      "value": 1,
+      "note": "Maps and drawings that are easier to follow one part at a time: a town, a building site, how something is put together."
      },
      {
       "label": "Archive Desk",
