@@ -732,6 +732,15 @@ const PAGES = [
         const at = b.i; b.setState(null); b.setState({}); b.setState({ step: null }); const same = b.i === at && b.i > 0; b.setState({ v: 1, step: 4 }); const back = b.i; b.destroy(); d.remove(); return [early, saved.length === s.length, same, back].join();
       });
       if (runs !== '0,true,true,4') throw new Error('play, pause or saved step wrong: ' + runs);
+      // an app steps in while it plays: moving it stops it, starting again tells the app, and an app may restart or remove it from an event
+      const app = await p.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms)), make = o => { const d = document.createElement('div'); document.body.append(d); return new Buildup(d, { stages: 'abcd'.split('').map(id => ({ id, title: id })) }, Object.assign({ interval: 80 }, o)); }, out = [], errs = []; addEventListener('unhandledrejection', e => errs.push(String(e.reason)));
+        let b = make(); b.play(true); b.setState({ step: 2 }); const said = b.el.querySelector('[data-play]').textContent; await wait(200); out.push(b.i, b.playing, said);
+        const saved = []; b.go(3); b.on('statechange', e => saved.push(e.step)); b.play(true); out.push(saved.join('')); b.destroy();
+        b = make({ interval: 200 }); let n = 0; b.on('step', () => { n++; if (n === 1) { b.play(false); b.play(true); } }); b.play(true); await wait(520); out.push(n); b.destroy();
+        b = make(); b.on('step', () => b.destroy()); b.play(true); await wait(200); b = make(); b.go(3); b.on('step', () => b.destroy()); b.play(true); await wait(50); out.push(errs.length); return out.join();
+      });
+      if (app !== '2,false,Play,0,2,0') throw new Error('an app stepping in went wrong: ' + app);
       // less motion: it does not start by itself and nothing slides
       await p.emulateMedia({ reducedMotion: 'reduce' }); await p.reload(); await p.waitForTimeout(500);
       const still = await p.evaluate(() => [timeline.playing, getComputedStyle(document.querySelector('.bu-layer')).transitionDuration].join()); if (still !== 'false,0s') throw new Error('moves when asked not to: ' + still);

@@ -1,4 +1,4 @@
-## 28 December 2026 - Claude - Buildup, a map or drawing that puts itself together, and a better before and after slider (for Donovan to see, not live)
+## 28 December 2026 - Claude - Buildup, a map or drawing that puts itself together, and a better before and after slider (approved by Donovan 28 December, live with #138)
 
 - **New chart, Buildup** (`v1/stories.js`, loader 1.29.0): parts arrive one at a time, by itself or step by step. A part can bring a picture, drawn lines and shapes, names, or any mix. It is one drawing, so names stay on their spot at every size, and `narrow` picks the part a phone shows. It keeps still for people who ask for less motion.
 - Its example is real: Levuka from Copernicus GLO-30 heights and OpenStreetMap roads, buildings and names (17 December 2026), drawn in Blender by `tools/levuka/levuka.py`. The shore is approximate, building heights are estimates, trees and roof colours are only for looks.

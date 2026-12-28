@@ -8,3 +8,4 @@ Mistakes already made in this project, one line each, so they are not made twice
 - Place points by the picture, not by its frame: a phone may show less of the picture (points on Beforeafter slid off their spot, found before release, 2026-12-28).
 - Look for the chart in `catalog.json` before building one (a before and after slider was asked for and was already here, 2026-12-28).
 - After waiting for a picture, check that the same run is still the one going (pause and play during a slow picture started two runs in Buildup, found before release, 2026-12-28).
+- After telling an app about a step, check that it did not stop, restart or remove the chart before going on (Buildup kept saying Pause after an app moved it, found before release, 2026-12-28).

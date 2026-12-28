@@ -402,14 +402,14 @@
     play(on) {
       clearTimeout(this._t); this.playing = !!on && this.stages.length > 1; const run = this._run = (this._run || 0) + 1; // an earlier run still waiting for a picture must not go on beside this one
       if (this.playing) {
-        if (this.i === this.stages.length - 1) { this.i = 0; this._show(); this._emit('step', { index: 0, id: this.stages[0].id }); }
-        const wait = () => { this._t = setTimeout(() => { const next = this.i + 1; this._picture(next).then(() => { if (run !== this._run || !this.playing || this._dead || this.i !== next - 1) return; if (next === this.stages.length - 1) this.playing = false; this.go(next, true); if (this.playing) wait(); else this._show(); }); }, this.o.interval); };
+        if (this.i === this.stages.length - 1) { this.i = 0; this._show(); this._emit('step', { index: 0, id: this.stages[0].id }); this._emit('statechange', this.getState()); if (run !== this._run || this._dead) return; }
+        const wait = () => { this._t = setTimeout(() => { const next = this.i + 1; this._picture(next).then(() => { if (run !== this._run || !this.playing || this._dead || this.i !== next - 1) return; if (next === this.stages.length - 1) this.playing = false; this.go(next, true); if (run !== this._run || this._dead) return; if (this.playing) wait(); else this._show(); }); }, this.o.interval); };
         wait();
       }
       this._show();
     }
     getState() { return { v: 1, step: this.i }; }
-    setState(s) { const i = s && s.step != null ? +s.step : NaN; if (i >= 0 && i < this.stages.length && i % 1 === 0) { this._used = true; this.i = i; this._show(); } }
+    setState(s) { const i = s && s.step != null ? +s.step : NaN; if (i >= 0 && i < this.stages.length && i % 1 === 0) { this._used = true; if (this.playing) this.play(false); this.i = i; this._show(); } }
     /** Which parts are on, the words and the buttons. The drawing itself stays, so nothing starts again. */
     _show() {
       const n = this.stages.length, at = this.i;
