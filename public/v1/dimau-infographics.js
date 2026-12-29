@@ -300,19 +300,19 @@
     return tools || (tools = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = base + 'brand.js'; s.async = true; s.crossOrigin = 'anonymous';
-      s.onload = function () { root.DimauBrand ? resolve(root.DimauBrand) : reject(new Error('Dimau Infographics: brand.js loaded but did not define DimauBrand')); };
+      s.onload = function () { if (root.DimauBrand) return resolve(root.DimauBrand); tools = null; reject(new Error('Dimau Infographics: brand.js loaded but did not define DimauBrand')); };
       s.onerror = function () { tools = null; reject(new Error('Dimau Infographics: could not download ' + s.src)); };
       document.head.appendChild(s);
     }));
   }
   /** Sets the look of every chart, those on the page and those still to come: a kit's name, an app's own kit, or null for the shared look. */
   function brand(kit) {
-    worn = kit || null;
+    var before = worn; worn = kit || null;
     return brandTools().then(function (B) {
-      var k; try { k = B.kit(kit); } catch (e) { if (worn === kit) worn = null; throw e; }
+      var k; try { k = B.kit(kit); } catch (e) { if (worn === kit) worn = before; throw e; } // a name that does not exist changes nothing
       if (worn !== (kit || null)) return k; // a later call has taken over
       var all = document.querySelectorAll('[data-di-template]:not([data-di-brand-own])');
-      for (var i = 0; i < all.length; i++) k ? B.apply(all[i], k) : B.clear(all[i]);
+      for (var i = 0; i < all.length; i++) k ? B.apply(all[i], k, { logo: !all[i].hasAttribute('data-di-brand-bare') }) : B.clear(all[i]);
       if (all.length) B.redraw();
       return k;
     });
@@ -321,6 +321,7 @@
   function dress(el, cfg) {
     var own = cfg.brand !== undefined, kit = own ? cfg.brand : worn;
     if (own) el.setAttribute('data-di-brand-own', ''); else el.removeAttribute('data-di-brand-own');
+    if (cfg.logo === false) el.setAttribute('data-di-brand-bare', ''); else el.removeAttribute('data-di-brand-bare');
     if (!kit) { if (root.DimauBrand) root.DimauBrand.clear(el); return Promise.resolve(); }
     return brandTools().then(function (B) { B.apply(el, own ? kit : worn, { logo: cfg.logo }); }).catch(function (e) { console.warn(e.message); });
   }
@@ -331,7 +332,11 @@
     if (!el) return Promise.reject(new Error('Dimau Infographics: mount target not found: ' + target));
     if (!cfg.data) return Promise.reject(new Error('Dimau Infographics: mount needs data'));
     if (cfg.theme !== false) { addTheme(); el.classList.add('di-theme'); }
+    var start = worn;
     return Promise.all([load(cfg.template), dress(el, cfg)]).then(function (got) {
+      // the page's brand was changed while this chart was still downloading
+      return cfg.brand === undefined && worn !== start ? dress(el, cfg).then(function () { return got; }) : got;
+    }).then(function (got) {
       var Ctor = got[0];
       if (strictStyles()) watchStyles(el);
       var inst = new Ctor(el, cfg.data, cfg.options);

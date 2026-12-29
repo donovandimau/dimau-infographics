@@ -15,3 +15,5 @@ Mistakes already made in this project, one line each, so they are not made twice
 - When lettering sits on a coloured part, check it again with colours the chart was not designed for (dark names on navy, white names on yellow, found while building the brand kit, 2026-12-28).
 - A pattern that allows "./" and "/" must not also let "//" through: that is another website's address (the brand kit's logo check, found before release, 2026-12-28).
 - `v1/stagepath.css` is kept by hand: change it whenever STYLE in `stagepath.js` changes (missed in the brand kit, found by the style check, 2026-12-28).
+- Put a name from an app's data into `var(--...)` only through `CSS.escape`: a space in it loses the colour, brand or no brand (timelines, found before release, 2026-12-28).
+- A setting for the whole page must also reach charts that are still downloading, and a refused setting must leave the last good one in place (brand kit, found before release, 2026-12-28).

@@ -101,7 +101,7 @@
   /** Lettering that crosses a coloured part gets a pale edge when the colours come from a brand, which may be very dark. */
   const kitEdge = (el, T) => kitColour(el, 0) ? ' paint-order="stroke" stroke="' + T.surface + '" stroke-width="3" stroke-linejoin="round"' : '';
   /** The same colour as a style value, so buttons and dots change with the page. */
-  const catVar = c => 'var(--di-c-' + c.id + ',' + (c.own ? c.color : 'var(--di-s' + (c.i + 1) + ',' + c.color + ')') + ')';
+  const catVar = c => 'var(--di-c-' + CSS.escape(c.id) + ',' + (c.own ? c.color : 'var(--di-s' + (c.i + 1) + ',' + c.color + ')') + ')';
   const catColor = (el, c) => (getComputedStyle(el).getPropertyValue('--di-c-' + c.id) || '').trim() || (c.own ? '' : kitColour(el, c.i)) || c.color;
 
   const STYLE = `

@@ -41,7 +41,8 @@
   function nameBrand(link, name) {
     var full = name ? 'Brand: ' + name : 'Your brand', phone = window.matchMedia('(max-width: 480px)');
     link.setAttribute('aria-label', full);
-    link.textContent = phone.matches ? 'Brand' : full;
+    var put = function () { link.textContent = phone.matches ? 'Brand' : link.getAttribute('aria-label'); }; put();
+    if (!name && phone.addEventListener) phone.addEventListener('change', put);
   }
   // A brand saved on the Brand page dresses every chart here too.
   function wearBrand() {

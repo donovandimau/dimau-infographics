@@ -77,6 +77,7 @@ const PAGES = [
       await p.click('[data-mode="light"]');
       await p.fill('#f-name', 'My <b>shop</b>'); await p.evaluate(() => { const i = document.querySelector('#f-main'); i.value = '#7a1f5c'; i.dispatchEvent(new Event('input')); }); await p.waitForTimeout(300);
       const mine = await read(() => [document.querySelector('#c-donut .di-brand').textContent, document.querySelectorAll('[data-kit][aria-pressed="true"]').length, /"main": "#7a1f5c"/.test(document.querySelector('#code').textContent)].join()); if (mine !== 'My <b>shop</b>,0,true' || (await first()) !== 'rgb(122, 31, 92)') throw new Error('own brand wrong: ' + mine + ' ' + await first());
+      const copied = await read(() => { const m = document.querySelector('#code').textContent.match(/brand\(([\s\S]*)\);/); return new Function('return ' + m[1])().name; }); if (copied !== 'My <b>shop</b>') throw new Error('the copied code changes the name: ' + copied);
       await p.setInputFiles('#f-logo', { name: 'x.png', mimeType: 'image/png', buffer: Buffer.from('nothing') }); await p.waitForTimeout(300); if (!/not a picture/.test(await p.textContent('#note'))) throw new Error('a broken picture was not explained');
       await p.setInputFiles('#f-logo', path.join(ROOT, 'icons/icon-192.png')); await p.waitForFunction(() => /^data:image\/png/.test(document.querySelector('#c-donut .di-brand img').src), null, { timeout: 5000 });
       await p.click('#save'); if (!/Done/.test(await p.textContent('#note'))) throw new Error('not saved');
@@ -84,6 +85,13 @@ const PAGES = [
       await p.goto(p.url().replace('/brand/', '/templates/barchart/')); await p.waitForSelector('.stagewrap .di-brand img', { timeout: 15000 });
       if (!/My <b>shop<\/b>/.test(await p.getAttribute('#plot-tools a', 'aria-label')) || !(await read(() => [...document.querySelectorAll('.stagewrap rect')].some(r => getComputedStyle(r).fill === 'rgb(122, 31, 92)')))) throw new Error('the saved brand is not on the chart pages');
       await p.goBack(); await p.waitForSelector('#off:not([hidden])'); await p.click('#off'); if (await read(() => localStorage.getItem('di-brand'))) throw new Error('not taken off'); return 'pick an app, make your own, light and dark, saved for every chart page, taken off'; } },
+  // category names with spaces keep their colours, brand or not
+  { url: '/templates/switchback/', name: 'brand-names', check: async p => {
+      const r = await p.evaluate(async () => { await new Promise(f => { const s = document.createElement('script'); s.src = '/v1/dimau-infographics.js'; s.onload = f; document.head.append(s); });
+        const d = document.createElement('div'); d.style.width = '700px'; document.body.append(d); const see = () => { const c = d.querySelector('.tl-chip'); return c ? getComputedStyle(c).getPropertyValue('--c').trim() : 'no chip'; };
+        await DimauInfographics.mount(d, { template: 'switchback', data: { title: 'x', categories: [{ id: 'war & peace 1.0', label: 'War' }, { id: 'sea', label: 'Sea' }], events: [{ id: 'a', date: '1874', title: 'A', category: 'war & peace 1.0' }, { id: 'b', date: '1970', title: 'B', category: 'sea' }] } });
+        const plain = see(); await DimauInfographics.brand('fiji-navigate'); await new Promise(f => setTimeout(f, 150)); return [plain, see()]; });
+      if (!/^#[0-9a-f]{6}$/i.test(r[0]) || r[1] !== '#006d77') throw new Error('colour lost: ' + r.join(' | ')); return 'a category name with spaces keeps its colour, and takes the brand'; } },
   // the brand on charts in an app: before, after, one of its own, none, dark page, app's own values, chart taken away
   { url: '/templates/barchart/', name: 'brand-in-apps', check: async p => {
       const r = await p.evaluate(async () => {
@@ -97,8 +105,13 @@ const PAGES = [
         a.style.setProperty('--di-accent', '#aa0000'); await D.brand('fiji-tap'); say.push(get(a, '--di-accent')); a.style.removeProperty('--di-accent');
         const light = get(b, '--di-accent'); document.documentElement.setAttribute('data-theme', 'dark'); await wait(150); const dark = get(b, '--di-accent'); document.documentElement.removeAttribute('data-theme'); await wait(150); say.push(light !== dark, get(b, '--di-accent') === light);
         let no = ''; await D.brand('nobody').catch(e => { no = e.message.slice(0, 40); }); say.push(no); await D.brand(null); await wait(100); say.push(bar(a), a.querySelectorAll('.di-brand').length, a.innerHTML === plain, a.style.length);
+        // a name that does not exist leaves the brand as it was, for charts still to come too
+        await D.brand('fiji-navigate'); await D.brand('nobody').catch(() => {}); const e = box(); await mk(e); say.push(bar(e));
+        // changed while a chart is still downloading; and a chart that asked for no logo never gets one
+        const f = box(), slow = D.mount(f, { template: 'histobins', data: { label: 'x', values: [1, 2, 2, 3, 3, 3, 4, 5] } }), g = box(); await mk(g, { logo: false });
+        await D.brand('soli-fiji'); await slow; await wait(100); say.push(get(f, '--di-s1'), bar(g), !!g.querySelector('.di-brand')); [e, f, g].forEach(x => x.remove());
         await D.brand('fiji-tap'); A.destroy(); await wait(100); say.push(a.childElementCount); const quick = [D.brand('soli-fiji'), D.brand('fiji-navigate')]; await Promise.all(quick); await wait(100); say.push(bar(b)); return say.join('|'); });
-      const want = 'blue|false|teal|Fiji Navigate|teal|soli|blue|false|soli|blue|#aa0000|true|true|Dimau Infographics: no brand called "nob|blue|0|true|1|0|teal';
+      const want = 'blue|false|teal|Fiji Navigate|teal|soli|blue|false|soli|blue|#aa0000|true|true|Dimau Infographics: no brand called "nob|blue|0|true|1|teal|#124a49|soli|false|0|teal';
       if (r !== want) throw new Error('\n got ' + r + '\nwant ' + want); return 'set before or after, one chart its own, none, dark page, the app\'s own values, put back exactly, chart taken away'; } },
   { url: '/', name: 'library', check: async p => {
       await drawAll(p);
