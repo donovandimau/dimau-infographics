@@ -34,7 +34,7 @@
     mounted().then(function () { CHARTS.forEach(function (c) { B.apply($('c-' + c[0]), kit); }); B.redraw(); }).catch(function (e) { busy = null; say('The charts could not be shown. ' + e.message); });
     $('code').textContent = code.replace(/(data:image\/\w+;base64,.{24})[^"']+/, '$1…');
     var moved = B.check(kit).filter(function (c) { return c[mode] !== c.from; }).map(function (c) { return { main: 'main', second: 'second', third: 'third' }[c.part]; });
-    say(moved.length ? 'Your ' + moved.join(' and ') + (moved.length > 1 ? ' colours are' : ' colour is') + ' adjusted a little on charts, so they are easy to read.' : 'These colours are easy to read as they are.');
+    say(moved.length ? 'Your ' + moved.join(' and ') + (moved.length > 1 ? ' colours are' : ' colour is') + ' tuned on charts to stay bright and easy to read.' : 'These colours are easy to read as they are.');
     $('off').hidden = !B.saved();
   }
   function say(t) { $('note').textContent = t; }

@@ -271,7 +271,7 @@ DimauInfographics.mount(el, { template: 'donut', data, brand: 'bula-score', logo
 ```
 
 - Try it and copy the code at `/brand/`.
-- A colour too faint to read on the chart is made darker, or lighter on a dark page. Nothing else about it changes.
+- Charts stay bright: a dark or dull colour is lifted to a lively one of the same hue. A colour too faint to read is made a little stronger.
 - Colours a chart's own data gives, colours that mean something (up, down, late) and any `--di-*` value the app sets on the chart itself are left alone.
 - Fonts must be ones the app already loads. The kit loads none.
 - `v1/brand.js` is fetched only when a brand is used. If it cannot be fetched the charts still draw, in the shared look.

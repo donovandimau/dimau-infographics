@@ -22,7 +22,11 @@ test('every app kit is complete, readable and has its logo here', () => {
 test('hard colours an app might pick are still readable', () => {
   for (const main of ['#ffffff', '#000000', '#ffff00', '#808080', '#ff0000', '#00ff00', '#0000ff', '#87ceeb', '#111111', '#fefefe']) { sound({ main }, main); sound({ main, second: main, third: main }, main + ' three times'); }
 });
-test('a colour that already reads well is not touched', () => { assert.equal(B.look('fiji-tap', 'light')['--di-accent'], '#012169'); assert.equal(B.look('fiji-tap', 'light')['--di-s1'], '#012169'); });
+test('a colour that is already bright and readable is not touched', () => { assert.equal(B.look('fiji-tap', 'light')['--di-s1'], '#0a84ff'); });
+test('no dark or murky colours, even when an app picks one', () => {
+  const hsl = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b); return { bright: hi, rich: hi ? (hi - lo) / hi : 0 }; };
+  for (const kit of [...B.kits, { main: '#012169', second: '#7b1f3a', third: '#124a49' }]) for (const mode of ['light', 'dark']) parts(B.look(kit, mode)).slice(0, 8).forEach((c, i) => { const v = hsl(c); assert.ok(v.bright >= 0.6 && v.rich >= 0.45, `${kit.id || kit} ${mode}: colour ${i + 1} ${c} is dull`); });
+});
 test('only safe values are taken from a kit', () => {
   const k = B.kit({ name: 'x'.repeat(200), main: 'red;}', second: '#abc', logo: 'javascript:alert(1)', heading: 'A;} body{display:none', body: 'Manrope, sans-serif' });
   assert.equal(k.main, null); assert.equal(k.second, '#aabbcc'); assert.equal(k.logo, ''); assert.equal(k.heading, ''); assert.equal(k.name.length, 60); assert.equal(k.body, 'Manrope, sans-serif');

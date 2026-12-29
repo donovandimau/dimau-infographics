@@ -5,27 +5,27 @@
  *  DimauInfographics.brand({ name, main, second, third, heading, body, logo });   the app's own
  *  DimauInfographics.brand(null);                                 back to the shared look
  *
- *  Colours are #rrggbb. Where one would be too faint to read on the chart it is made darker (or lighter on a dark
- *  page) and nothing else about it changes. A colour that a chart's own data gives keeps its meaning and is left alone,
+ *  Colours are #rrggbb. On the charts a dark or dull one is lifted to a bright one of the same hue, and one too faint to
+ *  read is made a little stronger. A colour that a chart's own data gives keeps its meaning and is left alone,
  *  and so is any --di-* value the app sets on the chart itself. Fonts must be ones the app already loads.
  */
 (function (root) {
   'use strict';
   var here = document.currentScript && document.currentScript.src, base = here ? here.replace(/[^/]*(\?.*)?$/, '') : '/v1/';
   var KITS = {
-    'fiji-tap': { name: 'Fiji Tap', main: '#012169', second: '#1e90ff', third: '#ffb629', heading: 'Manrope, system-ui, sans-serif', body: 'Lexend, system-ui, sans-serif' },
-    'soli-fiji': { name: 'Soli Fiji', main: '#124a49', second: '#ff8f61', third: '#c8102e', heading: '"Segoe UI", system-ui, sans-serif', body: 'Arial, Helvetica, sans-serif' },
-    'bula-score': { name: 'Bula Score', main: '#0a4d6b', second: '#2e8b5e', third: '#c25b43', heading: '"Segoe UI", Arial, sans-serif', body: 'Arial, Helvetica, sans-serif' },
-    'fijian-bible': { name: 'Fijian Bible', main: '#075b94', second: '#e5c158', third: '#215d61', heading: 'Manrope, system-ui, sans-serif', body: 'Manrope, system-ui, sans-serif' },
-    'fijilearn': { name: 'FijiLearn', main: '#1b6ca8', second: '#ffd43b', third: '#f43f5e', heading: 'Verdana, Geneva, Arial, sans-serif', body: 'Verdana, Geneva, Arial, sans-serif' },
-    'fiji-history': { name: 'Fiji History', main: '#e4bd78', second: '#193337', third: '#68bfe5', heading: 'Manrope, system-ui, sans-serif', body: 'Manrope, system-ui, sans-serif' },
-    'fiji-3d-maps': { name: 'Fiji 3D Maps', main: '#1f8fd0', second: '#ffd166', third: '#087f8c', heading: 'Verdana, Geneva, Arial, sans-serif', body: 'Verdana, Geneva, Arial, sans-serif' },
-    'fiji-navigate': { name: 'Fiji Navigate', main: '#006d77', second: '#ffc72e', third: '#c2410c', heading: 'Verdana, Geneva, Arial, sans-serif', body: 'Verdana, Geneva, Arial, sans-serif' }
+    'fiji-tap': { name: 'Fiji Tap', main: '#0a84ff', second: '#ff6b2c', third: '#00b4c8', heading: 'Manrope, system-ui, sans-serif', body: 'Lexend, system-ui, sans-serif' },
+    'soli-fiji': { name: 'Soli Fiji', main: '#ed1c2e', second: '#1b9cf0', third: '#ff6d1f', heading: '"Segoe UI", system-ui, sans-serif', body: 'Arial, Helvetica, sans-serif' },
+    'bula-score': { name: 'Bula Score', main: '#1479e8', second: '#16b857', third: '#ff4a5e', heading: '"Segoe UI", Arial, sans-serif', body: 'Arial, Helvetica, sans-serif' },
+    'fijian-bible': { name: 'Fijian Bible', main: '#1a8cf0', second: '#ff701f', third: '#00aea0', heading: 'Manrope, system-ui, sans-serif', body: 'Manrope, system-ui, sans-serif' },
+    'fijilearn': { name: 'FijiLearn', main: '#1697e8', second: '#ff701f', third: '#f43f8e', heading: 'Verdana, Geneva, Arial, sans-serif', body: 'Verdana, Geneva, Arial, sans-serif' },
+    'fiji-history': { name: 'Fiji History', main: '#1fa9e8', second: '#ff701f', third: '#f0386b', heading: 'Manrope, system-ui, sans-serif', body: 'Manrope, system-ui, sans-serif' },
+    'fiji-3d-maps': { name: 'Fiji 3D Maps', main: '#00a9c4', second: '#ff6a3d', third: '#2fb344', heading: 'Verdana, Geneva, Arial, sans-serif', body: 'Verdana, Geneva, Arial, sans-serif' },
+    'fiji-navigate': { name: 'Fiji Navigate', main: '#2fae3a', second: '#1e96f0', third: '#ff6a1a', heading: 'Verdana, Geneva, Arial, sans-serif', body: 'Verdana, Geneva, Arial, sans-serif' }
   };
   Object.keys(KITS).forEach(function (id) { KITS[id].id = id; KITS[id].logo = base + 'brands/' + id + '.webp'; });
 
   /* ---------- colour ---------- */
-  var REST = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8', '#7a6bd1', '#c2563a', '#5b8c2a', '#a3478f', '#1d4f91', '#6d4c41', '#557a95', '#e377a2', '#00695c', '#7b1f3a'];
+  var REST = ['#0091f0', '#ff6a1a', '#00ab55', '#f5325c', '#8b5cf6', '#00a5b5', '#ec3fa0', '#e07b00', '#5b7cfa', '#5fa800', '#c44be0', '#ff5a4a', '#00a98a', '#3f9be0', '#e0559a', '#4f6df5', '#f0483a', '#b07cf0'];
   var PAPER = { light: { surface: '#ffffff', bg: [0.972, 0.012], line: [0.885, 0.026] }, dark: { surface: '#10202f', bg: null, line: null } };
   function hex(c) { var m = /^\s*#?([0-9a-f]{3}|[0-9a-f]{6})\s*$/i.exec(c == null ? '' : c); if (!m) return null; var h = m[1].toLowerCase(); return '#' + (h.length === 3 ? h[0] + h[0] + h[1] + h[1] + h[2] + h[2] : h); }
   function parts(h) { return [1, 3, 5].map(function (i) { var v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); }
@@ -47,8 +47,14 @@
   function unred(p) { return [0.367322 * p[0] + 0.860646 * p[1] - 0.227968 * p[2], 0.280085 * p[0] + 0.672501 * p[1] + 0.047413 * p[2], -0.01182 * p[0] + 0.04294 * p[1] + 0.968881 * p[2]].map(function (v) { return Math.max(0, Math.min(1, v)); }); }
   function gap(a, b) { var x = lab(a), y = lab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
   function apart(a, b) { var x = parts(a), y = parts(b); return Math.min(gap(x, y), 1.6 * gap(unred(x), unred(y))); }
-  /** A colour for a part of a chart: it stands out from the page, and white lettering on it can still be read. */
-  function part(c, paper) { return glow(paper) > 0.18 ? readable(c, paper, 3.5) : readable(readable(c, '#ffffff', 3.2), paper, 3); }
+  /** Bright, never murky: a dark or dull colour is lifted to a lively one of the same hue. Greys and blacks stay grey. */
+  function lively(c) {
+    var q = lab(parts(c)), s = Math.hypot(q[1], q[2]), h = Math.atan2(q[2], q[1]); if (s < 0.03) return q[0] < 0.5 ? mix(0.5, s, h) : c;
+    if (h > 1.25 && h < 1.95) h = 1.1; // yellow turns brown when it is made readable, so it becomes amber
+    return q[0] >= 0.58 && s >= 0.13 && h !== 1.1 ? c : mix(Math.max(0.62, Math.min(q[0], 0.68)), Math.max(s, 0.2), h);
+  }
+  /** A colour for a part of a chart: bright, it stands out from the page, and white lettering on it can still be read. */
+  function part(c, paper) { c = lively(c); return glow(paper) > 0.18 ? readable(c, paper, 3.05) : readable(readable(c, '#ffffff', 3.05), paper, 3); }
   /** Twelve colours for the parts of a chart: the brand's own first, then others that cannot be mistaken for them. */
   function series(kit, paper) {
     var own = [kit.main, kit.second, kit.third].map(hex).filter(Boolean), out = [], pool = REST.map(function (c) { return part(c, paper); });
@@ -64,7 +70,7 @@
     var P = PAPER[mode], main = hex(kit.main), t = {};
     if (main) {
       var q = lab(parts(main)), h = Math.atan2(q[2], q[1]), grey = Math.hypot(q[1], q[2]) < 0.02 ? 0 : 1;
-      t['--di-accent'] = readable(main, P.surface, 5.2); t['--di-water'] = readable(main, P.surface, 3);
+      t['--di-accent'] = readable(main, P.surface, 4.6); t['--di-water'] = readable(main, P.surface, 3);
       if (P.bg) { t['--di-bg'] = mix(P.bg[0], P.bg[1] * grey, h); t['--di-line'] = mix(P.line[0], P.line[1] * grey, h); }
       series(kit, P.surface).forEach(function (c, i) { t['--di-s' + (i + 1)] = c; });
     }

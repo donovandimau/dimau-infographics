@@ -71,19 +71,19 @@ const PAGES = [
       const hidden = await p.isHidden('#off'); if (!hidden) throw new Error('"go back" shown before anything was saved');
       if ((await read(() => document.querySelector('#save').getBoundingClientRect().bottom)) > (await read(() => innerHeight))) throw new Error('the main button is below the first screen');
       const was = await first(); await p.click('[data-kit="fiji-navigate"]'); await p.waitForTimeout(300); const now = await first();
-      if (was === now || now !== 'rgb(0, 109, 119)') throw new Error('the chart did not change colour: ' + was + ' ' + now);
+      if (was === now || now !== 'rgb(38, 168, 51)') throw new Error('the chart did not change colour: ' + was + ' ' + now);
       if (!/data-brand="fiji-navigate"/.test(await p.textContent('#code'))) throw new Error('code for a listed app wrong');
-      await p.click('[data-mode="dark"]'); await p.waitForTimeout(300); if ((await read(() => getComputedStyle(document.querySelector('#c-barchart')).getPropertyValue('--di-surface').trim())) !== '#10202f' || (await first()) === now) throw new Error('dark page not shown');
+      await p.click('[data-mode="dark"]'); await p.waitForTimeout(300); if ((await read(() => getComputedStyle(document.querySelector('#c-barchart')).getPropertyValue('--di-surface').trim())) !== '#10202f') throw new Error('dark page not shown');
       await p.click('[data-mode="light"]');
       await p.fill('#f-name', 'My <b>shop</b>'); await p.evaluate(() => { const i = document.querySelector('#f-main'); i.value = '#7a1f5c'; i.dispatchEvent(new Event('input')); }); await p.waitForTimeout(300);
-      const mine = await read(() => [document.querySelector('#c-donut .di-brand').textContent, document.querySelectorAll('[data-kit][aria-pressed="true"]').length, /"main": "#7a1f5c"/.test(document.querySelector('#code').textContent)].join()); if (mine !== 'My <b>shop</b>,0,true' || (await first()) !== 'rgb(122, 31, 92)') throw new Error('own brand wrong: ' + mine + ' ' + await first());
+      const mine = await read(() => [document.querySelector('#c-donut .di-brand').textContent, document.querySelectorAll('[data-kit][aria-pressed="true"]').length, /"main": "#7a1f5c"/.test(document.querySelector('#code').textContent)].join()); if (mine !== 'My <b>shop</b>,0,true' || (await first()) !== 'rgb(211, 70, 163)') throw new Error('own brand wrong: ' + mine + ' ' + await first());
       const copied = await read(() => { const m = document.querySelector('#code').textContent.match(/brand\(([\s\S]*)\);/); return new Function('return ' + m[1])().name; }); if (copied !== 'My <b>shop</b>') throw new Error('the copied code changes the name: ' + copied);
       await p.setInputFiles('#f-logo', { name: 'x.png', mimeType: 'image/png', buffer: Buffer.from('nothing') }); await p.waitForTimeout(300); if (!/not a picture/.test(await p.textContent('#note'))) throw new Error('a broken picture was not explained');
       await p.setInputFiles('#f-logo', path.join(ROOT, 'icons/icon-192.png')); await p.waitForFunction(() => /^data:image\/png/.test(document.querySelector('#c-donut .di-brand img').src), null, { timeout: 5000 });
       await p.click('#save'); if (!/Done/.test(await p.textContent('#note'))) throw new Error('not saved');
       const small = await p.$$eval('.bk-set button, .bk-form input[type=text], .bk-form select, .bk-form .btn, .bk-mode button', a => a.filter(b => b.offsetParent && b.getBoundingClientRect().height < 47.5).length); if (small) throw new Error(small + ' controls under 48px');
       await p.goto(p.url().replace('/brand/', '/templates/barchart/')); await p.waitForSelector('.stagewrap .di-brand img', { timeout: 15000 });
-      if (!/My <b>shop<\/b>/.test(await p.getAttribute('#plot-tools a', 'aria-label')) || !(await read(() => [...document.querySelectorAll('.stagewrap rect')].some(r => getComputedStyle(r).fill === 'rgb(122, 31, 92)')))) throw new Error('the saved brand is not on the chart pages');
+      if (!/My <b>shop<\/b>/.test(await p.getAttribute('#plot-tools a', 'aria-label')) || !(await read(() => [...document.querySelectorAll('.stagewrap rect')].some(r => getComputedStyle(r).fill === 'rgb(211, 70, 163)')))) throw new Error('the saved brand is not on the chart pages');
       await p.goBack(); await p.waitForSelector('#off:not([hidden])'); await p.click('#off'); if (await read(() => localStorage.getItem('di-brand'))) throw new Error('not taken off'); return 'pick an app, make your own, light and dark, saved for every chart page, taken off'; } },
   // category names with spaces keep their colours, brand or not
   { url: '/templates/switchback/', name: 'brand-names', check: async p => {
@@ -91,13 +91,13 @@ const PAGES = [
         const d = document.createElement('div'); d.style.width = '700px'; document.body.append(d); const see = () => { const c = d.querySelector('.tl-chip'); return c ? getComputedStyle(c).getPropertyValue('--c').trim() : 'no chip'; };
         await DimauInfographics.mount(d, { template: 'switchback', data: { title: 'x', categories: [{ id: 'war & peace 1.0', label: 'War' }, { id: 'sea', label: 'Sea' }], events: [{ id: 'a', date: '1874', title: 'A', category: 'war & peace 1.0' }, { id: 'b', date: '1970', title: 'B', category: 'sea' }] } });
         const plain = see(); await DimauInfographics.brand('fiji-navigate'); await new Promise(f => setTimeout(f, 150)); return [plain, see()]; });
-      if (!/^#[0-9a-f]{6}$/i.test(r[0]) || r[1] !== '#006d77') throw new Error('colour lost: ' + r.join(' | ')); return 'a category name with spaces keeps its colour, and takes the brand'; } },
+      if (!/^#[0-9a-f]{6}$/i.test(r[0]) || r[1] !== '#26a833') throw new Error('colour lost: ' + r.join(' | ')); return 'a category name with spaces keeps its colour, and takes the brand'; } },
   // the brand on charts in an app: before, after, one of its own, none, dark page, app's own values, chart taken away
   { url: '/templates/barchart/', name: 'brand-in-apps', check: async p => {
       const r = await p.evaluate(async () => {
         const wait = ms => new Promise(f => setTimeout(f, ms)), get = (e, n) => getComputedStyle(e).getPropertyValue(n).trim(), say = [], box = () => { const d = document.createElement('div'); d.style.width = '600px'; document.body.append(d); return d; };
         await new Promise(f => { const s = document.createElement('script'); s.src = '/v1/dimau-infographics.js'; s.onload = f; document.head.append(s); });
-        const D = DimauInfographics, a = box(), b = box(), c = box(), d = box(), mk = (e, o) => D.mount(e, Object.assign({ template: 'barchart', data: BARCHART_DATA }, o)), bar = e => { const x = [...e.querySelectorAll('rect')].map(q => getComputedStyle(q).fill); return x.includes('rgb(0, 109, 119)') ? 'teal' : x.includes('rgb(18, 74, 73)') ? 'soli' : x.includes('rgb(47, 127, 209)') ? 'blue' : x.slice(0, 3).join(); };
+        const D = DimauInfographics, a = box(), b = box(), c = box(), d = box(), mk = (e, o) => D.mount(e, Object.assign({ template: 'barchart', data: BARCHART_DATA }, o)), bar = e => { const x = [...e.querySelectorAll('rect')].map(q => getComputedStyle(q).fill); return x.includes('rgb(38, 168, 51)') ? 'teal' : x.includes('rgb(237, 28, 46)') ? 'soli' : x.includes('rgb(47, 127, 209)') ? 'blue' : x.slice(0, 3).join(); };
         const A = await mk(a); const plain = a.innerHTML; say.push(bar(a), !!window.DimauBrand);
         await D.brand('fiji-navigate'); await wait(100); say.push(bar(a), a.lastElementChild.textContent);
         await mk(b); await mk(c, { brand: 'soli-fiji' }); await mk(d, { brand: false }); say.push(bar(b), bar(c), bar(d), !!d.querySelector('.di-brand'));
@@ -111,7 +111,7 @@ const PAGES = [
         const f = box(), slow = D.mount(f, { template: 'histobins', data: { label: 'x', values: [1, 2, 2, 3, 3, 3, 4, 5] } }), g = box(); await mk(g, { logo: false });
         await D.brand('soli-fiji'); await slow; await wait(100); say.push(get(f, '--di-s1'), bar(g), !!g.querySelector('.di-brand')); [e, f, g].forEach(x => x.remove());
         await D.brand('fiji-tap'); A.destroy(); await wait(100); say.push(a.childElementCount); const quick = [D.brand('soli-fiji'), D.brand('fiji-navigate')]; await Promise.all(quick); await wait(100); say.push(bar(b)); return say.join('|'); });
-      const want = 'blue|false|teal|Fiji Navigate|teal|soli|blue|false|soli|blue|#aa0000|true|true|Dimau Infographics: no brand called "nob|blue|0|true|1|teal|#124a49|soli|false|0|teal';
+      const want = 'blue|false|teal|Fiji Navigate|teal|soli|blue|false|soli|blue|#aa0000|true|true|Dimau Infographics: no brand called "nob|blue|0|true|1|teal|#ed1c2e|soli|false|0|teal';
       if (r !== want) throw new Error('\n got ' + r + '\nwant ' + want); return 'set before or after, one chart its own, none, dark page, the app\'s own values, put back exactly, chart taken away'; } },
   { url: '/', name: 'library', check: async p => {
       await drawAll(p);
