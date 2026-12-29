@@ -163,7 +163,7 @@
         const W = Math.max(280, this.el.clientWidth || 640), narrow = W < 520, longL = Math.max(...C.map(c => String(c).length)) > 8 || C.length * vis.length > (narrow ? 10 : 24), max = Math.max(1e-9, ...order.map(c => (stacked ? tot(c) : Math.max(...vis.map(s => s.values[c] || 0)))));
         let s = '';
         if (longL) {
-          const band = stacked ? 30 : Math.max(22, vis.length * 14 + 10), pl = Math.min(narrow ? 110 : 170, 10 + Math.max(...C.map(c => String(c).length)) * 6.6), pr = 50, H = order.length * band + 26, sx = v => pl + (v / max) * (W - pl - pr);
+          const band = stacked ? 30 : Math.max(22, vis.length * 14 + 10), pl = Math.min(narrow ? 110 : 170, 13 + Math.max(...C.map(c => String(c).length)) * 6.8), pr = 50, H = order.length * band + 26, sx = v => pl + (v / max) * (W - pl - pr);
           ticks(0, max, narrow ? 3 : 5).forEach(v => { s += '<line x1="' + f1(sx(v)) + '" y1="2" x2="' + f1(sx(v)) + '" y2="' + (H - 22) + '" stroke="' + T.line + '"/><text x="' + f1(sx(v)) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(fmt(v, { prefix: F.prefix })) + '</text>'; });
           order.forEach((c, r) => {
             const y0 = 2 + r * band; s += '<text x="' + (pl - 8) + '" y="' + f1(y0 + band / 2 + 4) + '" text-anchor="end" font-size="12" font-weight="600" fill="' + T.fg + '">' + esc(fitText(C[c], pl - 12, 12)) + '</text>';

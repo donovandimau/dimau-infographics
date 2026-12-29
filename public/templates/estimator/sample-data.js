@@ -50,7 +50,7 @@ window.ESTIMATOR_DATA = {
    "step": 1,
    "answer": 160,
    "unit": "templates",
-   "source": "This library’s catalogue, v1.31.0."
+   "source": "This library’s catalogue, v1.31.1."
   }
  ]
 };

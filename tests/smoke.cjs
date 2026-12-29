@@ -64,6 +64,36 @@ async function drawAll(p) {
   if (jump > 90) throw new Error('the page jumps ' + jump + 'px when a chart is drawn: measure ROOM in index.html again');
 }
 const PAGES = [
+  // Ready-made charts: every one draws, every number moves its chart and its words, a bad number is explained, search, copy, link
+  { url: '/examples/', name: 'examples', check: async p => {
+      await p.waitForSelector('.ex', { timeout: 15000 }); const ex = await p.evaluate(() => fetch('/examples/examples.json').then(r => r.json())); if (ex.examples.length !== 24 || (await p.$$('.ex')).length !== 24) throw new Error('not 24 examples');
+      const top = await p.evaluate(() => [document.querySelector('.ex-head .btn').getBoundingClientRect().bottom, innerHeight]); if (top[0] > top[1]) throw new Error('"Use it" is below the first screen');
+      const seen = id => p.evaluate(i => { const s = document.querySelector('#' + i + ' .ex-chart'); return s.innerHTML.length + s.innerHTML; }, id), said = id => p.textContent('#' + id + ' .ex-words span');
+      let moved = 0; for (const e of ex.examples) {
+        await p.locator('#' + e.id).scrollIntoViewIfNeeded(); await p.waitForFunction(i => document.getElementById(i).dataset.ready, e.id, { timeout: 20000 }).catch(() => { throw new Error(e.id + ' was not drawn'); });
+        const look = await p.evaluate(i => { const li = document.getElementById(i), c = li.querySelector('.ex-chart'), r = c.getBoundingClientRect(); return { logo: !!c.querySelector('.di-brand'), accent: c.firstElementChild.firstElementChild.style.getPropertyValue('--di-accent'), wide: c.scrollWidth > c.clientWidth + 1, out: [...c.querySelectorAll('button,input,h3,h4,p')].filter(n => n.offsetParent && n.getBoundingClientRect().right > r.right + 1).length }; }, e.id);
+        if (!look.logo || !look.accent) throw new Error(e.id + ' does not wear its app: ' + JSON.stringify(look)); if (look.wide || look.out) throw new Error(e.id + ' does not fit');
+        if (/\{\d\}|undefined|NaN/.test(await said(e.id)) || /undefined|NaN/.test(await p.innerText('#' + e.id + ' .ex-chart'))) throw new Error(e.id + ' has a hole in it');
+        for (let k = 0; k < e.fields.length; k++) {
+          const f = e.fields[k], box = p.locator('#' + e.id + ' .ex-in input').nth(k), was = await box.inputValue(), a = await seen(e.id), w = await said(e.id);
+          const next = f.type === 'time' ? was.replace(/\d$/, d => d === '1' ? '2' : '1') : String(+(+was + (+was + 5 * f.step <= f.max ? 5 : -5) * f.step).toFixed(2)); await box.fill(next); await box.dispatchEvent('change');
+          await p.waitForFunction(([i, h]) => { const s = document.querySelector('#' + i + ' .ex-chart').innerHTML; return s.length + s !== h && !document.querySelector('#' + i + ' .ex-next'); }, [e.id, a], { timeout: 8000 }).catch(() => { throw new Error(e.id + ': ' + f.label + ' does not change the chart'); });
+          if ((await said(e.id)) === w) throw new Error(e.id + ': ' + f.label + ' does not change the words'); moved++;
+        }
+      }
+      const fund = p.locator('#tank-fund'), first = fund.locator('input').first(), ok = await seen('tank-fund'); await first.fill('-5'); await first.dispatchEvent('change');
+      if (!/must be from \$0 to \$100,000/.test(await fund.locator('.ex-do p').textContent()) || (await seen('tank-fund')) !== ok) throw new Error('a wrong number was drawn or not explained'); await first.fill(''); await first.dispatchEvent('change'); if (!/must be/.test(await fund.locator('.ex-do p').textContent())) throw new Error('an empty box was not explained');
+      await fund.getByText('Start again').click(); await p.waitForTimeout(400); if ((await first.inputValue()) !== '1500' || !/church fundraiser \$1,500/.test(await said('tank-fund')) || (await fund.locator('.ex-do p').textContent())) throw new Error('did not start again');
+      const late = p.locator('#bus-run input').nth(1); await late.fill('09:00'); await late.dispatchEvent('change'); if (!/later than the one before/.test(await p.textContent('#bus-run .ex-do p'))) throw new Error('stops out of order were drawn');
+      // the copied code really makes the chart, and copying can fail without losing it
+      await p.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__copied = t; return Promise.resolve(); } } }); }); await fund.getByText('Use it').click(); const code = await p.evaluate(() => window.__copied);
+      if (!/brand: 'soli-fiji'/.test(code)) throw new Error('code wrong: ' + code); const p2 = await p.context().newPage(); await p2.goto(p.url()); await p2.setContent('<body>' + code); await p2.waitForSelector('#tank-fund .di-brand', { timeout: 10000 }).catch(() => { throw new Error('the copied code makes no chart'); }); await p2.close();
+      await fund.getByText('Copy the words').click(); if (!/#tank-fund and use Soli Fiji/.test(await p.evaluate(() => window.__copied))) throw new Error('words wrong');
+      await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })); await fund.getByText('Copy the words').click(); await p.waitForTimeout(100); if (!(await fund.locator('.ex-code').isVisible())) throw new Error('nothing to copy by hand');
+      const shown = () => p.$$eval('.ex', a => a.filter(x => x.offsetParent).map(x => x.id).join()); await p.fill('#ex-q', 'loan'); if (!/clear-debts,loan-cost/.test(await shown())) throw new Error('search: ' + await shown()); await p.fill('#ex-q', 'zebra'); if ((await shown()) || !(await p.isVisible('#ex-none'))) throw new Error('nothing found was not said');
+      await p.fill('#ex-q', ''); await p.click('[data-app="fijian-bible"]'); if ((await shown()) !== 'new-testament,john-week,bible-books') throw new Error('app filter: ' + await shown());
+      await p.evaluate(() => { location.hash = 'reef-tide'; }); await p.waitForTimeout(500); if (!(await shown()).includes('reef-tide')) throw new Error('a link to one example does not open it');
+      const small = await p.$$eval('.ex-head .btn, .ex-do .btn, .ex-in span, .ex-apps button, #ex-q', a => a.filter(b => b.offsetParent && b.getBoundingClientRect().height < 47.5).length); if (small) throw new Error(small + ' controls under 48px'); return '24 drawn in their app\'s look, ' + moved + ' numbers each move the chart and the words, wrong numbers explained, copy, search, filter, link'; } },
   // the Brand page: pick, make your own, use it on the library's charts, go back
   { url: '/brand/', name: 'brand', check: async p => {
       const read = f => p.evaluate(f), first = () => read(() => getComputedStyle(document.querySelector('#c-barchart rect[fill^="#"], #c-barchart rect[fill^="rgb"]') || document.body).fill);

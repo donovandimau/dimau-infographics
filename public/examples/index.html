@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Ready-made charts · Dimau Infographics</title>
+<meta name="description" content="Pick a job, put your numbers in, and the chart is done.">
+<meta property="og:title" content="Ready-made charts · Dimau Infographics">
+<meta property="og:description" content="Pick a job, put your numbers in, and the chart is done.">
+<meta property="og:image" content="/icons/icon-512.png">
+<meta name="theme-color" content="#87CEEB">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=Lexend:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/v1/dimau-infographics.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/premium.css?v=1">
+<style>
+.ex-top{display:grid;gap:12px;margin:14px 0 16px}.ex-top h1{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0;color:var(--ink)}.ex-top .lede{margin:0}
+.ex-find{display:flex;gap:10px;align-items:center}.ex-find input{flex:1;min-width:0;min-height:52px;padding:0 20px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font:500 16px/1 var(--body)}
+.ex-find input:focus-visible{outline:3px solid #0a84ff;outline-offset:1px}
+.ex-apps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--ex-pad,0px));padding:3px var(--ex-pad,0px)}.ex-apps::-webkit-scrollbar{display:none}
+.ex-apps button{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:52px;padding:0 16px 0 8px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font:700 14px/1 var(--display);cursor:pointer}
+.ex-apps button:first-child{padding:0 20px}.ex-apps img{width:34px;height:34px;border-radius:10px;object-fit:contain}
+.ex-apps [aria-pressed=true]{background:#74cfff;border-color:#74cfff;color:#0b2540}.ex-apps button:focus-visible,.ex a:focus-visible,.ex button:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.ex-list{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0 0 28px;padding:0;list-style:none}@media(min-width:1000px){.ex-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-list.packed{grid-auto-rows:2px;row-gap:0}.packed>.ex{align-self:start}.ex-apps{gap:6px}.ex-apps button{padding-right:11px}}
+.ex{display:flex;flex-direction:column;min-width:0;border-radius:24px;overflow:hidden;background:var(--panel);border:1px solid var(--rule);box-shadow:0 18px 40px -28px rgba(10,80,140,.55);scroll-margin-top:150px}
+.ex-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;color:#fff;background:var(--ex-a);background:linear-gradient(105deg in oklch,var(--ex-a),var(--ex-a) 45%,var(--ex-b))}
+.ex-head img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:#fff}.ex-head h2{margin:0;font:700 clamp(19px,1.9vw,21px)/1.2 var(--display);color:#fff;text-wrap:balance}
+.ex-head .btn{min-height:48px;padding:0 16px;background:#fff;color:#0b2540;border-color:#fff}
+.ex-chart{min-height:260px;padding:14px;background:var(--di-bg,var(--panel))}.ex-chart>div{position:relative;min-width:0}.ex-next{position:absolute;left:0;right:0;visibility:hidden}
+.ex-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:14px;border-top:1px solid var(--rule)}.ex-in label{display:grid;gap:4px;align-content:end;font:600 14px/1.25 var(--body);color:var(--ink)}
+.ex-in span{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 12px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:#33506b;font-size:16px}.ex-in span:focus-within{outline:3px solid #0a84ff;outline-offset:-1px}
+.ex-in input{flex:1;min-width:0;width:100%;min-height:46px;border:0;outline:0;background:none;color:#0b2540;font:600 16px/1 var(--body)}.ex-in p{grid-column:1/-1;margin:0;font-size:15px}
+.ex-words{margin:0 14px;padding:12px 14px;border-radius:16px;background:#e7f6ff;color:#0b2540;font-size:15px;line-height:1.5}.ex-words b{display:block;font:700 14px/1.3 var(--display);margin-bottom:3px}
+.ex-do{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;align-items:center}.ex-do p{flex:1 1 100%;margin:0;font-size:15px;color:var(--ink)}.ex-do p:empty{display:none}
+.ex-code{margin:0 14px 14px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.ex-none{margin:0 0 28px}.ex [hidden],.ex-none[hidden]{display:none!important}
+@media(max-width:560px){main.wrap{--ex-pad:12px}.ex-top .lede{font-size:16px}.ex-do .btn{flex:1 1 calc(50% - 4px);justify-content:center;padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Dimau Infographics home"><img src="/icons/icon.svg" alt=""><b>Dimau Infographics</b></a>
+    <nav class="site-nav" aria-label="Templates">
+      <a href="/">Library</a>
+      <a href="/templates/lanternfield/">Lanternfield</a>
+      <a href="/templates/tidepool/">Tidepool</a>
+      <a href="/templates/strata/">Strata</a>
+      <a href="/templates/riverline/">Riverline</a>
+      <a href="/templates/archive-desk/">Archive Desk</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/#charts">Charts</a>
+      <a href="/#everyday">Everyday</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#insight">Insight</a>
+      <a href="/#learn">Learn</a>
+      <a href="/#plan">Plan</a>
+      <a href="/#track">Track</a>
+      <a href="/#chartbook">Chartbook</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#stories">Stories</a>
+      <a href="/#places">Places</a>
+      <a href="/#stats">Stats</a>
+      <a href="/#structure">Structure</a>
+      <a href="/#analyse">Analyse</a>
+      <a href="/#words">Words</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#metrics">Metrics</a>
+      <a href="/#basics">Basics</a>
+      <a href="/#practice">Practice</a>
+      <a href="/#money">Money</a>
+      <a href="/#weather">Weather</a>
+      <a href="/#sport">Sport</a>
+      <a href="/#food">Food</a>
+      <a href="/#energy">Energy</a>
+      <a href="/#cards">Cards</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="ex-top">
+    <div><h1>Ready-made charts</h1><p class="lede">Pick a job. Put your numbers in. Done.</p></div>
+    <div class="ex-find"><input type="search" id="ex-q" placeholder="What do you want to show?" aria-label="Search the ready-made charts" autocomplete="off" enterkeyhint="search"></div>
+    <div class="ex-apps" id="ex-apps" role="group" aria-label="Choose an app"></div>
+  </div>
+  <ul class="ex-list" id="ex-list"></ul>
+  <p class="panel ex-none" id="ex-none" role="status" hidden></p>
+</main>
+<script>window.DI_BRAND_PAGE = true;</script>
+<script src="/v1/dimau-infographics.js"></script>
+<script src="/v1/brand.js"></script>
+<script src="/templates/demo.js?v=4"></script>
+<script src="/examples/examples.js?v=1"></script>
+<script src="/dimau-pwa.js" data-vendor="/vendor/" data-sw="/sw.js" defer></script>
+<script src="https://volau.dimau-fintech.com/dimau-consistency.js" defer></script>
+</body>
+</html>
