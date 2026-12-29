@@ -8,6 +8,10 @@
 - `docs/decisions/2026-12-28-brand-kit.md`. `sw.js` VERSION `2026-12-28-brand`. To undo: revert the pull request.
 - Not tried: a real phone, Safari, Firefox.
 
+## 2026-12-28 - Claude - One Dimau Group logo at the bottom of every page
+
+- Owner: only the Dimau Group logo, centred at the bottom, the same size on every app, phone and desktop. Branch `claude/one-group-logo`. Risk: low.
+- 28px logo and "Dimau Group", nothing else. Pages that missed it now load `dimau-group-footer.js` (this site's own copy, the same file in every Dimau app). Old "Part of Dimau" badges and one-off logos removed; links and notices kept.
 ## 28 December 2026 - Claude - Pullapart, a place taken to pieces in 3D (approved by Donovan 28 December, live with #139)
 
 - **New chart, Pullapart** (`v1/pullapart.js`, class prefix `pa-`, loader 1.30.0): the layers of a place float one above the other. Slide them apart or together, turn them, tap a layer (its button or the drawing) to see it alone. Real 3D from the browser's own WebGL, no library.
