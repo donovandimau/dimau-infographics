@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8', '#7a6bd1', '#c2563a', '#5a7d2a'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2', '#5b6ef5', '#e0303f', '#5c9e00'];
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +27,7 @@
   const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0]);
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -47,14 +47,14 @@
   const STYLE = `
 .dv{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dv) button{font:inherit;color:inherit}
-.dv :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dv :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dv svg{display:block;width:100%}
 .dv svg [data-k]{cursor:pointer}
 .dv svg [data-k]:focus{outline:none}
 .dv svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .dv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dv-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dv-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dv-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dv-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dv-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .dv-legend button{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
@@ -66,10 +66,10 @@
 .fg-t tbody th{text-align:left;font-weight:600;min-width:180px}
 .fg-t thead th{position:sticky;top:0;background:var(--di-surface,#fff);z-index:1}
 .fg-t thead button{border:1px solid var(--di-line,#c9dce8);background:var(--di-bg,#eef7fb);border-radius:9px;padding:6px 10px;font-weight:800;font-size:13.5px;cursor:pointer}
-.fg-t thead button[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.fg-t thead button[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .fg-t .grp th{background:var(--di-bg,#eef7fb);font:700 11.5px/1.2 var(--di-mono,ui-monospace,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--di-muted,#4f6578)}
-.fg-t td.pick{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 9%,transparent)}
-.fg-y{color:#137a66;font-weight:800}.fg-n{color:var(--di-muted,#4f6578)}.fg-p{color:#a76b12;font-weight:700}
+.fg-t td.pick{background:color-mix(in srgb,var(--di-accent,#0a74d8) 9%,transparent)}
+.fg-y{color:#008577;font-weight:800}.fg-n{color:var(--di-muted,#4f6578)}.fg-p{color:#c26a00;font-weight:700}
 .fg-t td small{display:block;font-size:11.5px;color:var(--di-muted,#4f6578);font-weight:500}
 .fg-t tr.same{opacity:.55}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */

@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const DAY = 86400000, RAD = Math.PI / 180;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,7 +32,7 @@
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -44,22 +44,22 @@
   const STYLE = `
 .ek{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.ek) button{font:inherit;color:inherit}
-.ek :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.ek :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .ek svg{display:block;width:100%}
 .ek svg [data-k]{cursor:pointer}
 .ek svg [data-k]:focus{outline:none}
 .ek svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .ek-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
 .ek-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px}
-.ek-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.ek-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .ek-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .ek-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .ek-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .ek-range{display:grid;gap:4px;font-size:13.5px;font-weight:700;flex:1 1 220px}
-.ek-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.ek-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .ek-rows{display:grid;gap:6px;margin:0 0 12px}
 .ek-rows label{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;font-size:13.5px;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-radius:9px;padding:6px 10px}
-.ek-rows input[type=checkbox]{width:18px;height:18px;accent-color:var(--di-accent,#0b6fa4);margin:0}
+.ek-rows input[type=checkbox]{width:18px;height:18px;accent-color:var(--di-accent,#0a74d8);margin:0}
 .ek-rows input[type=number]{width:64px;height:32px;border-radius:7px;border:1px solid var(--di-line,#c9dce8);background:var(--di-bg,#eef7fb);padding:0 6px;font:inherit;font-size:14px;color:inherit;text-align:right}
 .ek-rows small{color:var(--di-muted,#4f6578);font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
 .ek-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
@@ -69,7 +69,7 @@
 .ek-card{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:12px;padding:8px 12px}
 .ek-card b{display:block;font-size:20px}
 .ek-card span{font-size:12.5px;color:var(--di-muted,#4f6578)}
-.ek-warn{color:#c2563a;font-weight:800}
+.ek-warn{color:#e0303f;font-weight:800}
 `;
   function injectStyle() {
     if (document.getElementById('ek-style')) return;
@@ -158,7 +158,7 @@
     totals() { let made = 0, used = 0, self = 0; for (let h = 0; h < 24; h++) { const s = this.solar(h), u = +this.data.use[h] || 0; made += s; used += u; self += Math.min(s, u); } return { made, used, self, spare: made - self, bought: used - self }; }
     render() {
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, H = narrow ? 210 : 240, pl = 34, pr = 6, top = 10, bot = 24, t = this.totals();
-      const S = [...Array(24)].map((_, h) => this.solar(h)), U = this.data.use.map(Number), mx = Math.max(...S, ...U, 0.1), yt = ticks(0, mx * 1.08, 4), ym = Math.max(yt[yt.length - 1], mx * 1.05), cw = (W - pl - pr) / 24, y = v => H - bot - v / ym * (H - top - bot), sun = '#f2b51c', use = '#2f7fd1';
+      const S = [...Array(24)].map((_, h) => this.solar(h)), U = this.data.use.map(Number), mx = Math.max(...S, ...U, 0.1), yt = ticks(0, mx * 1.08, 4), ym = Math.max(yt[yt.length - 1], mx * 1.05), cw = (W - pl - pr) / 24, y = v => H - bot - v / ym * (H - top - bot), sun = '#f2b51c', use = '#0a8cf0';
       let s = '';
       yt.forEach(v => { s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(v)) + '" y2="' + f1(y(v)) + '" stroke="' + T.line + '"/><text x="' + (pl - 4) + '" y="' + f1(y(v) + 4) + '" font-size="10.5" text-anchor="end" fill="' + T.muted + '">' + v + '</text>'; });
       s += '<path d="M' + pl + ',' + (H - bot) + S.map((v, h) => 'L' + f1(pl + (h + 0.5) * cw) + ',' + f1(y(v))).join('') + 'L' + (W - pr) + ',' + (H - bot) + 'Z" fill="' + sun + '" opacity=".45"/>';
@@ -266,13 +266,13 @@
       const mx = Math.max(...this.G.map(g => g.per)), yt = ticks(0, mx * 1.1, 4), ym = yt[yt.length - 1], x = t => pl + (t - t0) / (t1 - t0) * (W - pl - pr), y = v => H - bot - v / ym * (H - top - bot), avg = this.G.reduce((a, g) => a + g.used, 0) / ((t1 - t0) / DAY);
       let s = '';
       yt.forEach(v => { s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(v)) + '" y2="' + f1(y(v)) + '" stroke="' + T.line + '"/><text x="' + (pl - 4) + '" y="' + f1(y(v) + 4) + '" font-size="10.5" text-anchor="end" fill="' + T.muted + '">' + v + '</text>'; });
-      this.G.forEach(g => { const on = this.sel === g.i, hi = g.per > avg * 1.15; s += '<g data-k="' + g.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(this._line(g)) + '"' + (this.sel != null && !on ? ' opacity=".5"' : '') + '><rect x="' + f1(x(g.a) + 1) + '" y="' + f1(y(g.per)) + '" width="' + f1(Math.max(2, x(g.b) - x(g.a) - 2)) + '" height="' + f1(H - bot - y(g.per)) + '" rx="3" fill="' + (hi ? '#d9822b' : T.accent) + '"/></g>'; });
+      this.G.forEach(g => { const on = this.sel === g.i, hi = g.per > avg * 1.15; s += '<g data-k="' + g.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(this._line(g)) + '"' + (this.sel != null && !on ? ' opacity=".5"' : '') + '><rect x="' + f1(x(g.a) + 1) + '" y="' + f1(y(g.per)) + '" width="' + f1(Math.max(2, x(g.b) - x(g.a) - 2)) + '" height="' + f1(H - bot - y(g.per)) + '" rx="3" fill="' + (hi ? '#f25c1f' : T.accent) + '"/></g>'; });
       s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(avg)) + '" y2="' + f1(y(avg)) + '" stroke="' + T.fg + '" stroke-dasharray="5 4"/><text x="' + (W - pr) + '" y="' + f1(y(avg) - 5) + '" font-size="10.5" font-weight="700" text-anchor="end" fill="' + T.fg + '" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">Average ' + f1(avg) + ' a day</text>';
       let last = -1e9; this.R.forEach(r => { const xx = x(r.t); if (xx - last < (narrow ? 48 : 40)) return; last = xx; s += '<text x="' + f1(clamp(xx, pl + 14, W - pr - 14)) + '" y="' + (H - 8) + '" font-size="10.5" text-anchor="middle" fill="' + T.muted + '">' + dateL(r.t) + '</text>'; });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', this.U + ' a day between meter readings. Tab to each period.');
       this._keep(this.$svg, s);
-      this.$leg.innerHTML = '<span><i style="background:' + T.accent + '"></i>' + esc(this.U) + ' a day between readings</span><span><i style="background:#d9822b"></i>More than 15% over the average</span>';
+      this.$leg.innerHTML = '<span><i style="background:' + T.accent + '"></i>' + esc(this.U) + ' a day between readings</span><span><i style="background:#f25c1f"></i>More than 15% over the average</span>';
       if (this.sel != null) { this.$note.innerHTML = '<b>' + esc(this._line(this.G[this.sel])) + '</b>'; return; }
       const lastG = this.G[this.G.length - 1], hi = this.G.reduce((a, g) => g.per > a.per ? g : a), month = lastG.per * 30, price = +this.data.price;
       this.$note.innerHTML = 'From ' + dateL(t0) + ' to ' + dateL(t1) + ': ' + Math.round(this.R[this.R.length - 1].v - this.R[0].v) + ' ' + esc(this.U) + ', ' + f1(avg) + ' a day on average. Highest: ' + dateL(hi.a) + ' to ' + dateL(hi.b) + ' (' + f1(hi.per) + ' a day). At the latest rate a month is about <b>' + Math.round(month) + ' ' + esc(this.U) + '</b>' + (price ? ', or ' + esc(this._m(month * price)) : '') + '.';
@@ -304,9 +304,9 @@
       let s = '';
       yt.forEach(v => { s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(v)) + '" y2="' + f1(y(v)) + '" stroke="' + T.line + '"/><text x="' + (pl - 4) + '" y="' + f1(y(v) + 4) + '" font-size="10.5" text-anchor="end" fill="' + T.muted + '">' + esc(this._m(v)) + '</text>'; });
       for (let yr = 0; yr <= this.Y; yr += this.Y > 12 ? 5 : narrow ? 2 : 1) s += '<text x="' + f1(x(yr * 12)) + '" y="' + (H - 8) + '" font-size="10.5" text-anchor="' + (yr === this.Y ? 'end' : 'middle') + '" fill="' + T.muted + '">' + (yr ? yr + ' yr' : 'now') + '</text>';
-      s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(this.cost)) + '" y2="' + f1(y(this.cost)) + '" stroke="#c2563a" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (pl + 4) + '" y="' + f1(y(this.cost) - 5) + '" font-size="11" font-weight="700" fill="#c2563a" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">Up-front cost ' + esc(this._m(this.cost)) + '</text>';
-      s += '<path d="' + S.map((v, m) => (m ? 'L' : 'M') + f1(x(m)) + ',' + f1(y(v))).join('') + '" fill="none" stroke="#1f8a5b" stroke-width="2.6"/>';
-      if (pm != null) s += '<circle cx="' + f1(x(pm)) + '" cy="' + f1(y(S[pm])) + '" r="6" fill="#1f8a5b" stroke="' + T.surface + '" stroke-width="2"/>';
+      s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(this.cost)) + '" y2="' + f1(y(this.cost)) + '" stroke="#e0303f" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (pl + 4) + '" y="' + f1(y(this.cost) - 5) + '" font-size="11" font-weight="700" fill="#e0303f" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">Up-front cost ' + esc(this._m(this.cost)) + '</text>';
+      s += '<path d="' + S.map((v, m) => (m ? 'L' : 'M') + f1(x(m)) + ',' + f1(y(v))).join('') + '" fill="none" stroke="#078a4a" stroke-width="2.6"/>';
+      if (pm != null) s += '<circle cx="' + f1(x(pm)) + '" cy="' + f1(y(S[pm])) + '" r="6" fill="#078a4a" stroke="' + T.surface + '" stroke-width="2"/>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Savings adding up month by month against the up-front cost over ' + this.Y + ' years.');
       this.$svg.innerHTML = s;

@@ -826,8 +826,8 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
     const name = document.createElement('b'); name.textContent = title;
     const sub = document.createElement('span'); sub.textContent = note;
     const live = group.querySelector('[id^="pv-"]'), shot = top ? 'lanternfield' : live.id === 'pv-c1' ? 'debt-freedom-trajectory' : live.id.slice(3);
-    const pic = new Image(640, 480);
-    pic.loading = 'lazy'; pic.decoding = 'async'; pic.alt = ''; pic.src = '/previews/' + shot + '-dark.webp?v=2';
+    const pic = new Image(640, 480), dim = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    pic.loading = 'lazy'; pic.decoding = 'async'; pic.alt = ''; pic.src = '/previews/' + shot + '-' + dim + '.webp?v=3';
     pic.onerror = () => pic.remove();
     tile.append(pic, n, name, sub); tiles.append(tile);
   });
@@ -835,11 +835,11 @@ main.wrap>.family,#cards-top{scroll-margin-top:76px}
   document.querySelectorAll('.family-list a').forEach(link => {
     const id = link.getAttribute('href').split('/')[2];
     const box = document.createElement('picture'), dark = document.createElement('source'), img = new Image(640, 480);
-    dark.media = '(prefers-color-scheme: dark)'; dark.srcset = '/previews/' + id + '-dark.webp?v=2';
+    dark.media = '(prefers-color-scheme: dark)'; dark.srcset = '/previews/' + id + '-dark.webp?v=3';
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
     img.onerror = () => box.remove(); // no picture yet: the name and words still show
     box.append(dark, img); link.prepend(box);
-    img.src = '/previews/' + id + '-light.webp?v=2';
+    img.src = '/previews/' + id + '-light.webp?v=3';
   });
   picker.addEventListener('change', () => { const to = document.getElementById(picker.value); picker.value = ''; if (to) go(to); });
   tiles.addEventListener('click', event => {

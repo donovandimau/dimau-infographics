@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -27,7 +27,7 @@
   const span = (a, b, o) => fmt(a, { prefix: o.prefix, decimals: o.decimals }) + ' to ' + fmt(b, o);
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -49,7 +49,7 @@
   const STYLE = `
 .dw{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dw) button{font:inherit;color:inherit}
-.dw :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dw :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dw svg{display:block;width:100%}
 .dw svg [data-k]{cursor:pointer}
 .dw svg [data-k]:focus{outline:none}
@@ -57,12 +57,12 @@
 .dw-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dw-bar .dw-lab{font-size:13px;font-weight:700;color:var(--di-muted,#4f6578);margin-right:2px}
 .dw-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dw-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dw-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dw-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dw-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .dw-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700}
-.dw-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.dw-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .dw-list{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--di-muted,#4f6578);columns:2 200px}
 `;
   function injectStyle() {
@@ -205,7 +205,7 @@
       const T = themeOf(this.el), d = this.data, F = this._fmt, W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, rowH = 34, pl = narrow ? 90 : 140, pr = 16, pt = 8, pb = 28;
       const key = { data: r => r.i, a: r => -r.a, b: r => -r.b, change: r => -(r.b - r.a) }[this.sort] || (r => r.i), R = this.rows.slice().sort((x, y) => key(x) - key(y)), H = pt + R.length * rowH + pb;
       const all = this.rows.flatMap(r => [r.a, r.b]), mn = Math.min(...all), hi0 = Math.max(...all), st0 = niceStep(hi0 - mn || 1, 5), lo = d.zero ? Math.min(0, mn) : Math.floor((mn - st0 * 0.3) / st0) * st0, hi = hi0 + (hi0 - lo) * 0.06, sx = v => pl + ((v - lo) / (hi - lo)) * (W - pl - pr);
-      const cA = T.muted, up = d.better === 'down' ? '#c2563a' : '#1f8a5b', down = d.better === 'down' ? '#1f8a5b' : '#c2563a';
+      const cA = T.muted, up = d.better === 'down' ? '#e0303f' : '#078a4a', down = d.better === 'down' ? '#078a4a' : '#e0303f';
       let s = ticks(lo, hi, narrow ? 4 : 6).map(v => '<line x1="' + f1(sx(v)) + '" y1="' + pt + '" x2="' + f1(sx(v)) + '" y2="' + (H - pb) + '" stroke="' + T.line + '"/>').join('');
       R.forEach((r, k) => {
         const y = pt + k * rowH + rowH / 2, on = this.sel === r.i, dim = this.sel != null && !on, cB = r.b >= r.a ? up : down, ch = r.b - r.a;
@@ -252,7 +252,7 @@
         const top = narrow ? k * rowH + 20 : k * rowH + 8, bh = 26, on = this.sel === r.i, dim = this.sel != null && !on, hit = r.better === 'down' ? r.value <= r.target : r.value >= r.target;
         let bands = '', prev = 0; r.bands.forEach((b, j) => { const xa = sx(prev), xb = sx(+b); bands += '<rect x="' + f1(xa) + '" y="' + top + '" width="' + f1(Math.max(0, xb - xa)) + '" height="' + bh + '" fill="' + (r.better === 'down' ? shades[j] : shades[shades.length - 1 - j]) + '"/>'; prev = +b; });
         s += '<g data-k="' + r.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(r.label + ': ' + fmt(r.value, F) + ' against a target of ' + fmt(r.target, F)) + '" opacity="' + (dim ? 0.4 : 1) + '">' + bands +
-          '<rect x="' + f1(x0) + '" y="' + (top + 9) + '" width="' + f1(Math.max(2, sx(r.value) - x0)) + '" height="8" fill="' + (hit ? T.fg : '#c2563a') + '"' + (on ? ' stroke="' + T.accent + '" stroke-width="2"' : '') + '/>' +
+          '<rect x="' + f1(x0) + '" y="' + (top + 9) + '" width="' + f1(Math.max(2, sx(r.value) - x0)) + '" height="8" fill="' + (hit ? T.fg : '#e0303f') + '"' + (on ? ' stroke="' + T.accent + '" stroke-width="2"' : '') + '/>' +
           '<line x1="' + f1(sx(r.target)) + '" y1="' + (top + 3) + '" x2="' + f1(sx(r.target)) + '" y2="' + (top + bh - 3) + '" stroke="' + T.fg + '" stroke-width="3"/>' +
           '<rect x="0" y="' + (top - (narrow ? 20 : 4)) + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' +
           (narrow ? '<text x="' + pl + '" y="' + (top - 6) + '" font-size="12" font-weight="' + (on ? 800 : 700) + '" fill="' + T.fg + '">' + esc(r.label) + ' <tspan font-weight="500" fill="' + T.muted + '">' + esc(pct0 ? pct(r.value / r.target) + ' of target' : fmt(r.value, F)) + '</tspan></text>'
@@ -263,7 +263,7 @@
       this._keep(this.$svg, s);
       this.$bar.innerHTML = this._seg('Show', [['value', 'Values'], ['percent', '% of target']], this.mode);
       const lab = d.bandLabels || ['Poor', 'OK', 'Good'];
-      this.$leg.innerHTML = lab.map((l, j) => '<span><i style="background:' + shades[shades.length - 1 - j] + ';border:1px solid ' + T.line + '"></i>' + esc(l) + '</span>').join('') + '<span><i style="background:' + T.fg + ';width:3px;border-radius:0"></i>Target</span><span><i style="background:#c2563a"></i>Short of target</span>';
+      this.$leg.innerHTML = lab.map((l, j) => '<span><i style="background:' + shades[shades.length - 1 - j] + ';border:1px solid ' + T.line + '"></i>' + esc(l) + '</span>').join('') + '<span><i style="background:' + T.fg + ';width:3px;border-radius:0"></i>Target</span><span><i style="background:#e0303f"></i>Short of target</span>';
       const met = this.rows.filter(r => (r.better === 'down' ? r.value <= r.target : r.value >= r.target));
       if (this.sel != null) { const r = this.rows[this.sel], F = { prefix: r.prefix, suffix: r.suffix }, gap = r.value - r.target, hit = r.better === 'down' ? gap <= 0 : gap >= 0; this.$note.innerHTML = '<b>' + esc(r.label) + '</b>: ' + fmt(r.value, F) + ' against a target of ' + fmt(r.target, F) + ' (' + pct(r.value / r.target) + '). ' + (hit ? 'Target met' + (gap ? ' by ' + fmt(Math.abs(gap), F) : '') : fmt(Math.abs(gap), F) + ' to go') + '. Rated <b>' + esc(this._band(r).toLowerCase()) + '</b>.'; }
       else this.$note.innerHTML = '<b>' + met.length + ' of ' + this.rows.length + '</b> targets met' + (met.length < this.rows.length ? '; short: ' + this.rows.filter(r => !met.includes(r)).map(r => esc(r.label)).join(', ') : '') + '. The dark bar is the result, the upright line the target, the shading poor to good. Tap a row.';

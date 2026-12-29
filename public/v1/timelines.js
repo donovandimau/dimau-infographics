@@ -28,7 +28,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -92,7 +92,7 @@
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return {
       bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'),
-      line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), font: v('--di-font', 'system-ui, sans-serif'),
+      line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), font: v('--di-font', 'system-ui, sans-serif'),
       display: v('--di-display', v('--di-font', 'system-ui, sans-serif')), mono: v('--di-mono', 'ui-monospace, monospace')
     };
   }
@@ -107,14 +107,14 @@
   const STYLE = `
 .tl{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 .tl button{font:inherit;color:inherit}
-.tl :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.tl :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .tl-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
 .tl-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
 .tl-chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .tl-chip[aria-pressed="false"]{opacity:.45}
 .tl-chip[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
 .tl-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
-.tl-btn.on{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.tl-btn.on{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .tl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* Switchback */
 .sb{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px}
@@ -122,7 +122,7 @@
 .sb-list{position:relative;list-style:none;margin:0;padding:6px 0}
 .sb-spine,.sb-fill{position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:2px}
 .sb-spine{bottom:0;background:var(--di-line,#c9dce8)}
-.sb-fill{height:0;background:var(--di-accent,#0b6fa4);transition:height .15s linear}
+.sb-fill{height:0;background:var(--di-accent,#0a74d8);transition:height .15s linear}
 .sb-item{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:10px 0}
 .sb-item .sb-card{grid-column:1;margin-right:34px;justify-self:end}
 .sb-item.r .sb-card{grid-column:2;margin:0 0 0 34px;justify-self:start}
@@ -138,10 +138,10 @@
 .sb-card h4{margin:0;font:700 16.5px/1.25 var(--di-display,inherit)}
 .sb-card p{margin:6px 0 0;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sb-card.open p{-webkit-line-clamp:unset;display:block}
-.sb-more{margin-top:6px;border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:var(--di-accent,#0b6fa4);cursor:pointer}
+.sb-more{margin-top:6px;border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:var(--di-accent,#0a74d8);cursor:pointer}
 .sb-rail{position:sticky;top:12px;align-self:start;display:grid;gap:3px;max-height:80vh;overflow:auto}
 .sb-rail button{border:0;background:none;text-align:right;padding:3px 6px;border-radius:6px;font:600 12px var(--di-mono,ui-monospace,monospace);color:var(--di-muted,#4f6578);cursor:pointer}
-.sb-rail button.on{background:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.sb-rail button.on{background:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .tl.narrow .sb{grid-template-columns:minmax(0,1fr)}
 .tl.narrow .sb-rail{display:none}
 .tl.narrow .sb-spine,.tl.narrow .sb-fill{left:9px}

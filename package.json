@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "build:samples": "node scripts/build-library-samples.mjs",
     "build:uses": "node scripts/build-chart-uses.mjs",
-    "test": "node scripts/build-library-samples.mjs --check && node scripts/build-chart-uses.mjs --check && node scripts/build-examples.mjs --check && node --test tests/security-headers.test.mjs tests/next-security.test.mjs tests/story-look.test.mjs tests/story-words.test.mjs tests/old-phones.test.mjs tests/chart-picture.test.mjs tests/brand.test.mjs && node tests/smoke.cjs && tsx tests/render.test.ts"
+    "test": "node scripts/build-library-samples.mjs --check && node scripts/build-chart-uses.mjs --check && node scripts/build-examples.mjs --check && node --test tests/security-headers.test.mjs tests/next-security.test.mjs tests/story-look.test.mjs tests/story-words.test.mjs tests/old-phones.test.mjs tests/chart-picture.test.mjs tests/brand.test.mjs tests/bright.test.mjs && node tests/smoke.cjs && tsx tests/render.test.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {

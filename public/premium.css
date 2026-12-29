@@ -75,10 +75,22 @@ body { background: transparent; }
 .ftile { isolation: isolate; overflow: hidden; min-height: 172px; padding: 76px 16px 14px; border-radius: 20px; color: var(--p-white); border: 1px solid var(--p-edge); background: #061a2e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), var(--shadow); }
 .ftile img { filter: brightness(1.25) saturate(1.2); position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .5s; }
 .ftile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 17, 31, 0) 20%, rgba(4, 17, 31, .82) 62%, rgba(4, 17, 31, .95)); }
+@media (prefers-color-scheme: dark) { .ftile span { color: var(--p-mist); } }
+@media (prefers-color-scheme: light) {
+  .ftile { --t: #0a74d8; background: #fff; border-color: transparent; }
+  .ftile:nth-child(5n + 2) { --t: #d42a7a; }
+  .ftile:nth-child(5n + 3) { --t: #7c3aed; }
+  .ftile:nth-child(5n + 4) { --t: #d4421a; }
+  .ftile:nth-child(5n) { --t: #00827a; }
+  .ftile img { filter: saturate(1.15); height: 62%; object-position: 50% 0; }
+  .ftile::before { background: linear-gradient(180deg, transparent 22%, var(--t) 52%); }
+  .ftile::after { display: none; }
+  .ftile span { color: #fff; }
+}
 .ftile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: hsl(calc(var(--i) * 47 + 199), 85%, 62%); }
 .ftile:hover img { transform: scale(1.08); }
 .ftile b { font-size: 18px; }
-.ftile span { color: var(--p-mist); font-size: 14px; }
+.ftile span { font-size: 14px; }
 .ftile em { color: var(--p-navy); background: var(--p-sky); font-size: 14px; }
 #area-pills { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
 #area-pills button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 10px 0 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; font: 700 15px/1 var(--display); color: var(--ink); border: 1px solid var(--p-edge); background: var(--p-card); box-shadow: inset 0 1px 0 var(--p-shine); }

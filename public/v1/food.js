@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const DAY = 86400000, RAD = Math.PI / 180;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -31,7 +31,7 @@
   const isoD = ms => new Date(ms).toISOString().slice(0, 10);
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -41,14 +41,14 @@
   const STYLE = `
 .fo{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.fo) button{font:inherit;color:inherit}
-.fo :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.fo :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .fo svg{display:block;width:100%}
 .fo svg [data-k]{cursor:pointer}
 .fo svg [data-k]:focus{outline:none}
 .fo svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .fo-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .fo-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px}
-.fo-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.fo-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .fo-btn.sm{padding:5px 9px;min-width:40px;min-height:34px}
 .fo-btn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .fo-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
@@ -58,7 +58,7 @@
 .fo-field input{height:36px;border-radius:9px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:0 10px;font:inherit;font-size:14px;color:inherit}
 .fo-field input[type=number]{width:76px}
 .fo-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700;flex:1 1 220px}
-.fo-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.fo-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .fo-ing{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .fo-ing li{display:grid;grid-template-columns:minmax(5.5em,auto) 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--di-line,#c9dce8);padding:7px 2px;font-size:15px}
 .fo-ing b{font-variant-numeric:tabular-nums;text-align:right}
@@ -70,7 +70,7 @@
 .fo-lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:0 0 10px}
 .fo-light{border-radius:10px;padding:8px;text-align:center;font-size:12.5px;font-weight:700;border:1px solid rgba(0,0,0,.12)}
 .fo-light b{display:block;font-size:17px}
-.fo-warn{color:#c2563a;font-weight:800}
+.fo-warn{color:#e0303f;font-weight:800}
 `;
   function injectStyle() {
     if (document.getElementById('fo-style')) return;
@@ -281,7 +281,7 @@
     }
     render() {
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, rh = 30, top = 22, lw = narrow ? 92 : 140, pr = 8, n = this.C.length, H = top + n * rh + 8;
-      const end = Math.max(...this.C.map(c => c.days + (+c.pick || 0))) + 5, x = d => lw + d / end * (W - lw - pr), grow = '#9cc9a5', pick = '#2f8f4e';
+      const end = Math.max(...this.C.map(c => c.days + (+c.pick || 0))) + 5, x = d => lw + d / end * (W - lw - pr), grow = '#9cc9a5', pick = '#12a150';
       let s = '';
       for (let mo = 0; mo < 24; mo++) { const d0 = new Date(this.sow); const m = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + mo, 1), dd = (m - this.sow) / DAY; if (dd < 0 || dd > end) continue; s += '<line x1="' + f1(x(dd)) + '" x2="' + f1(x(dd)) + '" y1="' + (top - 4) + '" y2="' + (H - 6) + '" stroke="' + T.line + '"/>' + ((narrow ? mo % 2 === 0 : true) ? '<text x="' + f1(x(dd) + 3) + '" y="13" font-size="10.5" fill="' + T.muted + '">' + MON[new Date(m).getUTCMonth()] + '</text>' : ''); }
       this.C.forEach((c, i) => {
@@ -321,17 +321,17 @@
     clashes(P) { const out = []; const hands = P.filter(t => t.hands); for (let i = 0; i < hands.length; i++) for (let j = i + 1; j < hands.length; j++) { const a = Math.max(hands[i].a, hands[j].a), b = Math.min(hands[i].b, hands[j].b); if (b - a > 0) out.push([hands[i], hands[j], a, b]); } return out; }
     render() {
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, P = this.plan(), rh = 30, top = 22, lw = narrow ? 100 : 170, pr = 10, H = top + P.length * rh + 22;
-      const t0 = Math.floor(Math.min(...P.map(p => p.a)) / 15) * 15, t1 = this.serve + 5, x = m => lw + (m - t0) / (t1 - t0) * (W - lw - pr), busy = '#d9822b', idle = '#9fc3dd';
+      const t0 = Math.floor(Math.min(...P.map(p => p.a)) / 15) * 15, t1 = this.serve + 5, x = m => lw + (m - t0) / (t1 - t0) * (W - lw - pr), busy = '#f25c1f', idle = '#9fc3dd';
       let s = '';
       const step = (t1 - t0) > 180 ? 60 : 30;
       for (let m = Math.ceil(t0 / step) * step; m <= t1; m += step) s += '<line x1="' + f1(x(m)) + '" x2="' + f1(x(m)) + '" y1="' + (top - 4) + '" y2="' + (H - 18) + '" stroke="' + T.line + '"/><text x="' + f1(x(m)) + '" y="13" font-size="10.5" text-anchor="middle" fill="' + T.muted + '">' + hm(m) + '</text>';
       P.forEach((p, i) => { const y = top + i * rh; s += '<text x="4" y="' + (y + 18) + '" font-size="12.5" font-weight="700" fill="' + T.fg + '">' + esc(fitText(p.label, lw - 8, 12.5)) + '</text><rect x="' + f1(x(p.a)) + '" y="' + (y + 5) + '" width="' + f1(Math.max(3, x(p.b) - x(p.a))) + '" height="' + (rh - 12) + '" rx="4" fill="' + (p.hands ? busy : idle) + '"/>' + (x(p.b) - x(p.a) > 70 ? '<text x="' + f1(x(p.a) + 6) + '" y="' + (y + 18) + '" font-size="11" font-weight="700" fill="#13263a">' + hm(p.a) + '</text>' : ''); });
-      this.clashes(P).forEach(([, , a, b]) => { s += '<rect x="' + f1(x(a)) + '" y="' + (top - 6) + '" width="' + f1(x(b) - x(a)) + '" height="' + (P.length * rh + 4) + '" fill="#c2563a" opacity=".1"/>'; });
+      this.clashes(P).forEach(([, , a, b]) => { s += '<rect x="' + f1(x(a)) + '" y="' + (top - 6) + '" width="' + f1(x(b) - x(a)) + '" height="' + (P.length * rh + 4) + '" fill="#e0303f" opacity=".1"/>'; });
       s += '<line x1="' + f1(x(this.serve)) + '" x2="' + f1(x(this.serve)) + '" y1="' + (top - 6) + '" y2="' + (H - 16) + '" stroke="' + T.fg + '" stroke-width="2"/><text x="' + f1(Math.min(x(this.serve), W - 40)) + '" y="' + (H - 4) + '" font-size="11" font-weight="800" text-anchor="middle" fill="' + T.fg + '">Serve ' + hm(this.serve) + '</text>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Cooking plan working back from ' + hm(this.serve) + ': ' + P.map(p => p.label + ' ' + hm(p.a) + ' to ' + hm(p.b)).join('; ') + '.');
       this.$svg.innerHTML = s;
-      this.$leg.innerHTML = '<span><i style="background:' + busy + '"></i>Hands busy</span><span><i style="background:' + idle + '"></i>Can be left</span><span><i style="background:#c2563a;opacity:.4"></i>Two busy jobs at once</span>';
+      this.$leg.innerHTML = '<span><i style="background:' + busy + '"></i>Hands busy</span><span><i style="background:' + idle + '"></i>Can be left</span><span><i style="background:#e0303f;opacity:.4"></i>Two busy jobs at once</span>';
       const cl = this.clashes(P);
       this.$note.innerHTML = 'To serve at <b>' + hm(this.serve) + '</b>, start with <b>' + esc(P[0].label.toLowerCase()) + ' at ' + hm(P[0].a) + '</b>. Order: ' + P.map(p => esc(p.label.toLowerCase()) + ' ' + hm(p.a)).join(', ') + '. ' + (cl.length ? '<span class="fo-warn">Busy twice at once:</span> ' + cl.map(([a, b, x1, x2]) => esc(a.label.toLowerCase()) + ' and ' + esc(b.label.toLowerCase()) + ' from ' + hm(x1) + ' to ' + hm(x2)).join('; ') + ' — get help, or start one earlier.' : 'No two hands-on jobs overlap.');
     }

@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8', '#7a6bd1', '#c2563a'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2', '#5b6ef5', '#e0303f'];
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,7 +26,7 @@
   const fmtNum = (n, o) => { o = o || {}; return isFinite(n) ? (o.prefix || '') + (+n).toLocaleString(undefined, { maximumFractionDigits: o.decimals != null ? o.decimals : (Math.abs(n) < 10 ? 1 : 0) }) + (o.suffix || '') : '–'; };
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), font: v('--di-font', 'system-ui, sans-serif'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), font: v('--di-font', 'system-ui, sans-serif'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -48,7 +48,7 @@
   function mix(a, p, b) {
     if (CAN_MIX) return 'color-mix(in srgb,' + a + ' ' + p + '%,' + b + ')';
     // An app's own colour that this browser cannot read gives the library's blue, on white, so the shades still tell figures apart.
-    const A = readColour(a) || [11, 111, 164, 1], B = readColour(b) || [255, 255, 255, 1], k = p / 100;
+    const A = readColour(a) || [10, 116, 216, 1], B = readColour(b) || [255, 255, 255, 1], k = p / 100;
     const alpha = A[3] * k + B[3] * (1 - k);
     return 'rgba(' + [0, 1, 2].map(i => Math.round(alpha ? (A[i] * A[3] * k + B[i] * B[3] * (1 - k)) / alpha : 0)).join() + ',' + Math.round(alpha * 1000) / 1000 + ')';
   }
@@ -56,11 +56,11 @@
   const STYLE = `
 .ds{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 .ds button,.ds select{font:inherit;color:inherit}
-.ds :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.ds :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .ds svg{display:block;width:100%}
 .ds-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .ds-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
-.ds-btn[aria-pressed="true"],.ds-btn.on{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.ds-btn[aria-pressed="true"],.ds-btn.on{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .ds-note{font-size:14px;line-height:1.5;margin:10px 0 0;min-height:1.5em}
 .ds-note b{font-weight:700}
 .ds-hot{cursor:pointer}
@@ -69,7 +69,7 @@
 .ds-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .ds-sel{height:36px;border-radius:9px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:0 10px;font-size:14px;font-weight:700;max-width:100%}
 .ds-crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;margin-bottom:8px}
-.ds-crumbs button{border:0;background:none;padding:2px 4px;font-weight:700;color:var(--di-accent,#0b6fa4);cursor:pointer}
+.ds-crumbs button{border:0;background:none;padding:2px 4px;font-weight:700;color:var(--di-accent,#0a74d8);cursor:pointer}
 .ds-crumbs span{color:var(--di-muted,#4f6578)}
 .mo-tile{transition:opacity .3s}
 @keyframes ds-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}

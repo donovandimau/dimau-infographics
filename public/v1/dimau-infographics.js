@@ -209,7 +209,7 @@
     'weather.js': 'dh-style',
     'words.js': 'dr-style'
   };
-  var VERSION = '1.31.1';
+  var VERSION = '1.32.0';
   var me = document.currentScript && document.currentScript.src;
   var base = me ? me.replace(/[^/]*(\?.*)?$/, '') : '/v1/';
   var loading = {};

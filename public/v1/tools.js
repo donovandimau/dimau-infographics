@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8', '#c2563a', '#6a7f2a'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2', '#e0303f', '#5c9e00'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -26,7 +26,7 @@
   const hm = h => { h = ((h % 24) + 24) % 24; const m = Math.round(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -41,35 +41,35 @@
   const STYLE = `
 .dj{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dj) button{font:inherit;color:inherit}
-.dj :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dj :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dj svg{display:block;width:100%}
 .dj svg [data-k]{cursor:pointer}
 .dj svg [data-k]:focus{outline:none}
 .dj svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .dj-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dj-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dj-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dj-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dj-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dj-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dj-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .dj-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700}
-.dj-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.dj-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .dj-field{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin:0 0 12px}
 .dj-field input{width:110px;height:36px;border-radius:9px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:0 10px;font:inherit;font-size:14px;color:inherit}
 .su-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
 .su-list label{display:flex;gap:10px;align-items:center;font-size:13.5px;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-radius:9px;padding:7px 10px;cursor:pointer}
-.su-list input{width:18px;height:18px;accent-color:var(--di-accent,#0b6fa4)}
+.su-list input{width:18px;height:18px;accent-color:var(--di-accent,#0a74d8)}
 .su-list small{margin-left:auto;font-family:var(--di-mono,ui-monospace,monospace);color:var(--di-muted,#4f6578)}
 .su-pay{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.su-pay li{font-size:14.5px;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-left:4px solid var(--di-accent,#0b6fa4);border-radius:9px;padding:8px 12px}
+.su-pay li{font-size:14.5px;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-left:4px solid var(--di-accent,#0a74d8);border-radius:9px;padding:8px 12px}
 .lb{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .lb button{width:100%;display:grid;grid-template-columns:2.2em 1fr auto 3.2em;gap:8px;align-items:center;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:10px;padding:7px 10px;text-align:left;cursor:pointer;font-size:14px;transition:transform .35s ease}
 @media (prefers-reduced-motion:reduce){.lb button{transition:none}}
-.lb button[aria-pressed="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
+.lb button[aria-pressed="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
 .lb .pos{font:800 15px/1 var(--di-mono,ui-monospace,monospace)}
 .lb .pts{font:700 13px/1 var(--di-mono,ui-monospace,monospace)}
 .lb .mv{font:700 12px/1 var(--di-mono,ui-monospace,monospace);text-align:right}
-.lb .up{color:#1f8a5b}.lb .down{color:#c2563a}.lb .same{color:var(--di-muted,#4f6578)}
+.lb .up{color:#078a4a}.lb .down{color:#e0303f}.lb .same{color:var(--di-muted,#4f6578)}
 `;
   function injectStyle() {
     if (document.getElementById('dj-style')) return;
@@ -128,12 +128,12 @@
         s += '<g data-k="' + esc(p.id) + '" tabindex="0" role="button" aria-pressed="' + isHome + '" aria-label="' + esc(p.label + ': ' + hm(local) + (dayShift ? (dayShift > 0 ? ', next day' : ', day before') : '') + (isHome ? ' (the time line follows this place)' : '. Make this the place the time line follows.')) + '"><rect x="2" y="' + (y + 3) + '" width="' + (pl - 8) + '" height="' + (rowH - 8) + '" rx="8" fill="' + (isHome ? T.accent : 'transparent') + '" opacity="' + (isHome ? 0.12 : 1) + '"/>' +
           '<text x="10" y="' + (y + 17) + '" font-size="12.5" font-weight="' + (isHome ? 800 : 700) + '" fill="' + T.fg + '">' + esc(fitText(p.label, pl - 20, 12.5)) + '</text><text x="10" y="' + (y + 31) + '" font-size="11" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + hm(local) + (dayShift > 0 ? ' +1' : dayShift < 0 ? ' −1' : '') + '</text></g>' + cells;
       });
-      s += '<line x1="' + f1(sx(at)) + '" y1="' + (pt - 4) + '" x2="' + f1(sx(at)) + '" y2="' + (H - 4) + '" stroke="#c2563a" stroke-width="2"/>';
+      s += '<line x1="' + f1(sx(at)) + '" y1="' + (pt - 4) + '" x2="' + f1(sx(at)) + '" y2="' + (H - 4) + '" stroke="#e0303f" stroke-width="2"/>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Local times in ' + this.places.length + ' places, lined up on ' + home.label + ' time');
       this._keep(this.$svg, s);
       this.$in.value = Math.round(at * 4) % 96; this.$out.textContent = (this.at == null ? 'Now in ' : '') + home.label + ': ' + hm(at); this.$in.setAttribute('aria-valuetext', home.label + ' ' + hm(at));
-      this.$leg.innerHTML = '<span><i style="background:' + T.accent + ';opacity:.75"></i>Working hours (' + hm(w0) + '–' + hm(w1) + ')</span><span><i style="background:' + T.fg + ';opacity:.25"></i>Night</span><span><i style="background:#c2563a"></i>' + (this.at == null ? 'Now' : 'Chosen time') + '</span>';
+      this.$leg.innerHTML = '<span><i style="background:' + T.accent + ';opacity:.75"></i>Working hours (' + hm(w0) + '–' + hm(w1) + ')</span><span><i style="background:' + T.fg + ';opacity:.25"></i>Night</span><span><i style="background:#e0303f"></i>' + (this.at == null ? 'Now' : 'Chosen time') + '</span>';
       // hours (in home time) when everyone is in working hours
       const ok = []; for (let q = 0; q < 96; q++) { const h = q / 4; if (this.places.every(p => inWork((((h + this._off(p) - ho) % 24) + 24) % 24))) ok.push(h); }
       const runs = []; ok.forEach(h => { const r = runs[runs.length - 1]; if (r && Math.abs(r[1] - h) < 1e-9) r[1] = h + 0.25; else runs.push([h, h + 0.25]); });
@@ -208,13 +208,13 @@
       this.render();
     }
     render() {
-      const T = themeOf(this.el), P = this.data.prefix || '', W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, r = this._r = settle(this.people, this.exps.filter(e => e.on)), rowH = 32, H = this.people.length * rowH + 8, pl = narrow ? 70 : 110, mid = pl + (W - pl - 10) / 2, max = Math.max(1, ...r.net.map(x => Math.abs(x.v))), sc = (W - pl - 10) / 2 - 50;
+      const T = themeOf(this.el), P = this.data.prefix || '', W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, r = this._r = settle(this.people, this.exps.filter(e => e.on)), rowH = 32, H = this.people.length * rowH + 8, pl = narrow ? 70 : 110, mid = pl + (W - pl - 10) / 2, max = Math.max(1, ...r.net.map(x => Math.abs(x.v))), sc = Math.max(24, (W - pl - 10) / 2 - Math.max(50, 12 + 7 * (1 + money(max, P).length)));
       const name = id => (this.people.find(p => p.id === id) || {}).label || id;
       let s = '<line x1="' + f1(mid) + '" y1="2" x2="' + f1(mid) + '" y2="' + (H - 2) + '" stroke="' + T.muted + '"/>';
       r.net.forEach((x, k) => {
         const y = 4 + k * rowH, w = (Math.abs(x.v) / max) * sc, pos = x.v >= 0, on = this.sel === x.id, dim = this.sel && !on;
-        s += '<g data-k="' + esc(x.id) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(name(x.id) + (Math.abs(x.v) < 0.005 ? ': even' : pos ? ': is owed ' + money(x.v, P) : ': owes ' + money(-x.v, P))) + '" opacity="' + (dim ? 0.35 : 1) + '"><rect x="' + f1(pos ? mid : mid - w) + '" y="' + (y + 5) + '" width="' + f1(Math.max(2, w)) + '" height="' + (rowH - 10) + '" rx="4" fill="' + (pos ? '#1f8a5b' : '#c2563a') + '" opacity=".8"/><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' +
-          '<text x="' + (pl - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end" font-size="12.5" font-weight="' + (on ? 800 : 700) + '" fill="' + T.fg + '">' + esc(fitText(name(x.id), pl - 12, 12.5)) + '</text><text x="' + f1(pos ? mid + w + 6 : mid - w - 6) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="' + (pos ? 'start' : 'end') + '" font-size="11.5" font-weight="700" fill="' + (pos ? '#1f8a5b' : '#c2563a') + '" font-family="' + esc(T.mono) + '">' + (Math.abs(x.v) < 0.005 ? 'even' : (pos ? '+' : '') + esc(money(x.v, P))) + '</text></g>';
+        s += '<g data-k="' + esc(x.id) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(name(x.id) + (Math.abs(x.v) < 0.005 ? ': even' : pos ? ': is owed ' + money(x.v, P) : ': owes ' + money(-x.v, P))) + '" opacity="' + (dim ? 0.35 : 1) + '"><rect x="' + f1(pos ? mid : mid - w) + '" y="' + (y + 5) + '" width="' + f1(Math.max(2, w)) + '" height="' + (rowH - 10) + '" rx="4" fill="' + (pos ? '#078a4a' : '#e0303f') + '" opacity=".8"/><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' +
+          '<text x="' + (pl - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end" font-size="12.5" font-weight="' + (on ? 800 : 700) + '" fill="' + T.fg + '">' + esc(fitText(name(x.id), pl - 12, 12.5)) + '</text><text x="' + f1(pos ? mid + w + 6 : mid - w - 6) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="' + (pos ? 'start' : 'end') + '" font-size="11.5" font-weight="700" fill="' + (pos ? '#078a4a' : '#e0303f') + '" font-family="' + esc(T.mono) + '">' + (Math.abs(x.v) < 0.005 ? 'even' : (pos ? '+' : '') + esc(money(x.v, P))) + '</text></g>';
       });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Who is owed (right) and who owes (left)');
@@ -249,7 +249,7 @@
       let s = '';
       list.forEach((it, k) => {
         const y = 3 + k * rowH, top = narrow ? y + 20 : y + 6, w = ((W - pl - pr) * per(it)) / max, on = this.sel === it.i, dim = this.sel != null && !on, isBest = it === best, c = this._cost(it);
-        s += '<g data-k="' + it.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(it.label + ': ' + money(+it.price, P) + ' for ' + it.size + ' ' + (it.unit || this.unit) + ', ' + money(per(it), P) + ' per ' + U + (isBest ? ', best value' : '')) + '" opacity="' + (dim ? 0.4 : 1) + '"><rect x="' + pl + '" y="' + top + '" width="' + f1(Math.max(2, w)) + '" height="' + (rowH - (narrow ? 26 : 14)) + '" rx="4" fill="' + (isBest ? '#1f8a5b' : T.accent) + '" opacity="' + (isBest ? 0.9 : 0.6) + '"/><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' +
+        s += '<g data-k="' + it.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(it.label + ': ' + money(+it.price, P) + ' for ' + it.size + ' ' + (it.unit || this.unit) + ', ' + money(per(it), P) + ' per ' + U + (isBest ? ', best value' : '')) + '" opacity="' + (dim ? 0.4 : 1) + '"><rect x="' + pl + '" y="' + top + '" width="' + f1(Math.max(2, w)) + '" height="' + (rowH - (narrow ? 26 : 14)) + '" rx="4" fill="' + (isBest ? '#078a4a' : T.accent) + '" opacity="' + (isBest ? 0.9 : 0.6) + '"/><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' +
           (narrow ? '<text x="' + pl + '" y="' + (y + 14) + '" font-size="12.5" font-weight="' + (isBest || on ? 800 : 700) + '" fill="' + T.fg + '">' + esc(it.label) + (isBest ? ' ★' : '') + '</text>' : '<text x="' + (pl - 10) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end" font-size="12.5" font-weight="' + (isBest || on ? 800 : 700) + '" fill="' + T.fg + '">' + esc(fitText(it.label, pl - 30, 12.5)) + (isBest ? ' ★' : '') + '</text>') +
           '<text x="' + f1(pl + w + 6) + '" y="' + f1(top + (rowH - (narrow ? 26 : 14)) / 2 + 4) + '" font-size="11.5" font-weight="700" fill="' + T.fg + '" font-family="' + esc(T.mono) + '">' + esc(money(per(it), P)) + '/' + esc(U) + '</text>' +
           (c ? '<text x="' + (W - 4) + '" y="' + f1(narrow ? y + 14 : y + rowH / 2 + 4) + '" text-anchor="end" font-size="11" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + c.packs + '× = ' + esc(money(c.cost, P)) + '</text>' : '') + '</g>';

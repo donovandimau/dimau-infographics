@@ -16,7 +16,7 @@
   'use strict';
 
   const TAU = Math.PI * 2;
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function toYear(d) {
@@ -38,7 +38,7 @@
 .rl-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab}
 .rl-stage canvas.grabbing{cursor:grabbing}
 .rl-stage canvas.point{cursor:pointer}
-.rl-stage canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--di-accent,#2f7fd1)}
+.rl-stage canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--di-accent,#0a8cf0)}
 .rl-tools{position:absolute;right:10px;top:34px;display:flex;gap:6px;z-index:2}
 .rl-tools button{width:30px;height:30px;border-radius:8px;border:1px solid var(--di-line,#cfd6de);background:var(--di-surface,#fff);color:var(--di-fg,#18202b);cursor:pointer;font:600 15px/1 var(--di-mono,ui-monospace,monospace)}
 .rl-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--di-muted,#5a6574);margin:0;padding:0;list-style:none}
@@ -46,12 +46,12 @@
 .rl-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
 .rl-card{all:unset;box-sizing:border-box;scroll-snap-align:start;flex:0 0 220px;display:grid;gap:4px;align-content:start;padding:10px 12px;border-radius:10px;cursor:pointer;
  background:var(--di-surface,#fff);box-shadow:0 0 0 1px var(--di-line,#cfd6de);font-size:13px;line-height:1.45}
-.rl-card:focus-visible{outline:2px solid var(--di-accent,#2f7fd1)}
+.rl-card:focus-visible{outline:2px solid var(--di-accent,#0a8cf0)}
 .rl-card .w{font:600 11px var(--di-mono,ui-monospace,monospace);color:var(--di-muted,#5a6574);display:flex;align-items:center;gap:6px}
 .rl-card .w i{width:8px;height:8px;border-radius:50%}
 .rl-card b{font:600 14px/1.25 var(--di-display,inherit)}
 .rl-card p{margin:0;color:var(--di-muted,#5a6574);display:none}
-.rl-card.on{flex-basis:300px;box-shadow:0 0 0 2px var(--di-accent,#2f7fd1)}
+.rl-card.on{flex-basis:300px;box-shadow:0 0 0 2px var(--di-accent,#0a8cf0)}
 .rl-card.on p{display:block;color:var(--di-fg,#18202b)}
 .rl-empty{font-size:13px;color:var(--di-muted,#5a6574);padding:10px 2px}
 @media (max-width:560px){.rl-card{flex-basis:180px}.rl-card.on{flex-basis:250px}}
@@ -163,7 +163,7 @@
     _theme() {
       const cs = getComputedStyle(this.el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
       this.T = { fg: v('--di-fg', '#18202b'), muted: v('--di-muted', '#5a6574'), surface: v('--di-surface', '#ffffff'), line: v('--di-line', '#cfd6de'),
-        accent: v('--di-accent', '#2f7fd1'), water: v('--di-water', v('--di-accent', '#2f7fd1')), font: v('--di-font', 'system-ui, sans-serif'), mono: v('--di-mono', 'ui-monospace, monospace') };
+        accent: v('--di-accent', '#0a8cf0'), water: v('--di-water', v('--di-accent', '#0a8cf0')), font: v('--di-font', 'system-ui, sans-serif'), mono: v('--di-mono', 'ui-monospace, monospace') };
       this.lanes.forEach((l, i) => { l.col = v('--di-c-' + l.id, l.color || v('--di-s' + (i + 1), PALETTE[i % PALETTE.length])); });
     }
 

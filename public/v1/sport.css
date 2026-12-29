@@ -2,7 +2,7 @@
  * Apps with a strict style policy link this file with id="da-style"; the loader does it for them. */
 .da{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.da) button{font:inherit;color:inherit}
-.da :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.da :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .da svg{display:block;width:100%;touch-action:pan-y}
 .da svg [data-k]{cursor:pointer}
 .da svg [data-k]:focus{outline:none}
@@ -10,7 +10,7 @@
 .da svg.da-plot{cursor:crosshair}
 .da-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .da-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px}
-.da-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.da-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .da-btn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .da-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .da-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
@@ -23,4 +23,4 @@
 .da-list li{display:grid;grid-template-columns:2.4em 1fr auto;gap:10px;align-items:center;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:6px 10px;font-size:14px}
 .da-list li b{font-variant-numeric:tabular-nums}
 .da-list li small{color:var(--di-muted,#4f6578)}
-.da-warn{color:#c2563a;font-weight:800}
+.da-warn{color:#e0303f;font-weight:800}

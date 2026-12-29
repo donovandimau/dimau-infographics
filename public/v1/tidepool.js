@@ -16,7 +16,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#1fa38a', '#d9822b', '#8a5cd6', '#cf4b6a', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#00a59a', '#f25c1f', '#8b5cf6', '#ec2f92', '#22a83a', '#d57e00', '#009fc2'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const round2 = n => Math.round(n * 100) / 100;
@@ -39,7 +39,7 @@
 .tp-lock svg{width:14px;height:14px}
 .tp-glass{position:relative;width:100%;height:var(--tp-h);border-radius:10px 10px 14px 14px;background:color-mix(in srgb,var(--di-surface,#fff) 70%,transparent);
  box-shadow:inset 0 0 0 1.5px var(--di-line,#cfd6de),inset 0 -24px 40px -30px rgba(0,0,0,.18);overflow:hidden;cursor:ns-resize;touch-action:none;outline:none}
-.tp-glass:focus-visible{box-shadow:inset 0 0 0 2px var(--di-accent,#2f7fd1)}
+.tp-glass:focus-visible{box-shadow:inset 0 0 0 2px var(--di-accent,#0a8cf0)}
 .tp-locked .tp-glass{cursor:not-allowed}
 .tp-water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff) 0%,var(--c) 60%,color-mix(in srgb,var(--c) 80%,#000) 100%);transition:height .28s cubic-bezier(.3,.7,.3,1)}
 .tp-dragging .tp-water{transition:none}
@@ -54,7 +54,7 @@
 .tp-delta.up{color:#1f8a4c}.tp-delta.down{color:#c0392b}
 .tp-label{font-size:12.5px;line-height:1.25;text-align:center;font-weight:600;max-width:100%;overflow-wrap:anywhere}
 .tp-pipe{position:absolute;bottom:0;height:9px;border-radius:5px;background:color-mix(in srgb,var(--di-line,#cfd6de) 80%,transparent);overflow:hidden;pointer-events:none}
-.tp-pipe i{position:absolute;inset:2px 0;background:repeating-linear-gradient(90deg,var(--di-accent,#2f7fd1) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .2s}
+.tp-pipe i{position:absolute;inset:2px 0;background:repeating-linear-gradient(90deg,var(--di-accent,#0a8cf0) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .2s}
 .tp-pipe.flow-r i{opacity:.9;animation:tp-flow-r .5s linear infinite}
 .tp-pipe.flow-l i{opacity:.9;animation:tp-flow-l .5s linear infinite}
 @keyframes tp-flow-r{from{background-position:0 0}to{background-position:12px 0}}

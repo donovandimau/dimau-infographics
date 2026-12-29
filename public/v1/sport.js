@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -25,7 +25,7 @@
   const plural = (n, w, p) => n + ' ' + (n === 1 ? w : (p || w + 's'));
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -39,7 +39,7 @@
   const STYLE = `
 .da{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.da) button{font:inherit;color:inherit}
-.da :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.da :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .da svg{display:block;width:100%;touch-action:pan-y}
 .da svg [data-k]{cursor:pointer}
 .da svg [data-k]:focus{outline:none}
@@ -47,7 +47,7 @@
 .da svg.da-plot{cursor:crosshair}
 .da-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .da-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px}
-.da-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.da-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .da-btn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .da-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .da-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
@@ -60,7 +60,7 @@
 .da-list li{display:grid;grid-template-columns:2.4em 1fr auto;gap:10px;align-items:center;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:6px 10px;font-size:14px}
 .da-list li b{font-variant-numeric:tabular-nums}
 .da-list li small{color:var(--di-muted,#4f6578)}
-.da-warn{color:#c2563a;font-weight:800}
+.da-warn{color:#e0303f;font-weight:800}
 `;
   function injectStyle() {
     if (document.getElementById('da-style')) return;
@@ -204,7 +204,7 @@
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, rugby = this.sport !== 'football';
       const end = rugby ? 7 : 1.5, pad = 6, iw = W - 2 * pad, ratio = rugby ? 70 / 114 : 68 / 105, ih = Math.round(iw * ratio), H = ih + 2 * pad + 18;
       const X = v => pad + (v + end) / (100 + 2 * end) * iw, Y = v => pad + v / 100 * ih;
-      let s = '<rect x="' + pad + '" y="' + pad + '" width="' + iw + '" height="' + ih + '" rx="6" fill="#3f8f5a"/>';
+      let s = '<rect x="' + pad + '" y="' + pad + '" width="' + iw + '" height="' + ih + '" rx="6" fill="#22a55a"/>';
       if (rugby) s += '<rect x="' + pad + '" y="' + pad + '" width="' + f1(X(0) - pad) + '" height="' + ih + '" fill="#2f7a4a"/><rect x="' + f1(X(100)) + '" y="' + pad + '" width="' + f1(pad + iw - X(100)) + '" height="' + ih + '" rx="0" fill="#2f7a4a"/>';
       for (let i = 0; i < 10; i += 2) s += '<rect x="' + f1(X(i * 10)) + '" y="' + pad + '" width="' + f1(X(10) - X(0)) + '" height="' + ih + '" fill="#ffffff" opacity=".04"/>';
       s += this._lines(X, Y, T);
@@ -246,7 +246,7 @@
     _halves() { const n = this.S.length, h = n / 2, k = Math.floor(h), first = this._cum(k - 1) + (h - k) * (this.S[k] || 0); return [first, this.total - first]; }
     render() {
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, n = this.S.length, H = narrow ? 220 : 250, pl = 46, pr = 10, top = 14, bot = 26, pw = (W - pl - pr) / n;
-      const fast = '#1fa38a', slow = '#e0862b';
+      const fast = '#00a59a', slow = '#e0862b';
       let s = '';
       if (this.mode === 'gap') {
         const g = this.S.map((_, i) => this._ahead(i)), m = Math.max(10, ...g.map(Math.abs)), yt = ticks(-m, m, 4), ym = Math.max(m, -yt[0], yt[yt.length - 1]), y = v => top + (1 - (v + ym) / (2 * ym)) * (H - top - bot), x = i => pl + (i + 1) * pw;
@@ -383,7 +383,7 @@
         this._keep(this.$body, '<ul class="da-list">' + this.P.concat(bench.map(b => Object.assign({ bench: true }, b))).map(p => '<li data-k="' + esc(p.n) + '" tabindex="0" role="button" aria-pressed="' + (this.sel === String(p.n)) + '"><b>' + esc(p.n) + '</b><span>' + esc(p.name) + '</span><small>' + esc(p.bench ? 'Bench' + (p.role ? ' · ' + p.role : '') : p.role) + '</small></li>').join('') + '</ul>');
       } else {
         const fw = Math.min(W, 560), ratio = 1.25, H = Math.round(fw * ratio), x0 = (W - fw) / 2, X = v => x0 + 8 + v / 100 * (fw - 16), Y = v => 8 + v / 100 * (H - 16), r = narrow ? 14 : 17;
-        let s = '<rect x="' + f1(x0) + '" y="0" width="' + fw + '" height="' + H + '" rx="10" fill="#3f8f5a"/>';
+        let s = '<rect x="' + f1(x0) + '" y="0" width="' + fw + '" height="' + H + '" rx="10" fill="#22a55a"/>';
         const ln = (a, b, c, d, dash) => '<line x1="' + f1(a) + '" y1="' + f1(b) + '" x2="' + f1(c) + '" y2="' + f1(d) + '" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"' + (dash ? ' stroke-dasharray="6 5"' : '') + '/>';
         if (this.sport === 'football') { s += ln(X(0), Y(0), X(100), Y(0)) + '<circle cx="' + f1(X(50)) + '" cy="' + f1(Y(0)) + '" r="' + f1(fw * 0.13) + '" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><path d="M' + f1(X(20)) + ',' + f1(Y(100)) + 'V' + f1(Y(82)) + 'H' + f1(X(80)) + 'V' + f1(Y(100)) + '" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>'; }
         else { s += ln(X(0), Y(2), X(100), Y(2)) + ln(X(0), Y(9), X(100), Y(9), true) + ln(X(0), Y(98), X(100), Y(98)); }
@@ -426,7 +426,7 @@
         const y = 2 + i * rh, on = this.sel === r.id, mv = other.get(r.id) - rk.get(r.id);
         s += '<g data-k="' + esc(r.id) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(this._line(r, rk, other)) + '"><rect x="0" y="' + y + '" width="' + W + '" height="' + (rh - 2) + '" rx="7" fill="' + (on ? T.accent : i % 2 ? 'transparent' : T.bg) + '" opacity="' + (on ? 0.18 : 1) + '"/>' +
           '<text x="' + (nw - 8) + '" y="' + (y + 19) + '" font-size="12.5" font-weight="800" text-anchor="end" fill="' + T.fg + '">' + rk.get(r.id) + '</text><text x="' + nw + '" y="' + (y + 19) + '" font-size="13" font-weight="700" fill="' + T.fg + '">' + esc(fitText(r.label, lw - 30, 13)) + '</text>' +
-          (mv ? '<text x="' + (x0 - 6) + '" y="' + (y + 19) + '" font-size="10.5" font-weight="800" text-anchor="end" fill="' + (mv > 0 ? '#1f8a5b' : '#c2563a') + '">' + (mv > 0 ? '▲' : '▼') + Math.abs(mv) + '</text>' : '');
+          (mv ? '<text x="' + (x0 - 6) + '" y="' + (y + 19) + '" font-size="10.5" font-weight="800" text-anchor="end" fill="' + (mv > 0 ? '#078a4a' : '#e0303f') + '">' + (mv > 0 ? '▲' : '▼') + Math.abs(mv) + '</text>' : '');
         let x = x0; MEDAL.forEach(([k, , c]) => { const w = r[k] / mx * bw; if (w > 0) s += '<rect x="' + f1(x) + '" y="' + (y + 6) + '" width="' + f1(Math.max(1, w - 1)) + '" height="' + (rh - 14) + '" rx="3" fill="' + c + '"/>' + (w > 22 ? '<text x="' + f1(x + w / 2) + '" y="' + (y + 18.5) + '" font-size="11" font-weight="800" text-anchor="middle" fill="#13263a">' + r[k] + '</text>' : ''); x += w; });
         s += '<text x="' + (W - 4) + '" y="' + (y + 19) + '" font-size="12.5" font-weight="800" text-anchor="end" fill="' + T.fg + '">' + r.total + '</text></g>';
       });
