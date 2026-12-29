@@ -26,7 +26,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#d98a14', '#08736a', '#2a6fb8', '#d1503a', '#7a4fb0', '#5c6b73'];
+  const PALETTE = ['#e07b00', '#008f86', '#0a74d8', '#e5383b', '#8b3fe0', '#5c6b73'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const fmt = n => (typeof n === 'number' && isFinite(n) ? (Math.abs(n) >= 10000 ? n.toLocaleString('en-GB') : String(n)) : String(n == null ? '' : n));
@@ -39,7 +39,7 @@
 .sp{--sp-ink:var(--di-fg,#0d2a36);--sp-muted:var(--di-muted,#4d636b);--sp-line:var(--di-line,#d5e3e1);--sp-card:var(--di-surface,#fff);--sp-bg:var(--di-bg,#f3f8f7);
   --sp-display:var(--di-display,"Vanua Display","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif);
   --sp-font:var(--di-font,"Vanua Body","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif);
-  --sp-p1:var(--sp-c1,var(--di-s1,#d98a14));--sp-p2:var(--sp-c2,var(--di-s2,#08736a));--sp-p3:var(--sp-c3,var(--di-s3,#2a6fb8));--sp-p4:var(--sp-c4,var(--di-s4,#d1503a));
+  --sp-p1:var(--sp-c1,var(--di-s1,#e07b00));--sp-p2:var(--sp-c2,var(--di-s2,#008f86));--sp-p3:var(--sp-c3,var(--di-s3,#0a74d8));--sp-p4:var(--sp-c4,var(--di-s4,#e5383b));
   display:block;font-family:var(--sp-font);color:var(--sp-ink);background:var(--sp-bg);border-radius:26px;overflow:hidden;
   box-shadow:0 18px 50px rgba(13,42,54,.14);border:1px solid var(--sp-line);text-align:left}
 .sp *{box-sizing:border-box}

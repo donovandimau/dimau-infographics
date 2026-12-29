@@ -17,9 +17,9 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
-  const TONE = { low: '#d9822b', ok: '#1fa38a', high: '#c2563a', good: '#1fa38a', warn: '#d9a42b', bad: '#c2563a', info: '#2f7fd1' };
-  const STATUS = { ok: { c: '#1fa38a', w: 'Working' }, slow: { c: '#d9a42b', w: 'Slow' }, down: { c: '#c2563a', w: 'Down' }, none: { c: null, w: 'No data' } };
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
+  const TONE = { low: '#f25c1f', ok: '#00a59a', high: '#e0303f', good: '#00a59a', warn: '#d57e00', bad: '#e0303f', info: '#0a8cf0' };
+  const STATUS = { ok: { c: '#00a59a', w: 'Working' }, slow: { c: '#d57e00', w: 'Slow' }, down: { c: '#e0303f', w: 'Down' }, none: { c: null, w: 'No data' } };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -29,7 +29,7 @@
   const nice = t => { const d = new Date(t); return WD[(d.getUTCDay() + 6) % 7] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCFullYear(); };
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -39,13 +39,13 @@
   const STYLE = `
 .dt{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dt) button{font:inherit;color:inherit}
-.dt :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dt :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dt svg{display:block;width:100%}
 .dt svg [data-k]:focus{outline:none}
 .dt svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .dt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dt-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dt-btn[aria-pressed="true"],.dt-btn.primary{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dt-btn[aria-pressed="true"],.dt-btn.primary{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dt-btn:disabled{opacity:.4;cursor:default}
 .dt-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dt-small{font-size:12.5px;color:var(--di-muted,#4f6578)}
@@ -53,7 +53,7 @@
 .dt-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .sg-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .sg-card{display:grid;gap:2px;text-align:left;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:12px;padding:12px;cursor:pointer}
-.sg-card[aria-pressed="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 1px var(--di-accent,#0b6fa4) inset}
+.sg-card[aria-pressed="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 1px var(--di-accent,#0a74d8) inset}
 .sg-card b{font-size:14px}
 .sg-v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .sg-ch{font:700 12px/1.3 var(--di-mono,ui-monospace,monospace)}
@@ -65,14 +65,14 @@
 .tl-row{display:flex;align-items:baseline;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;line-height:1.4}
 .tl-row:hover{background:var(--di-bg,#eef7fb)}
 .tl-row:focus{outline:none}
-.tl-row:focus-visible{outline:2px solid var(--di-accent,#0b6fa4)}
-.tl-row[aria-selected="true"]{background:var(--di-bg,#eef7fb);box-shadow:inset 3px 0 0 var(--di-accent,#0b6fa4)}
+.tl-row:focus-visible{outline:2px solid var(--di-accent,#0a74d8)}
+.tl-row[aria-selected="true"]{background:var(--di-bg,#eef7fb);box-shadow:inset 3px 0 0 var(--di-accent,#0a74d8)}
 .tl-tw{flex:none;width:16px;text-align:center;font-size:11px;color:var(--di-muted,#4f6578)}
 .tl-lab{font-weight:700;font-size:14.5px}
 .tl-leaf .tl-lab{font-weight:600}
 .tl-n{font:600 11.5px/1 var(--di-mono,ui-monospace,monospace);color:var(--di-muted,#4f6578)}
 .tl-sub{font-size:12.5px;color:var(--di-muted,#4f6578)}
-.tl-hit{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 22%,transparent);border-radius:3px}
+.tl-hit{background:color-mix(in srgb,var(--di-accent,#0a74d8) 22%,transparent);border-radius:3px}
 .mv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .mv-head h4{margin:0;font-size:18px}
 .mv-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:84px;gap:4px}
@@ -81,14 +81,14 @@
 .mv-day{height:100%;margin:0;box-sizing:border-box;justify-content:flex-start;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:8px;padding:4px 5px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer;overflow:hidden}
 .mv-day.out{opacity:.35;cursor:default}
 .mv-day.today{border-color:var(--di-fg,#13263a)}
-.mv-day[aria-pressed="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
+.mv-day[aria-pressed="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
 .mv-num{font:700 12px/1 var(--di-mono,ui-monospace,monospace)}
 .mv-ev{font-size:11px;line-height:1.25;padding:1px 4px;border-radius:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv-dots{display:flex;gap:3px;flex-wrap:wrap}
 .mv-dots i{width:7px;height:7px;border-radius:50%}
 .mv-grid.mv-narrow{grid-auto-rows:48px}
 .mv-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.mv-list li{border-left:4px solid var(--di-accent,#0b6fa4);background:var(--di-surface,#fff);border-radius:0 8px 8px 0;padding:8px 10px;font-size:14px;line-height:1.45}
+.mv-list li{border-left:4px solid var(--di-accent,#0a74d8);background:var(--di-surface,#fff);border-radius:0 8px 8px 0;padding:8px 10px;font-size:14px;line-height:1.45}
 .mv-list small{display:block;color:var(--di-muted,#4f6578)}
 .st-wrap{overflow-x:auto}
 .st-table{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
@@ -97,11 +97,11 @@
 .st-slot{width:100%;min-width:44px;height:34px;border-radius:7px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);cursor:pointer;font-size:11.5px;font-weight:700}
 .st-slot.booked{background:var(--di-line,#c9dce8);color:var(--di-muted,#4f6578);cursor:not-allowed}
 .st-slot.closed{background:repeating-linear-gradient(45deg,var(--di-bg,#eef7fb) 0 4px,var(--di-line,#c9dce8) 4px 6px);color:var(--di-muted,#4f6578);cursor:not-allowed}
-.st-slot.free{border-color:#1fa38a;color:#137a66}
-.st-slot[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.st-slot.free{border-color:#00a59a;color:#008577}
+.st-slot[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.tl-hit{background:rgba(11,111,164,.22)}
+.tl-hit{background:rgba(10,116,216,.22)}
 }
 `;
   function injectStyle() {
@@ -252,7 +252,7 @@
       let list = this.items.slice(); if (this.sort === 'given') list.sort((a, b) => String(a.label).localeCompare(b.label)); if (this.sort === 'up') list.sort((a, b) => this._ch(b).p - this._ch(a).p); if (this.sort === 'down') list.sort((a, b) => this._ch(a).p - this._ch(b).p);
       const html = list.map(t => {
         const c = this._ch(t), lo = this.same ? gmin : Math.min(...t.values), hi = this.same ? gmax : Math.max(...t.values), n = t.values.length, W = 200, H = 44, sx = i => 3 + (i / (n - 1)) * (W - 6), sy = v => 3 + (1 - (v - lo) / (hi - lo || 1)) * (H - 6);
-        const good = c.d === 0 ? null : (c.d > 0) === (better === 'up'), col = good == null ? T.muted : good ? '#1fa38a' : '#c2563a', imax = t.values.indexOf(Math.max(...t.values)), imin = t.values.indexOf(Math.min(...t.values));
+        const good = c.d === 0 ? null : (c.d > 0) === (better === 'up'), col = good == null ? T.muted : good ? '#00a59a' : '#e0303f', imax = t.values.indexOf(Math.max(...t.values)), imin = t.values.indexOf(Math.min(...t.values));
         return '<button type="button" class="sg-card" data-k="' + t.i + '" aria-pressed="' + (this.sel === t.i) + '" aria-label="' + esc(t.label + ': ' + fmtNum(c.b, d) + ', ' + (c.d > 0 ? 'up' : c.d < 0 ? 'down' : 'no change') + ' ' + Math.round(Math.abs(c.p) * 100) + '%') + '"><b>' + esc(t.label) + '</b><span class="sg-v">' + esc(fmtNum(c.b, d)) + '</span>' +
           '<span class="sg-ch" style="color:' + col + '">' + (c.d > 0 ? '▲ +' : c.d < 0 ? '▼ −' : '■ ') + Math.round(Math.abs(c.p) * 100) + '%' + (c.d ? (c.d > 0 ? ' up' : ' down') : ' no change') + '</span>' +
           '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + t.values.map((v, i) => (i ? 'L' : 'M') + f1(sx(i)) + ' ' + f1(sy(v))).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
@@ -380,7 +380,7 @@
     constructor(el, data, opts) {
       super(el, data, opts, {});
       this.pick = null;
-      el.innerHTML = '<div class="st-wrap"><table class="st-table"><caption class="dt-small" style="text-align:left;caption-side:bottom;padding-top:6px"></caption><thead></thead><tbody></tbody></table></div><div class="dt-legend"><span><i style="background:#fff;border:1px solid #1fa38a"></i>Free</span><span><i style="background:#c9dce8"></i>Booked</span><span><i style="background:repeating-linear-gradient(45deg,#eef7fb 0 3px,#c9dce8 3px 5px)"></i>Closed</span></div><p class="dt-note" aria-live="polite"></p><div class="dt-bar"><button type="button" class="dt-btn primary" data-book hidden>Book this slot</button></div>';
+      el.innerHTML = '<div class="st-wrap"><table class="st-table"><caption class="dt-small" style="text-align:left;caption-side:bottom;padding-top:6px"></caption><thead></thead><tbody></tbody></table></div><div class="dt-legend"><span><i style="background:#fff;border:1px solid #00a59a"></i>Free</span><span><i style="background:#c9dce8"></i>Booked</span><span><i style="background:repeating-linear-gradient(45deg,#eef7fb 0 3px,#c9dce8 3px 5px)"></i>Closed</span></div><p class="dt-note" aria-live="polite"></p><div class="dt-bar"><button type="button" class="dt-btn primary" data-book hidden>Book this slot</button></div>';
       this.$t = el.querySelector('table'); this.$note = el.querySelector('.dt-note'); this.$book = el.querySelector('[data-book]');
       this.$t.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && !b.disabled) this.choose(b.dataset.k); });
       this.$book.onclick = () => { if (!this.pick) return; const [d, t] = this.pick.split('|'); this.data.slots[d][+t] = 'booked'; const p = this.pick; this.pick = null; this.render(); this.$note.innerHTML = '<b>Booked:</b> ' + esc(this._name(p)) + '.'; this._emit('book', this._obj(p)); };

@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const TAU = Math.PI * 2, RAD = Math.PI / 180, DAY = 86400000;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,7 +28,7 @@
   const dur = h => Math.floor(h) + ' h ' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' min';
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -72,30 +72,30 @@
   const STYLE = `
 .dz{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dz) button{font:inherit;color:inherit}
-.dz :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dz :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dz svg{display:block;width:100%}
 .dz svg [data-k]{cursor:pointer}
 .dz svg [data-k]:focus{outline:none}
 .dz svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .dz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dz-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dz-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dz-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dz-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dz-small{font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dz-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dz-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .dz-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700}
-.dz-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.dz-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .mm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .mm-head h4{margin:0;font-size:18px}
 .mm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .mm-wd{font:700 11px/1 var(--di-mono,ui-monospace,monospace);color:var(--di-muted,#4f6578);text-align:center;padding:4px 0}
 .mm-day{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:8px;padding:4px 2px 6px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:58px}
-.mm-day[aria-pressed="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
+.mm-day[aria-pressed="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
 .mm-day.today{border-color:var(--di-fg,#13263a)}
 .mm-day svg{width:28px;height:28px}
 .mm-n{font:700 11.5px/1 var(--di-mono,ui-monospace,monospace)}
-.mm-day.key .mm-n{color:var(--di-accent,#0b6fa4)}
+.mm-day.key .mm-n{color:var(--di-accent,#0a74d8)}
 .fp-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .fp-tools input{flex:1;min-width:170px;height:38px;border-radius:9px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:0 12px;font:inherit;font-size:14px;color:inherit}
 `;
@@ -149,7 +149,7 @@
       this._W = W; this._pl = pl; const n = this.days.length, sx = i => pl + (i / (n - 1)) * (W - pl - 8), sy = h => pt + (h / 24) * (H - pt - pb);
       let s = '<rect x="' + pl + '" y="' + pt + '" width="' + (W - pl - 8) + '" height="' + (H - pt - pb) + '" fill="#13263a" opacity=".85" rx="6"/>';
       const top = this.days.map(x => f1(sx(x.i)) + ' ' + f1(sy(x.rise))).join(' L'), bot = this.days.slice().reverse().map(x => f1(sx(x.i)) + ' ' + f1(sy(x.set))).join(' L');
-      s += '<path d="M' + top + ' L' + bot + 'Z" fill="#f2c94c" opacity=".9"/><path d="M' + this.days.map(x => f1(sx(x.i)) + ' ' + f1(sy(x.noon))).join(' L') + '" fill="none" stroke="#b5531f" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      s += '<path d="M' + top + ' L' + bot + 'Z" fill="#f2c94c" opacity=".9"/><path d="M' + this.days.map(x => f1(sx(x.i)) + ' ' + f1(sy(x.noon))).join(' L') + '" fill="none" stroke="#cc4310" stroke-width="1.5" stroke-dasharray="4 4"/>';
       for (let h = 0; h <= 24; h += 6) s += '<text x="' + (pl - 6) + '" y="' + f1(sy(h) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + String(h).padStart(2, '0') + ':00</text>';
       for (let m = 0; m < 12; m++) { const i = Math.round((Date.UTC(this.year, m, 15) - Date.UTC(this.year, 0, 1)) / DAY); if (!narrow || m % 2 === 0) s += '<text x="' + f1(sx(i)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + MON[m] + '</text>'; }
       if (this.today != null) s += '<line x1="' + f1(sx(this.today)) + '" y1="' + pt + '" x2="' + f1(sx(this.today)) + '" y2="' + (H - pb) + '" stroke="' + T.surface + '" stroke-width="1.5" stroke-dasharray="2 3"/>';
@@ -354,11 +354,11 @@
         s += '<g data-k="' + r.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(r.label + (g ? ', ' + g.label : '')) + '" opacity="' + (dim ? 0.35 : 1) + '"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="4" fill="' + col + '" fill-opacity="' + (on || hit ? 0.9 : 0.28) + '" stroke="' + (on ? T.fg : col) + '" stroke-width="' + (on ? 3 : 1.5) + '"/>' +
           '<text x="' + f1(x + w / 2) + '" y="' + f1(y + h / 2 + 4) + '" text-anchor="middle" font-size="' + f1(fs) + '" font-weight="700" fill="' + (on || hit ? '#ffffff' : T.fg) + '" pointer-events="none">' + esc(fitText(r.label, w - 6, fs)) + '</text></g>';
       });
-      if (you) { const x = (you.x + 0.5) * c, y = (you.y + 0.5) * c, lr = x < W / 2; s += '<g pointer-events="none"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="9" fill="#c2563a" stroke="#fff" stroke-width="3"/><text x="' + f1(lr ? x + 14 : x - 14) + '" y="' + f1(y + 4) + '" text-anchor="' + (lr ? 'start' : 'end') + '" font-size="11.5" font-weight="800" fill="' + T.fg + '" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">' + esc(you.label || 'You are here') + '</text></g>'; }
+      if (you) { const x = (you.x + 0.5) * c, y = (you.y + 0.5) * c, lr = x < W / 2; s += '<g pointer-events="none"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="9" fill="#e0303f" stroke="#fff" stroke-width="3"/><text x="' + f1(lr ? x + 14 : x - 14) + '" y="' + f1(y + 4) + '" text-anchor="' + (lr ? 'start' : 'end') + '" font-size="11.5" font-weight="800" fill="' + T.fg + '" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">' + esc(you.label || 'You are here') + '</text></g>'; }
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + f1(H)); this.$svg.style.height = f1(H) + 'px';
       this.$svg.setAttribute('aria-label', (d.label || 'Floor plan') + ' with ' + this.rooms.length + ' rooms');
       this._keep(this.$svg, s);
-      this.$leg.innerHTML = this.groups.map(g => '<span><i style="background:' + esc(colorFor(this.el, g, g.i)) + '"></i>' + esc(g.label) + '</span>').join('') + (you ? '<span><i style="background:#c2563a;border-radius:50%"></i>' + esc(you.label || 'You are here') + '</span>' : '');
+      this.$leg.innerHTML = this.groups.map(g => '<span><i style="background:' + esc(colorFor(this.el, g, g.i)) + '"></i>' + esc(g.label) + '</span>').join('') + (you ? '<span><i style="background:#e0303f;border-radius:50%"></i>' + esc(you.label || 'You are here') + '</span>' : '');
       const r = this.sel != null ? this.rooms[this.sel] : null;
       if (r) { const g = this.groups.find(z => z.id === r.group); let where = ''; if (you) { const dx = (r.x + r.w / 2) - (you.x + 0.5), dy = (r.y + r.h / 2) - (you.y + 0.5); where = ' From where you are, it is ' + (Math.abs(dy) > 0.6 ? (dy < 0 ? 'ahead' : 'behind you') : '') + (Math.abs(dy) > 0.6 && Math.abs(dx) > 0.6 ? ' and ' : '') + (Math.abs(dx) > 0.6 ? 'to the ' + (dx < 0 ? 'left' : 'right') : '') + (Math.abs(dx) <= 0.6 && Math.abs(dy) <= 0.6 ? 'right here' : '') + '.'; } this.$note.innerHTML = '<b>' + esc(r.label) + '</b>' + (g ? ' (' + esc(g.label.toLowerCase()) + ')' : '') + '.' + (r.note ? ' ' + esc(r.note) : '') + where; }
       else if (this.q) this.$note.innerHTML = hits.length ? '<b>' + hits.length + '</b> room' + (hits.length === 1 ? '' : 's') + ' match “' + esc(this.q) + '”: ' + hits.map(h => esc(h.label)).join(', ') + '.' : 'No room matches “' + esc(this.q) + '”.';

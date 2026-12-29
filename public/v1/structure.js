@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8', '#c2563a', '#6a7f2a', '#a04f9a', '#2a6f97', '#b05a2c'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2', '#e0303f', '#5c9e00', '#c026d3', '#0077c8', '#e04f1a'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -26,7 +26,7 @@
   const TAU = Math.PI * 2;
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -54,7 +54,7 @@
   const STYLE = `
 .dx{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dx) button{font:inherit;color:inherit}
-.dx :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dx :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dx svg{display:block;width:100%}
 .dx svg [data-k]{cursor:pointer}
 .dx svg [data-k]:focus{outline:none}
@@ -62,17 +62,17 @@
 .dx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dx-bar .dx-lab{font-size:13px;font-weight:700;color:var(--di-muted,#4f6578);margin-right:2px}
 .dx-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dx-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dx-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dx-btn:disabled{opacity:.45;cursor:default}
 .dx-crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 10px;font-size:13px}
-.dx-crumbs button{border:0;background:none;padding:4px 6px;border-radius:6px;font-weight:700;color:var(--di-accent,#0b6fa4);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.dx-crumbs button{border:0;background:none;padding:4px 6px;border-radius:6px;font-weight:700;color:var(--di-accent,#0a74d8);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .dx-crumbs b{padding:4px 6px}
 .dx-crumbs span{color:var(--di-muted,#4f6578)}
 .dx-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dx-legend{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dx-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .dx-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700}
-.dx-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.dx-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 `;
   function injectStyle() {
     if (document.getElementById('dx-style')) return;

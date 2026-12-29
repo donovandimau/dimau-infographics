@@ -28,25 +28,25 @@
     if (out.length > 1 && out.every((x, i) => x === a[i])) out.push(out.shift());
     return out;
   }
-  const LEVEL_COLOURS = ['#e7edf2', '#f1c27d', '#a9d18e', '#1f8a5b'];
+  const LEVEL_COLOURS = ['#e7edf2', '#f1c27d', '#a9d18e', '#078a4a'];
 
   const STYLE = `
 .de{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.de) button{font:inherit;color:inherit}
-.de :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.de :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .de-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
 .de-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
-.de-btn.main{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.de-btn.main{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .de-btn:disabled{opacity:.45;cursor:default}
 .de-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
-.de-ok{color:#1f8a5b;font-weight:800}.de-no{color:#c2563a;font-weight:800}
+.de-ok{color:#078a4a;font-weight:800}.de-no{color:#e0303f;font-weight:800}
 .mu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mu h5{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--di-muted,#4f6578)}
 .mu ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .mu button{width:100%;text-align:left;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;min-height:44px}
-.mu button[aria-pressed="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
-.mu button.done{background:#e3f4ea;border-color:#1f8a5b;color:#155c37;cursor:default}
-.mu button.bad{animation:de-shake .35s;border-color:#c2563a}
+.mu button[aria-pressed="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
+.mu button.done{background:#e3f4ea;border-color:#078a4a;color:#155c37;cursor:default}
+.mu button.bad{animation:de-shake .35s;border-color:#e0303f}
 @keyframes de-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.mu button.bad{animation:none}}
 .sq{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:sq}
@@ -56,14 +56,14 @@
 .sq li .t small{display:block;color:var(--di-muted,#4f6578);font-size:12px}
 .sq li .mv{display:flex;gap:4px}
 .sq li .mv button{width:36px;height:36px;border-radius:8px;border:1px solid var(--di-line,#c9dce8);background:var(--di-bg,#eef7fb);cursor:pointer;font-weight:800}
-.sq li.ok{border-color:#1f8a5b;background:#e3f4ea}.sq li.no{border-color:#c2563a;background:#fbe9e5}
+.sq li.ok{border-color:#078a4a;background:#e3f4ea}.sq li.no{border-color:#e0303f;background:#fbe9e5}
 .fg p{font-size:16px;line-height:2.1;margin:0 0 6px}
 .fg select{font:inherit;font-size:15px;border-radius:8px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:3px 6px;color:inherit}
-.fg select.ok{border-color:#1f8a5b;background:#e3f4ea}.fg select.no{border-color:#c2563a;background:#fbe9e5}
+.fg select.ok{border-color:#078a4a;background:#e3f4ea}.fg select.no{border-color:#e0303f;background:#fbe9e5}
 .fg .why{display:block;font-size:12.5px;line-height:1.5;color:var(--di-muted,#4f6578);margin:-4px 0 8px}
 .es-q{font-size:17px;font-weight:800;margin:0 0 6px}
 .es-val{font:800 30px/1.1 var(--di-mono,ui-monospace,monospace);margin:6px 0}
-.es input[type=range]{width:100%;accent-color:var(--di-accent,#0b6fa4);height:28px}
+.es input[type=range]{width:100%;accent-color:var(--di-accent,#0a74d8);height:28px}
 .es svg{display:block;width:100%;height:58px;margin-top:6px}
 .es small{color:var(--di-muted,#4f6578)}
 .mg-wrap{overflow-x:auto}
@@ -77,10 +77,10 @@
 .lt-boxes{display:grid;gap:6px;margin-bottom:12px}
 .lt-box{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--di-muted,#4f6578)}
 .lt-box b{display:block;font-size:20px;color:var(--di-fg,#13263a)}
-.lt-box.on{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
+.lt-box.on{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
 .lt-card{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:16px;min-height:150px;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer;width:100%}
 .lt-card .f{font-size:22px;font-weight:800}
-.lt-card .b{font-size:18px;color:var(--di-accent,#0b6fa4);font-weight:700;margin-top:6px}
+.lt-card .b{font-size:18px;color:var(--di-accent,#0a74d8);font-weight:700;margin-top:6px}
 .lt-card small{display:block;color:var(--di-muted,#4f6578);font-size:12px;margin-top:8px}
 `;
   function injectStyle() {
@@ -216,7 +216,7 @@
       if (this.k >= this.qs.length) { const t = this._total(); this.el.innerHTML = '<div class="es"><p class="es-q">Your score: ' + t + ' out of 100</p><p class="de-note">' + this.qs.map((q, i) => esc(q.q) + ' You said ' + fmt(this.res[i].guess, { prefix: q.prefix, decimals: q.decimals }) + ', the answer is <b>' + fmt(q.answer, { prefix: q.prefix, suffix: q.unit ? ' ' + q.unit : '', decimals: q.decimals }) + '</b>.').join('<br>') + '</p><div class="de-bar"><button type="button" class="de-btn main" data-again>Play again</button></div></div>'; return; }
       const q = this.qs[this.k], st = q.step || 1, F = { prefix: q.prefix, suffix: q.unit ? ' ' + q.unit : '', decimals: q.decimals }, r = this.res[this.k], sx = v => 8 + ((v - q.min) / (q.max - q.min)) * 84;
       let mark = '';
-      if (this.locked) mark = '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="8" y1="15" x2="92" y2="15" stroke="#9aaebd" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="' + sx(r.guess) + '" y1="15" x2="' + sx(q.answer) + '" y2="15" stroke="' + (r.score >= 70 ? '#1f8a5b' : '#c2563a') + '" stroke-width="6" vector-effect="non-scaling-stroke" opacity=".5"/><circle cx="' + sx(r.guess) + '" cy="15" r="3" fill="#4f6578"/><circle cx="' + sx(q.answer) + '" cy="15" r="3.5" fill="#1f8a5b"/></svg><small>Grey: your guess. Green: the answer.</small>';
+      if (this.locked) mark = '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="8" y1="15" x2="92" y2="15" stroke="#9aaebd" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="' + sx(r.guess) + '" y1="15" x2="' + sx(q.answer) + '" y2="15" stroke="' + (r.score >= 70 ? '#078a4a' : '#e0303f') + '" stroke-width="6" vector-effect="non-scaling-stroke" opacity=".5"/><circle cx="' + sx(r.guess) + '" cy="15" r="3" fill="#4f6578"/><circle cx="' + sx(q.answer) + '" cy="15" r="3.5" fill="#078a4a"/></svg><small>Grey: your guess. Green: the answer.</small>';
       this.el.innerHTML = '<div class="es"><p class="dm-small" style="font-size:12.5px;color:var(--di-muted,#4f6578);margin:0 0 4px">Question ' + (this.k + 1) + ' of ' + this.qs.length + '</p><p class="es-q">' + esc(q.q) + '</p><div class="es-val" aria-hidden="true"></div><input type="range" min="' + q.min + '" max="' + q.max + '" step="' + st + '" value="' + (this.val != null ? this.val : this._mid(q)) + '" aria-label="Your guess"' + (this.locked ? ' disabled' : '') + '><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--di-muted,#4f6578)"><span>' + esc(fmt(q.min, F)) + '</span><span>' + esc(fmt(q.max, F)) + '</span></div>' + mark + '<div class="de-bar">' + (this.locked ? '<button type="button" class="de-btn main" data-next>' + (this.k === this.qs.length - 1 ? 'See your score' : 'Next question') + '</button>' : '<button type="button" class="de-btn main" data-lock>Lock in my guess</button>') + '</div><p class="de-note" aria-live="polite"></p></div>';
       this._val();
       this.el.querySelector('.de-note').innerHTML = this.locked ? 'The answer is <b>' + fmt(q.answer, F) + '</b>; you said ' + fmt(r.guess, F) + ' — ' + (r.guess === q.answer ? 'spot on' : fmt(Math.abs(r.guess - q.answer), F) + ' ' + (r.guess > q.answer ? 'too high' : 'too low')) + '. <b>' + r.score + ' points.</b>' + (q.source ? ' <small>' + esc(q.source) + '</small>' : '') : 'Slide to your best guess, then lock it in.';

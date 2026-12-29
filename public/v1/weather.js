@@ -35,7 +35,7 @@
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   function niceStep(span, n) { const raw = span / (n || 5), p = Math.pow(10, Math.floor(Math.log10(raw || 1))), k = raw / p; return (k < 1.5 ? 1 : k < 3 ? 2 : k < 7 ? 5 : 10) * p; }
   function ticks(lo, hi, n) { const st = niceStep(hi - lo, n), out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + st * 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
@@ -49,27 +49,27 @@
   const STYLE = `
 .dh{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dh) button{font:inherit;color:inherit}
-.dh :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dh :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dh svg{display:block;width:100%;touch-action:pan-y}
 .dh svg.dh-plot{cursor:crosshair}
 .dh-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dh-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px}
-.dh-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dh-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dh-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dh-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dh-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .dh-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700;flex:1 1 220px}
-.dh-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
-.dh-warn{color:#c2563a;font-weight:800}
+.dh-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
+.dh-warn{color:#e0303f;font-weight:800}
 .dh-fc{display:grid;gap:6px}
 .dh-day{display:grid;grid-template-columns:2.7em 28px 3.4em 2.2em minmax(40px,1fr) 2.4em;gap:7px;align-items:center;width:100%;text-align:left;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:10px;padding:7px 10px;cursor:pointer;font-size:14px}
 .dh-fc.wide .dh-day{gap:10px;grid-template-columns:7em 30px 7.5em 2.8em minmax(60px,1fr) 2.8em 6.5em}
-.dh-day[aria-pressed="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
+.dh-day[aria-pressed="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
 .dh-day b{font-weight:800}
 .dh-day svg{width:30px;height:30px}
 .dh-rain{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--di-muted,#4f6578)}
 .dh-rain s{display:block;height:5px;border-radius:3px;background:var(--di-line,#c9dce8);overflow:hidden;text-decoration:none}
-.dh-rain s i{display:block;height:100%;background:#2f7fd1;border-radius:3px}
+.dh-rain s i{display:block;height:100%;background:#0a8cf0;border-radius:3px}
 .dh-lo{color:var(--di-muted,#4f6578);text-align:right;font-weight:700}
 .dh-hi{font-weight:800}
 .dh-rng{position:relative;height:8px;border-radius:4px;background:var(--di-bg,#eef7fb)}
@@ -152,7 +152,7 @@
       let s = '';
       yt.forEach(v => { s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(y(v)) + '" y2="' + f1(y(v)) + '" stroke="' + T.line + '" stroke-width="1"/><text x="' + (pl - 6) + '" y="' + f1(y(v) + 4) + '" font-size="10.5" text-anchor="end" fill="' + T.muted + '">' + v + ' ' + esc(U) + '</text>'; });
       const wins = this.windows();
-      wins.forEach(w => { s += '<rect x="' + f1(x(w.a)) + '" y="' + top + '" width="' + f1(Math.max(1, x(w.b) - x(w.a))) + '" height="' + (H - top - bot) + '" fill="#1fa38a" opacity=".14"/>'; });
+      wins.forEach(w => { s += '<rect x="' + f1(x(w.a)) + '" y="' + top + '" width="' + f1(Math.max(1, x(w.b) - x(w.a))) + '" height="' + (H - top - bot) + '" fill="#00a59a" opacity=".14"/>'; });
       // days and hours
       const step = narrow ? 12 : 6;
       for (let t = Math.floor(this.t0 / DAY) * DAY; t <= this.t1; t += step * HOUR) {
@@ -164,7 +164,7 @@
         const a = Math.max(t, this.t0), b = Math.min(t + DAY, this.t1), sx = x(a) + 4, room = x(b) - x(a);
         if (room > 44) s += '<text x="' + f1(sx) + '" y="12" font-size="11" font-weight="800" fill="' + T.fg + '">' + esc(room > 90 ? dayL(a) : DAYN[new Date(a).getUTCDay()]) + '</text>';
       }
-      if (this.below) { const yb = y(+this.below.h); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(yb) + '" y2="' + f1(yb) + '" stroke="#1fa38a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="' + (W - pr - 4) + '" y="' + f1(yb - 5) + '" font-size="10.5" font-weight="700" text-anchor="end" fill="#1a8a74" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">' + esc((this.below.label ? this.below.label + ': ' : '') + 'below ' + this.below.h + ' ' + U) + '</text>'; }
+      if (this.below) { const yb = y(+this.below.h); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + f1(yb) + '" y2="' + f1(yb) + '" stroke="#00a59a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="' + (W - pr - 4) + '" y="' + f1(yb - 5) + '" font-size="10.5" font-weight="700" text-anchor="end" fill="#1a8a74" paint-order="stroke" stroke="' + T.surface + '" stroke-width="3">' + esc((this.below.label ? this.below.label + ': ' : '') + 'below ' + this.below.h + ' ' + U) + '</text>'; }
       let path = '';
       for (let t = this.t0; t <= this.t1; t += 10 * MIN) path += (path ? 'L' : 'M') + f1(x(t)) + ',' + f1(y(this.at(t).h));
       path += 'L' + f1(x(this.t1)) + ',' + f1(y(this.E[this.E.length - 1].h));
@@ -183,7 +183,7 @@
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Tide height' + (this.data.place ? ' at ' + this.data.place : '') + ' from ' + dayL(this.t0) + ' to ' + dayL(this.t1) + '. Use the arrow keys to move through the day.');
       this.$svg.innerHTML = s;
-      this.$leg.innerHTML = '<span><i style="background:' + T.accent + '"></i>Tide height</span>' + (this.below ? '<span><i style="background:#1fa38a;opacity:.5"></i>Below ' + esc(this.below.h + ' ' + U) + (this.below.label ? ' (' + esc(this.below.label) + ')' : '') + '</span>' : '') + (this.now != null ? '<span>Dotted line: now</span>' : '');
+      this.$leg.innerHTML = '<span><i style="background:' + T.accent + '"></i>Tide height</span>' + (this.below ? '<span><i style="background:#00a59a;opacity:.5"></i>Below ' + esc(this.below.h + ' ' + U) + (this.below.label ? ' (' + esc(this.below.label) + ')' : '') + '</span>' : '') + (this.now != null ? '<span>Dotted line: now</span>' : '');
       const nx = this.E.find((e, i) => e.t > this.cur && (i > 0 ? e.h > this.E[i - 1].h : e.h > this.E[1].h));
       let note = '<b>' + dayL(this.cur) + ', ' + clock(this.cur) + '</b>: ' + c.h.toFixed(2) + ' ' + U + ' and ' + (c.rising ? 'rising' : 'falling') + '.';
       if (nx) note += ' Next high: ' + nx.h.toFixed(2) + ' ' + U + ' at ' + clock(nx.t) + (new Date(nx.t).getUTCDate() !== new Date(this.cur).getUTCDate() ? ' on ' + dayL(nx.t) : '') + ' (in ' + dur((nx.t - this.cur) / MIN) + ').';
@@ -437,10 +437,10 @@
     const sun = (cx, cy, r) => '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f2b51c"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => '<line x1="' + f1(cx + Math.cos(a * RAD) * (r + 2.5)) + '" y1="' + f1(cy + Math.sin(a * RAD) * (r + 2.5)) + '" x2="' + f1(cx + Math.cos(a * RAD) * (r + 5)) + '" y2="' + f1(cy + Math.sin(a * RAD) * (r + 5)) + '" stroke="#f2b51c" stroke-width="2" stroke-linecap="round"/>').join('');
     const cloud = (dx, dy, c) => '<path d="M' + (7 + dx) + ',' + (22 + dy) + 'h15a5,5 0 0 0 0-10a7,7 0 0 0-13-2a5,5 0 0 0-2,12z" fill="' + c + '"/>';
     const grey = '#9aaaba', dark = '#6f7f90';
-    const body = { sun: sun(15, 15, 6), part: sun(11, 11, 5) + cloud(2, 3, grey), cloud: cloud(0, 0, grey), rain: cloud(0, -3, dark) + [10, 15, 20].map(x => '<line x1="' + x + '" y1="23" x2="' + (x - 2) + '" y2="28" stroke="#2f7fd1" stroke-width="2" stroke-linecap="round"/>').join(''), storm: cloud(0, -3, '#56636f') + '<path d="M16,19l-4,6h4l-2,5l6-7h-4l2-4z" fill="#f2b51c"/>' }[k] || cloud(0, 0, grey);
+    const body = { sun: sun(15, 15, 6), part: sun(11, 11, 5) + cloud(2, 3, grey), cloud: cloud(0, 0, grey), rain: cloud(0, -3, dark) + [10, 15, 20].map(x => '<line x1="' + x + '" y1="23" x2="' + (x - 2) + '" y2="28" stroke="#0a8cf0" stroke-width="2" stroke-linecap="round"/>').join(''), storm: cloud(0, -3, '#56636f') + '<path d="M16,19l-4,6h4l-2,5l6-7h-4l2-4z" fill="#f2b51c"/>' }[k] || cloud(0, 0, grey);
     return '<svg viewBox="0 0 30 30" aria-hidden="true">' + body + '</svg>';
   }
-  const TEMPC = ['#2f7fd1', '#3fae9b', '#e8c31a', '#f18b00', '#d9452b'];
+  const TEMPC = ['#0a8cf0', '#3fae9b', '#e8c31a', '#f18b00', '#d9452b'];
   class Forecastrow extends Base {
     constructor(el, data, opts) {
       super(el, data, opts, {});

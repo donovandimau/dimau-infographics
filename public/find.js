@@ -72,7 +72,7 @@
           .sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); }).map(function (x) { return x.c; })
       : charts.slice();
     list.replaceChildren.apply(list, shown.map(function (c, i) {
-      var img = el('img', { src: '/previews/' + c.id + '-light.webp?v=2', alt: '', width: '88', height: '66', loading: 'lazy', decoding: 'async' });
+      var img = el('img', { src: '/previews/' + c.id + '-light.webp?v=3', alt: '', width: '88', height: '66', loading: 'lazy', decoding: 'async' });
       img.onerror = function () { img.style.visibility = 'hidden'; };
       var li = el('li', { role: 'option', id: 'fd-' + i, 'aria-selected': 'false' }, [
         el('a', { href: c.url, tabindex: '-1' }, [img, el('span', {}, [el('b', { text: c.name }), el('em', { text: c.known }), el('small', { text: place ? there(c).example.charAt(0).toUpperCase() + there(c).example.slice(1) : c.best })]), el('i', { text: c.family })])

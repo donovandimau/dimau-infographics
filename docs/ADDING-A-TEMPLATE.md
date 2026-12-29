@@ -10,6 +10,7 @@ A template earns a place here when it handles a shape of information the library
 - **Cleanup:** `destroy()` removes listeners, observers and markup.
 - **Optional:** `getState()` / `setState(state)` with `{ v: 1, … }` if the reader's progress is worth keeping. The React wrapper's `persistKey` uses them.
 - **Theme:** read colours and fonts from the shared `--di-*` tokens (`--di-bg`, `--di-surface`, `--di-fg`, `--di-muted`, `--di-line`, `--di-accent`, `--di-font`, `--di-display`, `--di-mono`, `--di-c-<categoryId>`), with sensible fallbacks. Inject your own CSS once, under a prefix unique to the template.
+- **Bright colours only:** copy `PALETTE` from a recent family file. Good is `#078a4a`, bad is `#e0303f`, a warning is `#d57e00`, the accent is `#0a74d8`. No navy, maroon, brown, olive or terracotta fills.
 - **An app's own brand:** where a chart picks a colour itself, take the data's colour first, then `kitColour(el, i)` (it reads `--di-s1` to `--di-s12`, set by `v1/brand.js`), then your own palette. Colours that carry a meaning (up or down, late, a warning) stay as they are. With no brand set the chart must look exactly as before.
 - **Access:** works with a keyboard, has visible focus, respects `prefers-reduced-motion`, and works at phone width (about 390px) without making the page scroll sideways.
 - **Plain language:** messages say what happened in everyday words.

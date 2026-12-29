@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8', '#c2563a', '#6a7f2a', '#a04f9a', '#2a6f97', '#b05a2c', '#557a95', '#9a6a2f', '#2f8f6f'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2', '#e0303f', '#5c9e00', '#c026d3', '#0077c8', '#e04f1a', '#4a86d0', '#c47200', '#00996b'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -27,7 +27,7 @@
   const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -40,7 +40,7 @@
   const STYLE = `
 .du{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.du) button{font:inherit;color:inherit}
-.du :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.du :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .du svg{display:block;width:100%}
 .du svg [data-k]{cursor:pointer}
 .du svg [data-k]:focus{outline:none}
@@ -48,12 +48,12 @@
 .du-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .du-bar .du-lab{font-size:13px;font-weight:700;color:var(--di-muted,#4f6578);margin-right:2px}
 .du-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.du-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.du-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .du-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .du-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .du-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .du-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700}
-.du-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.du-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .du-play{display:flex;gap:10px;align-items:center;margin:0 0 10px}
 .du-play .du-range{flex:1;margin:0}
 .du-bub{transition:transform .55s ease}
@@ -180,7 +180,7 @@
       const band = (loK, hiK, op) => { const last = A[i0].v, up = [[i0, last]].concat(d.forecast.map((f, k) => [nh + k, +f[hiK]])), dn = [[i0, last]].concat(d.forecast.map((f, k) => [nh + k, +f[loK]])).reverse(); return '<path d="M' + up.map(p => f1(sx(p[0])) + ' ' + f1(sy(p[1]))).join(' L') + ' L' + dn.map(p => f1(sx(p[0])) + ' ' + f1(sy(p[1]))).join(' L') + 'Z" fill="' + T.accent + '" opacity="' + op + '"/>'; };
       if (this.wide) s += band('lo90', 'hi90', 0.16);
       s += band('lo50', 'hi50', 0.32);
-      if (d.target) s += '<line x1="' + pl + '" y1="' + f1(sy(+d.target.value)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(+d.target.value)) + '" stroke="#c2563a" stroke-width="1.5" stroke-dasharray="6 4"/><text x="' + (W - pr - 4) + '" y="' + f1(sy(+d.target.value) - 5) + '" text-anchor="end" font-size="11" font-weight="700" fill="#c2563a">' + esc(d.target.label || 'Target') + '</text>';
+      if (d.target) s += '<line x1="' + pl + '" y1="' + f1(sy(+d.target.value)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(+d.target.value)) + '" stroke="#e0303f" stroke-width="1.5" stroke-dasharray="6 4"/><text x="' + (W - pr - 4) + '" y="' + f1(sy(+d.target.value) - 5) + '" text-anchor="end" font-size="11" font-weight="700" fill="#e0303f">' + esc(d.target.label || 'Target') + '</text>';
       s += '<path d="' + A.slice(0, nh).map((p, i) => (i ? 'L' : 'M') + f1(sx(i)) + ' ' + f1(sy(p.v))).join(' ') + '" fill="none" stroke="' + T.fg + '" stroke-width="2.5"/><path d="M' + f1(sx(i0)) + ' ' + f1(sy(A[i0].v)) + ' ' + A.slice(nh).map((p, k) => 'L' + f1(sx(nh + k)) + ' ' + f1(sy(p.v))).join(' ') + '" fill="none" stroke="' + T.accent + '" stroke-width="2.5" stroke-dasharray="6 4"/>';
       const every = Math.ceil(n / (narrow ? 5 : 10)); A.forEach((p, i) => { if (i % every === 0 || (i === n - 1 && (n - 1) % every >= every * 0.8)) s += '<text x="' + f1(clamp(sx(i), pl + 10, W - 20)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(p.label) + '</text>'; });
       if (this.at != null) { const p = A[this.at]; s += '<line x1="' + f1(sx(this.at)) + '" y1="' + pt + '" x2="' + f1(sx(this.at)) + '" y2="' + (H - pb) + '" stroke="' + T.fg + '" stroke-width="1.2"/><circle cx="' + f1(sx(this.at)) + '" cy="' + f1(sy(p.v)) + '" r="5" fill="' + (p.f ? T.accent : T.fg) + '" stroke="' + T.surface + '" stroke-width="2"/>'; }
@@ -252,7 +252,7 @@
       const bw = (W - pl - pr) / n, max = this.items[0].value, sy = v => H - pb - (v / max) * (H - pt - pb), sc = c => H - pb - c * (H - pt - pb), few = this._few();
       let s = ticks(0, max, 4).map(v => '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + T.line + '"/><text x="' + (pl - 6) + '" y="' + f1(sy(v) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(fmt(v, { prefix: F.prefix })) + '</text>').join('');
       [0, 0.5, 1].forEach(c => { s += '<text x="' + (W - pr + 4) + '" y="' + f1(sc(c) + 4) + '" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + pct(c) + '</text>'; });
-      s += '<line x1="' + pl + '" y1="' + f1(sc(this.share / 100)) + '" x2="' + (W - pr) + '" y2="' + f1(sc(this.share / 100)) + '" stroke="#c2563a" stroke-dasharray="5 4"/>';
+      s += '<line x1="' + pl + '" y1="' + f1(sc(this.share / 100)) + '" x2="' + (W - pr) + '" y2="' + f1(sc(this.share / 100)) + '" stroke="#e0303f" stroke-dasharray="5 4"/>';
       this.items.forEach((it, k) => {
         const x = pl + k * bw, on = this.sel === it.i, inFew = few.includes(it), dim = this.sel != null ? !on : !inFew;
         s += '<g data-k="' + it.i + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(it.label + ': ' + fmt(it.value, F) + ', ' + pct(it.value / this.tot) + ' of the total; running total ' + pct(it.cum)) + '" opacity="' + (dim ? 0.35 : 1) + '"><rect x="' + f1(x + bw * 0.12) + '" y="' + f1(sy(it.value)) + '" width="' + f1(bw * 0.76) + '" height="' + f1(H - pb - sy(it.value)) + '" rx="2" fill="' + (inFew ? T.accent : T.muted) + '"' + (on ? ' stroke="' + T.fg + '" stroke-width="2"' : '') + '/><rect x="' + f1(x) + '" y="' + pt + '" width="' + f1(bw) + '" height="' + (H - pt - pb) + '" fill="transparent"/>' +

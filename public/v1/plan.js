@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const WARM = '#d9822b';
+  const WARM = '#f25c1f';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -28,7 +28,7 @@
   const dur = m => { const y = Math.floor(m / 12), r = m % 12; return (y ? y + ' year' + (y === 1 ? '' : 's') : '') + (y && r ? ' ' : '') + (r || !y ? r + ' month' + (r === 1 ? '' : 's') : ''); };
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   const fitText = (t, w, size) => { const max = Math.max(3, Math.floor(w / (size * 0.56))); t = String(t); return t.length > max ? t.slice(0, max - 1) + '…' : t; };
   function niceMax(v) { const m = Math.pow(10, Math.floor(Math.log10(v || 1))); return [1, 2, 2.5, 5, 10].map(k => k * m).find(x => x >= v) || v; }
@@ -36,18 +36,18 @@
   const STYLE = `
 .dq{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dq) button{font:inherit;color:inherit}
-.dq :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dq :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dq svg{display:block;width:100%}
 .dq-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
-.dq-btn.primary,.dq-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dq-btn.primary,.dq-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dq-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .dq-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dq-small{font-size:12.5px;color:var(--di-muted,#4f6578);line-height:1.45}
 .dq-inputs{display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}
 .dq-in{display:grid;gap:4px}
 .dq-in label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
-.dq-in output{font:700 13px/1.2 var(--di-mono,ui-monospace,monospace);color:var(--di-accent,#0b6fa4)}
-.dq-in input[type=range]{width:100%;accent-color:var(--di-accent,#0b6fa4);height:28px;margin:0}
+.dq-in output{font:700 13px/1.2 var(--di-mono,ui-monospace,monospace);color:var(--di-accent,#0a74d8)}
+.dq-in input[type=range]{width:100%;accent-color:var(--di-accent,#0a74d8);height:28px;margin:0}
 .dq-kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:6px 0 12px}
 .dq-kpi{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:12px;padding:10px 12px}
 .dq-kpi b{display:block;font-size:22px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -56,21 +56,21 @@
 .dq-legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
 .cd-big{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .cd-unit{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:12px;padding:10px 14px;min-width:84px;text-align:center}
-.cd-unit b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--di-accent,#0b6fa4);font-variant-numeric:tabular-nums}
+.cd-unit b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--di-accent,#0a74d8);font-variant-numeric:tabular-nums}
 .cd-unit span{font-size:12px;color:var(--di-muted,#4f6578)}
 .pb-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;border:1px solid var(--di-line,#c9dce8);border-radius:12px;background:var(--di-surface,#fff);margin-bottom:8px}
-.pb-row.mine{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 1px var(--di-accent,#0b6fa4) inset}
+.pb-row.mine{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 1px var(--di-accent,#0a74d8) inset}
 .pb-lab{font-weight:700;font-size:15px}
 .pb-num{font:700 13px/1 var(--di-mono,ui-monospace,monospace);color:var(--di-muted,#4f6578);text-align:right}
 .pb-track{grid-column:1/3;height:10px;border-radius:99px;background:var(--di-line,#c9dce8);overflow:hidden}
-.pb-track i{display:block;height:100%;background:var(--di-accent,#0b6fa4);border-radius:99px;transition:width .5s}
+.pb-track i{display:block;height:100%;background:var(--di-accent,#0a74d8);border-radius:99px;transition:width .5s}
 .pb-row.lead .pb-track i{background:var(--di-fg,#13263a)}
-.pb-vote{grid-column:1/3;justify-self:start;border:0;background:none;padding:2px 0;font-size:13px;font-weight:700;color:var(--di-accent,#0b6fa4);cursor:pointer}
+.pb-vote{grid-column:1/3;justify-self:start;border:0;background:none;padding:2px 0;font-size:13px;font-weight:700;color:var(--di-accent,#0a74d8);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.pb-track i{transition:none}}
 .rk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rk-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:12px;padding:10px 12px;touch-action:none}
 .rk-item.drag{opacity:.85;box-shadow:0 8px 20px rgba(0,0,0,.18);position:relative;z-index:2}
-.rk-pos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff);font-weight:800;cursor:grab}
+.rk-pos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--di-accent,#0a74d8);color:var(--di-surface,#fff);font-weight:800;cursor:grab}
 .rk-lab{font-weight:700;font-size:15px;line-height:1.35}
 .rk-lab small{display:block;font-weight:500;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .rk-mv{display:flex;gap:4px}
@@ -346,7 +346,7 @@
     }
     select(i) { this.sel = this.sel === i ? null : i; this.render(); if (this.sel != null) this._emit('select', { id: this.st[i].id }); }
     colors(T) {
-      const n = this.data.scale.length, m = Math.floor(n / 2), warm = ['#b5531f', '#e08a45', '#f0b98a'], cool = ['#8fbfe0', '#3f8fd2', T.accent];
+      const n = this.data.scale.length, m = Math.floor(n / 2), warm = ['#cc4310', '#e08a45', '#f0b98a'], cool = ['#8fbfe0', '#3f8fd2', T.accent];
       return this.data.scale.map((_, k) => k < m ? warm[k] : k >= Math.ceil(n / 2) ? cool[3 - m + (k - Math.ceil(n / 2))] : '#a9b4bd');
     }
     render() {

@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#1fa38a', '#d9822b', '#8a5cd6', '#cf4b6a', '#4a9c3b', '#b8862f', '#3b8fa8', '#7a6bd1', '#c2563a'];
+  const PALETTE = ['#0a8cf0', '#00a59a', '#f25c1f', '#8b5cf6', '#ec2f92', '#22a83a', '#d57e00', '#009fc2', '#5b6ef5', '#e0303f'];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pct = (a, b) => (b ? (100 * a) / b : 0);
   const fmtPct = p => (p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p > 0 ? '<1' : '0') + '%';
@@ -37,7 +37,7 @@
 .st-band{all:unset;box-sizing:border-box;position:relative;flex:var(--v) 1 0;min-height:34px;border-radius:8px;padding:6px 12px 12px;cursor:pointer;display:flex;align-items:center;gap:10px;
  background:color-mix(in srgb,var(--c) 26%,var(--di-surface,#fff));color:var(--di-fg,#18202b);overflow:hidden;transition:background .15s}
 .st-band:hover,.st-band.on{background:color-mix(in srgb,var(--c) 40%,var(--di-surface,#fff))}
-.st-band:focus-visible{outline:2px solid var(--di-accent,#2f7fd1);outline-offset:1px}
+.st-band:focus-visible{outline:2px solid var(--di-accent,#0a8cf0);outline-offset:1px}
 .st-band .t{font:600 14px/1.2 var(--di-display,inherit);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .st-band .n{font:500 12px/1 var(--di-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--di-muted,#5a6574)}
 .st-band .n b{color:var(--di-fg,#18202b);font-weight:600}
@@ -53,9 +53,9 @@
 .st-stats dt{color:var(--di-muted,#5a6574)}
 .st-stats dd{margin:0;font:600 13px/1.35 var(--di-font,system-ui);font-variant-numeric:tabular-nums;text-align:right}
 .st-meter{height:6px;border-radius:3px;background:var(--di-line,#cfd6de);overflow:hidden}
-.st-meter i{display:block;height:100%;background:var(--c,var(--di-accent,#2f7fd1))}
+.st-meter i{display:block;height:100%;background:var(--c,var(--di-accent,#0a8cf0))}
 .st-btn{justify-self:start;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--di-line,#cfd6de);background:var(--di-surface,#fff);cursor:pointer;font:600 13px var(--di-font,system-ui);color:var(--di-fg,#18202b)}
-.st-btn:hover{border-color:var(--di-accent,#2f7fd1)}
+.st-btn:hover{border-color:var(--di-accent,#0a8cf0)}
 .st-src{font-size:11.5px;color:var(--di-muted,#5a6574)}
 @keyframes st-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .st-core.fresh .st-band{animation:st-in .35s both}
@@ -101,7 +101,7 @@
         const paint = n => { n.colour = n.color ? n.color : col; n.kids.forEach(paint); };
         paint(k);
       });
-      this.root.colour = 'var(--di-accent, #2f7fd1)';
+      this.root.colour = 'var(--di-accent, #0a8cf0)';
       this.maxDepth = (function d(n) { return n.kids.length ? 1 + Math.max(...n.kids.map(d)) : 0; })(this.root);
       this.cur = this.root;
       this.focusNode = null;

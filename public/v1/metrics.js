@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -29,7 +29,7 @@
   const pd = s => Date.parse(String(s).slice(0, 10) + 'T00:00:00Z');
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
@@ -45,24 +45,24 @@
   const STYLE = `
 .dm{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dm) button{font:inherit;color:inherit}
-.dm :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dm :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dm svg{display:block;width:100%}
 .dm svg [data-k]{cursor:pointer}
 .dm svg [data-k]:focus{outline:none}
 .dm svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .dm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dm-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dm-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dm-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dm-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dm-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .dm-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .kt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .kt button{display:grid;gap:4px;text-align:left;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:14px;padding:12px 14px;cursor:pointer}
-.kt button[aria-expanded="true"]{border-color:var(--di-accent,#0b6fa4);box-shadow:0 0 0 2px var(--di-accent,#0b6fa4) inset}
+.kt button[aria-expanded="true"]{border-color:var(--di-accent,#0a74d8);box-shadow:0 0 0 2px var(--di-accent,#0a74d8) inset}
 .kt .lab{font-size:12.5px;font-weight:700;color:var(--di-muted,#4f6578)}
 .kt .val{font-size:28px;font-weight:800;line-height:1.1}
 .kt .chg{font:700 12.5px/1.2 var(--di-mono,ui-monospace,monospace)}
-.kt .good{color:#1f8a5b}.kt .bad{color:#c2563a}.kt .flat{color:var(--di-muted,#4f6578)}
+.kt .good{color:#078a4a}.kt .bad{color:#e0303f}.kt .flat{color:var(--di-muted,#4f6578)}
 .kt svg{height:34px}
 .kt .more{font-size:12.5px;line-height:1.5;color:var(--di-fg,#13263a);border-top:1px solid var(--di-line,#c9dce8);padding-top:6px;margin-top:2px}
 .ab-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 12px}
@@ -167,7 +167,7 @@
       const nd = Math.round((tEnd - this.t0) / DAY), every = Math.max(1, Math.ceil(nd / (narrow ? 4 : 8)));
       for (let k = 0; k <= nd; k += every) s += '<text x="' + f1(clamp(sx(this.t0 + k * DAY), pl + 12, W - 20)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + dstr(this.t0 + k * DAY) + '</text>';
       s += '<line x1="' + f1(sx(this.t0)) + '" y1="' + f1(sy(+d.total)) + '" x2="' + f1(sx(this.t1)) + '" y2="' + f1(sy(0)) + '" stroke="' + T.muted + '" stroke-width="1.5" stroke-dasharray="6 4"/>';
-      s += '<line x1="' + f1(sx(this.t1)) + '" y1="' + pt + '" x2="' + f1(sx(this.t1)) + '" y2="' + (H - pb) + '" stroke="#c2563a" stroke-width="1.2"/><text x="' + f1(sx(this.t1) - 4) + '" y="' + (pt + 10) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#c2563a">Due</text>';
+      s += '<line x1="' + f1(sx(this.t1)) + '" y1="' + pt + '" x2="' + f1(sx(this.t1)) + '" y2="' + (H - pb) + '" stroke="#e0303f" stroke-width="1.2"/><text x="' + f1(sx(this.t1) - 4) + '" y="' + (pt + 10) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#e0303f">Due</text>';
       const last = this.days[this.days.length - 1];
       if (fc.finish) s += '<line x1="' + f1(sx(last.t)) + '" y1="' + f1(sy(last.left)) + '" x2="' + f1(sx(fc.finish)) + '" y2="' + f1(sy(0)) + '" stroke="' + T.accent + '" stroke-width="2" stroke-dasharray="2 4"/><circle cx="' + f1(sx(fc.finish)) + '" cy="' + f1(sy(0)) + '" r="4" fill="' + T.accent + '"/>';
       s += '<path d="' + this.days.map((x, k) => (k ? 'L' : 'M') + f1(sx(x.t)) + ' ' + f1(sy(x.left))).join(' ') + '" fill="none" stroke="' + T.fg + '" stroke-width="2.5" stroke-linejoin="round"/>' + this.days.map(x => '<circle cx="' + f1(sx(x.t)) + '" cy="' + f1(sy(x.left)) + '" r="2.5" fill="' + T.fg + '"/>').join('');
@@ -211,19 +211,19 @@
       const sx = i => pl + (i / Math.max(1, n - 1)) * (W - pl - pr), sy = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
       let s = '<rect x="' + f1(pl) + '" y="' + f1(sy(this.ucl)) + '" width="' + f1(W - pl - pr) + '" height="' + f1(sy(this.lcl) - sy(this.ucl)) + '" fill="' + T.accent + '" opacity=".07"/>';
       s += ticks(lo, hi, 5).map(v => '<text x="' + (pl - 6) + '" y="' + f1(sy(v) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(fmt(v, { prefix: F.prefix, decimals: F.decimals })) + '</text>').join('');
-      [[this.ucl, 'High', '6 4'], [this.mean, 'Avg', ''], [this.lcl, 'Low', '6 4']].forEach(([v, l, da]) => { s += '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + (l === 'Avg' ? T.fg : '#c2563a') + '" stroke-width="1.2"' + (da ? ' stroke-dasharray="' + da + '"' : '') + '/><text x="' + (W - pr + 4) + '" y="' + f1(sy(v) + 4) + '" font-size="10.5" font-weight="700" fill="' + (l === 'Avg' ? T.fg : '#c2563a') + '">' + l + '</text>'; });
+      [[this.ucl, 'High', '6 4'], [this.mean, 'Avg', ''], [this.lcl, 'Low', '6 4']].forEach(([v, l, da]) => { s += '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + (l === 'Avg' ? T.fg : '#e0303f') + '" stroke-width="1.2"' + (da ? ' stroke-dasharray="' + da + '"' : '') + '/><text x="' + (W - pr + 4) + '" y="' + f1(sy(v) + 4) + '" font-size="10.5" font-weight="700" fill="' + (l === 'Avg' ? T.fg : '#e0303f') + '">' + l + '</text>'; });
       if (this.base < n) s += '<line x1="' + f1(sx(this.base - 0.5)) + '" y1="' + pt + '" x2="' + f1(sx(this.base - 0.5)) + '" y2="' + (H - pb) + '" stroke="' + T.muted + '" stroke-dasharray="2 3"/><text x="' + f1(sx(this.base - 0.5) - 4) + '" y="' + (pt + 10) + '" text-anchor="end" font-size="10" fill="' + T.muted + '">' + (narrow ? 'range from first ' : 'usual range set from the first ') + this.base + '</text>';
       s += '<path d="' + this.pts.map((p, i) => (i ? 'L' : 'M') + f1(sx(i)) + ' ' + f1(sy(p.value))).join(' ') + '" fill="none" stroke="' + T.muted + '" stroke-width="1.5"/>';
       const every = Math.ceil(n / (narrow ? 5 : 10));
       this.pts.forEach((p, i) => {
         const bad = this.flags[i].length > 0, on = this.sel === i;
-        s += '<g data-k="' + i + '" tabindex="' + (bad || i === 0 ? 0 : -1) + '" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.label + ': ' + fmt(p.value, F) + (bad ? '. Unusual: ' + this.flags[i].join('; ') : '')) + '"><circle cx="' + f1(sx(i)) + '" cy="' + f1(sy(p.value)) + '" r="' + (on ? 7 : bad ? 5.5 : 3.5) + '" fill="' + (bad ? '#c2563a' : T.fg) + '" stroke="' + T.surface + '" stroke-width="1.5"/><circle cx="' + f1(sx(i)) + '" cy="' + f1(sy(p.value)) + '" r="11" fill="transparent"/></g>';
+        s += '<g data-k="' + i + '" tabindex="' + (bad || i === 0 ? 0 : -1) + '" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.label + ': ' + fmt(p.value, F) + (bad ? '. Unusual: ' + this.flags[i].join('; ') : '')) + '"><circle cx="' + f1(sx(i)) + '" cy="' + f1(sy(p.value)) + '" r="' + (on ? 7 : bad ? 5.5 : 3.5) + '" fill="' + (bad ? '#e0303f' : T.fg) + '" stroke="' + T.surface + '" stroke-width="1.5"/><circle cx="' + f1(sx(i)) + '" cy="' + f1(sy(p.value)) + '" r="11" fill="transparent"/></g>';
         if (i % every === 0) s += '<text x="' + f1(clamp(sx(i), pl + 10, W - pr - 10)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(p.label) + '</text>';
       });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', n + ' readings with their usual range; unusual points are red and can be reached with Tab');
       this._keep(this.$svg, s);
-      this.$leg.innerHTML = '<span><i style="background:' + T.accent + ';opacity:.25"></i>Usual range (' + fmt(this.lcl, F) + ' to ' + fmt(this.ucl, F) + ')</span><span><i style="background:#c2563a;border-radius:50%"></i>Unusual</span>';
+      this.$leg.innerHTML = '<span><i style="background:' + T.accent + ';opacity:.25"></i>Usual range (' + fmt(this.lcl, F) + ' to ' + fmt(this.ucl, F) + ')</span><span><i style="background:#e0303f;border-radius:50%"></i>Unusual</span>';
       const odd = this.pts.filter((p, i) => this.flags[i].length);
       if (this.sel != null) { const p = this.pts[this.sel], f = this.flags[this.sel]; this.$note.innerHTML = '<b>' + esc(p.label) + '</b>: ' + fmt(p.value, F) + '. ' + (f.length ? '<b>Unusual</b>: ' + f.join('; ') + '. Worth finding out what changed.' : 'Within the usual ups and downs; no special cause needed.') + (p.note ? ' ' + esc(p.note) : ''); }
       else this.$note.innerHTML = 'Average <b>' + fmt(this.mean, F) + '</b>; readings normally fall between ' + fmt(this.lcl, F) + ' and ' + fmt(this.ucl, F) + '. ' + (odd.length ? '<b>' + odd.length + ' unusual</b>: ' + odd.map(p => esc(p.label)).join(', ') + '. Tap a red point for why.' : 'Nothing unusual: the ups and downs are normal variation.');

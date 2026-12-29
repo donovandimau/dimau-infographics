@@ -127,7 +127,7 @@ const PAGES = [
       const r = await p.evaluate(async () => {
         const wait = ms => new Promise(f => setTimeout(f, ms)), get = (e, n) => getComputedStyle(e).getPropertyValue(n).trim(), say = [], box = () => { const d = document.createElement('div'); d.style.width = '600px'; document.body.append(d); return d; };
         await new Promise(f => { const s = document.createElement('script'); s.src = '/v1/dimau-infographics.js'; s.onload = f; document.head.append(s); });
-        const D = DimauInfographics, a = box(), b = box(), c = box(), d = box(), mk = (e, o) => D.mount(e, Object.assign({ template: 'barchart', data: BARCHART_DATA }, o)), bar = e => { const x = [...e.querySelectorAll('rect')].map(q => getComputedStyle(q).fill); return x.includes('rgb(38, 168, 51)') ? 'teal' : x.includes('rgb(237, 28, 46)') ? 'soli' : x.includes('rgb(47, 127, 209)') ? 'blue' : x.slice(0, 3).join(); };
+        const D = DimauInfographics, a = box(), b = box(), c = box(), d = box(), mk = (e, o) => D.mount(e, Object.assign({ template: 'barchart', data: BARCHART_DATA }, o)), bar = e => { const x = [...e.querySelectorAll('rect')].map(q => getComputedStyle(q).fill); return x.includes('rgb(38, 168, 51)') ? 'teal' : x.includes('rgb(237, 28, 46)') ? 'soli' : x.includes('rgb(10, 140, 240)') ? 'blue' : x.slice(0, 3).join(); };
         const A = await mk(a); const plain = a.innerHTML; say.push(bar(a), !!window.DimauBrand);
         await D.brand('fiji-navigate'); await wait(100); say.push(bar(a), a.lastElementChild.textContent);
         await mk(b); await mk(c, { brand: 'soli-fiji' }); await mk(d, { brand: false }); say.push(bar(b), bar(c), bar(d), !!d.querySelector('.di-brand'));

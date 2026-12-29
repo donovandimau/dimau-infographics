@@ -67,16 +67,16 @@ test('mix() gives the same colour the browser would, and color-mix() where it is
   const pen = { v: '#000000', set fillStyle(c) { if (/^#[0-9a-f]{6}$|^rgba/.test(c)) this.v = c; else if (known[c]) this.v = known[c]; }, get fillStyle() { return this.v; } };
   const box = supports => vm.runInNewContext('(function(){' + copies[0] + 'return mix})()', { CSS: { supports: () => supports }, document: { createElement: () => ({ getContext: () => pen }) } });
   const old = box(false);
-  assert.equal(old('#0b6fa4', 25, '#ffffff'), 'rgba(194,219,232,1)');
-  assert.equal(old('#0b6fa4', 40, 'transparent'), 'rgba(11,111,164,0.4)');
+  assert.equal(old('#0a74d8', 25, '#ffffff'), 'rgba(194,220,245,1)');
+  assert.equal(old('#0a74d8', 40, 'transparent'), 'rgba(10,116,216,0.4)');
   assert.equal(old('rgb(10, 20, 30)', 50, 'white'), 'rgba(133,138,143,1)');
   assert.equal(old('rgba(200, 0, 0, 0.5)', 50, '#0000ff'), 'rgba(67,0,170,0.75)');
   assert.equal(old('transparent', 50, 'transparent'), 'rgba(0,0,0,0)');
-  assert.equal(old('oklch(0.5 0.1 20)', 25, '#ffffff'), old('#0b6fa4', 25, '#ffffff'), "a colour it cannot read gives the library's blue");
+  assert.equal(old('oklch(0.5 0.1 20)', 25, '#ffffff'), old('#0a74d8', 25, '#ffffff'), "a colour it cannot read gives the library's blue");
   assert.equal(old('#000000', 50, 'oklch(1 0 0)'), 'rgba(128,128,128,1)');
   known['hsl(0, 0%, 100%)'] = 'rgb(255, 255, 255)'; // some browsers give a solid colour back this way
   assert.equal(old('#000000', 50, 'hsl(0, 0%, 100%)'), 'rgba(128,128,128,1)');
-  assert.equal(box(true)('#0b6fa4', 25, '#ffffff'), 'color-mix(in srgb,#0b6fa4 25%,#ffffff)');
+  assert.equal(box(true)('#0a74d8', 25, '#ffffff'), 'color-mix(in srgb,#0a74d8 25%,#ffffff)');
 });
 
 test('the studio and the video page load the fill-ins first, under the address kept for offline use', () => {

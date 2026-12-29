@@ -17,7 +17,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -26,7 +26,7 @@
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   const fitText = (t, w, size) => { const max = Math.floor(w / (size * 0.56)); t = String(t); return max < 2 ? '' : t.length > max ? t.slice(0, max - 1) + '…' : t; };
 
@@ -54,7 +54,7 @@
   const STYLE = `
 .dr{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.dr) button{font:inherit;color:inherit}
-.dr :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.dr :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .dr svg{display:block;width:100%}
 .dr svg [data-k]{cursor:pointer}
 .dr svg [data-k]:focus{outline:none}
@@ -62,13 +62,13 @@
 .dr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .dr-bar input[type=search],.dr-bar input[type=text]{flex:1;min-width:150px;height:38px;border-radius:9px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:0 12px;font:inherit;font-size:14px;color:inherit}
 .dr-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.dr-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.dr-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .dr-btn:disabled{opacity:.45;cursor:default}
 .dr-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .dr-quotes{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .dr-quotes li{font-size:13.5px;line-height:1.5;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-radius:9px;padding:8px 10px}
 .dr-quotes li small{display:block;color:var(--di-muted,#4f6578);font-size:12px;margin-top:2px}
-.dr mark{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 22%,transparent);color:inherit;border-radius:3px;padding:0 2px;font-weight:700}
+.dr mark{background:color-mix(in srgb,var(--di-accent,#0a74d8) 22%,transparent);color:inherit;border-radius:3px;padding:0 2px;font-weight:700}
 .td-text{font-size:15px;line-height:1.75;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-radius:12px;padding:14px 16px}
 .td-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:640px){.td-cols{grid-template-columns:1fr}}
@@ -88,15 +88,15 @@
 .kl span{padding:6px 8px;border-bottom:1px solid var(--di-line,#c9dce8);white-space:nowrap;overflow:hidden}
 .kl .l{text-align:right;direction:rtl;text-overflow:ellipsis}
 .kl .l bdi{direction:ltr}
-.kl .k{font-weight:800;color:var(--di-accent,#0b6fa4)}
+.kl .k{font-weight:800;color:var(--di-accent,#0a74d8)}
 .kl .r{text-overflow:ellipsis}
-.kl button:hover span,.kl button:focus-visible span{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 8%,transparent)}
-.kl button[aria-pressed="true"] span{background:color-mix(in srgb,var(--di-accent,#0b6fa4) 16%,transparent)}
+.kl button:hover span,.kl button:focus-visible span{background:color-mix(in srgb,var(--di-accent,#0a74d8) 8%,transparent)}
+.kl button[aria-pressed="true"] span{background:color-mix(in srgb,var(--di-accent,#0a74d8) 16%,transparent)}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.dr mark{background:rgba(11,111,164,.22)}
-.kl button:hover span,.kl button:focus-visible span{background:rgba(11,111,164,.08)}
-.kl button[aria-pressed="true"] span{background:rgba(11,111,164,.16)}
+.dr mark{background:rgba(10,116,216,.22)}
+.kl button:hover span,.kl button:focus-visible span{background:rgba(10,116,216,.08)}
+.kl button[aria-pressed="true"] span{background:rgba(10,116,216,.16)}
 }
 `;
   function injectStyle() {
@@ -347,7 +347,7 @@
     }
     render() {
       const T = themeOf(this.el), W = Math.max(280, this.$svg.clientWidth || 640), H = 56, r = this._r = readStats(this.$box.value), x = v => 8 + (v / 100) * (W - 16);
-      const cols = ['#c2563a', '#d9822b', '#b8862f', '#4a9c3b', '#1fa38a', '#2f7fd1', '#2f7fd1'];
+      const cols = ['#e0303f', '#f25c1f', '#d57e00', '#22a83a', '#00a59a', '#0a8cf0', '#0a8cf0'];
       let s = '', prev = 0; [30, 50, 60, 70, 80, 90, 100].forEach((b, k) => { s += '<rect x="' + f1(x(prev)) + '" y="14" width="' + f1(x(b) - x(prev) - 1) + '" height="14" fill="' + cols[k] + '" opacity=".75"/>'; prev = b; });
       s += '<text x="8" y="10" font-size="10.5" fill="' + T.muted + '">Harder</text><text x="' + (W - 8) + '" y="10" text-anchor="end" font-size="10.5" fill="' + T.muted + '">Easier</text>';
       s += '<path d="M' + f1(x(r.ease)) + ' 30 l-7 12 h14Z" fill="' + T.fg + '"/><text x="' + f1(clamp(x(r.ease), 30, W - 30)) + '" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + T.fg + '">' + Math.round(r.ease) + ' · ' + esc(r.band[1]) + '</text>';

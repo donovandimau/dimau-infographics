@@ -17,8 +17,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PALETTE = ['#2f7fd1', '#d9822b', '#1fa38a', '#cf4b6a', '#8a5cd6', '#4a9c3b', '#b8862f', '#3b8fa8'];
-  const KIND = { deduction: '#8a97a6', bill: '#d9822b', saving: '#1fa38a', spend: '#2f7fd1', needs: '#d9822b', wants: '#2f7fd1', savings: '#1fa38a' };
+  const PALETTE = ['#0a8cf0', '#f25c1f', '#00a59a', '#ec2f92', '#8b5cf6', '#22a83a', '#d57e00', '#009fc2'];
+  const KIND = { deduction: '#8a97a6', bill: '#f25c1f', saving: '#00a59a', spend: '#0a8cf0', needs: '#f25c1f', wants: '#0a8cf0', savings: '#00a59a' };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = n => Math.round(n * 10) / 10;
@@ -29,7 +29,7 @@
   const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
-    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
+    return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0a74d8'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
   const fitText = (t, w, size) => { const max = Math.floor(w / (size * 0.56)); t = String(t); return max < 2 ? '' : t.length > max ? t.slice(0, max - 1) + '…' : t; };
   function niceStep(span, n) { const raw = span / (n || 5), p = Math.pow(10, Math.floor(Math.log10(raw || 1))), k = raw / p; return (k < 1.5 ? 1 : k < 3 ? 2 : k < 7 ? 5 : 10) * p; }
@@ -38,33 +38,33 @@
   const STYLE = `
 .df{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
 :where(.df) button{font:inherit;color:inherit}
-.df :focus-visible{outline:2px solid var(--di-accent,#0b6fa4);outline-offset:2px}
+.df :focus-visible{outline:2px solid var(--di-accent,#0a74d8);outline-offset:2px}
 .df svg{display:block;width:100%}
 .df svg [data-k]{cursor:pointer}
 .df svg [data-k]:focus{outline:none}
 .df svg [data-k]:focus-visible>*:first-child{stroke:var(--di-fg,#13263a);stroke-width:2.5}
 .df-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .df-btn{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
-.df-btn[aria-pressed="true"]{background:var(--di-accent,#0b6fa4);border-color:var(--di-accent,#0b6fa4);color:var(--di-surface,#fff)}
+.df-btn[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 .df-note{font-size:14px;line-height:1.55;margin:10px 0 0;min-height:1.5em}
 .df-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--di-muted,#4f6578)}
 .df-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .df-range{display:grid;gap:4px;margin:0 0 10px;font-size:13.5px;font-weight:700}
-.df-range input{width:100%;accent-color:var(--di-accent,#0b6fa4);height:26px;margin:0}
+.df-range input{width:100%;accent-color:var(--di-accent,#0a74d8);height:26px;margin:0}
 .df-field{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
 .df-field input{width:110px;height:36px;border-radius:9px;border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);padding:0 10px;font:inherit;font-size:14px;color:inherit}
 .df-rows{display:grid;gap:6px;margin:0 0 12px}
 .df-rows label{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:13.5px;background:var(--di-surface,#fff);border:1px solid var(--di-line,#c9dce8);border-radius:9px;padding:6px 10px}
 .df-rows label i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .df-rows input[type=number]{width:96px;height:32px;border-radius:7px;border:1px solid var(--di-line,#c9dce8);background:var(--di-bg,#eef7fb);padding:0 8px;font:inherit;font-size:14px;color:inherit;text-align:right}
-.df-rows input[type=checkbox]{width:18px;height:18px;accent-color:var(--di-accent,#0b6fa4)}
+.df-rows input[type=checkbox]{width:18px;height:18px;accent-color:var(--di-accent,#0a74d8)}
 .df-rows small{color:var(--di-muted,#4f6578);font-family:var(--di-mono,ui-monospace,monospace)}
 .df-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
 .df-card{border:1px solid var(--di-line,#c9dce8);background:var(--di-surface,#fff);border-radius:12px;padding:10px 12px}
-.df-card.best{border-color:#1f8a5b;box-shadow:0 0 0 2px #1f8a5b inset}
+.df-card.best{border-color:#078a4a;box-shadow:0 0 0 2px #078a4a inset}
 .df-card b{display:block;font-size:22px}
 .df-card span{font-size:12.5px;color:var(--di-muted,#4f6578);line-height:1.5}
-.df-warn{color:#c2563a;font-weight:800}
+.df-warn{color:#e0303f;font-weight:800}
 `;
   function injectStyle() {
     if (document.getElementById('df-style')) return;
@@ -112,7 +112,7 @@
       let s = '', x = x0;
       segs.forEach(sg => { const sw = (sg.v / Math.max(gross, used)) * w, on = this.sel === sg.id; s += '<g data-k="' + esc(sg.id) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(sg.label + ': ' + this._m(sg.v) + ', ' + pct(sg.v / gross)) + '"' + (this.sel && !on ? ' opacity=".4"' : '') + '><rect x="' + f1(x) + '" y="22" width="' + f1(Math.max(0, sw - 1.5)) + '" height="' + bh + '" rx="4" fill="' + (sg.id === 'left' ? T.accent : KIND[sg.kind || 'bill']) + '" opacity="' + (sg.id === 'left' ? 0.85 : 0.8) + '"/>' + (sw > 54 ? '<text x="' + f1(x + 6) + '" y="' + (22 + bh / 2 + 4) + '" font-size="11" font-weight="700" fill="#fff" pointer-events="none">' + esc(fitText(sg.label, sw - 10, 11)) + '</text>' : '') + '</g>'; x += sw; });
       s += '<text x="' + x0 + '" y="14" font-size="11.5" font-weight="700" fill="' + T.muted + '">Pay before anything comes off: ' + esc(this._m(gross)) + ' a ' + this.per + '</text>';
-      if (left < 0) s += '<text x="' + x0 + '" y="' + (22 + bh + 18) + '" font-size="12" font-weight="800" fill="#c2563a">Short by ' + esc(this._m(-left)) + ' a ' + this.per + '</text>';
+      if (left < 0) s += '<text x="' + x0 + '" y="' + (22 + bh + 18) + '" font-size="12" font-weight="800" fill="#e0303f">Short by ' + esc(this._m(-left)) + ' a ' + this.per + '</text>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Where ' + this._m(gross) + ' a ' + this.per + ' goes');
       this._keep(this.$svg, s);
@@ -141,7 +141,7 @@
     render() {
       const T = themeOf(this.el), s = this._shares(), inc = this.income || 1, spent = s.needs + s.wants + s.savings, W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, rowH = 44, pl = narrow ? 70 : 90, pr = 70, H = 3 * rowH + 24, mx = Math.max(100, ...['needs', 'wants', 'savings'].map(k => (s[k] / inc) * 100), ...Object.values(this.plan)), sx = v => pl + (v / mx) * (W - pl - pr);
       let g = '';
-      ['needs', 'wants', 'savings'].forEach((k, r) => { const y = 6 + r * rowH, act = (s[k] / inc) * 100, tgt = this.plan[k], over = k === 'savings' ? act < tgt : act > tgt; g += '<text x="' + (pl - 8) + '" y="' + (y + 20) + '" text-anchor="end" font-size="13" font-weight="800" fill="' + T.fg + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</text><rect x="' + pl + '" y="' + (y + 6) + '" width="' + f1(Math.max(2, sx(act) - pl)) + '" height="22" rx="4" fill="' + KIND[k] + '"/><line x1="' + f1(sx(tgt)) + '" y1="' + y + '" x2="' + f1(sx(tgt)) + '" y2="' + (y + 34) + '" stroke="' + T.fg + '" stroke-width="2.5"/><text x="' + f1(sx(act) + 6) + '" y="' + (y + 21) + '" font-size="11.5" font-weight="700" fill="' + (over ? '#c2563a' : T.fg) + '" font-family="' + esc(T.mono) + '">' + Math.round(act) + '%</text>'; });
+      ['needs', 'wants', 'savings'].forEach((k, r) => { const y = 6 + r * rowH, act = (s[k] / inc) * 100, tgt = this.plan[k], over = k === 'savings' ? act < tgt : act > tgt; g += '<text x="' + (pl - 8) + '" y="' + (y + 20) + '" text-anchor="end" font-size="13" font-weight="800" fill="' + T.fg + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</text><rect x="' + pl + '" y="' + (y + 6) + '" width="' + f1(Math.max(2, sx(act) - pl)) + '" height="22" rx="4" fill="' + KIND[k] + '"/><line x1="' + f1(sx(tgt)) + '" y1="' + y + '" x2="' + f1(sx(tgt)) + '" y2="' + (y + 34) + '" stroke="' + T.fg + '" stroke-width="2.5"/><text x="' + f1(sx(act) + 6) + '" y="' + (y + 21) + '" font-size="11.5" font-weight="700" fill="' + (over ? '#e0303f' : T.fg) + '" font-family="' + esc(T.mono) + '">' + Math.round(act) + '%</text>'; });
       g += '<text x="' + pl + '" y="' + (H - 4) + '" font-size="10.5" fill="' + T.muted + '">Upright line: the plan (' + this.plan.needs + ' / ' + this.plan.wants + ' / ' + this.plan.savings + ')</text>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Needs ' + Math.round(s.needs / inc * 100) + '%, wants ' + Math.round(s.wants / inc * 100) + '%, savings ' + Math.round(s.savings / inc * 100) + '% of income, against a plan of ' + this.plan.needs + ', ' + this.plan.wants + ' and ' + this.plan.savings);
@@ -218,7 +218,7 @@
     render() {
       const T = themeOf(this.el), d = this.data, ideal = this.send * d.mid, list = this.pr.slice().sort((x, y) => this._got(y) - this._got(x)), best = list[0], W = Math.max(280, this.$svg.clientWidth || 640), narrow = W < 520, rowH = narrow ? 52 : 40, pl = narrow ? 8 : 130, pr = 96, H = list.length * rowH + 6, sx = v => pl + (v / Math.max(ideal, 1)) * (W - pl - pr), cur = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + d.to;
       let g = '<line x1="' + f1(sx(ideal)) + '" y1="0" x2="' + f1(sx(ideal)) + '" y2="' + H + '" stroke="' + T.fg + '" stroke-dasharray="3 3"/>';
-      list.forEach((p, k) => { const y = 3 + k * rowH, top = narrow ? y + 20 : y + 7, got = this._got(p), on = this.sel === p.id, cost = 1 - got / (ideal || 1); g += '<g data-k="' + esc(p.id) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.label + ': ' + cur(got) + ' arrives, ' + pct(cost, 1) + ' lost to fees and rate') + '"' + (this.sel && !on ? ' opacity=".45"' : '') + '><rect x="' + pl + '" y="' + top + '" width="' + f1(Math.max(2, sx(got) - pl)) + '" height="' + (rowH - (narrow ? 26 : 14)) + '" rx="4" fill="' + (p === best ? '#1f8a5b' : T.accent) + '" opacity=".8"/><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' + (narrow ? '<text x="' + pl + '" y="' + (y + 14) + '" font-size="12.5" font-weight="800" fill="' + T.fg + '">' + esc(p.label) + (p === best ? ' ★' : '') + '</text>' : '<text x="' + (pl - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="' + T.fg + '">' + esc(fitText(p.label, pl - 26, 12.5)) + (p === best ? ' ★' : '') + '</text>') + '<text x="' + (W - 4) + '" y="' + f1(top + (rowH - (narrow ? 26 : 14)) / 2 + 4) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="' + T.fg + '" font-family="' + esc(T.mono) + '">' + esc(Math.round(got).toLocaleString()) + ' ' + esc(d.to) + '</text></g>'; });
+      list.forEach((p, k) => { const y = 3 + k * rowH, top = narrow ? y + 20 : y + 7, got = this._got(p), on = this.sel === p.id, cost = 1 - got / (ideal || 1); g += '<g data-k="' + esc(p.id) + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="' + esc(p.label + ': ' + cur(got) + ' arrives, ' + pct(cost, 1) + ' lost to fees and rate') + '"' + (this.sel && !on ? ' opacity=".45"' : '') + '><rect x="' + pl + '" y="' + top + '" width="' + f1(Math.max(2, sx(got) - pl)) + '" height="' + (rowH - (narrow ? 26 : 14)) + '" rx="4" fill="' + (p === best ? '#078a4a' : T.accent) + '" opacity=".8"/><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' + (narrow ? '<text x="' + pl + '" y="' + (y + 14) + '" font-size="12.5" font-weight="800" fill="' + T.fg + '">' + esc(p.label) + (p === best ? ' ★' : '') + '</text>' : '<text x="' + (pl - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="' + T.fg + '">' + esc(fitText(p.label, pl - 26, 12.5)) + (p === best ? ' ★' : '') + '</text>') + '<text x="' + (W - 4) + '" y="' + f1(top + (rowH - (narrow ? 26 : 14)) / 2 + 4) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="' + T.fg + '" font-family="' + esc(T.mono) + '">' + esc(Math.round(got).toLocaleString()) + ' ' + esc(d.to) + '</text></g>'; });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Amount that arrives with each provider; the dashed line is the amount at the mid-market rate with no fee');
       this._keep(this.$svg, g);
@@ -236,7 +236,7 @@
       super(el, data, opts, {});
       this.ev = data.events.map((e, i) => Object.assign({ i, on: true }, e, { amount: +e.amount, day: +e.day })); this.at = null;
       const [y, m] = data.month.split('-').map(Number); this.y = y; this.m = m - 1; this.days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-      el.innerHTML = '<div class="df-rows">' + this.ev.slice().sort((a, b) => a.day - b.day).map(e => '<label><span><input type="checkbox" checked data-e="' + e.i + '"> ' + esc(e.label) + ' <small>day ' + e.day + '</small></span><small style="color:' + (e.amount >= 0 ? '#1f8a5b' : '#c2563a') + '">' + (e.amount >= 0 ? '+' : '−') + esc(money(Math.abs(e.amount), this.P)) + '</small><span></span></label>').join('') + '</div><svg role="slider" tabindex="0" aria-valuemin="1"></svg><p class="df-note" aria-live="polite"></p>';
+      el.innerHTML = '<div class="df-rows">' + this.ev.slice().sort((a, b) => a.day - b.day).map(e => '<label><span><input type="checkbox" checked data-e="' + e.i + '"> ' + esc(e.label) + ' <small>day ' + e.day + '</small></span><small style="color:' + (e.amount >= 0 ? '#078a4a' : '#e0303f') + '">' + (e.amount >= 0 ? '+' : '−') + esc(money(Math.abs(e.amount), this.P)) + '</small><span></span></label>').join('') + '</div><svg role="slider" tabindex="0" aria-valuemin="1"></svg><p class="df-note" aria-live="polite"></p>';
       this.$svg = el.querySelector('svg'); this.$note = el.querySelector('.df-note');
       el.addEventListener('change', e => { const c = e.target.closest('[data-e]'); if (!c) return; this.ev[+c.dataset.e].on = c.checked; this.render(); this._emit('change', { lowest: this._low }); });
       const at = e => { const r = this.$svg.getBoundingClientRect(), x = (e.clientX - r.left) * (this._W / r.width); this.set(Math.round((x - this._pl) / this._dx) + 1); };
@@ -251,12 +251,12 @@
       this._bal = bal; const lo = Math.min(0, ...bal), hi = Math.max(...bal, +this.data.start) * 1.08, low = Math.min(...bal), lowDay = bal.indexOf(low) + 1; this._low = low;
       const W = Math.max(280, this.$svg.clientWidth || 640), H = 240, pl = 58, pr = 10, pt = 12, pb = 24, sx = d => pl + ((d - 1) / (this.days - 1)) * (W - pl - pr), sy = v => pt + (1 - (v - lo) / (hi - lo || 1)) * (H - pt - pb);
       this._W = W; this._pl = pl; this._dx = (W - pl - pr) / (this.days - 1);
-      let g = ticks(lo, hi, 4).map(v => '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + (v === 0 ? '#c2563a' : T.line) + '"' + (v === 0 ? ' stroke-width="1.5"' : '') + '/><text x="' + (pl - 6) + '" y="' + f1(sy(v) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(money(v, this.P)) + '</text>').join('');
+      let g = ticks(lo, hi, 4).map(v => '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + (v === 0 ? '#e0303f' : T.line) + '"' + (v === 0 ? ' stroke-width="1.5"' : '') + '/><text x="' + (pl - 6) + '" y="' + f1(sy(v) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(money(v, this.P)) + '</text>').join('');
       g += '<path d="' + bal.map((v, i) => (i ? 'H' + f1(sx(i + 1)) + ' V' + f1(sy(v)) : 'M' + f1(sx(1)) + ' ' + f1(sy(v)))).join(' ') + '" fill="none" stroke="' + T.accent + '" stroke-width="2.5"/>';
-      if (low < 0) g += '<rect x="' + pl + '" y="' + f1(sy(0)) + '" width="' + (W - pl - pr) + '" height="' + f1(sy(lo) - sy(0)) + '" fill="#c2563a" opacity=".08"/>';
-      on.forEach(e => { g += '<circle cx="' + f1(sx(e.day)) + '" cy="' + f1(sy(bal[e.day - 1])) + '" r="3.5" fill="' + (e.amount >= 0 ? '#1f8a5b' : '#c2563a') + '"/>'; });
+      if (low < 0) g += '<rect x="' + pl + '" y="' + f1(sy(0)) + '" width="' + (W - pl - pr) + '" height="' + f1(sy(lo) - sy(0)) + '" fill="#e0303f" opacity=".08"/>';
+      on.forEach(e => { g += '<circle cx="' + f1(sx(e.day)) + '" cy="' + f1(sy(bal[e.day - 1])) + '" r="3.5" fill="' + (e.amount >= 0 ? '#078a4a' : '#e0303f') + '"/>'; });
       for (let d = 1; d <= this.days; d += 7) g += '<text x="' + f1(sx(d)) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + d + ' ' + MON[this.m] + '</text>';
-      g += '<circle cx="' + f1(sx(lowDay)) + '" cy="' + f1(sy(low)) + '" r="6" fill="none" stroke="' + (low < 0 ? '#c2563a' : T.fg) + '" stroke-width="2"/>';
+      g += '<circle cx="' + f1(sx(lowDay)) + '" cy="' + f1(sy(low)) + '" r="6" fill="none" stroke="' + (low < 0 ? '#e0303f' : T.fg) + '" stroke-width="2"/>';
       if (this.at) g += '<line x1="' + f1(sx(this.at)) + '" y1="' + pt + '" x2="' + f1(sx(this.at)) + '" y2="' + (H - pb) + '" stroke="' + T.fg + '"/>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Balance each day of ' + MON[this.m] + '. Use the arrow keys to move day by day.'); this.$svg.setAttribute('aria-valuemax', String(this.days));
@@ -287,9 +287,9 @@
       const W = Math.max(280, this.$svg.clientWidth || 640), H = 200, pl = 56, pr = 10, pt = 10, pb = 24, hi = need * 1.05, sx = y => pl + (y / n) * (W - pl - pr), sy = v => pt + (1 - v / hi) * (H - pt - pb);
       let g = ticks(0, hi, 4).map(v => '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + T.line + '"/><text x="' + (pl - 6) + '" y="' + f1(sy(v) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(this._m(v)) + '</text>').join('');
       const pts = k => Array.from({ length: n + 1 }, (_, y) => f1(sx(y)) + ' ' + f1(sy(k(y)))).join(' L');
-      g += '<path d="M' + pts(y => A * Math.pow(1 + r, y)) + '" fill="none" stroke="#c2563a" stroke-width="2.5"/><path d="M' + pts(y => A / Math.pow(1 + r, y)) + '" fill="none" stroke="' + T.accent + '" stroke-width="2.5"/><line x1="' + pl + '" y1="' + f1(sy(A)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(A)) + '" stroke="' + T.fg + '" stroke-dasharray="4 3"/>';
+      g += '<path d="M' + pts(y => A * Math.pow(1 + r, y)) + '" fill="none" stroke="#e0303f" stroke-width="2.5"/><path d="M' + pts(y => A / Math.pow(1 + r, y)) + '" fill="none" stroke="' + T.accent + '" stroke-width="2.5"/><line x1="' + pl + '" y1="' + f1(sy(A)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(A)) + '" stroke="' + T.fg + '" stroke-dasharray="4 3"/>';
       const every = Math.max(1, Math.ceil(n / 8)); for (let y = 0; y <= n; y += every) g += '<text x="' + f1(sx(y)) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + y + '</text>';
-      g += '<text x="' + (W - pr - 4) + '" y="' + f1(sy(need) + 14) + '" text-anchor="end" font-size="11" font-weight="700" fill="#c2563a">needed to keep up</text><text x="' + (W - pr - 4) + '" y="' + f1(sy(worth) - 6) + '" text-anchor="end" font-size="11" font-weight="700" fill="' + T.accent + '">what it buys</text>';
+      g += '<text x="' + (W - pr - 4) + '" y="' + f1(sy(need) + 14) + '" text-anchor="end" font-size="11" font-weight="700" fill="#e0303f">needed to keep up</text><text x="' + (W - pr - 4) + '" y="' + f1(sy(worth) - 6) + '" text-anchor="end" font-size="11" font-weight="700" fill="' + T.accent + '">what it buys</text>';
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Over ' + n + ' years at ' + this.rate + '%: ' + this._m(A) + ' buys what ' + this._m(worth) + ' buys today; ' + this._m(need) + ' is needed to keep up');
       this.$svg.innerHTML = g;

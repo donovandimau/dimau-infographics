@@ -1,4 +1,12 @@
-## 29 December 2026 - Claude - Ready-made charts, a library of tested examples (for Donovan to see, not live)
+## 29 December 2026 - Claude - Bright colours in every chart (loader 1.32.0)
+
+- Donovan, 29 December: the colours were boring, dark and off-putting. Every dull colour the charts choose for themselves was swapped for a bright one of the same meaning, one for one: blue `#0a8cf0`, orange `#f25c1f`, teal `#00a59a`, pink `#ec2f92`, violet `#8b5cf6`, green `#22a83a`, amber `#d57e00`, bad `#e0303f`, good `#078a4a`, accent `#0a74d8`. All are at least 3 to 1 on white. The apps that use the library get them too.
+- All chart pictures in `public/previews/` redrawn (`?v=3`). Subject tiles on the front page are coloured, with the light pictures; on a dark device they stay as they were.
+- Settleup: long amounts are no longer cut off on phones.
+- Not changed: Lanternfield, the four signal cards, Motion's colour ranges, the navy panels on the front page.
+- Not tried: a real phone, Safari, Firefox. To undo: revert the pull request.
+
+## 29 December 2026 - Claude - Ready-made charts, a library of tested examples (approved by Donovan 29 December, live with #142)
 
 - **New page `/examples/`:** 24 examples, three for each flagship app, in that app's colours. Type your own numbers and the chart and its words change. Copy the words, or copy the code. Search, filter by app, link to one (`/examples/#loan-cost`).
 - Written by `scripts/build-examples.mjs` into `public/examples/examples.json`. The figures are made up unless marked real.
