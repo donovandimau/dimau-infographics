@@ -25,6 +25,8 @@
   const money = (n, p, dec) => (n < 0 ? '−' : '') + (p == null ? '$' : p) + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: dec == null ? 0 : dec, maximumFractionDigits: dec == null ? 0 : dec });
   const pct = (n, d) => (n * 100).toFixed(d || 0) + '%';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
+  const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
   function themeOf(el) {
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), mono: v('--di-mono', 'ui-monospace, monospace') };
@@ -187,11 +189,11 @@
       const W = Math.max(280, this.$svg.clientWidth || 640), H = 200, pl = 56, pr = 10, pt = 10, pb = 24, n = Math.max(a.series.length, s.series.length), hi = Math.max(...a.series, ...s.series), sx = i => pl + (i / Math.max(1, n - 1)) * (W - pl - pr), sy = v => pt + (1 - v / hi) * (H - pt - pb);
       let g = ticks(0, hi, 4).map(v => '<line x1="' + pl + '" y1="' + f1(sy(v)) + '" x2="' + (W - pr) + '" y2="' + f1(sy(v)) + '" stroke="' + T.line + '"/><text x="' + (pl - 6) + '" y="' + f1(sy(v) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(this._m(v)) + '</text>').join('');
       for (let m = 0; m < n; m += 12) g += '<text x="' + f1(sx(m)) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + (m / 12) + ' yr</text>';
-      [[s, PALETTE[1]], [a, PALETTE[2]]].forEach(([r, c]) => { g += '<path d="' + r.series.map((v, i) => (i ? 'L' : 'M') + f1(sx(i)) + ' ' + f1(sy(v))).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="2.5"/>'; });
+      [[s, (kitColour(this.el, 1) || PALETTE[1])], [a, (kitColour(this.el, 2) || PALETTE[2])]].forEach(([r, c]) => { g += '<path d="' + r.series.map((v, i) => (i ? 'L' : 'M') + f1(sx(i)) + ' ' + f1(sy(v))).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="2.5"/>'; });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); this.$svg.style.height = H + 'px';
       this.$svg.setAttribute('aria-label', 'Total owed month by month under both plans');
       this.$svg.innerHTML = g;
-      this.$leg.innerHTML = '<span><i style="background:' + PALETTE[1] + '"></i>Smallest first</span><span><i style="background:' + PALETTE[2] + '"></i>Highest interest first</span>';
+      this.$leg.innerHTML = '<span><i style="background:' + (kitColour(this.el, 1) || PALETTE[1]) + '"></i>Smallest first</span><span><i style="background:' + (kitColour(this.el, 2) || PALETTE[2]) + '"></i>Highest interest first</span>';
       const tot = this.debts.reduce((x, d) => x + +d.balance, 0), mins = this.debts.reduce((x, d) => x + +d.min, 0), diff = Math.abs(a.interest - s.interest);
       this.$note.innerHTML = (a.stuck || s.stuck) ? '<span class="df-warn">At this payment the debts never clear: the interest is more than you pay.</span> Add a little extra.' : 'Paying ' + this._m(mins + this.extra) + ' a month on ' + this._m(tot) + ' of debt. Highest interest first saves <b>' + this._m(diff) + '</b> in interest' + (a.months !== s.months ? ' and is ' + (a.months < s.months ? 'faster' : 'slower') + ' by ' + Math.abs(a.months - s.months) + ' month' + (Math.abs(a.months - s.months) === 1 ? '' : 's') : '') + '; smallest first clears the first debt sooner (month ' + s.paidAt[s.order[0]] + '), which helps some people keep going. Not financial advice.';
     }

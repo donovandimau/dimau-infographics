@@ -203,7 +203,7 @@ const read = key => { try { return JSON.parse(localStorage.getItem('dimau-infogr
 const write = (key, v) => { try { v == null ? localStorage.removeItem('dimau-infographics:' + key) : localStorage.setItem('dimau-infographics:' + key, JSON.stringify(v)); } catch (_) {} };
 
 const DimauInfographic = forwardRef(function DimauInfographic(
-  { template, data, options, persistKey, className, style, ...rest },
+  { template, data, options, persistKey, brand, logo, className, style, ...rest },
   ref
 ) {
   const host = useRef(null);
@@ -240,6 +240,15 @@ const DimauInfographic = forwardRef(function DimauInfographic(
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [template, data]);
+
+  // the app's logo, colours and fonts: a kit's name or the app's own kit (see brand.js)
+  useEffect(() => {
+    let cancelled = false; const el = host.current;
+    if (!brand || !el) return undefined;
+    import('../brand.js').then(() => { if (cancelled) return; const B = globalThis.DimauBrand; B.apply(el, brand, { logo }); B.redraw(); }).catch(e => console.warn(e.message));
+    return () => { cancelled = true; if (globalThis.DimauBrand) globalThis.DimauBrand.clear(el); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typeof brand === 'string' ? brand : JSON.stringify(brand), logo]);
 
   useImperativeHandle(ref, () => ({
     /** The live template instance (Lanternfield, Tidepool, Strata or Riverline), or null while loading. */

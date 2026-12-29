@@ -1,4 +1,4 @@
-/* Real data: what kind of sample each template in this library ships with (catalog.json, v1.30.0). */
+/* Real data: what kind of sample each template in this library ships with (catalog.json, v1.31.0). */
 window.WAFFLE_DATA = {
  "unit": "templates",
  "items": [

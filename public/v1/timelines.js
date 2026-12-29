@@ -72,7 +72,7 @@
 
   /* ---------- the shared data model ---------- */
   function normalise(data) {
-    const cats = (data.categories || data.lanes || [{ id: 'all', label: 'Events' }]).map((c, i) => Object.assign({}, c, { i, color: c.color || PALETTE[i % PALETTE.length] }));
+    const cats = (data.categories || data.lanes || [{ id: 'all', label: 'Events' }]).map((c, i) => Object.assign({}, c, { i, own: !!c.color, color: c.color || PALETTE[i % PALETTE.length] }));
     const byCat = new Map(cats.map(c => [c.id, c]));
     const events = (data.events || []).map((e, i) => {
       // undated steps (a process rather than a history) keep their order
@@ -96,7 +96,13 @@
       display: v('--di-display', v('--di-font', 'system-ui, sans-serif')), mono: v('--di-mono', 'ui-monospace, monospace')
     };
   }
-  const catColor = (el, c) => (getComputedStyle(el).getPropertyValue('--di-c-' + c.id) || '').trim() || c.color;
+  /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
+  const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
+  /** Lettering that crosses a coloured part gets a pale edge when the colours come from a brand, which may be very dark. */
+  const kitEdge = (el, T) => kitColour(el, 0) ? ' paint-order="stroke" stroke="' + T.surface + '" stroke-width="3" stroke-linejoin="round"' : '';
+  /** The same colour as a style value, so buttons and dots change with the page. */
+  const catVar = c => 'var(--di-c-' + CSS.escape(c.id) + ',' + (c.own ? c.color : 'var(--di-s' + (c.i + 1) + ',' + c.color + ')') + ')';
+  const catColor = (el, c) => (getComputedStyle(el).getPropertyValue('--di-c-' + c.id) || '').trim() || (c.own ? '' : kitColour(el, c.i)) || c.color;
 
   const STYLE = `
 .tl{font-family:var(--di-font,system-ui,sans-serif);color:var(--di-fg,#13263a);position:relative}
@@ -235,7 +241,7 @@
     _resize() {}
     chips(container) {
       if (this.d.cats.length < 2) { container.innerHTML = ''; return; }
-      container.innerHTML = this.d.cats.map(c => '<button type="button" class="tl-chip" data-cat="' + esc(c.id) + '" aria-pressed="' + !this.hidden.has(c.id) + '" style="--c:' + esc(catColor(this.el, c)) + '"><i></i>' + esc(c.label) + '</button>').join('');
+      container.innerHTML = this.d.cats.map(c => '<button type="button" class="tl-chip" data-cat="' + esc(c.id) + '" aria-pressed="' + !this.hidden.has(c.id) + '" style="--c:' + esc(catVar(c)) + '"><i></i>' + esc(c.label) + '</button>').join('');
       container.querySelectorAll('.tl-chip').forEach(b => b.onclick = () => {
         const id = b.dataset.cat;
         if (this.hidden.has(id)) this.hidden.delete(id);
@@ -284,7 +290,7 @@
         const ms = e.milestone || e.w >= 3;
         li.className = 'sb-item' + (i % 2 ? ' r' : '') + (ms ? ' ms' : '');
         li.dataset.id = e.id;
-        li.style.setProperty('--c', catColor(this.el, e.cat));
+        li.style.setProperty('--c', catVar(e.cat));
         li.innerHTML = '<div class="sb-dot" aria-hidden="true"></div><article class="sb-card" tabindex="0" aria-label="' + esc(e.whenText + ': ' + e.title) + '">' +
           (e.whenText ? '<b class="sb-year">' + esc(e.whenText) + '</b>' : '') +
           ((e.spanText || this.d.cats.length > 1) ? '<div class="sb-meta">' + (e.spanText ? '<span class="sb-era">' + esc(e.spanText) + '</span>' : '') + (this.d.cats.length > 1 ? '<span>' + esc(e.cat.label) + '</span>' : '') + '</div>' : '') +
@@ -328,7 +334,7 @@
         let lane = lanes.findIndex(end => end < top); if (lane < 0) { lane = lanes.length; lanes.push(0); } lanes[lane] = bottom;
         const b = document.createElement('div');
         b.className = 'sb-bar'; b.title = e.title + (e.spanText ? ' · ' + e.spanText : '');
-        b.style.cssText = '--c:' + catColor(this.el, e.cat) + ';top:' + top + 'px;height:' + Math.max(20, bottom - top) + 'px;left:' + (this.el.classList.contains('narrow') ? 6 + lane * 9 : 9 + lane * 9) + 'px';
+        b.style.cssText = '--c:' + catVar(e.cat) + ';top:' + top + 'px;height:' + Math.max(20, bottom - top) + 'px;left:' + (this.el.classList.contains('narrow') ? 6 + lane * 9 : 9 + lane * 9) + 'px';
         this.$bars.appendChild(b);
       });
     }
@@ -634,7 +640,7 @@
             '<rect x="' + f1(bx) + '" y="' + (cy - 10) + '" width="' + f1(bw) + '" height="20" rx="6" fill="' + col + '" opacity=".28"/>' +
             '<rect x="' + f1(bx) + '" y="' + (cy - 10) + '" width="' + f1(Math.max(prog ? 6 : 0, bw * prog)) + '" height="20" rx="6" fill="' + col + '"/>' +
             (e.status === 'risk' ? '<rect x="' + f1(bx) + '" y="' + (cy - 10) + '" width="' + f1(bw) + '" height="20" rx="6" fill="none" stroke="' + T.accent + '" stroke-width="2" stroke-dasharray="4 3"/>' : '') +
-            (bw > 70 ? '<text x="' + f1(bx + 8) + '" y="' + (cy + 4) + '" font-size="11.5" font-weight="700" fill="' + T.fg + '">' + esc(span(e.t0, e.t1, 'd')) + '</text>' : '') + '</g>';
+            (bw > 70 ? '<text x="' + f1(bx + 8) + '" y="' + (cy + 4) + '" font-size="11.5" font-weight="700"' + kitEdge(this.el, T) + ' fill="' + T.fg + '">' + esc(span(e.t0, e.t1, 'd')) + '</text>' : '') + '</g>';
           pos.set(e.id, { s: bx, f: bx + bw, y: cy });
         }
       });

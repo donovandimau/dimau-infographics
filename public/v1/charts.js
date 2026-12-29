@@ -34,7 +34,11 @@
     const cs = getComputedStyle(el), v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return { bg: v('--di-bg', '#eef7fb'), surface: v('--di-surface', '#ffffff'), fg: v('--di-fg', '#13263a'), muted: v('--di-muted', '#4f6578'), line: v('--di-line', '#c9dce8'), accent: v('--di-accent', '#0b6fa4'), font: v('--di-font', 'system-ui, sans-serif'), mono: v('--di-mono', 'ui-monospace, monospace') };
   }
-  const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || PALETTE[i % PALETTE.length];
+  /** This chart's colour number i from the app's brand kit (v1/brand.js), or '' when there is none. */
+  const kitColour = (el, i) => (getComputedStyle(el).getPropertyValue('--di-s' + (i + 1)) || '').trim();
+  /** Lettering that crosses a coloured part gets a pale edge when the colours come from a brand, which may be very dark. */
+  const kitEdge = (el, T) => kitColour(el, 0) ? ' paint-order="stroke" stroke="' + T.surface + '" stroke-width="3" stroke-linejoin="round"' : '';
+  const colorFor = (el, item, i) => (getComputedStyle(el).getPropertyValue('--di-c-' + item.id) || '').trim() || item.color || kitColour(el, i) || PALETTE[i % PALETTE.length];
 
   // Browsers from before 2023 cannot mix two colours in a style, and a chart drawn that way came out black there.
   // They get the mixed colour worked out here; everyone else gets color-mix() as before. p is the share of a, in percent.
@@ -542,7 +546,7 @@
         const last = n._d === this.cols - 1, tx = last ? n.x + nodeW + 8 : n.x + nodeW + 8, sel = S && S.node === n;
         nodes += '<g class="fb-node" data-i="' + n.i + '" tabindex="0" role="button" aria-label="' + esc(n.label + ': ' + this.fmt(n.value)) + '">' +
           '<rect x="' + f1(n.x) + '" y="' + f1(n.y) + '" width="' + nodeW + '" height="' + f1(n.h) + '" rx="3" fill="' + col(n) + '"' + (sel ? ' stroke="' + T.fg + '" stroke-width="2"' : '') + '/>' +
-          (n.h > 8 || last ? '<text x="' + f1(tx) + '" y="' + f1(n.y + n.h / 2 - 2) + '" font-size="' + (narrow ? 11.5 : 13) + '" font-weight="700" fill="' + T.fg + '">' + esc(n.label) + '</text><text x="' + f1(tx) + '" y="' + f1(n.y + n.h / 2 + 12) + '" font-size="11.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(this.fmt(n.value)) + '</text>' : '') + '</g>';
+          (n.h > 8 || last ? '<text x="' + f1(tx) + '" y="' + f1(n.y + n.h / 2 - 2) + '" font-size="' + (narrow ? 11.5 : 13) + '" font-weight="700"' + kitEdge(this.el, T) + ' fill="' + T.fg + '">' + esc(n.label) + '</text><text x="' + f1(tx) + '" y="' + f1(n.y + n.h / 2 + 12) + '" font-size="11.5"' + kitEdge(this.el, T) + ' fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + esc(this.fmt(n.value)) + '</text>' : '') + '</g>';
       });
       this.$svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       this.$svg.style.height = H + 'px';

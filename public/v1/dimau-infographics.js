@@ -209,7 +209,7 @@
     'weather.js': 'dh-style',
     'words.js': 'dr-style'
   };
-  var VERSION = '1.30.0';
+  var VERSION = '1.31.0';
   var me = document.currentScript && document.currentScript.src;
   var base = me ? me.replace(/[^/]*(\?.*)?$/, '') : '/v1/';
   var loading = {};
@@ -293,13 +293,51 @@
     return loading[t.file];
   }
 
+  /* The app's logo, colours and fonts (v1/brand.js), downloaded only when an app uses them. */
+  var worn = null, tools = null;
+  function brandTools() {
+    if (root.DimauBrand) return Promise.resolve(root.DimauBrand);
+    return tools || (tools = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = base + 'brand.js'; s.async = true; s.crossOrigin = 'anonymous';
+      s.onload = function () { if (root.DimauBrand) return resolve(root.DimauBrand); tools = null; reject(new Error('Dimau Infographics: brand.js loaded but did not define DimauBrand')); };
+      s.onerror = function () { tools = null; reject(new Error('Dimau Infographics: could not download ' + s.src)); };
+      document.head.appendChild(s);
+    }));
+  }
+  /** Sets the look of every chart, those on the page and those still to come: a kit's name, an app's own kit, or null for the shared look. */
+  function brand(kit) {
+    var before = worn; worn = kit || null;
+    return brandTools().then(function (B) {
+      var k; try { k = B.kit(kit); } catch (e) { if (worn === kit) worn = before; throw e; } // a name that does not exist changes nothing
+      if (worn !== (kit || null)) return k; // a later call has taken over
+      var all = document.querySelectorAll('[data-di-template]:not([data-di-brand-own])');
+      for (var i = 0; i < all.length; i++) k ? B.apply(all[i], k, { logo: !all[i].hasAttribute('data-di-brand-bare') }) : B.clear(all[i]);
+      if (all.length) B.redraw();
+      return k;
+    });
+  }
+  /** Before a chart is drawn: its own brand if it was given one, or the page's. A brand that cannot be had never stops a chart. */
+  function dress(el, cfg) {
+    var own = cfg.brand !== undefined, kit = own ? cfg.brand : worn;
+    if (own) el.setAttribute('data-di-brand-own', ''); else el.removeAttribute('data-di-brand-own');
+    if (cfg.logo === false) el.setAttribute('data-di-brand-bare', ''); else el.removeAttribute('data-di-brand-bare');
+    if (!kit) { if (root.DimauBrand) root.DimauBrand.clear(el); return Promise.resolve(); }
+    return brandTools().then(function (B) { B.apply(el, own ? kit : worn, { logo: cfg.logo }); }).catch(function (e) { console.warn(e.message); });
+  }
+
   function mount(target, cfg) {
     cfg = cfg || {};
     var el = typeof target === 'string' ? document.querySelector(target) : target;
     if (!el) return Promise.reject(new Error('Dimau Infographics: mount target not found: ' + target));
     if (!cfg.data) return Promise.reject(new Error('Dimau Infographics: mount needs data'));
     if (cfg.theme !== false) { addTheme(); el.classList.add('di-theme'); }
-    return load(cfg.template).then(function (Ctor) {
+    var start = worn;
+    return Promise.all([load(cfg.template), dress(el, cfg)]).then(function (got) {
+      // the page's brand was changed while this chart was still downloading
+      return cfg.brand === undefined && worn !== start ? dress(el, cfg).then(function () { return got; }) : got;
+    }).then(function (got) {
+      var Ctor = got[0];
       if (strictStyles()) watchStyles(el);
       var inst = new Ctor(el, cfg.data, cfg.options);
       if (cfg.on) Object.keys(cfg.on).forEach(function (k) { inst.on(k, cfg.on[k]); });
@@ -308,5 +346,8 @@
     });
   }
 
-  root.DimauInfographics = { version: VERSION, base: base, templates: Object.keys(TEMPLATES), load: load, mount: mount, addTheme: addTheme, strictStyles: strictStyles, watchStyles: watchStyles };
+  root.DimauInfographics = { version: VERSION, base: base, templates: Object.keys(TEMPLATES), load: load, mount: mount, brand: brand, addTheme: addTheme, strictStyles: strictStyles, watchStyles: watchStyles };
+  // <script src=".../v1/dimau-infographics.js" data-brand="fijian-bible"></script> does the same as brand('fijian-bible')
+  var asked = document.currentScript && document.currentScript.getAttribute('data-brand');
+  if (asked) brand(asked).catch(function (e) { console.warn(e.message); });
 })(typeof self !== 'undefined' ? self : this);

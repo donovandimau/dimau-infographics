@@ -26,6 +26,9 @@
       tools.appendChild(b);
       return b;
     });
+    var kit = document.createElement('a');
+    kit.href = '/brand/'; nameBrand(kit, '');
+    tools.appendChild(kit);
     plot.before(tools);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',plotTools);
@@ -34,6 +37,29 @@
   var nav = document.querySelector('.site-nav'), cur = nav && nav.querySelector('[aria-current="page"]');
   if (nav && cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // The link to the Brand page: one short word on a phone, so the row stays one line.
+  function nameBrand(link, name) {
+    var full = name ? 'Brand: ' + name : 'Your brand', phone = window.matchMedia('(max-width: 480px)');
+    link.setAttribute('aria-label', full);
+    var put = function () { link.textContent = phone.matches ? 'Brand' : link.getAttribute('aria-label'); }; put();
+    if (!name && phone.addEventListener) phone.addEventListener('change', put);
+  }
+  // A brand saved on the Brand page dresses every chart here too.
+  function wearBrand() {
+    var saved = null; try { saved = localStorage.getItem('di-brand'); } catch (_) { /* no storage */ }
+    if (!saved || window.DI_BRAND_PAGE) return;
+    var put = function () {
+      var B = window.DimauBrand, kit = B && B.saved(); if (!kit) return;
+      if (window.DimauInfographics && DimauInfographics.brand) DimauInfographics.brand(kit);
+      document.querySelectorAll('.stagewrap .di-theme').forEach(function (el) { B.apply(el, kit); });
+      B.redraw();
+      var link = document.querySelector('#plot-tools a'); if (link && kit.name) nameBrand(link, kit.name);
+    };
+    if (window.DimauBrand) return put();
+    var s = document.createElement('script'); s.src = '/v1/brand.js'; s.onload = put; document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wearBrand);
+  else wearBrand();
   // The finder in the header (Search, Help me pick) comes with this file, so every chart page has it.
   if (!document.querySelector('link[href^="/find.css"]')) {
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/find.css?v=3'; document.head.appendChild(css);

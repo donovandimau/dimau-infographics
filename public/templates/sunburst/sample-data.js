@@ -1,4 +1,4 @@
-/* Real data: this library (catalog.json, v1.30.0), each family and its templates, one slice per template. */
+/* Real data: this library (catalog.json, v1.31.0), each family and its templates, one slice per template. */
 window.SUNBURST_DATA = {
  "unit": "templates",
  "root": {

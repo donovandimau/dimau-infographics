@@ -131,8 +131,10 @@ body { background: transparent; }
 /* chart pages */
 .demo-head h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.12; padding-bottom: .05em; }
 main.wrap > .panel:first-child { margin-top: 20px; }
-#plot-tools { gap: 4px; padding: 4px; width: max-content; max-width: 100%; border-radius: 999px; border: 1px solid var(--p-edge); background: var(--panel-2); }
+#plot-tools { gap: 4px; padding: 4px; width: max-content; max-width: 100%; border-radius: 29px; border: 1px solid var(--p-edge); background: var(--panel-2); }
 #plot-tools button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; font: 700 14px/1 var(--display); color: var(--ink); background: transparent; }
+#plot-tools a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; font: 700 14px/1 var(--display); color: var(--ink); text-decoration: none; }
+@media (max-width: 480px) { #plot-tools button, #plot-tools a { padding: 0 13px; } }
 #plot-tools [aria-pressed=true] { color: var(--p-navy); background: var(--p-sky); }
 .chart-use { margin-top: 24px; }
 .chart-use h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.2; }

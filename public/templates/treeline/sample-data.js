@@ -1,7 +1,7 @@
-/* Real data: this library (catalog.json, v1.30.0), every family and template. */
+/* Real data: this library (catalog.json, v1.31.0), every family and template. */
 window.TREELINE_DATA = {
  "root": {
-  "label": "Dimau Infographics 1.30.0",
+  "label": "Dimau Infographics 1.31.0",
   "children": [
    {
     "label": "Explore: the first four",

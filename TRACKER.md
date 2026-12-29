@@ -1,3 +1,13 @@
+## 28 December 2026 - Claude - Brand kit: an app's logo, colours and fonts on every chart (for Donovan to see, not live)
+
+- **New page `/brand/`:** pick one of eight apps or make your own (name, logo, three colours, two fonts), see four charts change, light or dark, use it on every chart page here, copy the code, go back.
+- **New file `v1/brand.js`** (loader 1.31.0): `DimauInfographics.brand(name | own | null)`, `mount(..., { brand, logo })`, `data-brand` on the script tag, the same two as React props. Kits: Fiji Tap, Soli Fiji, Bula Score, Fijian Bible, FijiLearn, Fiji History, Fiji 3D Maps, Fiji Navigate. Logos in `v1/brands/`.
+- **25 chart files** take their own colours from the kit when there is one (`kitColour`), after the data's own colour. With no brand they are as before. Rules in `docs/ADDING-A-TEMPLATE.md`.
+- Colours are the bright ones from each logo. Donovan turned down the first, darker set (29 December), so dark or dull colours are now lifted to lively ones by rule, and a test holds it. No app has been switched to its kit.
+- Not dressed: the four signal cards and Lanternfield's own page.
+- `docs/decisions/2026-12-28-brand-kit.md`. `sw.js` VERSION `2026-12-28-brand`. To undo: revert the pull request.
+- Not tried: a real phone, Safari, Firefox.
+
 ## 2026-12-28 - Claude - One Dimau Group logo at the bottom of every page
 
 - Owner: only the Dimau Group logo, centred at the bottom, the same size on every app, phone and desktop. Branch `claude/one-group-logo`. Risk: low.

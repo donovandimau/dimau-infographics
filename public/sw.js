@@ -6,7 +6,7 @@
 importScripts('/vendor/workbox-7.4.1/workbox-sw.js');
 
 const APP = 'dimau-infographics';
-const VERSION = '2026-12-28-pullapart';              // bump on every release
+const VERSION = '2026-12-28-brand';              // bump on every release
 // Never list a page or an untagged stylesheet here: this list is served before the network, so visitors would keep the old one.
 const PRECACHE = ['/manifest.webmanifest', '/dimau-pwa.js', '/icons/icon.svg', '/dimau-deck.js?v=20261223-deck33', '/discover-deck.js?v=20261223-story1'];
 
@@ -21,7 +21,7 @@ self.addEventListener('install', e => e.waitUntil(Promise.all([
   // Cache the optional layout separately. A missed download must leave the editor available.
   caches.open(APP + '-code').then(c => c.add(new Request('/stories/first-story.js?v=1', { cache: 'reload' }))).catch(() => {}),
   caches.open(APP + '-code').then(c => c.addAll(['site-entry.js?v=coast1','inside.js?v=3','practice.js?v=1','explore-model.js?v=1','studio.css?v=111a','profiles.js?v=inside2','look.js?v=105a','words.js?v=111e','studio.js?v=111b','workbook.js','atlas.js','questions.js?v=111a','scenarios.js?v=111a','review.js?v=104b','documents.js?v=117b','film.js?v=111c'].map(file => new Request('/stories/'+file, { cache: 'reload' })))),
-  caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js','/templates/demo.js?v=3','/catalog.json'].map(path => new Request(path, { cache: 'reload' })))),
+  caches.open(APP + '-library').then(c => c.addAll(['/stories/provinces.json','/stories/indicators.json','/templates/barchart/sample-data.js','/templates/tilemap/sample-data.js','/templates/riverline/sample-data.js','/templates/demo.js?v=4','/catalog.json'].map(path => new Request(path, { cache: 'reload' })))),
   caches.open(APP + '-code').then(c => Promise.all(['/site.css', '/premium.css?v=1', '/find.css?v=3', '/find.js?v=2', '/old-phones.js?v=20261225a'].map(path => c.add(new Request(path, { cache: 'reload' })))))
 ]).catch(() => {})));
 
