@@ -34,3 +34,7 @@ test('only safe values are taken from a kit', () => {
   for (const good of ['/logo.png', './logo.png', 'https://a.example/x.png', 'data:image/png;base64,AAAA']) assert.equal(B.kit({ main: '#123456', logo: good }).logo, good);
   assert.equal(B.kit({}), null); assert.equal(B.kit(null), null); assert.throws(() => B.kit('nobody'), /no brand called/); assert.throws(() => B.kit('constructor'), /no brand called/);
 });
+test('a kit without a main colour still uses its others, and one with only a name or fonts changes no colours', () => {
+  assert.equal(B.look({ second: '#0a84ff' }, 'light')['--di-s1'], '#0a84ff');
+  assert.equal(B.look({ name: 'x', body: 'Manrope' }, 'light')['--di-s1'], undefined);
+});

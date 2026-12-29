@@ -72,8 +72,8 @@
       var q = lab(parts(main)), h = Math.atan2(q[2], q[1]), grey = Math.hypot(q[1], q[2]) < 0.02 ? 0 : 1;
       t['--di-accent'] = readable(main, P.surface, 4.6); t['--di-water'] = readable(main, P.surface, 3);
       if (P.bg) { t['--di-bg'] = mix(P.bg[0], P.bg[1] * grey, h); t['--di-line'] = mix(P.line[0], P.line[1] * grey, h); }
-      series(kit, P.surface).forEach(function (c, i) { t['--di-s' + (i + 1)] = c; });
     }
+    if (main || hex(kit.second) || hex(kit.third)) series(kit, P.surface).forEach(function (c, i) { t['--di-s' + (i + 1)] = c; });
     if (font(kit.body)) t['--di-font'] = font(kit.body);
     if (font(kit.heading || kit.body)) t['--di-display'] = font(kit.heading || kit.body);
     return t;
@@ -85,7 +85,7 @@
     if (typeof k === 'string') { if (!Object.prototype.hasOwnProperty.call(KITS, k)) throw new Error('Dimau Infographics: no brand called "' + k + '". Available: ' + Object.keys(KITS).join(', ')); return KITS[k]; }
     if (!k || typeof k !== 'object') return null;
     var out = { id: String(k.id || 'own'), name: String(k.name == null ? '' : k.name).slice(0, 60), main: hex(k.main), second: hex(k.second), third: hex(k.third), heading: font(k.heading), body: font(k.body), logo: picture(k.logo) };
-    return out.main || out.heading || out.body || out.logo || out.name ? out : null;
+    return out.main || out.second || out.third || out.heading || out.body || out.logo || out.name ? out : null;
   }
   /** What had to change for the colours to be readable: [{ part, from, light, dark }]. */
   function check(k) { k = kitOf(k); return !k ? [] : ['main', 'second', 'third'].filter(function (p) { return k[p]; }).map(function (p) { return { part: p, from: k[p], light: part(k[p], PAPER.light.surface), dark: part(k[p], PAPER.dark.surface) }; }); }
