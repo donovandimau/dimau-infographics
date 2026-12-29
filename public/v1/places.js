@@ -149,7 +149,7 @@
       this._W = W; this._pl = pl; const n = this.days.length, sx = i => pl + (i / (n - 1)) * (W - pl - 8), sy = h => pt + (h / 24) * (H - pt - pb);
       let s = '<rect x="' + pl + '" y="' + pt + '" width="' + (W - pl - 8) + '" height="' + (H - pt - pb) + '" fill="#13263a" opacity=".85" rx="6"/>';
       const top = this.days.map(x => f1(sx(x.i)) + ' ' + f1(sy(x.rise))).join(' L'), bot = this.days.slice().reverse().map(x => f1(sx(x.i)) + ' ' + f1(sy(x.set))).join(' L');
-      s += '<path d="M' + top + ' L' + bot + 'Z" fill="#f2c94c" opacity=".9"/><path d="M' + this.days.map(x => f1(sx(x.i)) + ' ' + f1(sy(x.noon))).join(' L') + '" fill="none" stroke="#d94a12" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      s += '<path d="M' + top + ' L' + bot + 'Z" fill="#f2c94c" opacity=".9"/><path d="M' + this.days.map(x => f1(sx(x.i)) + ' ' + f1(sy(x.noon))).join(' L') + '" fill="none" stroke="#cc4310" stroke-width="1.5" stroke-dasharray="4 4"/>';
       for (let h = 0; h <= 24; h += 6) s += '<text x="' + (pl - 6) + '" y="' + f1(sy(h) + 4) + '" text-anchor="end" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + String(h).padStart(2, '0') + ':00</text>';
       for (let m = 0; m < 12; m++) { const i = Math.round((Date.UTC(this.year, m, 15) - Date.UTC(this.year, 0, 1)) / DAY); if (!narrow || m % 2 === 0) s += '<text x="' + f1(sx(i)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + T.muted + '" font-family="' + esc(T.mono) + '">' + MON[m] + '</text>'; }
       if (this.today != null) s += '<line x1="' + f1(sx(this.today)) + '" y1="' + pt + '" x2="' + f1(sx(this.today)) + '" y2="' + (H - pb) + '" stroke="' + T.surface + '" stroke-width="1.5" stroke-dasharray="2 3"/>';

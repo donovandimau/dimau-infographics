@@ -94,9 +94,9 @@
 .kl button[aria-pressed="true"] span{background:color-mix(in srgb,var(--di-accent,#0a74d8) 16%,transparent)}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.dr mark{background:rgba(11,111,164,.22)}
-.kl button:hover span,.kl button:focus-visible span{background:rgba(11,111,164,.08)}
-.kl button[aria-pressed="true"] span{background:rgba(11,111,164,.16)}
+.dr mark{background:rgba(10,116,216,.22)}
+.kl button:hover span,.kl button:focus-visible span{background:rgba(10,116,216,.08)}
+.kl button[aria-pressed="true"] span{background:rgba(10,116,216,.16)}
 }
 `;
   function injectStyle() {

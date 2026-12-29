@@ -100,7 +100,7 @@
 .gl-term mark{background:color-mix(in srgb,var(--di-accent,#0a74d8) 22%,transparent);border-radius:3px;color:inherit}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.gl-term mark{background:rgba(11,111,164,.22)}
+.gl-term mark{background:rgba(10,116,216,.22)}
 }
 `;
   function injectStyle() {

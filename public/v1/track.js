@@ -101,7 +101,7 @@
 .st-slot[aria-pressed="true"]{background:var(--di-accent,#0a74d8);border-color:var(--di-accent,#0a74d8);color:var(--di-surface,#fff)}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.tl-hit{background:rgba(11,111,164,.22)}
+.tl-hit{background:rgba(10,116,216,.22)}
 }
 `;
   function injectStyle() {

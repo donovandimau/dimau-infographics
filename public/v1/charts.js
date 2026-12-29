@@ -135,8 +135,8 @@
 @media (prefers-reduced-motion:reduce){.rr-row,.pg-u,.pg-lab,.ss-step{transition:none!important}}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.lg-table tr.lg-row:hover td{background:rgba(11,111,164,.06)}
-.lg-table tr.lg-detail td{background:rgba(11,111,164,.05)}
+.lg-table tr.lg-row:hover td{background:rgba(10,116,216,.06)}
+.lg-table tr.lg-detail td{background:rgba(10,116,216,.05)}
 }
 `;
   function injectStyle() {

@@ -346,7 +346,7 @@
     }
     select(i) { this.sel = this.sel === i ? null : i; this.render(); if (this.sel != null) this._emit('select', { id: this.st[i].id }); }
     colors(T) {
-      const n = this.data.scale.length, m = Math.floor(n / 2), warm = ['#d94a12', '#e08a45', '#f0b98a'], cool = ['#8fbfe0', '#3f8fd2', T.accent];
+      const n = this.data.scale.length, m = Math.floor(n / 2), warm = ['#cc4310', '#e08a45', '#f0b98a'], cool = ['#8fbfe0', '#3f8fd2', T.accent];
       return this.data.scale.map((_, k) => k < m ? warm[k] : k >= Math.ceil(n / 2) ? cool[3 - m + (k - Math.ceil(n / 2))] : '#a9b4bd');
     }
     render() {

@@ -74,7 +74,7 @@
 .fg-t tr.same{opacity:.55}
 /* Browsers from before 2023 cannot mix colours (color-mix); without these the parts below lose their colour. */
 @supports not (color:color-mix(in srgb,#000,#fff)){
-.fg-t td.pick{background:rgba(11,111,164,.09)}
+.fg-t td.pick{background:rgba(10,116,216,.09)}
 }
 `;
   function injectStyle() {
