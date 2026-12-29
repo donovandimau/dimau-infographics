@@ -255,6 +255,10 @@ import DimauInfographic from './vendor/dimau-infographics/v1/react/DimauInfograp
 
 The wrapper code-splits each template and forwards events as `on<Event>` props. `persistKey` saves the reader's progress in their browser for templates that support `getState`/`setState`.
 
+## Ready-made charts
+
+`/examples/` has 24 worked examples, three for each flagship app: the numbers to start with, the chart they make, the words that ask for it and the code. Add or change one in `scripts/build-examples.mjs`, run it, then `SMOKE_ONLY='^examples$' node tests/smoke.cjs`. Other apps can read `/examples/examples.json`.
+
 ## An app's own logo, colours and fonts
 
 Set it once and every chart on the page wears it, before or after the charts are drawn:

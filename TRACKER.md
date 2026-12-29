@@ -1,4 +1,13 @@
-## 28 December 2026 - Claude - Brand kit: an app's logo, colours and fonts on every chart (for Donovan to see, not live)
+## 29 December 2026 - Claude - Ready-made charts, a library of tested examples (for Donovan to see, not live)
+
+- **New page `/examples/`:** 24 examples, three for each flagship app, in that app's colours. Type your own numbers and the chart and its words change. Copy the words, or copy the code. Search, filter by app, link to one (`/examples/#loan-cost`).
+- Written by `scripts/build-examples.mjs` into `public/examples/examples.json`. The figures are made up unless marked real.
+- Front page: one bright strip under the opening picture leads there. Nothing else moved.
+- **Mended (loader 1.31.1):** Dial's zone names ran into the ring; Dumbbell hid the change behind the dot at the right edge; Barchart cut short names ("M…" for Mon) on phones.
+- `docs/decisions/2026-12-29-ready-made-charts.md`. `sw.js` VERSION `2026-12-29-examples`. To undo: revert the pull request.
+- Not tried: a real phone, Safari, Firefox.
+
+## 28 December 2026 - Claude - Brand kit: an app's logo, colours and fonts on every chart (approved by Donovan 29 December, live with #141)
 
 - **New page `/brand/`:** pick one of eight apps or make your own (name, logo, three colours, two fonts), see four charts change, light or dark, use it on every chart page here, copy the code, go back.
 - **New file `v1/brand.js`** (loader 1.31.0): `DimauInfographics.brand(name | own | null)`, `mount(..., { brand, logo })`, `data-brand` on the script tag, the same two as React props. Kits: Fiji Tap, Soli Fiji, Bula Score, Fijian Bible, FijiLearn, Fiji History, Fiji 3D Maps, Fiji Navigate. Logos in `v1/brands/`.

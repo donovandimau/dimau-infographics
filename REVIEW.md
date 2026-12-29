@@ -18,3 +18,6 @@ Mistakes already made in this project, one line each, so they are not made twice
 - Put a name from an app's data into `var(--...)` only through `CSS.escape`: a space in it loses the colour, brand or no brand (timelines, found before release, 2026-12-28).
 - A setting for the whole page must also reach charts that are still downloading, and a refused setting must leave the last good one in place (brand kit, found before release, 2026-12-28).
 - Chart colours are bright and lively, never navy, maroon, dark green, grey or brown. Take them from the app's logo, not from its text colours (Donovan, 29 December 2026).
+- Never set `style.cssText` on a box a chart is mounted in: it wipes the app's colours (ready-made charts, found before release, 2026-12-29).
+- A band that runs from one bright colour to another goes muddy in the middle: mix it `in oklch`, and look at it (found before release, 2026-12-29).
+- Try every chart with short names, long names and values at both ends: labels were cut or hidden in Barchart, Dumbbell and Dial (2026-12-29).

@@ -146,15 +146,16 @@
     zoneOf(v) { const z = this.data.zones; let lo = +this.data.min; for (let i = 0; i < z.length; i++) { if (v <= +z[i].to || i === z.length - 1) return { i, z: z[i], from: lo }; lo = +z[i].to; } }
     setValue(v) { this.value = clamp(+v, +this.data.min, +this.data.max); this.render(); this._emit('change', { value: this.value, zone: this.zoneOf(this.value).z.label }); }
     render() {
-      const T = themeOf(this.el), d = this.data, W = Math.max(260, this.$svg.clientWidth || 520), S = Math.min(W, 460), cx = W / 2, R = S * 0.4, cy = R + 24, H = cy + 46, min = +d.min, max = +d.max;
+      const T = themeOf(this.el), d = this.data, W = Math.max(260, this.$svg.clientWidth || 520), S = Math.min(W, 460), cx = W / 2, R = S * 0.4, cy = R + 24, room = W / 2 - R > 96, H = cy + (room ? 46 : 66), min = +d.min, max = +d.max;
       const a = v => Math.PI * (1 + clamp((v - min) / (max - min || 1), 0, 1)), P = (v, r) => [cx + Math.cos(a(v)) * r, cy + Math.sin(a(v)) * r];
       const arc = (v0, v1, r0, r1) => { const [x0, y0] = P(v0, r1), [x1, y1] = P(v1, r1), [x2, y2] = P(v1, r0), [x3, y3] = P(v0, r0), lg = (a(v1) - a(v0)) > Math.PI ? 1 : 0; return 'M' + f1(x0) + ' ' + f1(y0) + ' A' + r1 + ' ' + r1 + ' 0 ' + lg + ' 1 ' + f1(x1) + ' ' + f1(y1) + ' L' + f1(x2) + ' ' + f1(y2) + ' A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + f1(x3) + ' ' + f1(y3) + 'Z'; };
       let s = '', lo = min; const cur = this.zoneOf(this.value);
       d.zones.forEach((z, i) => {
         const hi = i === d.zones.length - 1 ? max : +z.to, on = this.sel === i || (this.sel == null && cur.i === i), col = TONE[z.tone] || kitColour(this.el, i) || PALETTE[i % PALETTE.length];
-        const [lx, ly] = P((lo + hi) / 2, R + 16);
+        // a zone's name stands clear of the ring; where there is no room beside it the names go in a row underneath
+        const mid = (lo + hi) / 2, side = Math.cos(a(mid)), [px, py] = P(mid, R + 12), n = d.zones.length, lx = room ? px : W * (i + 0.5) / n, ly = room ? py : H - 4, put = room && side > 0.2 ? 'start' : room && side < -0.2 ? 'end' : 'middle';
         s += '<g data-k="' + i + '" tabindex="0" role="button" style="cursor:pointer" aria-pressed="' + (this.sel === i) + '" aria-label="' + esc(z.label + ': ' + fmtNum(lo, d) + ' to ' + fmtNum(hi, d)) + '"><path d="' + arc(lo, hi, R * 0.72, R) + '" fill="' + col + '" opacity="' + (on ? 1 : 0.45) + '" stroke="' + T.surface + '" stroke-width="2"/>' +
-          '<text x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + col + '">' + esc(fitText(z.label, 90, 11.5)) + '</text></g>';
+          '<text x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="' + put + '" font-size="11.5" font-weight="700" fill="' + col + '">' + esc(fitText(z.label, room ? W / 2 - R - 14 : W / n - 6, 11.5)) + '</text></g>';
         lo = hi;
       });
       if (d.target != null) { const [tx0, ty0] = P(+d.target, R * 0.68), [tx1, ty1] = P(+d.target, R + 4); s += '<line x1="' + f1(tx0) + '" y1="' + f1(ty0) + '" x2="' + f1(tx1) + '" y2="' + f1(ty1) + '" stroke="' + T.fg + '" stroke-width="3" stroke-dasharray="4 3"/>'; }
