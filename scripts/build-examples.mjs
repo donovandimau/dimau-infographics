@@ -32,7 +32,7 @@ const EXAMPLES = [
     words: 'Compare three ways to send NZ${0} to Fiji. Provider A charges ${1} at a rate of {2}, Provider B is free at 1.27, and Provider C charges ${3} at 1.32. Show who gets the most home.' },
   /* ---------- Soli Fiji ---------- */
   { id: 'tank-fund', app: 'soli-fiji', job: 'How close are we to the water tank?', find: 'fundraising village soli goal church project', template: 'goalmeter',
-    data: { label: 'Village water tank fund', goal: 12000, prefix: '$', milestones: [{ at: 3000, label: 'Pipes and fittings' }, { at: 6000, label: 'Tank base poured' }, { at: 10000, label: 'Tank delivered' }, { at: 12000, label: 'Installed' }], entries: [{ date: '2026-08-02', amount: 1500, note: 'Church fundraiser' }, { date: '2026-08-30', amount: 2400, note: 'Family overseas' }, { date: '2026-09-27', amount: 1100, note: 'Lovo day' }, { date: '2026-10-25', amount: 960, note: 'Bake sale' }] },
+    data: { label: 'Village water tank fund', goal: 12000, prefix: '$', milestones: [{ at: 3000, label: 'Pipes' }, { at: 6000, label: 'Tank base poured' }, { at: 10000, label: 'Tank delivered' }, { at: 12000, label: 'Installed' }], entries: [{ date: '2026-08-02', amount: 1500, note: 'Church fundraiser' }, { date: '2026-08-30', amount: 2400, note: 'Family overseas' }, { date: '2026-09-27', amount: 1100, note: 'Lovo day' }, { date: '2026-10-25', amount: 960, note: 'Bake sale' }] },
     fields: [money('entries.0.amount', 'Church fundraiser'), money('entries.1.amount', 'Family overseas'), money('entries.2.amount', 'Lovo day'), money('entries.3.amount', 'Bake sale')],
     words: 'Show how close our village is to a $12,000 water tank. So far: church fundraiser ${0}, family overseas ${1}, lovo day ${2}, bake sale ${3}. Mark what each step pays for.' },
   { id: 'village-vote', app: 'soli-fiji', job: 'What does the village want first?', find: 'vote poll meeting choose community', template: 'pollbar',
@@ -121,7 +121,7 @@ for (const e of EXAMPLES) {
   e.kind ||= 'example';
   if (!cat.templates.some(t => t.id === e.template)) bad('no chart called ' + e.template);
   if (!w.DimauBrand.kits.includes(e.app)) bad('no app called ' + e.app);
-  if (!e.data && !(e.src && e.global)) bad('no data');
+  if (!e.data && !(e.src && e.global && sample(e.src.slice(1), e.global))) bad('no data');
   if (!e.fields.length && !e.start) bad('say what it starts from');
   e.fields.forEach((f, i) => { const v = at(e.data, f.path); if (v == null) bad('nothing at ' + f.path); if (f.type !== 'time' && !(v >= f.min && v <= f.max)) bad(f.path + ' is outside its own limits'); if (!e.words.includes('{' + i + '}')) bad('the words leave out ' + f.label); });
 }

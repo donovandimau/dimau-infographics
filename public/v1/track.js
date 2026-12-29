@@ -155,7 +155,7 @@
         // a zone's name stands clear of the ring; where there is no room beside it the names go in a row underneath
         const mid = (lo + hi) / 2, side = Math.cos(a(mid)), [px, py] = P(mid, R + 12), n = d.zones.length, lx = room ? px : W * (i + 0.5) / n, ly = room ? py : H - 4, put = room && side > 0.2 ? 'start' : room && side < -0.2 ? 'end' : 'middle';
         s += '<g data-k="' + i + '" tabindex="0" role="button" style="cursor:pointer" aria-pressed="' + (this.sel === i) + '" aria-label="' + esc(z.label + ': ' + fmtNum(lo, d) + ' to ' + fmtNum(hi, d)) + '"><path d="' + arc(lo, hi, R * 0.72, R) + '" fill="' + col + '" opacity="' + (on ? 1 : 0.45) + '" stroke="' + T.surface + '" stroke-width="2"/>' +
-          '<text x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="' + put + '" font-size="11.5" font-weight="700" fill="' + col + '">' + esc(fitText(z.label, room ? 90 : W / n - 6, 11.5)) + '</text></g>';
+          '<text x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="' + put + '" font-size="11.5" font-weight="700" fill="' + col + '">' + esc(fitText(z.label, room ? W / 2 - R - 14 : W / n - 6, 11.5)) + '</text></g>';
         lo = hi;
       });
       if (d.target != null) { const [tx0, ty0] = P(+d.target, R * 0.68), [tx1, ty1] = P(+d.target, R + 4); s += '<line x1="' + f1(tx0) + '" y1="' + f1(ty0) + '" x2="' + f1(tx1) + '" y2="' + f1(ty1) + '" stroke="' + T.fg + '" stroke-width="3" stroke-dasharray="4 3"/>'; }
